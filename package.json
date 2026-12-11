@@ -55,7 +55,7 @@
     "pathe": "2.0.3"
   },
   "devDependencies": {
-    "@magicians/config": "github:Magicians-Trunk/config#477ef4144eb0462a65f5f68a707d51a020026034",
+    "@magicians/config": "github:Magicians-Trunk/config#ed8962e578953016cfc42f319cc660bc7cce1f73",
     "@types/mdast": "4.0.4",
     "@types/node": "24.19.1",
     "@vitest/coverage-v8": "5.0.5",

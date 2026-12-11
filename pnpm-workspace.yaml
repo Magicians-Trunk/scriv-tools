@@ -21,8 +21,8 @@ allowBuilds:
   esbuild: true
   unrs-resolver: false
   vue-demi: false
-  '@magicians/config@https://codeload.github.com/Magicians-Trunk/config/tar.gz/477ef4144eb0462a65f5f68a707d51a020026034': true
-  '@magicians/config@git+ssh://git@github.com/Magicians-Trunk/config.git#477ef4144eb0462a65f5f68a707d51a020026034': true
+  '@magicians/config@https://codeload.github.com/Magicians-Trunk/config/tar.gz/ed8962e578953016cfc42f319cc660bc7cce1f73': true
+  '@magicians/config@git+ssh://git@github.com/Magicians-Trunk/config.git#ed8962e578953016cfc42f319cc660bc7cce1f73': true
 peerDependencyRules:
   allowAny:
     - vite
