@@ -488,6 +488,24 @@ describe('a word typed in a paragraph that the other side splits or joins', () =
     }
   });
 
+  it('leaves no empty link where the other side splits right beside a link', async () => {
+    const linked = link('https://a.example', 'bb');
+    for (const [theirs, links] of [
+      [`aa|${linked} cc`, [0, 1]],
+      [`aa ${linked}|cc`, [1, 0]],
+    ] as const) {
+      const [base, ours, other] = broken([`aa ${linked} cc`, `aa ${linked} cc new`, theirs]).map(
+        (text) => readDocumentText(rtfDocument(text)),
+      );
+      const { document, conflicts } = await mergeDocument(PROJECT, base!, ours!, other!);
+      expect(conflicts).toEqual([]);
+      const held = document.paragraphs.map(({ content }) =>
+        content.filter(({ kind }) => kind === 'link'),
+      );
+      expect(held.map(({ length }) => length)).toEqual(links);
+    }
+  });
+
   it.each<[string, (text: string) => string]>([
     ['a table cell', (text) => `${table([[{ text }, { text: 'z' }]])}${PLAIN}end`],
     ['a footnote', (text) => `xx${footnote(text)} yy`],

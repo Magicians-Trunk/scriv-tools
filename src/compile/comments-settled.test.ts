@@ -794,6 +794,7 @@ describe('a link that an edit left in its item', () => {
     ['a new paragraph after it', 'Two cats see red fox\n\nAll new here', 'red'],
     ['a new paragraph before it', 'All new here\n\nTwo cats see red fox', 'red'],
     ['a split before its words', 'Two dogs\n\nlike red hens', 'red'],
+    ['a split before its words, at a word that changed', 'Two dogs\n\nwant red hens', 'red'],
     ['a split after its words', 'Two dogs want red\n\nfox', 'red'],
   ])('stays in an edited paragraph beside %s', async (_, now, words) => {
     const text = lines('One here', `Two dogs like ${on('C1', 'red')} fox`, 'Last here');
