@@ -2,6 +2,7 @@
 import * as path from 'pathe';
 import type { ChangeSet } from '../compile/change-set.ts';
 import { driftReport } from '../compile/drift-report.ts';
+import { TABLE_END } from '../compile/table-end.ts';
 import { renumberedItems } from '../compile/list-numbers.ts';
 import { updatedFiles } from '../compile/updated-files.ts';
 import type { UpdatedFile } from '../compile/updated-files.ts';
@@ -70,7 +71,10 @@ export const heldOtherwise = (
   root: string,
 ): string[] =>
   (set?.files ?? []).flatMap((each) => {
-    const lines = each.changes.flatMap(({ otherwise = [] }) => otherwise);
+    // The lines on the empty lines of a file name those after a table.
+    const lines = each.changes
+      .flatMap(({ otherwise = [] }) => otherwise)
+      .filter((line) => line !== TABLE_END);
     return [...new Set([...lines, ...renumberedIn(held, each)])].map(
       (line) => `${path.relative(root, each.file)}: ${line}`,
     );

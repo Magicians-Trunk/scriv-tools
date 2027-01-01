@@ -7,6 +7,10 @@
  */
 import { bestPairs } from '../compare/align.ts';
 import type { BlockPlace } from '../compile/compiled-changes.ts';
+import { sectionCuts } from '../compile/file-sections.ts';
+import type { SectionCut } from '../compile/file-sections.ts';
+import { PARTED_BREAK } from '../compile/section-breaks.ts';
+import { BoundText } from '../rtf/bound-text.ts';
 import { formsOf, sameForm, withLooksByLine } from './block-forms.ts';
 import { withPlaceholders } from './filled-forms.ts';
 import { withEmptyLines } from './html-ends.ts';
@@ -18,8 +22,6 @@ import type { Form } from './block-forms.ts';
 import type { HeldReading } from './block-words.ts';
 import { alignedNotes, marksInFront } from './held-notes.ts';
 import { frontMatter } from './front-matter.ts';
-import { leftOutParts } from './left-out-parts.ts';
-import type { LeftOutItem, LeftOutPart } from './left-out-parts.ts';
 import { patched } from './patched-block.ts';
 import { besideLayout, closesGap, GAP, isClosed } from './closed-gaps.ts';
 import type { Pieces } from './closed-gaps.ts';
@@ -38,8 +40,6 @@ export interface HeldChange {
   frontMarks?: string[];
   /** How many quotes of the file the compile writes in one with the quote before them. */
   quotes?: number;
-  /** The items that the compile leaves out, whose text the file holds still, which is not in `text`. */
-  leftOut: LeftOutPart[];
   /**
    * The first line of a block that the changes put beside text that the project would join it to. The
    * changes then stay out of `text`.
@@ -76,12 +76,39 @@ function unchanged(was: readonly Form[], now: readonly Form[]): [number, number]
   ];
 }
 
+/** How many blocks of each text stand before a break between two sections. */
+interface BlockCut {
+  was: number;
+  now: number;
+}
+
+/** The blocks that stay the same, where no block of one section is a block of another. */
+function unchangedIn(
+  was: readonly Form[],
+  now: readonly Form[],
+  cuts: readonly BlockCut[],
+): [number, number][] {
+  return [...cuts, { was: was.length, now: now.length }].flatMap((end, at) => {
+    const start = cuts[at - 1] ?? { was: 0, now: 0 };
+    return unchanged(was.slice(start.was, end.was), now.slice(start.now, end.now)).map(
+      ([i, j]): [number, number] => [i + start.was, j + start.now],
+    );
+  });
+}
+
+/** The breaks between sections, each by the blocks before it in both texts. */
+const blockCuts = (
+  was: readonly Form[],
+  now: readonly Form[],
+  cuts: readonly SectionCut[],
+): BlockCut[] =>
+  cuts.map((cut) => ({
+    was: was.filter(({ start }) => start < cut.was).length,
+    now: now.filter(({ start }) => start < cut.now).length,
+  }));
+
 /** The quote's mark alone on a line, which the compile can write at the end of a quote. */
 const QUOTE_END = /\n> *$/;
-
-/** How many blocks of the file are new, and not an item's that the compile leaves out. */
-const added = (now: readonly Form[], same: ReadonlySet<number>, dropped: ReadonlySet<Form>) =>
-  now.filter((block, at) => !same.has(at) && !dropped.has(block)).length;
 
 /** The block of the compiled file whose place a changed block takes, where it takes one. */
 function tookFrom(
@@ -152,12 +179,18 @@ function gapOf(
       return '\n';
     }
   }
+  if (isCame && between.includes(PARTED_BREAK)) {
+    return between;
+  }
   if (isCame) {
     // Beside a block that came stand the empty lines that the file has there.
     return isBeside ? between : GAP;
   }
   // A block of another kind in the place of a line stands as far apart as the file has it.
   if (isKept && isBeside && !areLines && was[before]!.isLine && was[at]!.isLine) {
+    return between;
+  }
+  if (!isKept && between.includes(PARTED_BREAK)) {
     return between;
   }
   const own = gapAfter(before);
@@ -194,15 +227,22 @@ function withChanges(
     was,
     now,
     pairs,
-    dropped,
+    cuts,
     patches,
     keepsReturns,
   }: Pieces & {
+    cuts: readonly BlockCut[];
     /** Whether a block that takes another's place is written as that one, with its words changed. */
     patches: boolean;
   },
 ): BothTexts {
-  const ends: [number, number][] = [...pairs, [was.length, now.length]];
+  const stays = new Map(pairs);
+  // A run of changed blocks ends at a block that stays, or at a break between two sections.
+  const ends = [
+    ...pairs,
+    ...cuts.flatMap((cut) => (stays.has(cut.was) ? [] : [[cut.was, cut.now] as const])),
+  ].toSorted(([a], [b]) => a - b);
+  ends.push([was.length, now.length]);
   const top = compiled.slice(0, was[0]?.start ?? compiled.length);
   const text: BothTexts = { compiled: top, written: top };
   let [i, j] = [0, 0];
@@ -230,7 +270,7 @@ function withChanges(
   };
   for (const [i2, j2] of ends) {
     const went = i2 - i;
-    const came = now.slice(j, j2).filter((block) => !dropped.has(block));
+    const came = now.slice(j, j2);
     const gone = was.slice(i, i2);
     for (const [at, form] of came.entries()) {
       const { own, inMarks = own } = form;
@@ -248,13 +288,15 @@ function withChanges(
             };
       write(block, took ? i + at : undefined, form, i + at, isCutHtml(form, gone));
     }
-    if (i2 < was.length) {
-      const same = compiled.slice(was[i2]!.start, was[i2]!.end);
-      const { filled } = was[i2]!;
-      const place = now[j2]!;
-      const written = filled ? file.slice(place.start, place.end) : same;
-      write({ compiled: same, written }, i2, place, i2);
+    if (stays.get(i2) !== j2) {
+      [i, j] = [i2, j2];
+      continue;
     }
+    const { filled, start, end } = was[i2]!;
+    const same = compiled.slice(start, end);
+    const place = now[j2]!;
+    const written = filled ? file.slice(place.start, place.end) : same;
+    write({ compiled: same, written }, i2, place, i2);
     [i, j] = [i2 + 1, j2 + 1];
   }
   const last = was.at(-1);
@@ -275,16 +317,12 @@ function joinedIn(
   written: readonly Form[],
   isLayouts: (place: BlockPlace) => boolean,
 ): Form | undefined {
-  const { was, now, pairs, dropped } = pieces;
+  const { was, now, pairs } = pieces;
   const same = new Set(pairs.map(([, at]) => at));
   return (
     now.find(
       (block, at) =>
-        block.apart &&
-        !block.isChecked &&
-        !same.has(at) &&
-        !dropped.has(block) &&
-        !tookFrom(was, now, pairs, at)?.apart,
+        block.apart && !block.isChecked && !same.has(at) && !tookFrom(was, now, pairs, at)?.apart,
     ) ??
     besideLayout(texts, pieces, isLayouts) ??
     // HTML goes on over the lines right below it, so it can hold that text.
@@ -305,11 +343,11 @@ function joinedIn(
  * @param file - The file's path from the folder.
  * @param compiled - The text that the project compiles to the file now.
  * @param markdown - The file's text, as `readMarkdown` gives it.
- * @param leftOut - The items that keep the file's path, and that the compile leaves out.
  * @param isLayouts - Whether a part of the compiled file is text of a section layout alone. Such text
  *   that the file does not hold is no change, and stays in `text`.
  * @param asWritten - The compiled file with each placeholder as the project has it.
  * @param ends - Where HTML ends in the compiled file with no empty line, as `htmlEnds` gives it.
+ * @param marked - The compiled file with its marks, whose sections can stand apart.
  * @throws Error What stops the read of the file's Markdown, with the file's path.
  */
 export function heldChange(
@@ -317,13 +355,13 @@ export function heldChange(
   file: string,
   compiled: string,
   markdown: string,
-  leftOut: readonly LeftOutItem[],
   isLayouts: (place: BlockPlace) => boolean = () => false,
   asWritten = compiled,
   ends: readonly HtmlEnd[] = [],
+  marked = BoundText.of(compiled),
 ): HeldChange {
   if (compiled === markdown) {
-    return { text: compiled, leftOut: [] };
+    return { text: compiled };
   }
   const lined = withLooksByLine(held, file, markdown);
   const places = endsOf(held, file, compiled, lined, ends);
@@ -347,7 +385,7 @@ export function heldChange(
   };
   if (!blocks || !now) {
     const own = compiled.slice(0, frontMatter(compiled).end);
-    return { text: own + text.slice(frontMatter(text).end), ...front, leftOut: [] };
+    return { text: own + text.slice(frontMatter(text).end), ...front };
   }
   const quotes = lines.length - now.length;
   const said = { ...front, ...(quotes === 0 ? {} : { quotes }) };
@@ -355,43 +393,38 @@ export function heldChange(
     asWritten === compiled
       ? blocks
       : withPlaceholders(blocks, compiled, formsOf(held, file, asWritten, true), asWritten);
-  const stays = new Set(unchanged(written, now).map(([at]) => at));
+  const apart = sectionCuts(marked, text);
+  const all = unchangedIn(written, now, blockCuts(written, now, apart));
+  const stays = new Set(all.map(([at]) => at));
   const was = written.filter((block, at) => stays.has(at) || !isLayouts(block));
-  const pairs = unchanged(was, now);
+  const cuts = blockCuts(was, now, apart);
+  const pairs = unchangedIn(was, now, cuts);
   const same = new Set(pairs.map(([, at]) => at));
-  const { dropped, named } = leftOutParts(now, same, leftOut);
-  const pieces = { was, now, pairs, dropped, keepsReturns: held.writing.keepsReturns };
+  const pieces = { was, now, pairs, cuts, keepsReturns: held.writing.keepsReturns };
   const changed = () => {
-    const taken = now.filter((block) => !dropped.has(block));
     const patch = withChanges(compiled, text, { ...pieces, patches: true });
     const forms = formsOf(held, file, patch.written, false);
-    const fits = forms !== undefined && holdsForms(forms, taken, written.length - was.length);
+    const fits = forms !== undefined && holdsForms(forms, now, written.length - was.length);
     return notes.withNotes(
       (fits ? patch : withChanges(compiled, text, { ...pieces, patches: false })).compiled,
     );
   };
-  // A new footnote of an item that the compile leaves out stays out with that item.
-  const isOut = (at: number) =>
-    now.some((block) => dropped.has(block) && block.start <= at && at < block.end);
-  const newNotes = notes.fresh
-    .filter(({ at }) => !at.every(isOut))
-    .map(({ markdown: note }) => note);
+  const newNotes = notes.fresh.map(({ markdown: note }) => note);
   if (newNotes.length > 0) {
-    return { text: compiled, ...said, leftOut: named, newNotes };
+    return { text: compiled, ...said, newNotes };
   }
   const joined = joinedIn({ compiled, file: text }, pieces, written, isLayouts);
   if (joined) {
     const [line] = joined.markdown.split('\n');
     const { front: _, ...marks } = said;
-    return { text: compiled, ...marks, leftOut: named, joined: line! };
+    return { text: compiled, ...marks, joined: line! };
   }
   const isSame =
     pairs.length === was.length &&
-    added(now, same, dropped) === 0 &&
+    now.length === same.size &&
     !closesGap({ compiled, file: text }, pieces);
   return {
     text: isSame ? notes.withNotes(compiled) : changed(),
     ...said,
-    leftOut: named,
   };
 }

@@ -23,6 +23,8 @@ export interface TakenAgain {
   linksPlain: string[];
   /** Each comment that went with its words to another item, in words. */
   commentsMoved: string[];
+  /** Each number of a list that the compile writes otherwise than its file, in words. */
+  numbers: string[];
   /** The empty lines of each file, where the compile writes more or fewer, by its path from the folder. */
   emptyLines: ReadonlyMap<string, HeldEmptyLines>;
 }
@@ -47,6 +49,7 @@ export function saidAgain(
     commentsMoved: taken.commentsMoved,
     writtenOtherwise: [
       ...taken.again.writtenOtherwise,
+      ...taken.numbers,
       ...[...taken.emptyLines].flatMap(([file, lines]) =>
         emptyLineWords(withoutLines(lines, taken.again.saidLines.get(file))).map(
           (words) => `${file}: ${words}`,

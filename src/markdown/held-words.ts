@@ -2,7 +2,7 @@
 import type { BinderItem } from '../binder/binder-item.ts';
 import type { EmptyLines } from './held-lines.ts';
 import type { HeldChange } from './held-changes.ts';
-import type { LeftOutPart } from './left-out-parts.ts';
+import type { LeftOutItem, LeftOutPart } from './left-out-parts.ts';
 
 export const quotedItem = ({ id, title }: Pick<BinderItem, 'id' | 'title'>) =>
   `"${title ?? ''}" [${id}]`;
@@ -10,9 +10,49 @@ export const quotedItem = ({ id, title }: Pick<BinderItem, 'id' | 'title'>) =>
 /** Texts in quotes, as one list. */
 export const quoted = (texts: readonly string[]) => texts.map((text) => `"${text}"`).join(', ');
 
+/** Where an item is that the compile leaves out. */
+const whereOf = ({ inTrash }: LeftOutItem) =>
+  inTrash ? 'in the Trash' : 'excluded from the compile';
+
+/** Some items that the compile leaves out, in words, each with where it is. */
+const outItems = (items: readonly LeftOutItem[]) =>
+  items.map((item) => `${quotedItem(item)}, which is ${whereOf(item)}`).join(', or of ');
+
+/**
+ * Why words of a file stay out that stand beside the place of an item that the compile leaves out.
+ *
+ * @param file - The file's path.
+ * @param words - The words, line by line.
+ * @param beside - The item that they stand in, in words, where the file has one there.
+ * @param items - The items that they can be of too.
+ */
+export const besideLine = (
+  file: string,
+  words: readonly string[],
+  beside: string,
+  items: readonly LeftOutItem[],
+): string =>
+  `${file}: ${quoted(words)} ${words.length === 1 ? 'stays' : 'stay'} out. Nothing tells whether ${words.length === 1 ? 'it is' : 'they are'} new text of ${beside}, or other words of ${outItems(items)}. To take the text in, put it in the item in the project.`;
+
+/** What to know of words of a file that take the place of text beside such an item, as `besideLine` says it. */
+export const inPlaceLine: typeof besideLine = (file, words, beside, items) =>
+  `${file}: ${quoted(words)} ${words.length === 1 ? 'counts' : 'count'} as a change to ${beside}. Right beside it is the place of ${outItems(items)}. The file has no line of that item as it was.`;
+
+/** Why words that went from a file stay in the project, where each of some items can have lost them. */
+export const lossLine = (
+  file: string,
+  words: readonly string[],
+  items: readonly string[],
+): string =>
+  `${file}: ${quoted(words)} went from the file, and ${items.join(' and ')} have those words side by side. Nothing tells which one lost them, so the project keeps them. To take them out, change the item in the project.`;
+
+/** Why the changes of a file stay out, where they would put words in another item than their lines are of. */
+export const movedWordsLine = (file: string, words: readonly string[]): string =>
+  `${file}: its changes stay out, since the project would hold these words in another item than the file has them in: ${words.join(', ')}.`;
+
 /** What the report says of an item that the compile leaves out, whose text the file holds still. */
 export function leftOutLine(file: string, { item, other, gone }: LeftOutPart): string {
-  const where = item.inTrash ? 'in the Trash' : 'excluded from the compile';
+  const where = whereOf(item);
   return [
     `${file}: it holds the text of ${quotedItem(item)}, which is ${where}. So the ingest does not add that text again.`,
     ...(other.length > 0

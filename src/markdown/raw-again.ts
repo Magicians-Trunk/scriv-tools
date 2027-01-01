@@ -219,7 +219,7 @@ async function itemsKept(
  */
 export async function rawAgain(source: RawAgainSource): Promise<RawAgain | undefined> {
   const { again, set, field } = source;
-  const { held } = again.reading;
+  const held = again.reading;
   const { rawStyle } = held.reading;
   if (rawStyle === undefined) {
     return undefined;
