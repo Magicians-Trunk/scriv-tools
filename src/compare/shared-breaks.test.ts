@@ -25,6 +25,7 @@ import { memoryFiles } from '../project/memory-files.ts';
 import { mergeDocument } from './document-merge.ts';
 import type { Choice } from './document-merge.ts';
 import { documentFaces } from './paragraph-faces.ts';
+import { withSharedBreaks } from './shared-breaks.ts';
 import { plainText } from './text-compare.ts';
 
 const PROJECT = { styles: [], files: memoryFiles() };
@@ -56,6 +57,15 @@ async function wordsOf(texts: Texts, choice?: Choice) {
   return [words, conflicts.map(({ reason }) => reason)] as const;
 }
 
+/** The versions with the splits and the joins of both sides, as the merge shares them. */
+function shared(texts: Texts) {
+  const [base, ours, theirs] = broken(texts).map((each) => {
+    const text = readDocumentText(rtfDocument(each));
+    return { text, faces: documentFaces(PROJECT, text) };
+  });
+  return withSharedBreaks({ base: base!, ours: ours!, theirs: theirs! });
+}
+
 /** A paragraph with what it is in and its pieces that are more than text. */
 const drawn = ({ text, list, cell }: ReadParagraph) =>
   [
@@ -72,6 +82,9 @@ const LINE = 'aa bb cc dd ee';
 /** Items of one list. */
 const listed = (...texts: string[]) =>
   `${LIST}${texts.map((text) => listItem(1, 0, BULLET, text)).join('')}`;
+
+/** Text at a header level. */
+const level = (at: number, text: string) => `<$Scr_H::${at}>${text}<!$Scr_H::${at}>`;
 
 /** Text in a paragraph style, and text in a character style. */
 const block = (text: string) => `<$Scr_Ps::0>${text}<!$Scr_Ps::0>`;
@@ -91,7 +104,6 @@ describe('a word typed in a paragraph that the other side splits or joins', () =
     ],
     ['in the first part', LINE, 'aa new bb cc dd ee', 'aa bb cc|dd ee', 'aa new bb cc|dd ee'],
     ['in the last part', LINE, 'aa bb cc dd new ee', 'aa bb cc|dd ee', 'aa bb cc|dd new ee'],
-    ['at the split', LINE, 'aa bb cc new dd ee', 'aa bb cc|dd ee', 'aa bb cc new|dd ee'],
     ['at the end, with two splits', LINE, `${LINE} new`, 'aa bb|cc|dd ee', 'aa bb|cc|dd ee new'],
     ['at the start, with two splits', LINE, `new ${LINE}`, 'aa|bb cc dd|ee', 'new aa|bb cc dd|ee'],
     [
@@ -157,20 +169,15 @@ describe('a word typed in a paragraph that the other side splits or joins', () =
       'aa bb cc|dd ee new',
       'aa bb cc|dd ee new',
     ],
+    ['at the split, where both type it', 'aa bb', 'aa new bb', 'aa|new bb', 'aa|new bb'],
     [
-      'in place of the word after the split',
-      LINE,
-      'aa bb cc new ee',
-      'aa bb cc|dd ee',
-      'aa bb cc|new ee',
+      'at the split, where both type a like sentence',
+      'One here. Three here.',
+      'One here. Two here. Three here.',
+      'One here.|Two here. Three here.',
+      'One here.|Two here. Three here.',
     ],
-    [
-      'in place of the word before the split',
-      LINE,
-      'aa bb new dd ee',
-      'aa bb cc|dd ee',
-      'aa bb new|dd ee',
-    ],
+    ['in a paragraph that both split and type in', 'aa bb', 'aa|new bb', 'aa|new bb', 'aa|new bb'],
     [
       'at the end of the first, with a join',
       'aa bb|cc dd',
@@ -242,12 +249,125 @@ describe('a word typed in a paragraph that the other side splits or joins', () =
       'aa bb|cc dd ee',
       'aa bb|cc dd ee',
     ],
-    ['nowhere, with a split around a word that goes', 'aa bb cc', 'aa|bb|cc', 'aa cc', 'aa||cc'],
   ])('stays between its words: %s', async (_where, base, ours, theirs, result) => {
     for (const choice of CHOICES) {
       expect(await wordsOf([base, ours, theirs], choice)).toEqual([result, []]);
       expect(await wordsOf([base, theirs, ours], choice)).toEqual([result, []]);
     }
+  });
+
+  it.each<[string, ...Texts]>([
+    ['a word, where theirs splits', LINE, 'aa bb cc new dd ee', 'aa bb cc|dd ee'],
+    ['a word, where theirs splits a short part off', LINE, 'aa new bb cc dd ee', 'aa|bb cc dd ee'],
+    ['a sentence', 'He left. she stayed.', 'He left. Suddenly she stayed.', 'He left.|she stayed.'],
+    ['one word on each side of the split', 'aa bb cc dd', 'aa bb one|cc dd', 'aa bb|one cc dd'],
+    ['a new paragraph, where theirs splits', 'aa bb', 'aa one bb', 'aa|two|bb'],
+    ['a paragraph, where each side splits', 'aa bb', 'aa|one|bb', 'aa|two|bb'],
+    [
+      'a word beside paragraphs of its own',
+      'aa bb|cc dd',
+      'aa new bb|cc dd',
+      'aa|bb|one two|cc dd',
+    ],
+  ])('is a conflict where a split has two places for it: %s', async (_what, base, ours, theirs) => {
+    for (const [mine, other] of [
+      [ours, theirs],
+      [theirs, ours],
+    ] as const) {
+      const [text, reasons] = await wordsOf([base, mine, other]);
+      expect(text).toBe(mine);
+      expect(new Set(reasons)).toEqual(new Set(['words']));
+      expect(await wordsOf([base, mine, other], 'ours')).toEqual([mine, []]);
+      expect(await wordsOf([base, mine, other], 'theirs')).toEqual([other, []]);
+    }
+  });
+
+  it.each<[string, ...Texts]>([
+    [
+      'a join across a paragraph that the other side wrote on a blank line',
+      'First one.||Second one.',
+      'First one.|A whole new paragraph.|Second one.',
+      'First one. Second one.',
+    ],
+    ['a join beside a new paragraph', 'ab cd|ef gh', 'ab cd|new words|ef|gh', 'ab cd ef gh'],
+    ['a split beside a word that went', 'ab cd ef gh', 'ab|ef gh', 'ab cd|ef gh'],
+    [
+      'two joins, with a paragraph that went',
+      'First one.|Second one.|Third one.',
+      'Second one. Third one.',
+      'First one. Second one.|Third one.',
+    ],
+    [
+      'two joins, with words that went',
+      'ab cd ef gh|ij kl mn op|qr st uv wx',
+      'ab cd ef gh|ij kl mn st uv wx',
+      'ab cd ef gh ij kl mn op qr st uv wx',
+    ],
+    [
+      'a join beside a split at a word that went',
+      'ab cd ef gh|ij kl|mn op|qr st',
+      'cd ef gh|ij kl mn op qr st',
+      'ab|cd ef gh|ij kl mn op|qr st',
+    ],
+    [
+      'a split of a paragraph that the other side wrote anew',
+      'Bring the old map to the camp at night',
+      'We know that map is a fake',
+      'Bring the old map|to the camp at night',
+    ],
+    [
+      'a join of two paragraphs where both took one of two like words',
+      'Go on. Go on.|Go on and on',
+      'Go on. Go on. Go on and',
+      'Go on.|Go on and on',
+    ],
+  ])('stays a conflict: %s', async (_what, base, ours, theirs) => {
+    for (const texts of [[base, ours, theirs] as const, [base, theirs, ours] as const]) {
+      const [, reasons] = await wordsOf(texts);
+      expect(reasons).not.toEqual([]);
+      expect(shared(texts)).toBeUndefined();
+    }
+  });
+
+  it('is shared nowhere in a stretch with a join across a new paragraph', async () => {
+    const texts = ['ab cd|ef gh', 'ab|cd|new words|ef gh', 'ab cd ef gh'] as const;
+    expect(await wordsOf(texts)).toEqual(['ab|cd|new words ef gh', []]);
+    expect(shared(texts)).toBeUndefined();
+    expect(shared([texts[0], texts[2], texts[1]])).toBeUndefined();
+  });
+
+  it.each<[string, ...Texts, string]>([
+    [
+      'one word',
+      'map old the|the old',
+      'new map old the|old',
+      'map old the one|the old',
+      'new map old the one|old',
+    ],
+    [
+      'a like word, gone before an end and typed after it',
+      'old camp|camp camp the river',
+      'old|camp camp camp the river',
+      'old camp new|camp camp the',
+      'old new|camp camp camp the',
+    ],
+    [
+      'a sentence',
+      'She said no. No.|No. She left.',
+      'She said yes.|No. She left now.',
+      'She said no. No.|Well, No. She left.',
+      'She said yes.|Well, No. She left now.',
+    ],
+  ])('is none where no side splits or joins: %s', async (_what, base, ours, theirs, result) => {
+    for (const texts of [[base, ours, theirs] as const, [base, theirs, ours] as const]) {
+      expect(await wordsOf(texts)).toEqual([result, []]);
+      expect(shared(texts)).toBeUndefined();
+    }
+  });
+
+  it('is none in paragraphs with too many words to compare', () => {
+    const long = Array.from({ length: 2100 }, (_, at) => `w${at}`).join(' ');
+    expect(shared([long, `${long} new`, long.replace(' w9 ', '|w9 ')])).toBeUndefined();
   });
 
   it.each([
@@ -266,6 +386,22 @@ describe('a word typed in a paragraph that the other side splits or joins', () =
       'two aa|bb cc dd ee',
       'one aa|bb cc dd ee',
       'two aa|bb cc dd ee',
+    ],
+    [
+      'at the split',
+      'aa bb cc dd',
+      'aa bb one cc dd',
+      'aa bb|two cc dd',
+      'aa bb|one cc dd',
+      'aa bb|two cc dd',
+    ],
+    [
+      'the first word after a split',
+      'aa bb cc dd ee',
+      'aa one bb cc dd ee',
+      'aa|two bb cc dd ee',
+      'aa|one bb cc dd ee',
+      'aa|two bb cc dd ee',
     ],
     [
       'at a join',
@@ -470,36 +606,22 @@ describe('a conflict beside a split or a join', () => {
   it.each<[string, Texts, object]>([
     [
       'words after a split',
-      ['aa bb|cc dd', 'aa new bb|cc one', 'aa|bb|cc two'],
+      ['aa bb|cc dd', 'new aa bb|cc one', 'aa|bb|cc two'],
       { paragraph: 1, start: 3, end: 5 },
     ],
     [
       'words in the last part of a split',
-      ['aa bb cc', 'aa bb one', 'aa|bb two'],
-      { paragraph: 0, start: 6, end: 8 },
+      ['aa bb cc', 'aa bb cc one', 'aa|bb cc two'],
+      { paragraph: 0, start: 8, end: 8 },
     ],
     [
       'words after a join',
-      ['aa bb|cc dd', 'aa new bb|cc one', 'aa bb cc two'],
-      { paragraph: 1, start: 3, end: 5 },
-    ],
-    [
-      'a note in the last part of a split',
-      [
-        `xx|aa bb${footnote('a note')}`,
-        `xx|new aa bb${footnote('one note')}`,
-        `xx|aa|bb${footnote('two notes')}`,
-      ],
-      { paragraph: 1 },
+      ['aa bb|cc dd', 'new aa bb|cc dd one', 'aa bb cc dd two'],
+      { paragraph: 1, start: 5, end: 5 },
     ],
     [
       'a paragraph after a split',
       ['aa bb|cc', `new aa bb|${one}|cc`, `aa|bb|${other}|cc`],
-      { first: 1, count: 0 },
-    ],
-    [
-      'a paragraph between the parts of a split',
-      ['aa bb|cc', `aa|${one}|bb|cc`, `aa|${other}|bb|cc`],
       { first: 1, count: 0 },
     ],
     [
@@ -512,9 +634,43 @@ describe('a conflict beside a split or a join', () => {
     expect(conflicts.map(({ edit }) => edit)).toMatchObject([place]);
   });
 
-  it('has the first of two paragraphs, where the change of ours is in both that theirs joins', async () => {
-    const { conflicts } = await merged(broken(['aa bb|cc dd', 'aa one|dd', 'aa bb two cc dd']));
-    expect(conflicts.map(({ over }) => over)).toMatchObject([{ paragraph: 0, start: 3, end: 5 }]);
+  it('is beside the paragraph that one side splits, where the second part has its own alignment', async () => {
+    const texts = broken(['xx|aa bb cc dd', 'xx|aa bb cc dd new', String.raw`xx|aa bb|\qc cc dd`]);
+    const typed = { paragraph: 1, start: 11, end: 11 };
+    const part = { first: 2, count: 0 };
+    expect((await merged(texts)).conflicts).toMatchObject([
+      { reason: 'removed', edit: part, over: typed },
+    ]);
+    expect((await merged(swapped(texts))).conflicts).toMatchObject([
+      { reason: 'removed', edit: typed, over: part },
+    ]);
+  });
+
+  it('has the one paragraph of the base, where both parts of a split get another level', async () => {
+    const { conflicts } = await merged(
+      broken(['xx|aa bb', `xx|${level(1, 'new aa bb')}`, `xx|${level(2, 'aa|bb')}`]),
+    );
+    expect(conflicts.map(({ edit }) => edit)).toMatchObject([
+      { kind: 'style', paragraph: 1 },
+      { kind: 'style', paragraph: 1 },
+    ]);
+  });
+
+  it('has the first of two paragraphs, where a link is over both that one side joins', async () => {
+    const [mine, others] = ['https://one.example', 'https://two.example'];
+    const { conflicts } = await merged(
+      broken([
+        'aa bb|cc dd',
+        `new aa ${link(mine, 'bb')}|${link(mine, 'cc')} dd`,
+        `aa ${link(others, 'bb cc')} dd`,
+      ]),
+    );
+    expect(conflicts).toMatchObject([
+      {
+        edit: { paragraph: 0, start: 3, end: 5 },
+        over: { paragraph: 1, start: 0, end: 2 },
+      },
+    ]);
   });
 
   it('has the place of a comment, which is in no paragraph', async () => {
@@ -601,7 +757,7 @@ const endsIn = (text: string) =>
     text
       .split(END)
       .slice(0, -1)
-      .map((_, at, all) => only(all.slice(0, at + 1).join(' '), isOwn).at(-1)),
+      .map((_, at, all) => only(all.slice(0, at + 1).join(' '), isOwn).at(-1)!),
   );
 
 /** A version of a text with words typed, and paragraphs split and joined, at random. */
@@ -628,24 +784,19 @@ function madeUp(random: (limit: number) => number): Texts {
   return [base, changed(random, base, 'o'), changed(random, base, 't')];
 }
 
-/** What a merge of made-up texts does to the rule, or nothing where it holds. */
-function brokenBy([base, ours, theirs]: Texts, text: string, isWhole: readonly [boolean, boolean]) {
+/** Whether a typed word of one version stands in a merge between its words, with no end but its own. */
+function isInPlace(text: string, side: string, word: string, isSettled: boolean) {
+  const [place, was] = [placeOf(text, word), placeOf(side, word)];
+  const isCut = place.ends.some((ends, at) => ends && !was.ends[at]);
+  return place.beside.join() === was.beside.join() && !(isSettled && isCut);
+}
+
+/** What a merge with no conflict does to the rule, or nothing where it holds. */
+function brokenBy([base, ours, theirs]: Texts, text: string) {
   const found: string[] = [];
-  if (only(text, isOwn).join(' ') !== only(base, isOwn).join(' ')) {
-    found.push('the words of the base');
-  }
-  for (const [at, side] of [ours, theirs].entries()) {
-    for (const word of only(side, isTyped)) {
-      if (!tokensIn(text).includes(word)) {
-        found.push(...(isWhole[at] ? [`${word} is gone`] : []));
-        continue;
-      }
-      const [place, was] = [placeOf(text, word), placeOf(side, word)];
-      // Where a paragraph ends there in both, the word is on the same side of the end.
-      const isEnd = [place, was].every(({ ends }) => ends.includes(true));
-      const isMoved = isEnd && place.ends.join() !== was.ends.join();
-      found.push(...(isMoved || place.beside.join() !== was.beside.join() ? [word] : []));
-    }
+  for (const side of [ours, theirs]) {
+    const typed = only(side, isTyped);
+    found.push(...typed.filter((word) => !isInPlace(text, side, word, true)));
   }
   const ends = [base, ours, theirs, text].map(endsIn);
   for (const word of only(base, isOwn).slice(0, -1)) {
@@ -655,22 +806,194 @@ function brokenBy([base, ours, theirs]: Texts, text: string, isWhole: readonly [
   return found;
 }
 
+/** What one side's choice for each conflict does to the rule: that side has each of its words and ends. */
+function brokenByChoice([base, ours, theirs]: Texts, text: string, choice: Choice) {
+  const side = choice === 'ours' ? ours : theirs;
+  const [was, mine, now] = [base, side, text].map(endsIn);
+  return [
+    ...only(side, isTyped).filter((word) => !isInPlace(text, side, word, false)),
+    ...[...mine!].filter((word) => !was!.has(word) && !now!.has(word)),
+  ];
+}
+
 it('keeps each typed word between its words in made-up paragraphs', async () => {
   const random = numbers(20_270_101);
   const faults: unknown[] = [];
   for (let round = 0; round < 400; round += 1) {
     const texts = madeUp(random);
-    const [, left] = await wordsOf(texts);
-    for (const choice of CHOICES) {
+    const [merge, left] = await wordsOf(texts);
+    const found = left.length > 0 ? [] : brokenBy(texts, merge);
+    for (const choice of ['ours', 'theirs'] as const) {
       const [text, reasons] = await wordsOf(texts, choice);
-      // Only a conflict leaves out a word, and only one of the side that gave way.
-      const isSettled = left.length === 0;
-      const isWhole = [isSettled || choice !== 'theirs', isSettled || choice === 'theirs'] as const;
-      const found = brokenBy(texts, text, isWhole);
-      if (found.length > 0 || (choice && reasons.length > 0)) {
-        faults.push({ texts, choice, text, found, reasons });
+      const isBase = only(text, isOwn).join(' ') === only(texts[0], isOwn).join(' ');
+      found.push(...reasons, ...(isBase ? [] : ['the words of the base']));
+      found.push(...brokenByChoice(texts, text, choice));
+    }
+    faults.push(...(found.length > 0 ? [{ texts, merge, found }] : []));
+  }
+  expect(faults).toEqual([]);
+});
+
+/** A word of a made-up text, or an end of a paragraph. Two like words are two items. */
+interface Item {
+  word: string;
+}
+
+const LIKE = ['the', 'old', 'map', 'and'];
+
+const textOf = (items: readonly Item[]) =>
+  items
+    .map(({ word }) => word)
+    .join(' ')
+    .replaceAll(/ ?\| ?/gu, END);
+
+/** An end after the last word starts no paragraph. */
+const withoutLastEnds = (items: readonly Item[]) =>
+  items.slice(0, items.findLastIndex(({ word }) => word !== END) + 1);
+
+const anyOf = (random: (limit: number) => number): Item => ({ word: LIKE[random(LIKE.length)]! });
+
+/**
+ * A version of a text with words typed and taken away, paragraphs split and joined, and new ones put in.
+ * With `isStill`, no paragraph is split, joined or new.
+ */
+function rewritten(
+  random: (limit: number) => number,
+  base: readonly Item[],
+  name: string,
+  isStill: boolean,
+): Item[] {
+  const items = [...base];
+  for (let change = 0; change < 2; change += 1) {
+    const at = random(items.length + 1);
+    const kind = random(isStill ? 2 : 6);
+    const typed = { word: `${name}${change}` };
+    const beside = [items[at - 1], items[at + 1]];
+    // Which of two like words went, or which of two ends, no text shows.
+    const isAlone = beside.every((each) => each?.word !== items[at]?.word);
+    const isJoin =
+      beside.every((each) => each && each.word !== END && base.includes(each)) &&
+      beside[0]!.word !== beside[1]!.word;
+    if (kind === 0) {
+      items.splice(at, 0, typed);
+    } else if (items[at]?.word === END) {
+      items.splice(at, !isStill && isJoin ? 1 : 0);
+    } else if (kind === 1) {
+      items.splice(at, isAlone ? 1 : 0);
+    } else if (kind === 2) {
+      const end = items.findIndex(({ word }, place) => place >= at && word === END);
+      items.splice(end < 0 ? items.length : end, 0, { word: END }, typed);
+    } else {
+      items.splice(at, 0, { word: END });
+    }
+  }
+  return withoutLastEnds(items);
+}
+
+/** Whether two texts are the same but for their blank paragraphs, which look alike. */
+const isAlike = (one: string, other: string) =>
+  one.replaceAll(/\|+/gu, END) === other.replaceAll(/\|+/gu, END);
+
+/** What each version has between the words and the ends of the base that both sides kept. */
+function betweenKept(base: readonly Item[], kept: readonly Item[], side: readonly Item[]) {
+  const places = [-1, ...kept.map((each) => side.indexOf(each)), side.length];
+  return places
+    .slice(1)
+    .map((place, at) => side.slice(places[at]! + 1, place).filter((each) => !base.includes(each)));
+}
+
+/** New text in two parts: the words in a paragraph of the base, and the new paragraphs beside it. */
+function partsOf(items: readonly Item[], isBefore: boolean) {
+  const ends = items.flatMap(({ word }, at) => (word === END ? [at] : []));
+  const at = isBefore ? (ends.at(-1) ?? -1) + 1 : (ends[0] ?? items.length);
+  const [first, last] = [items.slice(0, at), items.slice(at)];
+  return isBefore ? { words: last, paragraphs: first } : { words: first, paragraphs: last };
+}
+
+/**
+ * The new texts of both sides at one place, in each order that they can have. At an end of a paragraph, the
+ * words of one side stay in that paragraph, and the new paragraphs of both go beside it. None where only a
+ * conflict holds both.
+ */
+function ordersOf(own: readonly Item[], next: readonly Item[], edge?: 'start' | 'end'): Item[][] {
+  if (own.length === 0 || next.length === 0 || isAlike(textOf(own), textOf(next))) {
+    return [[...(own.length > 0 ? own : next)]];
+  }
+  const isBefore = edge === 'start';
+  const [mine, other] = [partsOf(own, isBefore), partsOf(next, isBefore)];
+  if (!edge || (mine.words.length > 0 && other.words.length > 0)) {
+    return [];
+  }
+  const words = [...mine.words, ...other.words];
+  return [
+    [...mine.paragraphs, ...other.paragraphs],
+    [...other.paragraphs, ...mine.paragraphs],
+  ].map((paragraphs) => (isBefore ? [...paragraphs, ...words] : [...words, ...paragraphs]));
+}
+
+/** Which edge of a paragraph a place between two items of the base is. */
+function edgeAt(before: Item | undefined, after: Item | undefined) {
+  if (!after || after.word === END) {
+    return 'end';
+  }
+  return !before || before.word === END ? 'start' : undefined;
+}
+
+/** The texts that hold the changes of both sides, or none where only a conflict can. */
+function bothIn(
+  base: readonly Item[],
+  ours: readonly Item[],
+  theirs: readonly Item[],
+): Set<string> {
+  const kept = base.filter((each) => ours.includes(each) && theirs.includes(each));
+  const [mine, other] = [ours, theirs].map((side) => betweenKept(base, kept, side));
+  let texts: Item[][] = [[]];
+  for (const [at, own] of mine!.entries()) {
+    const next = kept.slice(at, at + 1);
+    const beside = other![at]!;
+    // A word of the base that went from there can have been between the two.
+    const isGone = base.indexOf(kept[at] ?? base.at(-1)!) - base.indexOf(kept[at - 1]!) > 1;
+    const ways = [
+      ...ordersOf(own, beside, edgeAt(kept[at - 1], kept[at])),
+      ...(isGone
+        ? [
+            [...own, ...beside],
+            [...beside, ...own],
+          ]
+        : []),
+    ];
+    texts = texts.flatMap((text) => ways.map((way) => [...text, ...way, ...next]));
+  }
+  return new Set(texts.map((text) => textOf(withoutLastEnds(text))));
+}
+
+it('shares only what holds both changes, in made-up paragraphs with like words', async () => {
+  const random = numbers(20_270_102);
+  const faults: unknown[] = [];
+  let count = 0;
+  for (let round = 0; round < 1500; round += 1) {
+    const isStill = random(3) === 0;
+    const base = withoutLastEnds(
+      Array.from({ length: 3 + random(6) }, (_, at) =>
+        at > 0 && random(4) === 0 ? { word: END } : anyOf(random),
+      ),
+    );
+    const [ours, theirs] = ['o', 't'].map((name) => rewritten(random, base, name, isStill));
+    for (const [mine, other] of [
+      [ours!, theirs!],
+      [theirs!, ours!],
+    ] as const) {
+      const texts = [textOf(base), textOf(mine), textOf(other)] as const;
+      const found = shared(texts);
+      if (found) {
+        count += 1;
+        const [text, reasons] = await wordsOf(texts);
+        const isHeld =
+          reasons.length > 0 || [...bothIn(base, mine, other)].some((each) => isAlike(each, text));
+        faults.push(...(isStill || !isHeld ? [{ texts, text }] : []));
       }
     }
   }
   expect(faults).toEqual([]);
+  expect(count).toBeGreaterThan(0);
 });

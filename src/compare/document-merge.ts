@@ -7,6 +7,7 @@ import { sidesInOneFont } from './one-font.ts';
 import { documentFaces } from './paragraph-faces.ts';
 import type { ParagraphFace } from './paragraph-faces.ts';
 import { withSharedBreaks } from './shared-breaks.ts';
+import type { Run } from './shared-breaks.ts';
 import { editsFrom, editsOn, makeEdits } from '../edit/document-edits.ts';
 import type { DocumentText } from '../document/document.ts';
 import { EditError } from '../edit/edit-pieces.ts';
@@ -94,9 +95,13 @@ export async function mergeDocument(
   if (!shared) {
     return await mergeSides(project, given, faces, choose);
   }
-  const { versions, inBase } = shared;
-  const merged = await mergeSides(project, versions, facesOf(project, versions), (conflict) =>
-    choose(inBase(conflict)),
+  const { versions, inBase, apart } = shared;
+  const merged = await mergeSides(
+    project,
+    versions,
+    facesOf(project, versions),
+    (conflict) => choose(inBase(conflict)),
+    apart,
   );
   return { ...merged, conflicts: merged.conflicts.map(inBase) };
 }
@@ -114,6 +119,7 @@ async function mergeSides(
   { base, ours, theirs }: Sides<DocumentText>,
   sides: Sides<ParagraphFace[]>,
   choose: Choose,
+  apart: readonly Run[] = [],
 ): Promise<MergedDocument> {
   const faces = sides.base;
   const mine = await editsFrom(project, base, ours, faces, { beside: sides.theirs });
@@ -122,7 +128,7 @@ async function mergeSides(
   });
   let over: DocumentEdit[] = mine;
   let document = ours;
-  let { edits, conflicts } = rebaseOverText(sides, other, over, { choose });
+  let { edits, conflicts } = rebaseOverText(sides, other, over, { choose, apart });
   // Each conflict names one edit of ours, and another one can stand against the same edit of theirs.
   for (
     let lost = lostIn(conflicts, over, choose);
@@ -134,7 +140,7 @@ async function mergeSides(
     document = structuredClone(base);
     await makeEdits(project, document, over);
     const faced = { ...sides, ours: documentFaces(project, document) };
-    ({ edits, conflicts } = rebaseOverText(faced, other, over, { choose }));
+    ({ edits, conflicts } = rebaseOverText(faced, other, over, { choose, apart }));
   }
   const unsettled = conflicts.filter((each) => !isSettled(choose(each)));
   const made = structuredClone(document);

@@ -61,7 +61,7 @@ export async function rebaseDocument(
   const edits = await editsFrom(styled, versions.base, versions.theirs, before, {
     isAlone: leftAlone(sides, over),
   });
-  const rebased = rebaseOverText(sides, edits, over, { ties });
+  const rebased = rebaseOverText(sides, edits, over, { ties, apart: breaks?.apart });
   const placed = editsOn(shared, versions.base, versions.ours, rebased.edits);
   if (!breaks) {
     return { ...rebased, edits: placed };
