@@ -22,7 +22,7 @@ import {
   writableFormats,
 } from './fence-languages.ts';
 import type { IsUsed } from './fence-languages.ts';
-import { readItemsMarkdown } from './items-markdown.ts';
+import { isSealedMarkdown, readItemsMarkdown } from './items-markdown.ts';
 import type { CompileWriting } from './compile-writing.ts';
 import { markdownParagraphs } from './markdown-form.ts';
 import type { GivesSpace } from './markdown-form.ts';
@@ -41,7 +41,7 @@ import { holdsFormatting } from '../edit/note-formatting.ts';
 import { PlainLooks } from '../rtf/plain-look.ts';
 import type { PlainLook } from '../rtf/plain-look.ts';
 import type { StyleRoles } from './style-mapping.ts';
-import { blocksOf, readItems, shownOf, shownParagraphs } from './item-forms.ts';
+import { blocksOf, readItems, shownOf, shownParagraphs, wholeOf } from './item-forms.ts';
 import type {
   FormEdits,
   ImportEdits,
@@ -52,7 +52,7 @@ import type {
   Refusal,
 } from './item-forms.ts';
 import { levelOf, orRefuse, unwritten } from './import-check.ts';
-import { refusals, taken } from './import-refusals.ts';
+import { sortedForms, taken } from './import-refusals.ts';
 import { alertsParted } from './parted-alerts.ts';
 import { inTheirStyles } from './styled-form.ts';
 import type { ImportOptions } from './import-refusals.ts';
@@ -337,8 +337,23 @@ export async function blockEdits(
 }
 
 /**
+ * Whether the project has what a form holds for an item, so that its edits are none. It makes them in
+ * a copy of the styles, which an edit can add to.
+ */
+async function isInPlace(
+  model: ItemsModel,
+  roles: StyleRoles,
+  editsOf: (trial: ItemsModel, trialRoles: StyleRoles) => Promise<ImportEdits>,
+): Promise<boolean> {
+  const project = { ...model.project, styles: [...model.project.styles] };
+  const { edits, refused } = await editsOf({ ...model, project }, { ...roles });
+  return edits.length + refused.length === 0;
+}
+
+/**
  * The edits a structured form exported with compiled text comes to, item by item. It refuses any
- * item whose compiled text changed or, unless `options` force it, that changed after the export.
+ * item whose compiled text changed or, unless `options` force it, that changed after the export. See
+ * `sortedForms` for the rest.
  */
 export async function structuredEdits(
   model: ItemsModel,
@@ -347,8 +362,16 @@ export async function structuredEdits(
   roles: StyleRoles,
   options: ImportOptions = {},
 ): Promise<ImportEdits> {
-  const refused = refusals(structured, items, (each) => shownOf(each, roles), options);
-  const made = await itemEdits(model, items, taken(structured, refused), roles);
+  const { toTake, refused } = await sortedForms(structured, {
+    ...options,
+    items,
+    shown: (each) => shownOf(each, roles),
+    whole: (each) => wholeOf(each, roles),
+    isAsExported: false,
+    isHeld: (form, now) =>
+      isInPlace(model, roles, (trial, trialRoles) => itemEdits(trial, [now], [form], trialRoles)),
+  });
+  const made = await itemEdits(model, items, toTake, roles);
   return {
     ...made,
     edits: await typedByPerson(model.documents.promises, made.edits),
@@ -358,7 +381,8 @@ export async function structuredEdits(
 
 /**
  * The edits a Markdown form exported with compiled text comes to, item by item. It refuses any
- * item whose compiled block changed or, unless `options` force it, that changed after the export.
+ * item whose compiled block changed or, unless `options` force it, that changed after the export. See
+ * `sortedForms` for the rest.
  */
 export async function markdownEdits(
   model: ItemsModel,
@@ -378,11 +402,19 @@ export async function markdownEdits(
   if (problems.length > 0) {
     return { edits: [], problems, refused: [] };
   }
-  const refused = refusals(read, items, (each) => blocksOf(each, roles), options);
-  const groups = taken(read, refused);
-  const { left: _left, ...made } = await blockEdits(model, items, groups, roles, {
-    keepsLineEnds: true,
+  const reading = { keepsLineEnds: true };
+  const { toTake: groups, refused } = await sortedForms(read, {
+    ...options,
+    items,
+    shown: (each) => blocksOf(each, roles),
+    whole: (each) => wholeOf(each, roles),
+    isAsExported: isSealedMarkdown(markdown),
+    isHeld: (form, now) =>
+      isInPlace(model, roles, (trial, trialRoles) =>
+        blockEdits(trial, [now], [form], trialRoles, reading),
+      ),
   });
+  const { left: _left, ...made } = await blockEdits(model, items, groups, roles, reading);
   const changed = new Set(made.edits.map(({ item }) => item));
   const renumbered = groups
     .filter(({ item }) => changed.has(item))
@@ -420,10 +452,10 @@ export async function importItems(
   model: ItemsModel,
   items: BinderItem[],
   { file, content }: { file: string; content: string },
-  { places, roles }: ItemsForm,
+  { places, selector, roles }: ItemsForm,
   options: ImportOptions = {},
 ): Promise<ImportEdits> {
-  const read = await readItems(model, items, places);
+  const read = await readItems(model, items, places, selector);
   if (!file.endsWith('.json')) {
     return await markdownEdits(model, read, content, roles, options);
   }
