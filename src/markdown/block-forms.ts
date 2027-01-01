@@ -7,7 +7,7 @@ import { meantStyle } from './block-style.ts';
 import { blocksByNode } from './classified-blocks.ts';
 import type { CompileWriting } from './compile-writing.ts';
 import { classifyFile } from './classify-folder.ts';
-import type { ClassifiedFile, ClassifiedSection } from './classify-folder.ts';
+import type { ClassifiedSection } from './classify-folder.ts';
 import { isFilledText } from './filled-text.ts';
 import type { FilledPiece } from './filled-text.ts';
 import { fileTree } from './file-tree.ts';
@@ -65,8 +65,6 @@ export interface Form {
   columns: number;
   /** Whether it is a line of a paragraph, in a format that writes each paragraph on its own line. */
   isLine: boolean;
-  /** Whether it starts a section, and a line break alone stands between it and the section above. */
-  isAfterBreak?: boolean;
   /** Whether it is HTML, which an empty line ends. */
   isHtml: boolean;
   /** Whether it is a quote. */
@@ -336,61 +334,9 @@ function formOf(
   };
 }
 
-/** What the read of a file's blocks goes by. */
-interface NodesReading {
-  /** Where the text after the front matter starts. */
-  from: number;
-  classified: ClassifiedFile;
-  nodes: RootContent[];
-}
-
-/** The spaces and the line end of a line break between two lines of one Markdown block. */
-const LINE_BREAK = / +\n$/;
-
-/** A text whose sections stand apart, and where each one starts that a line break joined to the one above. */
-interface PartedSections {
-  text: string;
-  starts: ReadonlySet<number>;
-}
-
-/**
- * A text of the same length with an empty line between two sections that read as one block. A single
- * return between two sections can be a line break of Markdown, so the last words of the one and the
- * first of the next stand in one block. The empty line takes the place of the spaces that end a line.
- */
-function withSectionsApart(
-  text: string,
-  { from, classified, nodes }: NodesReading,
-): PartedSections {
-  const starts = new Set<number>();
-  let parted = text;
-  for (const { place } of classified.sections.slice(1)) {
-    const isInBlock = nodes.some((node) => {
-      const { start, end } = spanOf(node);
-      return start + from < place.start && place.start < end + from;
-    });
-    const spaces = LINE_BREAK.exec(text.slice(0, place.start))?.[0];
-    if (isInBlock && spaces !== undefined) {
-      const empty = `\n${' '.repeat(spaces.length - 2)}\n`;
-      parted = parted.slice(0, place.start - spaces.length) + empty + parted.slice(place.start);
-      starts.add(place.start);
-    }
-  }
-  return { text: parted, starts };
-}
-
-/** The top-level nodes of a file, with its classification. */
-function nodesOf({ reading }: HeldReading, file: string, text: string): NodesReading {
-  const from = frontMatter(text).end;
-  const classified = classifyFile(reading, file, text, { notesAnywhere: true });
-  const lost = lostWordsIn(classified.constructs, from);
-  return { from, classified, nodes: fileTree(file, text.slice(from), [], lost).children };
-}
-
 /**
  * Each top-level block of a file after its front matter, or none where the two reads differ. The
- * text of a file that the compile wrote has the compile's own changes already. A block that goes on
- * from one section into the next is a block of each.
+ * text of a file that the compile wrote has the compile's own changes already.
  */
 export function formsOf(
   held: HeldReading,
@@ -398,31 +344,12 @@ export function formsOf(
   text: string,
   isCompiled: boolean,
 ): Form[] | undefined {
-  const read = nodesOf(held, file, text);
-  const { text: parted, starts } = withSectionsApart(text, read);
-  if (starts.size === 0) {
-    return formsIn(held, file, text, isCompiled, read);
-  }
-  const { from, classified, nodes } = nodesOf(held, file, parted);
-  const { sections } = read.classified;
-  const own = { from, classified: { ...classified, sections }, nodes };
-  return formsIn(held, file, parted, isCompiled, own)?.map((form) =>
-    starts.has(form.start) ? { ...form, isAfterBreak: true } : form,
-  );
-}
-
-/** The form of each top-level block of a file, from its nodes. */
-function formsIn(
-  held: HeldReading,
-  file: string,
-  text: string,
-  isCompiled: boolean,
-  { from, classified, nodes }: NodesReading,
-): Form[] | undefined {
-  const { writing } = held;
-  const { constructs, sections } = classified;
+  const { reading, writing } = held;
+  const from = frontMatter(text).end;
+  const { constructs, ...classified } = classifyFile(reading, file, text, { notesAnywhere: true });
+  const nodes = fileTree(file, text.slice(from), [], lostWordsIn(constructs, from)).children;
   const whole = { start: from, end: text.length };
-  const { blocks, raw } = blocksByNode(text, classified, whole, writing);
+  const { blocks, raw } = blocksByNode(text, { constructs, ...classified }, whole, writing);
   // A character style's text around its run can read as a block of its own, such as HTML.
   if (blocks.length !== nodes.length) {
     return undefined;
@@ -442,7 +369,7 @@ function formsIn(
     text,
     from,
     isCompiled,
-    sections,
+    sections: classified.sections,
     apart: new Set([
       ...constructs
         .filter(({ apart, place }) => apart && !rawAlerts.has(place.start))

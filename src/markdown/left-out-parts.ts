@@ -24,7 +24,7 @@ export interface LeftOutPart {
 }
 
 /** Text as its words, so that spaces and line breaks make no difference. */
-export const wordsOf = (text: string) => text.trim().replaceAll(/\s+/g, ' ');
+const wordsOf = (text: string) => text.trim().replaceAll(/\s+/g, ' ');
 
 /** The words of a block: the title that its layout writes, and its own text. */
 const blockWords = ({ title = '', texts }: Form) => wordsOf([title, ...texts].join(' '));
@@ -39,7 +39,7 @@ const hasTitle = ({ title }: LeftOutItem, block: Form) =>
   wordsOf(block.title ?? block.texts.join(' ')) === wordsOf(title);
 
 /** The words of each paragraph of an item or a block that has any. */
-export const paragraphsOf = ({ texts }: Pick<LeftOutItem, 'texts'>) =>
+const paragraphsOf = ({ texts }: Pick<LeftOutItem, 'texts'>) =>
   texts.map(wordsOf).filter((words) => words !== '');
 
 /** Whether each paragraph of a block with words is one of the item's. */
