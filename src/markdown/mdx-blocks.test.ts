@@ -121,6 +121,64 @@ describe('the code of an MDX file', () => {
     expect(blocksIn(`${text}\n`)).toEqual(blocks);
   });
 
+  const INSIDE = `\n\`\`\`js\na\n\nb\n\`\`\`\n\n## Old\n\n`;
+
+  it.each([
+    ['a comment', `<!--${INSIDE}-->`],
+    ['a comment with a tag in it', `<!-- <b> c${INSIDE}-->`],
+    ['a <pre>', `<pre>${INSIDE}</pre>`],
+    ['a <script>', `<script type="module">${INSIDE}</script>`],
+    ['a <style>', `<style>${INSIDE}</style>`],
+    ['a <textarea>', `<textarea>${INSIDE}</textarea>`],
+  ])('is %s up to its end, also over a fence with an empty line', (_, text) => {
+    expect(blocksIn(`${text}\n\n# T\n`)).toEqual([text, 'heading']);
+    expect(blocksIn(text)).toEqual([text]);
+    expect(blocksIn(`${text}\n\n# T\n`, 'a.md')).toEqual([text, 'heading']);
+  });
+
+  it.each([
+    ['a comment', '<!--', ''],
+    ['a <pre>', '<pre>', ''],
+    ['a <script>', '<script>', ''],
+    ['a <style>', '<style>', ''],
+    ['a tag that closes itself', '<script src="a.js" onLoad={() => {}} />', '<script>b</script>'],
+  ])('ends at the first empty line, where there is no end: %s', (_, start, last) => {
+    const rest = last === '' ? [] : [last];
+    expect(blocksIn(`${start}\na\n\n# T\n\n${last}\n`)).toEqual([
+      `${start}\na`,
+      'heading',
+      ...rest,
+    ]);
+    const fenced = `${start}\n\`\`\`\nb\n\nc\n\`\`\``;
+    expect(blocksIn(`${fenced}\n\n# T\n`)).toEqual([fenced, 'heading']);
+  });
+
+  it.each([
+    ['in a fence', '<pre>\n~~~~html\n</pre>\n~~~\n\n# b\n~~~~\n\nc\n</pre>'],
+    ['of another name', '<pre>\n<style>a</style>\n\n# b\n</pre>'],
+  ])('goes past an end tag %s', (_, text) => {
+    expect(blocksIn(`${text}\n\n# T\n`)).toEqual([text, 'heading']);
+  });
+
+  it('is an element that closes, where a fence in it never does', () => {
+    const text = '<pre>\n```\na\n\n# b\n</pre>';
+    expect(blocksIn(`${text}\n\n# T\n`)).toEqual([text, 'heading']);
+  });
+
+  it('is a comment whose first dashes end it', () => {
+    expect(blocksIn('<!-->\n\n# T\n\n<!-- a -->\n')).toEqual(['<!-->', 'heading', '<!-- a -->']);
+  });
+
+  it('is a component with the name of an element, as each other component', () => {
+    const text = `<Pre>${INSIDE}</Pre>\n`;
+    expect(blocksIn(text)).toEqual(['<Pre>\n```js\na\n\nb\n```', 'heading', '</Pre>']);
+  });
+
+  it('ends a comment that never closes in a quote where the quote ends', () => {
+    const { children } = fileTree('a.mdx', '> <!--\n> a\n\n# T\n\n-->\n');
+    expect(children.map(({ type }) => type)).toEqual(['blockquote', 'heading', 'paragraph']);
+  });
+
   it('is text in a Markdown file', () => {
     expect(blocksIn(`${IMPORTS}\n`, 'a.md')).toEqual(['paragraph']);
     expect(blocksIn('{/*\n  * a\n*/}\n', 'a.md')).toEqual(['paragraph', 'list']);

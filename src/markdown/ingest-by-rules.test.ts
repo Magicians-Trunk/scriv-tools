@@ -18,6 +18,7 @@ import type { Project } from '../project/project.ts';
 import { saveProject } from '../project/save.ts';
 import { classifyFolder } from './classify-folder.ts';
 import { ingestByRules } from './ingest-by-rules.ts';
+import { markdownTree } from './markdown-tree.ts';
 import { styleRoles } from './style-mapping.ts';
 
 /** Files that come back byte for byte. */
@@ -204,6 +205,29 @@ describe('ingestByRules: a folder in, and compiled again', () => {
     const project = await blank(SAME);
     await ingested(project);
     expect(await compiled(project)).toEqual(SAME);
+  });
+
+  it.each([
+    ['a comment', '<!--', '-->'],
+    ['a <pre>', '<pre>', '</pre>'],
+    ['a <script>', '<script>', '</script>'],
+    ['a <style>', '<style>', '</style>'],
+  ])('makes no item from a heading in %s of an MDX file', async (_, start, end) => {
+    const markup = `${start}\n\`\`\`js\na\n\nb\n\`\`\`\n\n# Old\n\n${end}`;
+    const text = `${markup}\n\n# New\n\nText.\n`;
+    const isMdx = true;
+    const types = ['html', 'heading', 'paragraph'];
+    expect(markdownTree(text, false, [], isMdx).children.map(({ type }) => type)).toEqual(types);
+    const project = await blank({ 'a.mdx': text }, titledTexts);
+    const { classification } = await ingested(project);
+    const [file] = classification.files;
+    const constructs = file!.constructs.map(({ place }) => text.slice(place.start, place.end));
+    expect(constructs).toContain(markup);
+    const { binder } = await openInMemory(project.dir, project.files);
+    const titles = flatten(binder).map(({ title }) => title);
+    expect(titles).toContain('New');
+    expect(titles).not.toContain('Old');
+    expect(await compiled(project)).toEqual({ 'a.mdx': text });
   });
 
   it('writes the same Markdown where the compile has a form of its own', async () => {

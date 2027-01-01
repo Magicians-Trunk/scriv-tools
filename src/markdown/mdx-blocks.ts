@@ -2,7 +2,8 @@
  * The blocks of code in an MDX file: its `import` and `export` lines, the braces that stand on lines of
  * their own, such as a comment in MDX, and an element with a fence in its lines. Markdown alone reads
  * such code as text, and joins its lines. So the read of an MDX file takes each block as HTML, whose
- * lines stay as the file has them.
+ * lines stay as the file has them. MDX itself has no comment in HTML, and stops on one. The files that
+ * people have hold them, so the read takes each as one block too.
  */
 import type { gfmTable } from 'micromark-extension-gfm-table';
 
@@ -27,8 +28,23 @@ const REST_OF_LINE = /[ \t]*(?:\n|$)/y;
 /** A line that starts an element and holds nothing but tags. */
 const TAG_LINE = /<(?:[^\n>]*|[^\n]*>)[ \t]*(?:\n|$)/y;
 
+/**
+ * The start of a comment in HTML, or of an element that Markdown reads past an empty line. A name with a
+ * capital letter is a component.
+ */
+const PAST_EMPTY_LINES = /<(?:!--|(pre|script|style|textarea)(?=[\s>]|$))/y;
+
+/** A tag that closes itself. The `>` of an arrow function in it ends no tag. */
+const SELF_CLOSED = /<(?:=>|[^>])*\/>/y;
+
+/** What ends a comment in HTML. */
+const COMMENT_END = '-->';
+
 /** A line that opens a fence, or closes one, with the text after its marks. */
 const FENCE_LINE = /^[ \t]*(`{3,}|~{3,})(.*)$/;
+
+/** A fence from the line that opens it to the line that closes it. */
+const WHOLE_FENCE = /^[ \t]*(`{3,}|~{3,})(?!~)[^`\n]*\n[^]*?^[ \t]*\1[`~]*[ \t]*$/m;
 
 /** The parser's codes of the characters that a block of code starts with. */
 const STARTS = Array.from('ie{<', (character) => character.codePointAt(0)!);
@@ -141,6 +157,50 @@ function bracesEnd(text: string, start: number): number | undefined {
   return undefined;
 }
 
+/** Where the first empty line from a place on is, or the end of the text. */
+function emptyLineFrom(text: string, start: number): number {
+  EMPTY_LINE.lastIndex = start;
+  return EMPTY_LINE.exec(text)!.index;
+}
+
+/** Where an element closes: at the first end tag of its name that is in no fence. */
+function closeTagEnd(text: string, start: number, name: string): number | undefined {
+  SELF_CLOSED.lastIndex = start;
+  if (SELF_CLOSED.test(text)) {
+    return undefined;
+  }
+  const fenceOrClose = new RegExp(`${WHOLE_FENCE.source}|(</${name}\\s*>)`, 'gm');
+  fenceOrClose.lastIndex = start;
+  for (const found of text.matchAll(fenceOrClose)) {
+    if (found[2] !== undefined) {
+      return found.index + found[0].length;
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Where a comment in HTML, an element or a tag ends. A comment, and an element that Markdown reads past
+ * an empty line, go up to their own end. Where that end never comes, they end as each other element does,
+ * at the first empty line, so the rest of the file is no part of them.
+ */
+function markupEnd(text: string, start: number): number | undefined {
+  PAST_EMPTY_LINES.lastIndex = start;
+  const opened = PAST_EMPTY_LINES.exec(text);
+  if (opened === null) {
+    return elementEnd(text, start);
+  }
+  const [, name] = opened;
+  const end = name === undefined ? commentEnd(text, start) : closeTagEnd(text, start, name);
+  return end ?? elementEnd(text, start) ?? emptyLineFrom(text, start);
+}
+
+/** Where a comment in HTML ends. Its two first dashes can be those of its end, as in `<!-->`. */
+function commentEnd(text: string, start: number): number | undefined {
+  const at = text.indexOf(COMMENT_END, start + '<!'.length);
+  return at === -1 ? undefined : at + COMMENT_END.length;
+}
+
 /**
  * Where the lines of an element end, if a fence in them holds an empty line. Markdown alone ends HTML
  * at the first empty line, so it would read the rest of the code in the fence as text.
@@ -203,7 +263,7 @@ export function mdxBlocks(text: string): Extension {
       const { column, offset } = this.now();
       const isModule = column === 1 && !this.interrupt;
       const moduleOrNone = isModule ? moduleEnd(text, offset) : undefined;
-      const ends = { '{': bracesEnd, '<': elementEnd }[text[offset]!];
+      const ends = { '{': bracesEnd, '<': markupEnd }[text[offset]!];
       const end = ends ? ends(text, offset) : moduleOrNone;
       if (end === undefined) {
         return nok;

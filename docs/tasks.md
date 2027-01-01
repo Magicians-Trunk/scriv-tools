@@ -641,7 +641,7 @@ These are raw markup with each compile:
 
 `--dry-run` lists each block that comes in as raw markup, with its text and the reason. With `--json`, the reason is in `why`, as a code, and in `says`, in words.
 
-In an MDX file, the `import` and `export` lines are raw markup, and so is a block in braces, such as a comment. Each line of such code stays on a line of its own. The code of an `import` or an `export` ends at the first empty line where no bracket is open. An element with a fenced code block in it is one block of raw markup, with the empty lines of that code. An indent makes no code in an MDX file.
+In an MDX file, the `import` and `export` lines are raw markup, and so is a block in braces, such as a comment. Each line of such code stays on a line of its own. The code of an `import` or an `export` ends at the first empty line where no bracket is open. An element with a fenced code block in it is one block of raw markup, with the empty lines of that code. A comment in HTML is one block up to its end, with each empty line in it. So is a `<pre>`, `<script>`, `<style>` or `<textarea>` element. Where the end never comes, the block ends at the first empty line that is in no fenced code block. An indent makes no code in an MDX file.
 
 The compile has a form of its own for these parts. They change the characters of a file, not its meaning. `--dry-run` names each such form that it finds in a file once, with a count and the first line. It also lists each kind of change once for the whole folder, in plain words. The list gives the number of files, and one place of a file before and after:
 
