@@ -9,7 +9,6 @@ import { withWrittenTitles } from './written-titles.ts';
 import { withLinksTo } from '../compile/new-item-links.ts';
 import type { FolderLinks } from './folder-links.ts';
 import { flatten } from '../project/project.ts';
-import type { ClassifiedSource } from './classified-source.ts';
 import type { HeldFiles } from './held-files.ts';
 import type { IngestSettings } from './ingest-settings.ts';
 import type { Intake } from './intake-files.ts';
@@ -22,8 +21,7 @@ import type { NewComments, NewTexts } from './new-file-comments.ts';
  */
 async function uncompiledOf(
   root: string,
-  { model }: ClassifiedSource,
-  { changed, compiled, leftTexts }: HeldFiles,
+  { model, changed, compiled, leftTexts }: HeldFiles,
   newTexts: NewTexts,
 ): Promise<ChangeSet> {
   const read = async (file: string) => changed.get(file) ?? compiled.get(file);
@@ -64,20 +62,19 @@ interface GuardedChanges {
  */
 export async function guardedChanges(
   { model, root, field }: Intake,
-  classified: ClassifiedSource,
   again: HeldFiles,
   settings: IngestSettings,
   { newTexts, links }: NewFilesRead,
 ): Promise<GuardedChanges> {
-  const uncompiled = await CHANGED_FILE[settings.changedFile](root, classified, again, newTexts);
+  const uncompiled = await CHANGED_FILE[settings.changedFile](root, again, newTexts);
   const items = new Map(flatten(model.project.binder).map((item) => [item.id, item]));
   const set = withWrittenTitles(uncompiled, items, again.titles);
   // The uncompile adds the styles of new text to the project that it read, not to this one.
-  const { styles } = classified.model.project;
-  const { format } = classified.model;
+  const { styles } = again.model.project;
+  const { format } = again.model;
   const reading = { ...model, format, project: { ...model.project, styles } };
   const words = await keepingWords(reading, set, again, root);
-  const given = await givingBack(classified.model, words.set, again, root, field!);
+  const given = await givingBack(again.model, words.set, again, root, field!);
   const kept = keepingComments(set, given.set, root);
   const comments = new Map(
     kept.set.newFiles.map(({ file, comments: placed = [] }) => [path.relative(root, file), placed]),

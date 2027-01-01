@@ -16,25 +16,9 @@ import type { HeldFiles } from './held-files.ts';
 import { heldStyle } from './held-styles.ts';
 import { styleRoles } from './style-mapping.ts';
 import type { StyleRoles } from './style-mapping.ts';
-import { wordPlaces } from './text-words.ts';
-
-/** How many times a text holds each word, or how many more times than another does. */
-type WordCounts = Map<string, number>;
-
-/** Counts the words of a text, `by` each. */
-function count(counts: WordCounts, text: string, by: 1 | -1): void {
-  for (const { word } of wordPlaces(text)) {
-    counts.set(word, (counts.get(word) ?? 0) + by);
-  }
-}
-
-/** The words that the project would change otherwise than the file does. */
-const otherwise = (project: WordCounts, file: WordCounts): string[] =>
-  [...project].flatMap(([word, by]) => {
-    const own = file.get(word) ?? 0;
-    const isOwn = by === 0 || (by < 0 ? own < 0 && by >= own : own > 0 && by <= own);
-    return isOwn ? [] : [word];
-  });
+import { count, otherwise } from './word-counts.ts';
+import type { WordCounts } from './word-counts.ts';
+import { withoutFiles } from './without-files.ts';
 
 /** The words of a text. A note is no part of the text around it. */
 const words = (paragraphs: readonly WrittenParagraph[]): string =>
@@ -165,7 +149,6 @@ export async function keepingWords(
       );
     }
   }
-  const stays = ({ file }: { file: string }) => !refused.has(file);
   // The front matter's own reason stands in for the uncompile's refusal of that item's text.
   const files = set.files.map(({ file, changes }) => {
     const front = frontItems.get(file);
@@ -175,8 +158,5 @@ export async function keepingWords(
         front === undefined ? changes : changes.filter((change) => !refusedIn(front)(change)),
     };
   });
-  return {
-    set: { ...set, files, items: set.items.filter(stays), documents: set.documents.filter(stays) },
-    left,
-  };
+  return { set: withoutFiles({ ...set, files }, refused), left };
 }

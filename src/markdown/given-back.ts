@@ -7,9 +7,13 @@ import * as path from 'pathe';
 import { applyChangeSet } from '../compile/apply-change-set.ts';
 import type { ChangeSet } from '../compile/change-set.ts';
 import { documentsWith } from '../compile/changed-model.ts';
+import { withLineBreaks } from '../compile/section-breaks.ts';
 import type { ScrivenerModel } from '../project/model.ts';
 import { changedAgain } from './held-files.ts';
 import type { HeldFiles } from './held-files.ts';
+import { misplacedWords } from './misplaced-words.ts';
+import { movedWordsLine } from './held-words.ts';
+import { withoutFiles } from './without-files.ts';
 
 /** The model with the change set in it. The model itself stays as it is. */
 export function withSet(model: ScrivenerModel, set: ChangeSet): ScrivenerModel {
@@ -37,7 +41,10 @@ export function withSet(model: ScrivenerModel, set: ChangeSet): ScrivenerModel {
 export async function givingBack(
   compiling: ScrivenerModel,
   set: ChangeSet,
-  held: Pick<HeldFiles, 'compiled' | 'reading' | 'texts' | 'leftTexts' | 'frontsInPage'>,
+  held: Pick<
+    HeldFiles,
+    'marked' | 'changed' | 'asWritten' | 'reading' | 'texts' | 'leftTexts' | 'frontsInPage'
+  >,
   root: string,
   field: string,
 ): Promise<{ set: ChangeSet; left: string[]; compiled: Map<string, string> }> {
@@ -50,24 +57,42 @@ export async function givingBack(
   // A file whose footnotes stay out compiles otherwise than it says, for the reason that it has.
   const isWhole = (file: string) => taken.has(file) && !lost.has(file) && !held.leftTexts.has(file);
   const texts = new Map([...held.texts].filter(([file]) => isWhole(file)));
+  const asItWas = (file: string) => withLineBreaks(held.marked.get(file)!);
   if (taken.size === 0) {
-    return { set, left: [], compiled: held.compiled };
+    const compiled = new Map([...held.marked.keys()].map((file) => [file, asItWas(file)]));
+    return { set, left: [], compiled };
   }
-  const { again, compiled } = await changedAgain(withSet(compiling, set), field, root, {
+  const { again, marked } = await changedAgain(withSet(compiling, set), field, root, {
     ...held,
     texts,
   });
-  const stays = ({ file }: { file: string }) => !again.has(file);
+  const misplaced = new Map<string, string[]>();
+  for (const file of taken) {
+    // The words of a file with placeholders stand otherwise in its lines than in the compile.
+    const words =
+      again.has(file) || held.asWritten.has(file)
+        ? []
+        : misplacedWords(held.marked.get(file)!, held.changed.get(file)!, marked.get(file)!);
+    if (words.length > 0) {
+      misplaced.set(file, words);
+    }
+  }
+  const out = new Set([...again, ...misplaced.keys()]);
   return {
-    set: { ...set, items: set.items.filter(stays), documents: set.documents.filter(stays) },
-    left: [...again].map(
-      (file) =>
-        `${path.relative(root, file)}: its changes stay out, since the project would compile them otherwise than the file says. So each later ingest would find a change.`,
-    ),
+    set: withoutFiles(set, out),
+    left: [
+      ...[...again].map(
+        (file) =>
+          `${path.relative(root, file)}: its changes stay out, since the project would compile them otherwise than the file says. So each later ingest would find a change.`,
+      ),
+      ...[...misplaced].map(([file, words]) => movedWordsLine(path.relative(root, file), words)),
+    ],
     // A file whose changes stay out compiles as the project had it.
-    compiled: new Map([
-      ...compiled,
-      ...[...again].map((file) => [file, held.compiled.get(file)!] as const),
-    ]),
+    compiled: new Map(
+      [...marked].map(([file, each]) => [
+        file,
+        out.has(file) ? asItWas(file) : withLineBreaks(each),
+      ]),
+    ),
   };
 }

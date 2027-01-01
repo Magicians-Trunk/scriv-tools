@@ -2,6 +2,7 @@
  * The check that a second ingest loses no comment and holds none twice. A comment goes with its words
  * from one file to another. So where the changes of one of the two stay out, those of the other do.
  */
+import { withoutFiles } from './without-files.ts';
 import * as path from 'pathe';
 import type { ChangeSet } from '../compile/change-set.ts';
 import { noteKind } from '../compile/reason-text.ts';
@@ -47,14 +48,11 @@ export function keepingComments(
       }
     }
   }
-  const stays = ({ file }: { file: string }) => !out.has(file);
-  const items = set.items.filter(stays);
-  const stay = new Set(items.map(({ item }) => item));
+  const stays = withoutFiles(set, out);
+  const stay = new Set(stays.items.map(({ item }) => item));
   return {
     set: {
-      ...set,
-      items,
-      documents: set.documents.filter(stays),
+      ...stays,
       commentsOut: commentsOut.filter(({ item }) => stay.has(item)),
       commentMoves: commentMoves.filter(({ from, to }) => !out.has(from) && !out.has(to)),
       newFiles: set.newFiles.filter((each) =>
