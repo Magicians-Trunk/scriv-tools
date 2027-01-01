@@ -4,10 +4,11 @@
  */
 import type { ProjectVersion } from '../binder/binder-compare.ts';
 import { sharedStyles } from '../compare/project-compare.ts';
-import type { DocumentPart } from '../document/document.ts';
+import type { DocumentPart, DocumentText } from '../document/document.ts';
 import { flatten } from '../project/project.ts';
 import { documentFaces } from '../compare/paragraph-faces.ts';
-import { editsFrom, editsOn } from './document-edits.ts';
+import { withSharedBreaks } from '../compare/shared-breaks.ts';
+import { documentEdits, editsFrom, editsOn, makeEdits } from './document-edits.ts';
 import { NotFoundError } from './edit-pieces.ts';
 import type { Rebased, Ties } from './edit-rebase.ts';
 import { leftAlone, rebaseOverText } from './text-rebase.ts';
@@ -39,16 +40,37 @@ export async function rebaseDocument(
   const other = holds(theirs, item) ? await text(theirs) : was;
   const shared = sharedStyles(base.project, ours.project);
   const styled = sharedStyles(base.project, theirs.project);
-  const sides = {
-    base: documentFaces(shared, was),
-    ours: documentFaces(shared, mine),
-    theirs: documentFaces(styled, other),
-  };
-  const over = await editsFrom(shared, was, mine, sides.base, { beside: sides.theirs });
-  const before = documentFaces(styled, was);
-  const edits = await editsFrom(styled, was, other, before, {
+  const read = (versions: Record<'base' | 'ours' | 'theirs', DocumentText>) => ({
+    base: documentFaces(shared, versions.base),
+    ours: documentFaces(shared, versions.ours),
+    theirs: documentFaces(styled, versions.theirs),
+  });
+  const given = { base: was, ours: mine, theirs: other };
+  const faces = read(given);
+  const breaks = withSharedBreaks({
+    base: { text: was, faces: faces.base },
+    ours: { text: mine, faces: faces.ours },
+    theirs: { text: other, faces: faces.theirs },
+  });
+  const versions = breaks?.versions ?? given;
+  const sides = breaks ? read(versions) : faces;
+  const over = await editsFrom(shared, versions.base, versions.ours, sides.base, {
+    beside: sides.theirs,
+  });
+  const before = documentFaces(styled, versions.base);
+  const edits = await editsFrom(styled, versions.base, versions.theirs, before, {
     isAlone: leftAlone(sides, over),
   });
   const rebased = rebaseOverText(sides, edits, over, { ties });
-  return { ...rebased, edits: editsOn(shared, was, mine, rebased.edits) };
+  const placed = editsOn(shared, versions.base, versions.ours, rebased.edits);
+  if (!breaks) {
+    return { ...rebased, edits: placed };
+  }
+  // The edits are to ours with the splits and the joins, so those of theirs go in with them.
+  const every = sharedStyles(ours.project, theirs.project);
+  await makeEdits(every, versions.ours, placed);
+  return {
+    edits: await documentEdits(every, mine, versions.ours),
+    conflicts: rebased.conflicts.map(breaks.inBase),
+  };
 }

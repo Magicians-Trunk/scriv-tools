@@ -5,6 +5,8 @@
  */
 import { sidesInOneFont } from './one-font.ts';
 import { documentFaces } from './paragraph-faces.ts';
+import type { ParagraphFace } from './paragraph-faces.ts';
+import { withSharedBreaks } from './shared-breaks.ts';
 import { editsFrom, editsOn, makeEdits } from '../edit/document-edits.ts';
 import type { DocumentText } from '../document/document.ts';
 import { EditError } from '../edit/edit-pieces.ts';
@@ -82,21 +84,38 @@ export async function mergeDocument(
   theirs: DocumentText,
   choose: Choose = () => undefined,
 ): Promise<MergedDocument> {
-  return await mergeSides(project, sidesInOneFont({ base, ours, theirs }), choose);
+  const given = sidesInOneFont({ base, ours, theirs });
+  const faces = facesOf(project, given);
+  const shared = withSharedBreaks({
+    base: { text: given.base, faces: faces.base },
+    ours: { text: given.ours, faces: faces.ours },
+    theirs: { text: given.theirs, faces: faces.theirs },
+  });
+  if (!shared) {
+    return await mergeSides(project, given, faces, choose);
+  }
+  const { versions, inBase } = shared;
+  const merged = await mergeSides(project, versions, facesOf(project, versions), (conflict) =>
+    choose(inBase(conflict)),
+  );
+  return { ...merged, conflicts: merged.conflicts.map(inBase) };
 }
 
-/** Merges a document whose versions are in one font. */
+/** The paragraphs of each version, read. */
+const facesOf = (project: Styles, { base, ours, theirs }: Sides<DocumentText>) => ({
+  base: documentFaces(project, base),
+  ours: documentFaces(project, ours),
+  theirs: documentFaces(project, theirs),
+});
+
+/** Merges a document whose versions are in one font, each with its paragraphs, read already. */
 async function mergeSides(
   project: Styles,
   { base, ours, theirs }: Sides<DocumentText>,
+  sides: Sides<ParagraphFace[]>,
   choose: Choose,
 ): Promise<MergedDocument> {
-  const faces = documentFaces(project, base);
-  const sides = {
-    base: faces,
-    ours: documentFaces(project, ours),
-    theirs: documentFaces(project, theirs),
-  };
+  const faces = sides.base;
   const mine = await editsFrom(project, base, ours, faces, { beside: sides.theirs });
   const other = await editsFrom(project, base, theirs, faces, {
     isAlone: leftAlone(sides, mine),

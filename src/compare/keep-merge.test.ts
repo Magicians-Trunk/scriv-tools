@@ -128,14 +128,11 @@ describe('Keep with Next', () => {
     });
   });
 
-  it('waits with a split of the paragraph where ours changed the words that the split takes off', async () => {
+  it('goes in with a split of the paragraph where ours changed the words that the split takes off', async () => {
     const was = `Top.${PARA}alpha beta gamma delta${PARA}End.`;
     const changed = `Top.${PARA}alpha beta gamma typed delta${PARA}End.`;
     const split = `Top.${PARA}${KEEP}alpha beta${PARA}gamma delta${PARA}End.`;
-    expect(await middle(was, changed, split)).toEqual({
-      keeps: false,
-      conflicts: ['words', 'words', 'words'],
-    });
+    expect(await middle(was, changed, split)).toEqual({ keeps: true });
     expect(
       await middle(was, changed, `Top.${PARA}${KEEP}alpha beta gamma delta${PARA}End.`),
     ).toEqual({ keeps: true });
