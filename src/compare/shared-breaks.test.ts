@@ -816,23 +816,37 @@ function brokenByChoice([base, ours, theirs]: Texts, text: string, choice: Choic
   ];
 }
 
-it('keeps each typed word between its words in made-up paragraphs', async () => {
-  const random = numbers(20_270_101);
-  const faults: unknown[] = [];
-  for (let round = 0; round < 400; round += 1) {
-    const texts = madeUp(random);
-    const [merge, left] = await wordsOf(texts);
-    const found = left.length > 0 ? [] : brokenBy(texts, merge);
-    for (const choice of ['ours', 'theirs'] as const) {
-      const [text, reasons] = await wordsOf(texts, choice);
-      const isBase = only(text, isOwn).join(' ') === only(texts[0], isOwn).join(' ');
-      found.push(...reasons, ...(isBase ? [] : ['the words of the base']));
-      found.push(...brokenByChoice(texts, text, choice));
+/** The items of a list in parts of one size, each with its number, as a test for each part takes them. */
+const inParts = <T>(all: readonly T[], size: number): [number, T[]][] =>
+  Array.from({ length: Math.ceil(all.length / size) }, (_, at) => [
+    at + 1,
+    all.slice(at * size, (at + 1) * size),
+  ]);
+
+/** Makes a number of things from the numbers of one seed. */
+function madeFrom<T>(seed: number, length: number, make: (random: (limit: number) => number) => T) {
+  const random = numbers(seed);
+  return Array.from({ length }, () => make(random));
+}
+
+it.each(inParts(madeFrom(20_270_101, 400, madeUp), 20))(
+  'keeps each typed word between its words in made-up paragraphs, part %i',
+  async (_part, all) => {
+    const faults: unknown[] = [];
+    for (const texts of all) {
+      const [merge, left] = await wordsOf(texts);
+      const found = left.length > 0 ? [] : brokenBy(texts, merge);
+      for (const choice of ['ours', 'theirs'] as const) {
+        const [text, reasons] = await wordsOf(texts, choice);
+        const isBase = only(text, isOwn).join(' ') === only(texts[0], isOwn).join(' ');
+        found.push(...reasons, ...(isBase ? [] : ['the words of the base']));
+        found.push(...brokenByChoice(texts, text, choice));
+      }
+      faults.push(...(found.length > 0 ? [{ texts, merge, found }] : []));
     }
-    faults.push(...(found.length > 0 ? [{ texts, merge, found }] : []));
-  }
-  expect(faults).toEqual([]);
-});
+    expect(faults).toEqual([]);
+  },
+);
 
 /** A word of a made-up text, or an end of a paragraph. Two like words are two items. */
 interface Item {
@@ -967,33 +981,41 @@ function bothIn(
   return new Set(texts.map((text) => textOf(withoutLastEnds(text))));
 }
 
-it('shares only what holds both changes, in made-up paragraphs with like words', async () => {
-  const random = numbers(20_270_102);
-  const faults: unknown[] = [];
-  let count = 0;
-  for (let round = 0; round < 1500; round += 1) {
-    const isStill = random(3) === 0;
-    const base = withoutLastEnds(
-      Array.from({ length: 3 + random(6) }, (_, at) =>
-        at > 0 && random(4) === 0 ? { word: END } : anyOf(random),
-      ),
-    );
-    const [ours, theirs] = ['o', 't'].map((name) => rewritten(random, base, name, isStill));
-    for (const [mine, other] of [
-      [ours!, theirs!],
-      [theirs!, ours!],
-    ] as const) {
-      const texts = [textOf(base), textOf(mine), textOf(other)] as const;
-      const found = shared(texts);
-      if (found) {
-        count += 1;
-        const [text, reasons] = await wordsOf(texts);
-        const isHeld =
-          reasons.length > 0 || [...bothIn(base, mine, other)].some((each) => isAlike(each, text));
-        faults.push(...(isStill || !isHeld ? [{ texts, text }] : []));
+/** Made-up versions of a text with like words. */
+function madeAlike(random: (limit: number) => number) {
+  const isStill = random(3) === 0;
+  const base = withoutLastEnds(
+    Array.from({ length: 3 + random(6) }, (_, at) =>
+      at > 0 && random(4) === 0 ? { word: END } : anyOf(random),
+    ),
+  );
+  const ours = rewritten(random, base, 'o', isStill);
+  return { isStill, base, ours, theirs: rewritten(random, base, 't', isStill) };
+}
+
+it.each(inParts(madeFrom(20_270_102, 1500, madeAlike), 50))(
+  'shares only what holds both changes, in made-up paragraphs with like words, part %i',
+  async (_part, all) => {
+    const faults: unknown[] = [];
+    let count = 0;
+    for (const { isStill, base, ours, theirs } of all) {
+      for (const [mine, other] of [
+        [ours, theirs],
+        [theirs, ours],
+      ] as const) {
+        const texts = [textOf(base), textOf(mine), textOf(other)] as const;
+        const found = shared(texts);
+        if (found) {
+          count += 1;
+          const [text, reasons] = await wordsOf(texts);
+          const isHeld =
+            reasons.length > 0 ||
+            [...bothIn(base, mine, other)].some((each) => isAlike(each, text));
+          faults.push(...(isStill || !isHeld ? [{ texts, text }] : []));
+        }
       }
     }
-  }
-  expect(faults).toEqual([]);
-  expect(count).toBeGreaterThan(0);
-});
+    expect(faults).toEqual([]);
+    expect(count).toBeGreaterThan(0);
+  },
+);
