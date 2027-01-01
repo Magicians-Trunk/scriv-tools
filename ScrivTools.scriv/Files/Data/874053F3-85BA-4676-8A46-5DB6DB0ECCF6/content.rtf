@@ -713,9 +713,9 @@ In an MDX file, the <$Scr_Cs::0>
 \f3\fs22 <style>
 \f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
 \f3\fs22 <textarea>
-\f0\fs26 <!$Scr_Cs::0> element. Where the end never comes, the block ends at the first empty line that is in no fenced code block. So does a component, whose name starts with a capital letter, such as <$Scr_Cs::0>
+\f0\fs26 <!$Scr_Cs::0> element. An end tag in a fenced code block ends nothing. A component with one of these names, such as <$Scr_Cs::0>
 \f3\fs22 <Script>
-\f0\fs26 <!$Scr_Cs::0>. An indent makes no code in an MDX file.\
+\f0\fs26 <!$Scr_Cs::0>, starts with a capital letter. It ends at the first empty line that is in no fenced code block and in no braces. So does an element that has no end tag. A comment with no end stops at the first empty line that is in no fenced code block. Each block ends with the quote or the list item that holds it. An indent makes no code in an MDX file.\
 The compile has a form of its own for these parts. They change the characters of a file, not its meaning. <$Scr_Cs::0>
 \f3\fs22 --dry-run
 \f0\fs26 <!$Scr_Cs::0> names each such form that it finds in a file once, with a count and the first line. It also lists each kind of change once for the whole folder, in plain words. The list gives the number of files, and one place of a file before and after:\

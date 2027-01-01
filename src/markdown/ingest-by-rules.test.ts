@@ -14,7 +14,7 @@ import {
 } from '../../test/ingested-folder.ts';
 import type { Replacement } from '../compile/replacements.ts';
 import { readForEditing } from '../edit/editable.ts';
-import { flatten, openInMemory } from '../project/project.ts';
+import { adaptiveTitleAsync, flatten, openInMemory } from '../project/project.ts';
 import type { Project } from '../project/project.ts';
 import { saveProject } from '../project/save.ts';
 import { classifyFolder } from './classify-folder.ts';
@@ -243,10 +243,12 @@ describe('ingestByRules: a folder in, and compiled again', () => {
       const text = `${start}\n\nWords.\n\n# New\n\nText.\n${end}`;
       const project = await fromFolder({ 'a.mdx': text });
       await ingested(project);
-      const { binder } = await openInMemory(project.dir, project.files);
-      // The section of the heading is an item in the file's own.
-      const file = flatten(binder).find(({ title }) => title === 'a')!;
-      expect(file.children).toHaveLength(1);
+      const opened = await readForEditing(await openInMemory(project.dir, project.files));
+      const file = flatten(opened.project.binder).find(({ title }) => title === 'a')!;
+      const titles = file.children.map((item) =>
+        adaptiveTitleAsync(item, opened.documents.promises),
+      );
+      expect(await Promise.all(titles)).toEqual(['New']);
       expect(await compiled(project)).toEqual({ 'a.mdx': text });
     },
   );

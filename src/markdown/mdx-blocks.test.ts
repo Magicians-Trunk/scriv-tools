@@ -1,9 +1,18 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { fileTree } from './file-tree.ts';
+import { fileTree, parsedFile } from './file-tree.ts';
 
 /** Each top-level block that a file of the name reads as: its kind, with its text where it is code. */
 const blocksIn = (text: string, file = 'a.mdx') =>
   fileTree(file, text).children.map((node) => (node.type === 'html' ? node.value : node.type));
+
+/** Each block in the quote or the list item that a file starts with. */
+function blocksInFirst(text: string) {
+  const [first] = parsedFile('a.mdx', text).children;
+  const held = first!.type === 'list' ? first.children[0]! : first!;
+  return 'children' in held
+    ? held.children.map((node) => (node.type === 'html' ? node.value : node.type))
+    : [];
+}
 
 const IMPORTS = "import {A} from './_c/a.js'\nimport {B} from './_c/b.js'";
 
@@ -201,6 +210,153 @@ describe('the code of an MDX file', () => {
   it('ends a comment that never closes in a quote where the quote ends', () => {
     const { children } = fileTree('a.mdx', '> <!--\n> a\n\n# T\n\n-->\n');
     expect(children.map(({ type }) => type)).toEqual(['blockquote', 'heading', 'paragraph']);
+  });
+
+  const FENCE = '```';
+
+  const ONE_BLOCK: [name: string, block: string, after: string, rest: string[]][] = [
+    [
+      'a component with words beside its tag and a fence',
+      `<Pre>Run this:\n${FENCE}js\na\n\nb\n${FENCE}\n</Pre>`,
+      '# New\n\nText.\n',
+      ['heading', 'paragraph'],
+    ],
+    [
+      'an element with words beside its tag, a fence and no end tag',
+      `<pre>Run:\n${FENCE}js\na\n\nb\n${FENCE}`,
+      '# New\n\nText.\n',
+      ['heading', 'paragraph'],
+    ],
+    [
+      'an element with a tag in a string of its own tag',
+      '<textarea placeholder="a <br />">\na\n\n# Old\n\n</textarea>',
+      '# T\n',
+      ['heading'],
+    ],
+    [
+      'an element with a tag in the braces of its own tag',
+      '<pre title={<b />}>\na\n\n# Old\n\n</pre>',
+      '# T\n',
+      ['heading'],
+    ],
+    [
+      'an element that closes itself after a > in a string',
+      '<script a="x > y" />',
+      '# T\n\n<script>b</script>\n',
+      ['heading', '<script>b</script>'],
+    ],
+    [
+      'an element with an end tag in a fence of tildes with a backtick after them',
+      '<pre>\n~~~ a`b\n</pre>\n\n# b\n~~~\n</pre>',
+      '# T\n',
+      ['heading'],
+    ],
+    [
+      'an element with an end tag in a fence that other marks do not close',
+      `<pre>\n${FENCE}\n</pre>\n${FENCE}~~~\n\n# b\n${FENCE}\n</pre>`,
+      '# T\n',
+      ['heading'],
+    ],
+    [
+      'a component with an empty line in the braces between its tags',
+      '<Script id="ga">{`\n  a = 1;\n\n  # b\n`}</Script>',
+      '# T\n',
+      ['heading'],
+    ],
+    [
+      'a component with an empty line in the braces of its tag',
+      '<Script\n  code={`a\n\nb`}\n/>',
+      '# T\n',
+      ['heading'],
+    ],
+    [
+      'a component with two braces that hold an empty line',
+      '<Style>\n{`\n\n`}\n{`\n\n`}\n</Style>',
+      '# T\n',
+      ['heading'],
+    ],
+    [
+      'a component with braces that never close',
+      `<Pre>\na { b\n${FENCE}\nc\n\nd\n${FENCE}`,
+      '# T\n',
+      ['heading'],
+    ],
+    ['a component with a tag whose braces never close', '<Pre a={b>\nc', '# T\n', ['heading']],
+    ['a component with a tag that never ends', '<Pre a="b"\n<b>c</b>', '# T\n', ['heading']],
+    [
+      'a component with a tag of more than one line',
+      '<Script\n  src="x"\n  a="b"\n/>',
+      'Words.\n\n# T\n',
+      ['paragraph', 'heading'],
+    ],
+    [
+      'an element with a tag of more than one line',
+      '<script\n  src="x"\n>\na\n\n# b\n</script>',
+      '# T\n',
+      ['heading'],
+    ],
+    [
+      'an element with two fences that never close',
+      `<pre>\n${FENCE}js\na\n\n${FENCE}js\n</pre>`,
+      '# T\n',
+      ['heading'],
+    ],
+  ];
+
+  it.each(ONE_BLOCK)('is one block: %s', (_, block, after, rest) => {
+    expect(blocksIn(`${block}\n\n${after}`)).toEqual([block, ...rest]);
+  });
+
+  it.each(ONE_BLOCK)('is one block in a file with returns: %s', (_, block, after, rest) => {
+    const returns = `${block}\n\n${after}`.replaceAll('\n', '\r\n');
+    const blocks = blocksIn(returns).map((each) => each.replaceAll('\r\n', '\n'));
+    expect(blocks).toEqual([block, ...rest]);
+  });
+
+  it('is a module whose brackets hold an empty line, in a file with returns', () => {
+    const code = 'export const a = {\r\n  b: 1, // }\r\n\r\n  c: 2\r\n}';
+    expect(blocksIn(`${code}\r\n\r\n# T\r\n`)).toEqual([code, 'heading']);
+  });
+
+  it.each([
+    [
+      'a component with an end tag in a quote',
+      '> <Pre>\n> a\n> </Pre>\n>\n> # b\n\n# T\n',
+      ['<Pre>\na\n</Pre>', 'heading'],
+    ],
+    [
+      'a component that closes itself in a quote',
+      '> <Script src="x" />\n>\n> Words.\n>\n> ## New\n\n# T\n',
+      ['<Script src="x" />', 'paragraph', 'heading'],
+    ],
+    [
+      'a comment that never closes in a quote',
+      '> <!-- a\n>\n> Words.\n\n-->\n',
+      ['<!-- a', 'paragraph'],
+    ],
+    [
+      'an element with an end tag in a fence, in a quote',
+      `> <pre>\n> ${FENCE}html\n> </pre>\n>\n> # b\n> ${FENCE}\n> </pre>\n\n# T\n`,
+      [`<pre>\n${FENCE}html\n</pre>\n\n# b\n${FENCE}\n</pre>`],
+    ],
+    [
+      'a component whose braces and fence close after the quote',
+      `> <Pre a={b\n> {c\n> ${FENCE}\n>\n> # b\n\n}\n${FENCE}\n}>\n`,
+      [`<Pre a={b\n{c\n${FENCE}`, 'heading'],
+    ],
+    ['a component in a quote in a quote', '> > <Pre>\n> > a\n> >\n> > b\n', ['blockquote']],
+    [
+      'an element with an end tag in a list item',
+      '- <pre>\n  a\n\n  # b\n  </pre>\n\n  Words.\n- two\n',
+      ['<pre>\na\n\n# b\n</pre>', 'paragraph'],
+    ],
+    [
+      'a component with an end tag in a list item',
+      '- <Pre>\n  a\n  </Pre>\n\n  Words.\n- two\n',
+      ['<Pre>\na\n</Pre>', 'paragraph'],
+    ],
+  ])('ends in its quote or list item: %s', (_, text, blocks) => {
+    expect(blocksInFirst(text)).toEqual(blocks);
   });
 
   it('is text in a Markdown file', () => {
