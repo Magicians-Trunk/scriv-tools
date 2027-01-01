@@ -298,6 +298,15 @@ export type NoMapBack =
     }
   | {
       /**
+       * The words that went stand side by side in more than one item, or words came right below one
+       * item where another went, so which item the change is of can't be told.
+       */
+      reason: 'several-items';
+      /** The binder IDs of the items. */
+      items: string[];
+    }
+  | {
+      /**
        * `output-moved`: the one file of a compile to one file moved, which is a change to the
        * compile's output path. `output-gone`: that file went. `file-gone`: a file of a compile to
        * many files went where a new file in the output folder may be it, and the two did not pair.

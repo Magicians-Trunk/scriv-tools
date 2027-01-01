@@ -8,6 +8,10 @@
  */
 import type { RootContent } from 'mdast';
 import { alignParagraphs } from '../compare/align.ts';
+import type { AlignedLine } from '../compare/align.ts';
+import { sectionCuts } from './file-sections.ts';
+import { lostBreaks } from './lost-breaks.ts';
+import type { LostBreak } from './lost-breaks.ts';
 import type { StylesBack } from './styles-back.ts';
 import type { HeadingPart } from '../rtf/bound-marks.ts';
 import type { BoundText } from '../rtf/bound-text.ts';
@@ -205,7 +209,7 @@ export function titleText(
 /**
  * What a block that came belongs to, from the old blocks beside it. After an item's title or text,
  * it is the item's text, after its synopsis or notes, that field, and among the layout's text, the
- * layout's. At the start, it is the text of the item whose text comes after it. Before a title, or
+ * layout's. Between the layout's text and the item's, it is the item's. At the start, it is the text of the item whose text comes after it. Before a title, or
  * anything else, it has no place, since an item's text never comes before its title. Of a block
  * that parts share, the block before gives the part it ends with, and the block after the part it
  * starts with.
@@ -215,11 +219,15 @@ function addedPart(
   before: BlockPlace | undefined,
   after: BlockPlace | undefined,
 ): BlockPart {
+  const next = after === undefined ? undefined : partAt(compiled, piecesOf(compiled, after)[0]!);
   if (before !== undefined) {
     const part = partAt(compiled, piecesOf(compiled, before).at(-1)!);
-    return part.kind === 'title' ? { kind: 'text', item: part.item } : part;
+    if (part.kind === 'title') {
+      return { kind: 'text', item: part.item };
+    }
+    const isAbove = part.kind === 'layout' && next?.kind === 'text' && next.item === part.item;
+    return isAbove ? next : part;
   }
-  const next = after === undefined ? undefined : partAt(compiled, piecesOf(compiled, after)[0]!);
   return next?.kind === 'text' ? next : { kind: 'layout', from: 'before-sections' };
 }
 
@@ -321,8 +329,173 @@ function blockTexts(compiled: BoundText, markdown: string, styles: StylesBack) {
   const { now, filled } = withoutNotes(compiled, fileBlocks(compiled, markdown, styles));
   const blocks = now.map(blockPlace);
   const texts = blocks.map(({ start, end }) => markdown.slice(start, end));
-  return { now: texts, key: keysOf(blocks, texts, filled.now) };
+  return { now: texts, key: keysOf(blocks, texts, filled.now), blocks };
 }
+
+/** Some blocks of both texts, by the places of the first and of the one after the last. */
+interface BlocksPart {
+  was: BlockPlace;
+  now: BlockPlace;
+  other: BlockPlace | undefined;
+}
+
+/** How many blocks start before a place. */
+const countBefore = (blocks: readonly BlockPlace[], place: number): number =>
+  firstPast(blocks.length, (at) => blocks[at]!.start >= place);
+
+/** The blocks of both texts, and those of another copy, in the parts that the breaks between sections end. */
+function partsBetween(
+  compiled: BoundText,
+  markdown: string,
+  {
+    was,
+    now,
+    other,
+  }: {
+    was: readonly BlockPlace[];
+    now: readonly BlockPlace[];
+    other: { text: string; blocks: readonly BlockPlace[] } | undefined;
+  },
+): BlocksPart[] {
+  const others =
+    other && new Map(sectionCuts(compiled, other.text).map((cut) => [cut.was, cut.now]));
+  const ends = sectionCuts(compiled, markdown)
+    .filter((cut) => others === undefined || others.has(cut.was))
+    .map((cut) => ({
+      was: countBefore(was, cut.was),
+      now: countBefore(now, cut.now),
+      other: other && countBefore(other.blocks, others!.get(cut.was)!),
+    }));
+  const last = { was: was.length, now: now.length, other: other?.blocks.length };
+  return [...ends, last].map((end, at) => {
+    const start = ends[at - 1];
+    return {
+      was: { start: start?.was ?? 0, end: end.was },
+      now: { start: start?.now ?? 0, end: end.now },
+      other: end.other === undefined ? undefined : { start: start?.other ?? 0, end: end.other },
+    };
+  });
+}
+
+/** The texts of the blocks of a compile, of a file and of another copy. */
+interface BlockTexts {
+  was: readonly string[];
+  now: readonly string[];
+  key: { was: readonly string[]; now: readonly string[] };
+  other:
+    | { text: string; now: readonly string[]; key: readonly string[]; blocks: BlockPlace[] }
+    | undefined;
+}
+
+/** The texts of one part. */
+const of = (texts: readonly string[], { start, end }: BlockPlace): readonly string[] =>
+  texts.slice(start, end);
+
+/** The blocks of one part of both texts, lined up. */
+function alignedPart({ was, now, other: own }: BlocksPart, texts: BlockTexts): AlignedLine[] {
+  const { key, other } = texts;
+  const lines = alignParagraphs(
+    of(texts.was, was),
+    of(texts.now, now),
+    { was: of(key.was, was), now: of(key.now, now) },
+    other && own && { now: of(other.now, own), key: of(other.key, own) },
+  );
+  return lines.map((line) => ({
+    ...(line.was === undefined ? {} : { was: line.was + was.start }),
+    ...(line.now === undefined ? {} : { now: line.now + now.start }),
+  }));
+}
+
+/** The blocks of both texts, lined up, where no block of one section is a block of another. */
+interface LinedUp {
+  lines: AlignedLine[];
+  /** Where a part starts that has a block of the compile, by which what comes first in it goes. */
+  starts: Set<number>;
+  /** The next block of the compile after each line, if there is one. */
+  nextOld: (number | undefined)[];
+}
+
+/** Lines the blocks of both texts up, each part between two sections on its own. */
+function linedUp(
+  compiled: BoundText,
+  markdown: string,
+  blocks: Blocks,
+  texts: BlockTexts,
+  places: { was: readonly BlockPlace[]; now: readonly BlockPlace[] },
+): LinedUp {
+  const parts = partsBetween(compiled, markdown, { ...places, other: texts.other });
+  const paired = pairedByKind(
+    parts.map((part) => alignedPart(part, texts)),
+    blocks,
+  );
+  const lines = paired.flat();
+  const next = oldFrom(lines);
+  const starts = new Set<number>();
+  let count = 0;
+  const nextOld = paired.flatMap((part) => {
+    const own = oldFrom(part);
+    if (own[0] !== undefined) {
+      starts.add(count);
+    }
+    const from = count;
+    count += part.length;
+    return own.map((each, index) => each ?? next[from + index]);
+  });
+  return { lines, starts, nextOld };
+}
+
+/** A block that came, in the place that the blocks of the compile beside it give it. */
+function cameChange(
+  compiled: BoundText,
+  block: BlockPlace,
+  {
+    before,
+    next,
+    notes,
+  }: {
+    before: BlockPlace | undefined;
+    next: BlockPlace | undefined;
+    notes: ReturnType<typeof withoutNotes>['notes'];
+  },
+): BlockChange {
+  // The compile writes its footnotes last, so text after them has no place.
+  const last = next === undefined && notes.held.some((note) => note.start < block.start);
+  const part: BlockPart = last
+    ? { kind: 'layout', from: 'after-footnotes' }
+    : addedPart(compiled, before, next);
+  return { part, now: block, at: before?.end ?? next?.start ?? compiled.text.length };
+}
+
+/** The changes of a block that says something else now, line by line where its lines are its own. */
+function otherBlock(
+  compiled: BoundText,
+  markdown: string,
+  { wasNodes, nowNodes, wasBlocks, nowBlocks }: Trees,
+  lines: readonly AlignedLine[],
+  at: number,
+  styles: StylesBack,
+): BlockChange[] {
+  const [was, now] = [lines[at]!.was!, lines[at]!.now!];
+  const node = wasNodes[was]!;
+  const { start, end } = wasBlocks[was]!;
+  const whole = [{ was: { start, end }, now: nowBlocks[now]!, at: start }];
+  const block = { text: markdown, node: nowNodes[now]! };
+  const old = { text: compiled.text, nodes: wasNodes };
+  const isParted = partsOrJoins(old, { text: markdown, nodes: nowNodes }, lines, at);
+  const runs = (isParted ? undefined : changedLines(compiled, node, block, styles)) ?? whole;
+  return runs.flatMap((each) => linesChanges(compiled, markdown, each, node));
+}
+
+/** The change to a line break between two sections that the file has no more. */
+const breakChange = ({ was, now }: LostBreak): CompiledChange => ({
+  part: { kind: 'layout', from: 'separator' },
+  was: { start: was.start, end: was.end },
+  now: { start: now.start, end: now.end },
+});
+
+/** Whether the file joins a block with one of another section, which is a change to the break between them. */
+const isJoined = (lost: readonly LostBreak[], { start, end }: BlockPlace): boolean =>
+  lost.some(({ isJoin, was }) => isJoin && was.start < end && start < was.end);
 
 /**
  * The changes from the last compile's output to a changed copy of it, block by block, each with
@@ -363,33 +536,39 @@ export function compiledChanges(
     nowBlocks,
   });
   const { unsure } = blocks;
-  const other = beside === undefined ? undefined : blockTexts(compiled, beside, styles);
   const key = {
     was: keysOf(wasBlocks, wasText, filled.was),
     now: keysOf(nowBlocks, nowText, filled.now),
   };
-  const lines = pairedByKind(alignParagraphs(wasText, nowText, key, other), blocks);
+  const other =
+    beside === undefined ? undefined : { text: beside, ...blockTexts(compiled, beside, styles) };
+  const texts = { was: wasText, now: nowText, key, other };
+  const { lines, starts, nextOld } = linedUp(compiled, markdown, blocks, texts, {
+    was: wasBlocks,
+    now: nowBlocks,
+  });
+  const lost = lostBreaks(compiled, markdown);
   const changes = [
     ...movedMetadata(compiled, markdown, lines, nowBlocks),
     ...metadataChanges(compiled, markdown),
+    ...lost.map(breakChange),
   ];
-  const nextOld = oldFrom(lines);
   let before: BlockPlace | undefined;
   // The item whose text follows a heading whose pairing can't be told, while that text goes on.
   let doubtful: { item: string | undefined } | undefined;
   for (const [at, { was, now }] of lines.entries()) {
     const found: BlockChange[] = [];
+    if (starts.has(at)) {
+      before = undefined;
+    }
+    if (was !== undefined && isJoined(lost, wasBlocks[was]!)) {
+      before = wasBlocks[was]!;
+      continue;
+    }
     if (was === undefined) {
       const after = nextOld[at];
       const next = after === undefined ? undefined : wasBlocks[after];
-      const place = before?.end ?? next?.start ?? compiled.text.length;
-      const block = nowBlocks[now!]!;
-      // The compile writes its footnotes last, so text after them has no place.
-      const last = next === undefined && notes.held.some((note) => note.start < block.start);
-      const part: BlockPart = last
-        ? { kind: 'layout', from: 'after-footnotes' }
-        : addedPart(compiled, before, next);
-      found.push({ part, now: block, at: place });
+      found.push(cameChange(compiled, nowBlocks[now!]!, { before, next, notes }));
     } else {
       before = wasBlocks[was]!;
       if (now === undefined) {
@@ -399,15 +578,8 @@ export function compiledChanges(
         (!isFilled(key.was[was]!, key.now[now]!) &&
           !isSameBlock(compiled, wasNodes[was]!, wasText[was]!, nowText[now]!))
       ) {
-        const whole = [{ was: before, now: nowBlocks[now]!, at: before.start }];
-        const block = { text: markdown, node: nowNodes[now]! };
-        const old = { text: compiled.text, nodes: wasNodes };
-        const isParted = partsOrJoins(old, { text: markdown, nodes: nowNodes }, lines, at);
-        const runs =
-          (isParted ? undefined : changedLines(compiled, wasNodes[was]!, block, styles)) ?? whole;
-        found.push(
-          ...runs.flatMap((each) => linesChanges(compiled, markdown, each, wasNodes[was]!)),
-        );
+        const trees = { wasNodes, nowNodes, wasBlocks, nowBlocks };
+        found.push(...otherBlock(compiled, markdown, trees, lines, at, styles));
       }
     }
     const heading =

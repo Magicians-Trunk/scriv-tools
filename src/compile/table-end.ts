@@ -2,6 +2,8 @@
 import type { DocumentText } from '../document/document.ts';
 import { ofKind } from '../rtf/bound-marks.ts';
 import type { BoundText } from '../rtf/bound-text.ts';
+import { PARTED_BREAK } from './section-breaks.ts';
+import { HARD_BREAK, SINGLE_RETURN } from './section-layout.ts';
 
 /** Whether a text ends in a table. */
 const endsInTable = ({ paragraphs }: Pick<DocumentText, 'paragraphs'>) =>
@@ -12,6 +14,27 @@ function endsPastTable({ paragraphs }: DocumentText): boolean {
   const last = paragraphs.at(-1);
   const isEmptyLine = last?.end.kind === 'document' && last.content.length === 0;
   return isEmptyLine && endsInTable({ paragraphs: paragraphs.slice(0, -1) });
+}
+
+/** What to say of a table that changes put last in an item, and that the compile sets apart by one line more. */
+export const TABLE_END =
+  "The compile writes an empty line more after the table, since the project can't hold one empty line there. So the next section stays out of the table.";
+
+/** How many empty paragraphs set a table at the end of an item apart. */
+const APART = 2;
+
+/** Whether a paragraph has no text, and ends no row of a table. */
+const isEmpty = ({ content, end }: DocumentText['paragraphs'][number]): boolean =>
+  content.length === 0 && end.kind !== 'row';
+
+/** Whether paragraphs end in a table that the empty lines after it set apart. */
+const endsApart = (paragraphs: DocumentText['paragraphs']): boolean =>
+  paragraphs.slice(-APART).every(isEmpty) &&
+  endsInTable({ paragraphs: paragraphs.slice(0, -APART) });
+
+/** Whether changes gave an item the empty lines that set its table apart, which `pastTable` adds. */
+export function takesTableEnd({ paragraphs }: DocumentText, committed: DocumentText): boolean {
+  return endsApart(paragraphs) && !endsApart(committed.paragraphs);
 }
 
 /**
@@ -27,7 +50,7 @@ export function isBeforeBreak({ text, marks }: BoundText, end: number): boolean 
   return (
     next !== undefined &&
     text.slice(end, next.start).trim() === '' &&
-    text.slice(next.start, next.end).split('\n').length === 2
+    [SINGLE_RETURN, HARD_BREAK, PARTED_BREAK].includes(text.slice(next.start, next.end))
   );
 }
 

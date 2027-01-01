@@ -1,4 +1,5 @@
 /** The numbered lists of a compiled file that a project holds as one, and what each is numbered. */
+import type { RootContent } from 'mdast';
 import { parsedTree } from '../markdown/markdown-tree.ts';
 import type { BlockPlace } from './compiled-changes.ts';
 import { textIn } from './uncompile-links.ts';
@@ -18,15 +19,16 @@ interface Restart {
   number: number;
 }
 
-/** A numbered list as Markdown reads it, with the words of each item. */
+/** A numbered list as Markdown reads it, with the words and the number of each item. */
 interface NumberedList extends BlockPlace {
   items: string[];
+  numbers: number[];
   restarts: Restart[];
 }
 
-/** The numbered lists at the top level of some Markdown. */
-const numberedLists = (markdown: string): NumberedList[] =>
-  parsedTree(markdown).children.flatMap((block): NumberedList[] => {
+/** The numbered lists among some blocks of Markdown, without those inside another block. */
+const listsAmong = (markdown: string, blocks: readonly RootContent[]): NumberedList[] =>
+  blocks.flatMap((block): NumberedList[] => {
     const { start, end } = block.position!;
     if (block.type !== 'list' || !block.ordered) {
       return [];
@@ -38,8 +40,54 @@ const numberedLists = (markdown: string): NumberedList[] =>
     const restarts = items.flatMap((words, at) =>
       numbers[at] === 1 && at > 0 && numbers[at - 1]! > 1 ? [{ words, number: at + 1 }] : [],
     );
-    return [{ start: start.offset!, end: end.offset!, items, restarts }];
+    return [{ start: start.offset!, end: end.offset!, items, numbers, restarts }];
   });
+
+/** The numbered lists at the top level of some Markdown. */
+const numberedLists = (markdown: string): NumberedList[] =>
+  listsAmong(markdown, parsedTree(markdown).children);
+
+/** Some blocks, with the blocks of each list and each quote among them. */
+const blocksWithin = (blocks: readonly RootContent[]): RootContent[] =>
+  blocks.flatMap((block) => [
+    block,
+    ...(block.type === 'list' || block.type === 'blockquote' || block.type === 'listItem'
+      ? blocksWithin(block.children)
+      : []),
+  ]);
+
+/** The numbered lists of some Markdown, also those in a list and in a quote. */
+const listsIn = (markdown: string): NumberedList[] =>
+  listsAmong(markdown, blocksWithin(parsedTree(markdown).children));
+
+/**
+ * What to say of each item of a numbered list that the compile gives another number than the file does.
+ * A list that starts from another number, or that starts again, has a line of its own where it comes
+ * in. So has none whose items all have one number, which Markdown counts up.
+ *
+ * @param markdown - The file.
+ * @param compiled - The file as the compile writes it, with the changes that come in.
+ */
+export function otherNumbers(markdown: string, compiled: string): string[] {
+  const written = listsIn(compiled);
+  return listsIn(markdown).flatMap(({ items, numbers, restarts }) => {
+    const at = written.findIndex(
+      (list) =>
+        list.items.length === items.length && list.items.every((each, nth) => each === items[nth]),
+    );
+    const [list] = at < 0 ? [] : written.splice(at, 1);
+    const isCounted = numbers.length > 1 && numbers.every((number) => number === numbers[0]);
+    return list === undefined || isCounted || restarts.length > 0 || list.numbers[0] !== numbers[0]
+      ? []
+      : items.flatMap((words, nth) =>
+          numbers[nth] === list.numbers[nth]
+            ? []
+            : [
+                `The compile writes the number ${list.numbers[nth]} for "${words}", which the file numbers ${numbers[nth]}.`,
+              ],
+        );
+  });
+}
 
 /** What to say of an item that starts a second list in the file, and goes on with the first in the project. */
 const restartLine = ({ words, number }: Restart) =>

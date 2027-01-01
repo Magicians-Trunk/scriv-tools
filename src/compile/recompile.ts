@@ -310,6 +310,33 @@ export async function reproduced(
   return reproducedBy(committed, file, markdown, compiled, allowed);
 }
 
+/**
+ * Whether two changes add or take out the same block beside blocks that are the same, where either one
+ * gives the same text.
+ */
+function isSamePlace(
+  compiled: string,
+  one: { change: CompiledChange; text: string },
+  other: CompiledChange,
+): boolean {
+  const { change, text } = one;
+  if (changeKey(change) === changeKey(other)) {
+    return true;
+  }
+  const places = [change, other].map(({ was, at }) => was ?? { start: at!, end: at! });
+  const block = change.was === undefined ? change.now! : change.was;
+  const words = (change.was === undefined ? text : compiled).slice(block.start, block.end);
+  const start = Math.min(...places.map((place) => place.start));
+  const end = Math.max(...places.map((place) => place.end));
+  return (
+    (change.was === undefined) === (other.was === undefined) &&
+    (change.now === undefined) === (other.now === undefined) &&
+    (change.was === undefined || change.now === undefined) &&
+    JSON.stringify(change.part) === JSON.stringify(other.part) &&
+    compiled.slice(start, end).replaceAll(words, '').trim() === ''
+  );
+}
+
 /** The changes to a file that a compile of it makes, as `reproduced` gives them. */
 function reproducedBy(
   committed: Committed,
@@ -332,13 +359,12 @@ function reproducedBy(
   const other: CompiledChange[] = [];
   const reading = { titleAt: file.reading.titleAt };
   for (const change of compiledChanges(file.marked, text, reading, committed.styles)) {
-    const key = changeKey(change);
     const says = blockOf(text, change, committed.styles, file.links);
     const match = allowed.find(
       (each) =>
         !isWords(change) &&
         !found.has(each) &&
-        changeKey(each) === key &&
+        isSamePlace(file.marked.text, { change, text }, each) &&
         !bringsAlone(file.marked.text, markdown, each) &&
         blockOf(markdown, each, committed.styles, file.links) === says,
     );

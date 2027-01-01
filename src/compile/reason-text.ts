@@ -69,6 +69,7 @@ export function reasonText(noMapBack: NoMapBack): string {
     case 'writes-placeholder':
     case 'any-case':
     case 'feeds-later':
+    case 'row-finds':
       return rowText(noMapBack);
     case 'style-left-out':
     case 'style-unmarked':
@@ -98,6 +99,7 @@ export function reasonText(noMapBack: NoMapBack): string {
     case 'refused':
       return noMapBack.why;
     case 'binder-move':
+    case 'several-items':
     case 'several-places':
     case 'several-styles':
     case 'unsure-link':
@@ -109,8 +111,6 @@ export function reasonText(noMapBack: NoMapBack): string {
     case 'blank-line-separator':
     case 'text-style':
       return lossText(noMapBack);
-    case 'row-finds':
-      return `Replacement ${noMapBack.row + 1} of ${LISTS[noMapBack.list]} finds words of this change, and writes others in their place. ${withFix('To keep the words, turn the row off with its checkbox', 'disable-replacement')}`;
     case 'separator':
     case 'document-suffix':
     case 'metadata-line':
@@ -171,12 +171,19 @@ function styleText(
 // oxlint-disable-next-line typescript/consistent-return -- each reason has a case, so the type check fails on a new reason with none.
 function choiceText(
   noMapBack: Because<
-    'binder-move' | 'several-places' | 'several-styles' | 'unsure-link' | 'link-title'
+    | 'binder-move'
+    | 'several-items'
+    | 'several-places'
+    | 'several-styles'
+    | 'unsure-link'
+    | 'link-title'
   >,
 ): string {
   switch (noMapBack.reason) {
     case 'binder-move':
       return `It compiles as a new document only with these items under it: ${noMapBack.items.join(', ')}. Move them there to fix it.`;
+    case 'several-items':
+      return `The words can be of ${noMapBack.items.map((id) => `[${id}]`).join(' or of ')}, and nothing tells which. To take the change in, make it in the item in the project.`;
     case 'several-places':
       return `It compiles the same at ${noMapBack.places.length} places, by the layouts ${quoted(noMapBack.layouts)}. Pick a place, after or in one of ${noMapBack.places.map(besideOf).join(', ')}.`;
     case 'several-styles':
@@ -358,7 +365,7 @@ function writtenText(
 
 /** Why a replacement row cannot run back, with the change to the row that fixes it. */
 // oxlint-disable-next-line typescript/consistent-return -- each reason has a case, so the type check fails on a new reason with none.
-function rowText(noMapBack: RowNoWayBack | RowFeedsLater): string {
+function rowText(noMapBack: RowNoWayBack | RowFeedsLater | Because<'row-finds'>): string {
   const { list, row } = noMapBack;
   const at = `Replacement ${row + 1} of ${LISTS[list]}`;
   const changeWith = withFix(
@@ -378,6 +385,8 @@ function rowText(noMapBack: RowNoWayBack | RowFeedsLater): string {
       return `${at} matches any capitals, and its text keeps none of them. ${withFix('To keep them, turn Case-Sensitive on for the row', 'project-replacements')}`;
     case 'feeds-later':
       return feedsLaterText(noMapBack);
+    case 'row-finds':
+      return `${at} finds words of this change, and writes others in their place. ${withFix('To keep the words, turn the row off with its checkbox', 'disable-replacement')}`;
   }
 }
 

@@ -89,6 +89,21 @@ function addFile(ahead: Ahead, { marked }: MarkedFile, isSettled: boolean): void
 const isSettled = ({ items, hasRows, hasSettled }: Ahead) =>
   hasSettled && items.size === 0 && !hasRows;
 
+/** Whether a file has new text in the place of an item that a compile writes nothing of. */
+function isReplaced(
+  { marked }: MarkedFile,
+  there: ReadonlyMap<string, CompiledChange>,
+  change: CompiledChange,
+): boolean {
+  const item = ownerOf(change.part);
+  return (
+    change.now === undefined &&
+    item !== undefined &&
+    !marked.marks.some((mark) => mark.kind === 'section' && mark.item === item) &&
+    [...there.values()].some((each) => each.now !== undefined && ownerOf(each.part) === item)
+  );
+}
+
 /**
  * What a compile makes of the files that they don't have, by the items that it is of.
  */
@@ -122,11 +137,11 @@ async function aheadOf(
     if (text === plainFile(was.marked.text)) {
       continue;
     }
-    const there =
+    const there: ReadonlyMap<string, CompiledChange> =
       now === undefined ? new Map() : changesTo(committed, was, plainFile(now), text).changes;
     const { changes, named } = changesTo(committed, was, text);
     for (const [key, change] of changes) {
-      if (isSame || there.has(key)) {
+      if (isSame || (there.has(key) && !isReplaced(file, there, change))) {
         ahead.hasSettled = true;
         const item = ownerOf(change.part);
         if (item !== undefined) {
