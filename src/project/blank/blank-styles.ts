@@ -106,7 +106,9 @@ export const BLANK_STYLES: readonly StyleValues[] = [
   characterStyle('Strong Emphasis', { ...TEXT_FONT, font: 'Helvetica-BoldOblique' }),
   paragraphStyle('Note', { paragraph: { ...INDENTED, ...SPACED } }),
   characterStyle('Keyboard', CODE, FACE_AND_SIZE),
-  ...['Tip', 'Important', 'Warning', 'Caution'].map((name) => paragraphStyle(name)),
+  ...['Tip', 'Important', 'Warning', 'Caution'].map((name) =>
+    paragraphStyle(name, { paragraph: INDENTED }),
+  ),
 ];
 
 /** The look of the "Code Block" that Scrivener gives a project: an indented block in a code font. */

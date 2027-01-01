@@ -4,8 +4,7 @@
  * Markdown cannot say everything: what it does not show comes over from the paragraphs it came
  * from, so a change here leaves the rest as it was.
  */
-import { ALERT_LINE_START } from './alert-line.ts';
-import { alertStyle, meantStyle } from './block-style.ts';
+import { alertLineOf, meantStyle } from './block-style.ts';
 import { paragraphOf, unchanged } from './block-paragraph.ts';
 import { cellAlignment, headingAlignments } from './cell-alignments.ts';
 import type { StyleFits } from './style-fits.ts';
@@ -168,16 +167,14 @@ function pairsOf(
  */
 function alertBlock(block: TextBlock, roles: StyleRoles): TextBlock {
   const [first, ...rest] = block.atoms;
-  const line = block.shape.kind === 'quote' && first && ALERT_LINE_START.exec(first.value);
-  const { alert } = (line && line.groups) || {};
-  const style = alertStyle(alert, roles);
-  if (!line || style === undefined) {
+  const alert = block.shape.kind === 'quote' && first && alertLineOf(first.value, roles);
+  if (!alert) {
     return block;
   }
-  const value = first.value.slice(line[0].length);
+  const value = first.value.slice(alert.line.length);
   return {
     ...block,
-    shape: { kind: 'quote', alert: roles.alerts![style]! },
+    shape: { kind: 'quote', alert: roles.alerts![alert.style]! },
     atoms: value === '' ? rest : [{ ...first, value }, ...rest],
   };
 }

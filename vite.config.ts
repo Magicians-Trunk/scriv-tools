@@ -21,7 +21,13 @@ const boundaryRule = [
     patterns: [
       ...baseImports.patterns,
       {
-        group: ['grim-tools', 'grim-tools/**', '**/grim-tools/**', '**/grimspec', '**/grimspec/**'],
+        group: [
+          '@magicians/grim-tools',
+          '@magicians/grim-tools/**',
+          '**/grim-tools/**',
+          '**/grimspec',
+          '**/grimspec/**',
+        ],
         message:
           'scriv-tools knows only the .scriv format. What is of GrimSpec goes in grim-tools.',
       },

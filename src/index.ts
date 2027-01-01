@@ -1081,6 +1081,8 @@ export { namedDefinition } from './markdown/link-references.ts';
 export { parsedTree as markdownTree } from './markdown/markdown-tree.ts';
 export { markdownParagraphs } from './markdown/markdown-form.ts';
 export type { FileForm, GivesSpace } from './markdown/markdown-form.ts';
+export { alertLineOf } from './markdown/block-style.ts';
+export type { AlertLine } from './markdown/block-style.ts';
 export { codeSides, shownPlaces } from './markdown/shown-places.ts';
 export { markdownWithRefused, sourceOf, takeMarkdown } from './markdown/markdown-taken.ts';
 export type { RefusedPart, TakenMarkdown, TakeOptions } from './markdown/markdown-taken.ts';
