@@ -14,7 +14,9 @@ export interface ListStand {
 
 /** How the block of a change stands in a list in each text, where a list holds it. */
 export interface ChangeStands {
+  /** How it stood in the compiled text. None where no list holds it there. */
   was?: ListStand | undefined;
+  /** How it stands in the changed Markdown. None where no list holds it there. */
   now?: ListStand | undefined;
 }
 

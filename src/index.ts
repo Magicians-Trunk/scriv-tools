@@ -253,7 +253,7 @@ export { memoryFiles } from './project/memory-files.ts';
 export type { MemoryFiles } from './project/memory-files.ts';
 export { isFailedRead } from './project/held-files.ts';
 export type { FileChanges, FileWrite } from './project/held-files.ts';
-export type { FileOrigin, FoundAs } from './project/unread-files.ts';
+export type { FileOrigin, FoundAs, OutsideFiles } from './project/unread-files.ts';
 export { bytesIfThere, type FileReads, isThere } from './project/file-reads.ts';
 export { synopsisNotUtf8 } from './project/synopsis-bytes.ts';
 export { makeSteps } from './project/save-steps.ts';
@@ -272,6 +272,7 @@ export type {
   DashWidths,
   ListIndents,
   ListMarks,
+  ListNumbers,
   MarkdownStyle,
   NumberMarks,
 } from './document/markdown-style.ts';
@@ -595,6 +596,8 @@ export { replacementsBack, textStepsBack } from './compile/text-steps-back.ts';
 export { compiledChanges } from './compile/compiled-changes.ts';
 export { compiledBlocks, stylesBackOf } from './compile/styles-back.ts';
 export type { StylesBack } from './compile/styles-back.ts';
+export type { ChangeStands, ListStand } from './compile/list-stands.ts';
+export type { RawItemsBack } from './compile/raw-items-back.ts';
 export type { Opening } from './markdown/classify-steps.ts';
 export type {
   BlockPlace,
@@ -685,6 +688,7 @@ export type {
   CompileTarget,
   MayWrite,
   OrderReader,
+  TextsIn,
   ToolCompile,
   WholeCompile,
   WriteOne,
@@ -1144,6 +1148,7 @@ export type { PicksSide, SideAnswers, SideQuestion } from './both-sides/side-que
 export type { SideTaken } from './both-sides/taken-sides.ts';
 export { textRecord } from './both-sides/text-parts.ts';
 export { writingOf } from './markdown/compile-writing.ts';
+export type { CompileWriting, SpaceLines } from './markdown/compile-writing.ts';
 export { textsIfCompiled } from './markdown/changed-kinds.ts';
 export { ingestByRules } from './markdown/ingest-by-rules.ts';
 export { outsideTrash } from './markdown/items-by-path.ts';
@@ -1221,7 +1226,8 @@ export {
   rereadParts,
 } from './markdown/markdown-parts.ts';
 export type { Atom, Block, Notes, NoteText, TextBlock } from './markdown/markdown-tree.ts';
-export type { ReadOptions } from './markdown/read-markdown.ts';
+export type { RawItems, ReadOptions } from './markdown/read-markdown.ts';
+export type { LostWords } from './markdown/split-lists.ts';
 export { lookedText, lookStyles, shownLooks, withLookStyle } from './markdown/look-styles.ts';
 export type { LookedText, LookStyles, StyledLook } from './markdown/look-styles.ts';
 export { addBothLooksStyle } from './compile/both-looks-style.ts';
@@ -1271,6 +1277,7 @@ export { listKind } from './edit/edit-lists.ts';
 export { EditError, NotFoundError, readParagraphs } from './edit/edit-pieces.ts';
 export { withListEnds } from './edit/list-end.ts';
 export { listsInOneLook, partsLists } from './edit/list-looks.ts';
+export type { ListStyles } from './edit/list-looks.ts';
 export { cutDocument } from './edit/cut-document.ts';
 export type { DocumentCut, DocumentHalves } from './edit/cut-document.ts';
 export { AlreadyDifferentError, AlreadyThereError } from './project/already-there.ts';

@@ -19,7 +19,12 @@ export interface PiecedFile {
   /** The file's text, as the compile writes it. */
   text: string;
   /** Where each piece starts, with the binder ID of its item, in the order of the text. */
-  starts: { item: string; start: number }[];
+  starts: {
+    /** The binder ID of the item that the piece is of. */
+    item: string;
+    /** Where the piece starts in the text. */
+    start: number;
+  }[];
 }
 
 /** A written file, whole, with where each item's pieces start in it. */

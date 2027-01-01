@@ -13,7 +13,7 @@ import type { ReadParagraph } from './edit-pieces.ts';
 import type { WrittenParagraph } from './paragraph-edits.ts';
 
 /** The styles that a project gives its lists. */
-type ListStyles = Pick<StyleRoles, 'bullet' | 'numbered'>;
+export type ListStyles = Pick<StyleRoles, 'bullet' | 'numbered'>;
 
 /** A paragraph's style and the list that it is in. */
 type Item = Pick<WrittenParagraph, 'style' | 'list' | 'cell' | 'text'>;

@@ -12,7 +12,12 @@ export interface SideQuestion {
   /** The path of the file, from the folder. */
   file: string;
   /** The item of the project that holds the place, where one does. */
-  item: { id: string; title: string };
+  item: {
+    /** The item's binder ID. */
+    id: string;
+    /** The item's title, as the binder shows it. An item with none has a title from its synopsis or text. */
+    title: string;
+  };
   /**
    * Why it is a question. `both` sides changed there. With `unknown`, no record proves what the text was
    * before. With `written`, the file changed, and something wrote the item too.

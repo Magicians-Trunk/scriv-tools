@@ -12,7 +12,10 @@ import { heldPlace } from './split-lists.ts';
  * How a pattern over a file's path from the folder matches, for a `path` rule and the Source
  * node's `ignore` setting: a dot folder or file matches as any other does.
  */
-export const PATH_PATTERN_OPTIONS = { dot: true } as const;
+export const PATH_PATTERN_OPTIONS = {
+  /** Whether a pattern matches a name that starts with a dot. */
+  dot: true,
+} as const;
 
 /** A character that a pattern can read as more than itself: all but letters, digits and plain marks. */
 const PATTERN_MARK = /[^\p{L}\p{N}/._ -]/gu;

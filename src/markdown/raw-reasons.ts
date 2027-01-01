@@ -1,6 +1,52 @@
 /** Why a block of Markdown comes in as raw markup, for the classification and its review. */
 import type { Nodes } from 'mdast';
 
+/** Why a block of Markdown comes in as raw markup. */
+export type RawReason =
+  | 'html'
+  | 'rule'
+  | 'definition'
+  | 'hardBreak'
+  | 'struck'
+  | 'linkTitle'
+  | 'linkAddress'
+  | 'picture'
+  | 'codeMark'
+  | 'runsBeside'
+  | 'codeBeside'
+  | 'codeLook'
+  | 'tagLook'
+  | 'codeStyle'
+  | 'looks'
+  | 'escapes'
+  | 'noText'
+  | 'headingLook'
+  | 'headingBold'
+  | 'headingLines'
+  | 'alert'
+  | 'quoteBlock'
+  | 'listStart'
+  | 'listNumbers'
+  | 'itemBlock'
+  | 'itemQuote'
+  | 'itemFirst'
+  | 'itemFormat'
+  | 'itemParagraph'
+  | 'itemStyle'
+  | 'listBeside'
+  | 'codeWords'
+  | 'codeFence'
+  | 'codeEdge'
+  | 'tableRows'
+  | 'tableCells'
+  | 'footnote'
+  | 'lineMarkup'
+  | 'alertMarks'
+  | 'styleLines'
+  | 'hashes'
+  | 'startsAgain'
+  | 'noForm';
+
 /** What a project can't hold of a block that comes in as raw markup, in words. */
 export const RAW_REASONS = {
   html: 'A project has no form for HTML or MDX.',
@@ -57,10 +103,7 @@ export const RAW_REASONS = {
   startsAgain:
     'A style starts again right after text in it, and the compile writes the two as one.',
   noForm: 'A project has no form for this Markdown.',
-} as const;
-
-/** Why a block of Markdown comes in as raw markup. */
-export type RawReason = keyof typeof RAW_REASONS;
+} as const satisfies Record<RawReason, string>;
 
 /** Why a node has no place in a project, by what it and the nodes in it are, if that says it. */
 function ownReason(node: Nodes): RawReason | undefined {

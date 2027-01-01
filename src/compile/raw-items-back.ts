@@ -47,7 +47,7 @@ export interface RawItemsBack extends Pick<RawItems, 'lostIn'> {
   blocksOf: (
     node: RootContent,
     markdown: string,
-    textAt: RawBack['textAt'],
+    textAt: (place: BlockPlace) => string,
   ) => TextBlock[] | undefined;
 }
 

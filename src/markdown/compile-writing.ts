@@ -17,7 +17,9 @@ import { spacesStyle as formatSpaces } from './style-runs.ts';
 
 /** The empty lines that the compile writes before and after a paragraph for its space. */
 export interface SpaceLines {
+  /** How many it writes before the paragraph. */
   before: number;
+  /** How many it writes after the paragraph. */
   after: number;
 }
 
@@ -36,7 +38,12 @@ export interface CompileWriting {
   /** Whether the compile writes an empty line around each paragraph of a style. */
   spacesStyle: (style: string) => boolean;
   /** How many line breaks end the text that a style writes after a run, and after each paragraph. */
-  breaksOfStyle: (style: string | undefined) => { run: number; paragraph: number };
+  breaksOfStyle: (style: string | undefined) => {
+    /** How many end the text after a run. */
+    run: number;
+    /** How many end the text after each paragraph. */
+    paragraph: number;
+  };
   /**
    * Whether the compile writes each paragraph of a style, or of none, on its own line, with no empty
    * line and no text of the style between two. Each line of the text is then a paragraph.
