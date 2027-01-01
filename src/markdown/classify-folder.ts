@@ -34,6 +34,7 @@ import { emptyLines } from '../document/paragraph-spacing.ts';
 import { storedLook } from '../rtf/plain-look.ts';
 import type { SeparatorsBack } from './separator-texts.ts';
 import { fileTree } from './file-tree.ts';
+import { forFirstFiles } from './first-files.ts';
 import { frontMatter, withLineEnd } from './front-matter.ts';
 import { leftByText, markdownFiles, markdownText, pathsFrom, isMdxFile } from './markdown-files.ts';
 import type { UnreadFile } from './markdown-files.ts';
@@ -381,7 +382,10 @@ export async function classifyFolder(
       addsStyles?: boolean;
     } = {},
 ): Promise<FolderClassification> {
-  const { model: holding, added } = addsStyles ? await tagModel(model) : { model };
+  const first = await forFirstFiles(model);
+  const { model: holding, added } = addsStyles
+    ? await tagModel(first.model)
+    : { model: first.model };
   const { settings, reading } = await folderReading(holding, roles);
   const { rawStyle } = reading;
   const reads = model.project.files.promises;

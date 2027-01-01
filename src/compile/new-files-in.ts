@@ -6,6 +6,7 @@ import type { FoundFormat } from './compile-format.ts';
 import type { ItemEdit } from '../edit/editable.ts';
 import { rawStyleOf } from '../markdown/classify-constructs.ts';
 import { heldNames } from '../markdown/ignored-files.ts';
+import { forFirstFiles, withFirstFiles } from '../markdown/first-files.ts';
 import { heldItems } from '../markdown/held-items.ts';
 import { intakeOf } from '../markdown/ingest.ts';
 import type { SharedIntake } from '../markdown/intake-files.ts';
@@ -69,9 +70,10 @@ export async function ingestNewFiles(
   roles: StyleRoles,
 ): Promise<NewFilesIn> {
   const { project } = model;
+  const first = await forFirstFiles(model);
   // The files go into a project of the call's own, until nothing more is to read.
   const trial = {
-    ...model,
+    ...first.model,
     project: { ...project, binder: structuredClone(project.binder), styles: [...project.styles] },
   };
   const trialRoles = { ...roles };
@@ -116,5 +118,9 @@ export async function ingestNewFiles(
   const { binder, styles } = trial.project;
   Object.assign(project, { binder, styles });
   Object.assign(roles, trialRoles);
-  return formats.length === 0 ? taken : { ...taken, formats: joinedFormats(formats) };
+  return withFirstFiles(
+    project,
+    formats.length === 0 ? taken : { ...taken, formats: joinedFormats(formats) },
+    first.format,
+  );
 }

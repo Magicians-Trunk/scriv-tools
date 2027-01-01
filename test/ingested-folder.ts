@@ -1,5 +1,6 @@
 /** A folder of Markdown files taken into a blank project by the Source rules, all in memory. */
 import * as path from 'pathe';
+import { newBinderItem } from '../src/binder/binder-item.ts';
 import { withEdits } from '../src/compile/apply-change-set.ts';
 import { compileFiles } from '../src/compile/compile-files.ts';
 import { listFormats } from '../src/compile/compile-format.ts';
@@ -41,8 +42,8 @@ export interface Blank {
   style?: MarkdownStyle;
 }
 
-/** A blank project, changed by `change`, whose folder holds `texts`. */
-export async function blank(
+/** A project as `createProject` makes it, changed by `change`, whose folder holds `texts`. */
+export async function untouched(
   texts: Record<string, string>,
   change: (project: Project) => void | Promise<void> = () => undefined,
 ): Promise<Blank> {
@@ -55,6 +56,20 @@ export async function blank(
   await put(held, texts);
   return held;
 }
+
+/**
+ * A blank project, changed by `change`, whose folder holds `texts`. A note in its Research folder
+ * puts it in use, so the files that come in leave its compile format as it is.
+ */
+export const blank = (
+  texts: Record<string, string>,
+  change: (project: Project) => void | Promise<void> = () => undefined,
+): Promise<Blank> =>
+  untouched(texts, async (project) => {
+    const research = project.binder.find(({ type }) => type === 'ResearchFolder')!;
+    research.children.push(newBinderItem('Text', 'A note'));
+    await change(project);
+  });
 
 /** Turns Convert rich text to Markdown on in a project, with its own marks as typed. */
 export function converting(project: Project): void {

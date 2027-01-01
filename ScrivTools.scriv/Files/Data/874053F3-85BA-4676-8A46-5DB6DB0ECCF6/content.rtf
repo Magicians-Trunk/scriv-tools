@@ -784,6 +784,9 @@ The compile has a form of its own for these parts. They change the characters of
 \f3\fs22 \cf0 true
 \f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> in the compile choices. See {\field{\*\fldinst{HYPERLINK "#change-the-choices-of-the-compile-panel"}}{\fldrslt Change the choices of the compile panel}}.\
 {\listtext	\uc0\u8226 	}Where the format does not turn paragraph spacing into empty lines, as the Default format of a blank project, each paragraph starts on the next line. Such a file reads as changed when you put it in again. Use a format that writes Markdown, such as GitHub. Where the format has a single return between sections, an empty line comes in as an empty paragraph, so the text stays the same. The empty lines inside a list or a quote do not come in, and the command names them.\
+{\listtext	\uc0\u8226 	}By the rules of the Source step, the first files of a blank project change its compile format. They then keep the empty lines between their sections. A project is blank where no item has a title or text of its own, and where the format is as <$Scr_Cs::0>
+\f3\fs22 \cf0 project new
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> made it. The format takes a single return between sections and a line break after each list and quote. It writes curly quotes, dashes and ellipses as the files have them. In each other project, the format stays as it is.\
 \pard
 
 \plain \f0\b0\fs26 <!$Scr_Ps::1><$Scr_H::3><$Scr_Ps::3>

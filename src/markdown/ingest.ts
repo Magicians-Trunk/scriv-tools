@@ -37,6 +37,7 @@ import { classifiedOf, heldNames, ignoredOf, unreadOf } from './ignored-files.ts
 import type { IgnoredFiles } from './ignored-files.ts';
 import type { ClassifiedSource } from './classified-source.ts';
 import { heldEmptyLines } from './held-empty-lines.ts';
+import { takenAsFirst } from './first-files.ts';
 import { heldFiles } from './held-files.ts';
 import { followedLinks } from './followed-links.ts';
 import { linkPlan } from './kept-links.ts';
@@ -165,7 +166,12 @@ export async function ingestMarkdown(
     items: heldItems(model.project, field),
     looks: new PlainLooks(model.project, model.documents.promises),
   };
-  return await intakeOf(model, parent, source, roles, shared, field, classifiedOrIgnored);
+  const take = (given: ClassifiedSource | IgnoredFiles | undefined) =>
+    intakeOf(model, parent, source, roles, shared, field, given);
+  const classified = classifiedOf(classifiedOrIgnored);
+  return classified
+    ? await takenAsFirst(model.project, classified, take)
+    : await take(classifiedOrIgnored);
 }
 
 /** An intake that has taken nothing in yet. */

@@ -19,6 +19,7 @@ import { fixtureFiles } from '../../test/fixture.ts';
 import type { FixtureOptions } from '../../test/fixture.ts';
 import { onDisk } from '../../test/memory-node-fs.ts';
 import { orderWith } from '../../test/compile-orders.ts';
+import { compileFiles } from '../compile/compile-files.ts';
 import { AS_IS_LAYOUT } from '../compile/compile-settings.ts';
 import type { Scrformat } from '../compile/scrformat.ts';
 import { SCRIVENER_STYLE } from '../document/markdown-style.ts';
@@ -27,7 +28,9 @@ import { setItem } from '../binder/binder-edit.ts';
 import { readParagraphs } from '../edit/edit-pieces.ts';
 import { MOST_BYTES } from '../git/moved-files.ts';
 import { onlyFilePattern } from '../markdown/classify-file-rules.ts';
+import { memoryFiles } from '../project/memory-files.ts';
 import { readModel } from '../project/model.ts';
+import { createProject } from '../project/new-project.ts';
 import { openProject } from '../project/open-project.ts';
 import { flatten } from '../project/project.ts';
 import { saveProject } from '../project/save.ts';
@@ -90,6 +93,9 @@ afterEach(() => {
   terminalBack();
   vi.restoreAllMocks();
 });
+
+/** A file of two sections. */
+const SECTIONS = '# One\n\nText one.\n\n# Two\n\nText two.\n';
 
 /** A file of one quote. */
 const QUOTED = { 'a.md': '> Quoted.\n' };
@@ -231,6 +237,22 @@ describe('item ingest of a link to a file that is not there', () => {
     expect(ran.exit).toBe(EXIT.failed);
     expect(ran.stderr).toContain(`b.md: ${GONE}`);
     expect((await taken(scriv)).map(([title]) => title)).toEqual(['a', 'c']);
+  });
+});
+
+describe('item ingest into a project from `project new`', () => {
+  it.each(['docs', 'docs/a.md'])('keeps the empty lines of the files, for %s', async (source) => {
+    const { top } = await opened({ rules: {} }, { 'a.md': SECTIONS });
+    const project = await createProject(top, 'New', 'Mac', memoryFiles());
+    project.customFields.push({ id: 'targetfile', type: 'Text', title: 'TargetFile' });
+    await saveProject(project, {});
+    const scriv = onDisk(project);
+    sources.set(scriv, { rules: {} });
+    const file = path.join(top, source);
+    const ran = await streams(run.command!, ['item', 'ingest', scriv, 'path:Draft', file]);
+    expect(ran.exit).toBe(EXIT.done);
+    const { files } = await compileFiles(await readModel(await openProject(scriv)), 'targetfile');
+    expect(files.map(({ name, text }) => [name, text])).toEqual([['a.md', SECTIONS]]);
   });
 });
 
