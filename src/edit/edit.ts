@@ -307,7 +307,8 @@ export function removeParagraphs(
     return;
   }
   const previous = document.paragraphs[first - 1];
-  // A table's last cell keeps its row's ending: a document can end with a table.
+  // A table's last cell keeps its row's ending: a document can end with a table. The mark before such a
+  // table stays once it goes, as it can be an empty line of the person's.
   if (previous?.end.kind === 'paragraph' && last.end.kind === 'document') {
     previous.end = { ...previous.end, kind: 'document' };
   }

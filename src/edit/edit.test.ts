@@ -3,6 +3,7 @@ import { fixtureFiles } from '../../test/fixture.ts';
 import { link, PARA } from '../../test/rtf-builder.ts';
 import { insertParagraphs, removeParagraphs, setParagraphStyle } from './edit.ts';
 import { EditError } from './edit-pieces.ts';
+import { shapeTable } from './edit-tables.ts';
 import { replaceInlines, replaceRange, replaceText } from './edit-text.ts';
 import { run, styled } from '../../test/edit-project.ts';
 
@@ -69,6 +70,25 @@ describe('removeParagraphs', () => {
       expect(document.paragraphs.at(-1)?.end.kind).toBe('document');
     });
     expect(out).not.toContain('three');
+  });
+
+  it('keeps the mark before a table that ended the document, as an empty last line', async () => {
+    const was = await edited(`one${PARA}`, [], () => {});
+    const out = await edited(`one`, [], async (project, document) => {
+      await shapeTable(project, document, 1, 0, [[[{ text: 'a' }]]]);
+      expect(document.paragraphs.map(({ end }) => end.kind)).toEqual(['paragraph', 'row']);
+      removeParagraphs(document, 1, 1);
+      expect(document.paragraphs.map(({ end }) => end.kind)).toEqual(['paragraph']);
+    });
+    expect(out).toBe(was);
+  });
+
+  it('keeps the mark before a table that goes from between two paragraphs', async () => {
+    await edited(`one${PARA}two`, [], async (project, document) => {
+      await shapeTable(project, document, 1, 0, [[[{ text: 'a' }]]]);
+      removeParagraphs(document, 1, 1);
+      expect(document.paragraphs.map(({ end }) => end.kind)).toEqual(['paragraph', 'document']);
+    });
   });
 });
 
