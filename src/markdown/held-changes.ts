@@ -277,15 +277,17 @@ function joinedIn(
 ): Form | undefined {
   const { was, now, pairs, dropped } = pieces;
   const same = new Set(pairs.map(([, at]) => at));
+  const came = now.flatMap((block, at) =>
+    same.has(at) || dropped.has(block) ? [] : [{ block, took: tookFrom(was, now, pairs, at) }],
+  );
+  const beside = came.find(
+    ({ block, took }) =>
+      (block.apart && !block.isChecked && took?.apart !== true) ||
+      // The section would go in the item above, whose compile writes the same line break.
+      (block.isAfterBreak === true && took === undefined),
+  );
   return (
-    now.find(
-      (block, at) =>
-        block.apart &&
-        !block.isChecked &&
-        !same.has(at) &&
-        !dropped.has(block) &&
-        !tookFrom(was, now, pairs, at)?.apart,
-    ) ??
+    beside?.block ??
     besideLayout(texts, pieces, isLayouts) ??
     // HTML goes on over the lines right below it, so it can hold that text.
     written.find(

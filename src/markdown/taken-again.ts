@@ -42,7 +42,7 @@ export function saidAgain(
   }
   const updated = updatedIn(taken.set, [...taken.again.fronts, ...items], root);
   return {
-    standing: [...taken.again.standing, ...heldOtherwise(taken.set, root), ...said],
+    standing: [...taken.again.standing, ...heldOtherwise(taken.again, taken.set, root), ...said],
     linksOut: taken.linksOut,
     commentsMoved: taken.commentsMoved,
     writtenOtherwise: [

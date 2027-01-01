@@ -56,6 +56,7 @@ import type { TextStepName } from './text-steps.ts';
 import { stretchReads } from './stretch-reads.ts';
 import { replacedBlock, stretchesOf } from './stretches.ts';
 import type { Stretch } from './stretches.ts';
+import { isBeforeBreak, pastTable } from './table-end.ts';
 
 /** What runs the compile at the last commit back: its model, its text steps and its styles' roles. */
 export interface RunBack {
@@ -359,8 +360,10 @@ export async function textBack(
     texts.map((text) => text.was),
     texts.map((text) => text.now),
   );
-  const merged = await mergeDocument(model.project, was, base, now, theirsWithPlaceholders);
-  return { document: merged.document, from };
+  const { document } = await mergeDocument(model.project, was, base, now, theirsWithPlaceholders);
+  const isSetApart = model.format.markdown?.tablesApart === true;
+  pastTable(document, committed, !isSetApart && isBeforeBreak(marked, stretches.at(-1)!.end));
+  return { document, from };
 }
 
 /**

@@ -12,7 +12,7 @@ import type { TakesLinkOut } from '../src/markdown/kept-links.ts';
 import { flatten, openInMemory } from '../src/project/project.ts';
 import type { Project } from '../src/project/project.ts';
 import { saveProject } from '../src/project/save.ts';
-import { blank, compiled, FIELD, ingested, modelOf, put } from './ingested-folder.ts';
+import { blank, compiled, FIELD, fromFolder, ingested, modelOf, put } from './ingested-folder.ts';
 import type { Blank } from './ingested-folder.ts';
 
 /** A file of two sections. */
@@ -96,9 +96,19 @@ export function trash(item: BinderItem, binder: BinderItem[]): void {
   binder.find(({ type }) => type === 'TrashFolder')!.children.push(item);
 }
 
-/** A project that took `texts` in once. */
-export async function taken(...args: Parameters<typeof blank>): Promise<Blank> {
-  const project = await blank(...args);
+/** What goes between the sections of a blank project, and what makes such a project. */
+export const SECTION_GAPS = [
+  { gap: 'an empty line', make: blank },
+  { gap: 'a single return', make: fromFolder },
+];
+
+/** A project that `make` makes, a blank one by default, and that took `texts` in once. */
+export async function taken(
+  texts: Record<string, string>,
+  change?: (project: Project) => void | Promise<void>,
+  make: typeof blank = blank,
+): Promise<Blank> {
+  const project = await make(texts, change);
   await ingested(project);
   return project;
 }

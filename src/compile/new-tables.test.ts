@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { again, taken, withoutAlerts, withoutBoth } from '../../test/ingest-again.ts';
-import { compiled, escaping, put } from '../../test/ingested-folder.ts';
+import { compiled, escaping, fromFolder, put } from '../../test/ingested-folder.ts';
 import { fileTables, projectTables } from '../../test/table-cells.ts';
 import { blocksTaken, SPACINGS } from '../../test/random-blocks.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
@@ -14,6 +14,9 @@ const FILE = 'One.\n\nTwo.\n';
 const HEAD = '| a | b |\n| :----- | :----- |';
 const TABLE = `${HEAD}\n| c | d |`;
 const OLD = '| o | p |\n| :----- | :----- |\n| q | r |';
+
+/** What an ingest says of an empty line more. */
+const MORE_LINES = 'The compile writes empty lines more before 1 block';
 
 /** The file with a table between its two paragraphs. */
 const between = (table: string) => `One.\n\n${table}\n\nTwo.\n`;
@@ -193,6 +196,53 @@ describe.each(COMMANDS)('$command: a new table', ({ run }) => {
     expect({ files, leftOut }).toEqual({ files: { 'a.md': written }, leftOut: [] });
   });
 
+  it.each([
+    ['a short row', `${HEAD}\n| c |`],
+    ['dashes alone', '| a | b |\n| --- | --- |\n| c |  |'],
+  ])(
+    'comes in between a table and a heading that a single return parts, with an empty line more: %s',
+    async (_, table) => {
+      const rest = '### Two\n\n* x\n* y\n';
+      const project = await blocksTaken(`${OLD}\n\n${rest}`, SPACINGS['spaced, rich'], fromFolder);
+      const now = `${OLD}\n\n${table}\n\n${rest}`;
+      const result = await run(project, { 'a.md': now });
+      const written = `${OLD}\n\n${HEAD}\n| c |  |\n\n\n${rest}`;
+      expect(result).toMatchObject({ files: { 'a.md': written }, leftOut: [] });
+      const same = await again(project);
+      expect(same).toMatchObject({ files: result.files, leftOut: [], changedItems: 0 });
+      expect(same.writtenOtherwise).toEqual([expect.stringContaining(MORE_LINES)]);
+    },
+  );
+
+  it.each([
+    ['after the last paragraph', 'One.\n\n', 'One.\n\n'],
+    ['after the last paragraph, which goes', `One.\n\n${TABLE}\n\nWords.\n\n`, 'One.\n\n'],
+  ])(
+    'stays apart from the next section where it comes last before a single return: %s',
+    async (_, was, before) => {
+      const rest = '### Two\n\nx\n';
+      const project = await taken({ 'a.md': was + rest }, undefined, fromFolder);
+      expect(await compiled(project)).toEqual({ 'a.md': was + rest });
+      const now = `${before}${TABLE}\n\n${rest}`;
+      const { files, leftOut } = await run(project, { 'a.md': now });
+      const written = `${before}${TABLE}\n\n\n${rest}`;
+      expect({ files, leftOut }).toEqual({ files: { 'a.md': written }, leftOut: [] });
+      const same = await again(project);
+      expect(same).toMatchObject({ files, leftOut: [], changedItems: 0 });
+      expect(same.writtenOtherwise).toEqual([expect.stringContaining(MORE_LINES)]);
+    },
+  );
+
+  it('comes in last before a single return as it stands where the compile sets tables apart', async () => {
+    const rest = '### Two\n\nx\n';
+    const made = await taken({ 'a.md': `One.\n\n${rest}` }, undefined, fromFolder);
+    const project = { ...made, style: { tablesApart: true } };
+    const now = `One.\n\n${TABLE}\n\n${rest}`;
+    const { files, leftOut } = await run(project, { 'a.md': now });
+    expect({ files, leftOut }).toEqual({ files: { 'a.md': now }, leftOut: [] });
+    expect(await again(project)).toMatchObject({ files, changedItems: 0, writtenOtherwise: [] });
+  });
+
   it('takes in a new centred column of an old table', async () => {
     const project = await taken({ 'a.md': between(OLD) });
     const now = between('| o | p | s |\n| :----- | :----- | :-----: |\n| q | r | t |');
@@ -266,6 +316,26 @@ describe.each(COMMANDS)('$command: a list that turns into one of the other kind'
     expect({ files, leftOut }).toEqual({ files: { 'a.md': between(now) }, leftOut: [] });
     const back = await run(project, { 'a.md': between(was) });
     expect(back).toMatchObject({ files: { 'a.md': between(was) }, leftOut: [] });
+  });
+
+  it('comes in with an empty line more where the style of a list ends in a break: the last items', async () => {
+    const project = await taken({ 'a.md': between('* a\n* b\n* c') }, undefined, fromFolder);
+    const { files, leftOut } = await run(project, { 'a.md': between('* a\n1. b\n2. c') });
+    const written = between('* a\n\n1. b\n2. c');
+    expect({ files, leftOut }).toEqual({ files: { 'a.md': written }, leftOut: [] });
+    const same = await again(project);
+    expect(same).toMatchObject({ files, leftOut: [], changedItems: 0 });
+    expect(same.writtenOtherwise).toEqual([expect.stringContaining(MORE_LINES)]);
+  });
+
+  it.each([
+    ['bullets with empty lines', '* a\n\n* b', '1. a\n\n2. b'],
+    ['numbers with empty lines', '1. a\n\n2. b', '* a\n\n* b'],
+  ])('stays out by name where the style of a list ends in a break: %s', async (_, was, now) => {
+    const project = await taken({ 'a.md': between(was) }, undefined, fromFolder);
+    const { files, leftOut, changedItems } = await run(project, { 'a.md': between(now) });
+    expect({ files, changedItems }).toEqual({ files: { 'a.md': between(was) }, changedItems: 0 });
+    expect(leftOut).toEqual([expect.stringContaining('compiles to other text')]);
   });
 });
 

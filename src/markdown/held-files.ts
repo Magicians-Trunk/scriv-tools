@@ -27,6 +27,7 @@ import { frontHolder, textsOf, withFront } from './front-holder.ts';
 import { frontOf, heldChange } from './held-changes.ts';
 import type { HeldChange } from './held-changes.ts';
 import type { HeldReading } from './block-words.ts';
+import { withJoined, withoutJoined } from './joined-parts.ts';
 import type { LeftOutItem } from './left-out-parts.ts';
 import type { ClassifiedSource } from './classified-source.ts';
 import { lostLooks } from './lost-looks.ts';
@@ -138,20 +139,30 @@ export async function changeOf(
   { name, text: compiled }: CompiledFile,
   text: string,
 ): Promise<HeldChange> {
-  const dropped = leftOut.get(name) ?? [];
-  const change = naming(name, () => heldChange(held, name, compiled, text, dropped));
+  const items = leftOut.get(name) ?? [];
+  const parted = naming(name, () => withoutJoined(held, name, compiled, text, items));
+  const { text: own, joined, stuck } = parted;
+  if (stuck !== undefined) {
+    return { text: compiled, leftOut: [], joined: stuck };
+  }
+  const others = items.filter((item) => !joined.includes(item));
+  const change = naming(name, () => heldChange(held, name, compiled, own, others));
+  const withParted = (found: HeldChange) => ({
+    ...found,
+    leftOut: withJoined(found.leftOut, parted),
+  });
   const isChanged =
     change.text !== compiled ||
     change.front !== undefined ||
     change.joined !== undefined ||
     change.newNotes !== undefined;
   if (!isChanged) {
-    return change;
+    return withParted(change);
   }
   const marked = await compiles.marked(name);
   const [isLayouts, ends] = [layoutsOwn(marked), htmlEnds(marked)];
-  const asWritten = placeholdersIn(text).length > 0 ? await compiles.asWritten(name) : undefined;
-  return heldChange(held, name, compiled, text, dropped, isLayouts, asWritten, ends);
+  const asWritten = placeholdersIn(own).length > 0 ? await compiles.asWritten(name) : undefined;
+  return withParted(heldChange(held, name, compiled, own, others, isLayouts, asWritten, ends));
 }
 
 /**

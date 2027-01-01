@@ -485,7 +485,7 @@ Three more settings of the Source step serve that ingest:\
 {\listtext	\uc0\u8226 	}A new list or a new table comes in as it does in <$Scr_Cs::0>
 \f3\fs22 \cf0 project uncompile
 \f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. In a file that is new to the project, a dry run lists each numbered list that takes new numbers, since it stands right after another. See {\field{\*\fldinst{HYPERLINK "#bring-changes-to-the-compiled-files-back"}}{\fldrslt Bring changes to the compiled files back}}.\
-{\listtext	\uc0\u8226 	}The text of an item that is excluded from the compile, or in the Trash, stays in the file. The command does not add it again, and names the item. Where that part of the file has other words, or lacks some, the item keeps its text. The command then names those words, and the exit status is 1.\
+{\listtext	\uc0\u8226 	}The text of an item that is excluded from the compile, or in the Trash, stays in the file. The command does not add it again, and names the item. Where that part of the file has other words, or lacks some, the item keeps its text. The command then names those words, and the exit status is 1. Where a line break joins other text to new words there, or to a part of the item's text, every change to the file stays out. The command names the line.\
 {\listtext	\uc0\u8226 	}Where the folder does not hold a file that the project compiles, the command names the file and its items, and keeps them. A file that moved is not such a file, where the command pairs it with its items. See {\field{\*\fldinst{HYPERLINK "#move-a-file-and-put-it-in-again"}}{\fldrslt Move a file and put it in again}}.\
 {\listtext	\uc0\u8226 	}A heading with a line of <$Scr_Cs::0>
 \f3\fs22 \cf0 =
@@ -714,6 +714,7 @@ The compile has a form of its own for these parts. They change the characters of
 \fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>The number of empty lines between two sections, and between a list and the list after it.\
 {\listtext	\uc0\u8226 	}An empty line before the text that a section layout writes after an item. The last paragraph of the item keeps its space there, as each paragraph does, so a paragraph that you type after it stays apart.\
 {\listtext	\uc0\u8226 	}The empty line after a section that ends in raw markup or in the text of a section layout. It goes where the compile puts a single return between two sections and no line break ends the first. The compile then writes two spaces at the end of the section. Raw markup keeps its own line breaks, unless the compile cuts the white space at the end of each document.\
+{\listtext	\uc0\u8226 	}An empty line more after a table that ends a section, where a single return goes between two sections. The project can't hold the one empty line there, and the second one keeps the next section out of the table.\
 {\listtext	\uc0\u8226 	}An empty line more between two quotes, alerts, tables or code blocks side by side. An empty paragraph keeps the two apart in the project, and the space of their style can write a line beside it.\
 {\listtext	\uc0\u8226 	}The indent of a second paragraph in a list item. The compile writes it one tab in. In an inner item, and after a block in an item, it goes in as far as an item under that one.\
 {\listtext	\uc0\u8226 	}The marker of a list item and the spaces that indent it, where they are not those of the compile's style.\
