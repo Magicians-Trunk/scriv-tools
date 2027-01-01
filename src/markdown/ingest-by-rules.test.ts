@@ -6,6 +6,7 @@ import {
   blank,
   compiled,
   FIELD,
+  fromFolder,
   ingested,
   modelOf,
   ROOT,
@@ -229,6 +230,26 @@ describe('ingestByRules: a folder in, and compiled again', () => {
     expect(titles).not.toContain('Old');
     expect(await compiled(project)).toEqual({ 'a.mdx': text });
   });
+
+  it.each(
+    ['Script', 'Style', 'Pre', 'Textarea'].flatMap((name) => [
+      [`<${name} />`, ''],
+      [`<${name}>`, `\n</${name}>\n`],
+      [`<${name}>`, ''],
+    ]),
+  )(
+    'makes an item from a heading after %s in an MDX file, which ends in %j',
+    async (start, end) => {
+      const text = `${start}\n\nWords.\n\n# New\n\nText.\n${end}`;
+      const project = await fromFolder({ 'a.mdx': text });
+      await ingested(project);
+      const { binder } = await openInMemory(project.dir, project.files);
+      // The section of the heading is an item in the file's own.
+      const file = flatten(binder).find(({ title }) => title === 'a')!;
+      expect(file.children).toHaveLength(1);
+      expect(await compiled(project)).toEqual({ 'a.mdx': text });
+    },
+  );
 
   it('writes the same Markdown where the compile has a form of its own', async () => {
     const project = await blank(ALIKE);

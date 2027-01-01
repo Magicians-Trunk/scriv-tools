@@ -28,11 +28,11 @@ const REST_OF_LINE = /[ \t]*(?:\n|$)/y;
 /** A line that starts an element and holds nothing but tags. */
 const TAG_LINE = /<(?:[^\n>]*|[^\n]*>)[ \t]*(?:\n|$)/y;
 
-/**
- * The start of a comment in HTML, or of an element that Markdown reads past an empty line. A name with a
- * capital letter is a component.
- */
-const PAST_EMPTY_LINES = /<(?:!--|(pre|script|style|textarea)(?=[\s>]|$))/y;
+/** The start of a comment in HTML, or of a tag with a name that Markdown reads past an empty line. */
+const PAST_EMPTY_LINES = /<(?:!--|(pre|script|style|textarea)(?=[\s>]|$))/iy;
+
+/** The name of a component, which starts with a capital letter in MDX. */
+const COMPONENT_NAME = /^[A-Z]/;
 
 /** A tag that closes itself. The `>` of an arrow function in it ends no tag. */
 const SELF_CLOSED = /<(?:=>|[^>])*\/>/y;
@@ -163,10 +163,13 @@ function emptyLineFrom(text: string, start: number): number {
   return EMPTY_LINE.exec(text)!.index;
 }
 
-/** Where an element closes: at the first end tag of its name that is in no fence. */
+/**
+ * Where an element closes: at the first end tag of its name that is in no fence. A component holds
+ * Markdown between its tags, so it has no end here, whatever element has the same letters.
+ */
 function closeTagEnd(text: string, start: number, name: string): number | undefined {
   SELF_CLOSED.lastIndex = start;
-  if (SELF_CLOSED.test(text)) {
+  if (COMPONENT_NAME.test(name) || SELF_CLOSED.test(text)) {
     return undefined;
   }
   const fenceOrClose = new RegExp(`${WHOLE_FENCE.source}|(</${name}\\s*>)`, 'gm');
@@ -181,8 +184,8 @@ function closeTagEnd(text: string, start: number, name: string): number | undefi
 
 /**
  * Where a comment in HTML, an element or a tag ends. A comment, and an element that Markdown reads past
- * an empty line, go up to their own end. Where that end never comes, they end as each other element does,
- * at the first empty line, so the rest of the file is no part of them.
+ * an empty line, go up to their own end. Where that end never comes, they end as each other element and
+ * each component does, at the first empty line, so the rest of the file is no part of them.
  */
 function markupEnd(text: string, start: number): number | undefined {
   PAST_EMPTY_LINES.lastIndex = start;

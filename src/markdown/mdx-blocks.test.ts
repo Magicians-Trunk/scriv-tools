@@ -174,6 +174,30 @@ describe('the code of an MDX file', () => {
     expect(blocksIn(text)).toEqual(['<Pre>\n```js\na\n\nb\n```', 'heading', '</Pre>']);
   });
 
+  describe.each(['Script', 'Style', 'Pre', 'Textarea'])('a component named <%s>', (name) => {
+    it.each([
+      ['closes itself', `<${name} a="x" />`, '', []],
+      ['closes itself after an arrow function', `<${name} a={() => {}} />`, '', []],
+      ['has an end tag', `<${name}>`, `</${name}>\n`, [`</${name}>`]],
+      ['has an end tag on its line', `<${name}>a</${name}>`, '', []],
+      ['never closes', `<${name}>`, '', []],
+    ])('ends at the first empty line, where it %s', (_, start, last, rest) => {
+      const after = `\n\nText.\n\n# T\n\n${last}`;
+      expect(blocksIn(`${start}${after}`)).toEqual([start, 'paragraph', 'heading', ...rest]);
+      expect(blocksIn(`${start}\nb${after}`)).toEqual([
+        `${start}\nb`,
+        'paragraph',
+        'heading',
+        ...rest,
+      ]);
+    });
+  });
+
+  it('reads past an empty line in a Markdown file, where a component has the name of an element', () => {
+    const text = '<Script src="x" />\n\n# T';
+    expect(blocksIn(text, 'a.md')).toEqual([text]);
+  });
+
   it('ends a comment that never closes in a quote where the quote ends', () => {
     const { children } = fileTree('a.mdx', '> <!--\n> a\n\n# T\n\n-->\n');
     expect(children.map(({ type }) => type)).toEqual(['blockquote', 'heading', 'paragraph']);
