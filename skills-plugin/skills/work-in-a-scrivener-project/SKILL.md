@@ -40,7 +40,7 @@ These exit statuses have the same meaning for each command:
 ## Edit text
 
 1. Take a snapshot of each item that you change, so that the person can go back to its old text: `scriv-tools snapshot take PROJECT ITEM SNAPSHOT_TITLE`. `SNAPSHOT_TITLE` is the title of the snapshot. A snapshot keeps the text of one item, and an item with no text has none.
-2. Export the items to `NAME.md` and `NAME.json`: `scriv-tools item export PROJECT SELECTOR -o NAME`. The export also writes the items under them.
+2. Export the items to `NAME.md` and `NAME.json`: `scriv-tools item export PROJECT SELECTOR -o NAME`. The export also writes the items under them. With `heading:<text>`, it writes only the items that hold text of that section.
 3. Change the text, headings, lists, quotes and code in `NAME.md`. Keep `NAME.json` beside it.
 4. Do not change the compiled text after each item. It is the fenced block between two comments, and import refuses an item whose compiled text changed.
 5. To change what Markdown cannot show, such as the space around a paragraph, change `NAME.json`. Then import that file in place of `NAME.md`.

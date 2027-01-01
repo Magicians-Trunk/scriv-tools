@@ -6,6 +6,7 @@ import {
   blank,
   compiled,
   FIELD,
+  fromFolder,
   ingested,
   modelOf,
   ROOT,
@@ -13,11 +14,12 @@ import {
 } from '../../test/ingested-folder.ts';
 import type { Replacement } from '../compile/replacements.ts';
 import { readForEditing } from '../edit/editable.ts';
-import { flatten, openInMemory } from '../project/project.ts';
+import { adaptiveTitleAsync, flatten, openInMemory } from '../project/project.ts';
 import type { Project } from '../project/project.ts';
 import { saveProject } from '../project/save.ts';
 import { classifyFolder } from './classify-folder.ts';
 import { ingestByRules } from './ingest-by-rules.ts';
+import { markdownTree } from './markdown-tree.ts';
 import { styleRoles } from './style-mapping.ts';
 
 /** Files that come back byte for byte. */
@@ -205,6 +207,51 @@ describe('ingestByRules: a folder in, and compiled again', () => {
     await ingested(project);
     expect(await compiled(project)).toEqual(SAME);
   });
+
+  it.each([
+    ['a comment', '<!--', '-->'],
+    ['a <pre>', '<pre>', '</pre>'],
+    ['a <script>', '<script>', '</script>'],
+    ['a <style>', '<style>', '</style>'],
+  ])('makes no item from a heading in %s of an MDX file', async (_, start, end) => {
+    const markup = `${start}\n\`\`\`js\na\n\nb\n\`\`\`\n\n# Old\n\n${end}`;
+    const text = `${markup}\n\n# New\n\nText.\n`;
+    const isMdx = true;
+    const types = ['html', 'heading', 'paragraph'];
+    expect(markdownTree(text, false, [], isMdx).children.map(({ type }) => type)).toEqual(types);
+    const project = await blank({ 'a.mdx': text }, titledTexts);
+    const { classification } = await ingested(project);
+    const [file] = classification.files;
+    const constructs = file!.constructs.map(({ place }) => text.slice(place.start, place.end));
+    expect(constructs).toContain(markup);
+    const { binder } = await openInMemory(project.dir, project.files);
+    const titles = flatten(binder).map(({ title }) => title);
+    expect(titles).toContain('New');
+    expect(titles).not.toContain('Old');
+    expect(await compiled(project)).toEqual({ 'a.mdx': text });
+  });
+
+  it.each(
+    ['Script', 'Style', 'Pre', 'Textarea'].flatMap((name) => [
+      [`<${name} />`, ''],
+      [`<${name}>`, `\n</${name}>\n`],
+      [`<${name}>`, ''],
+    ]),
+  )(
+    'makes an item from a heading after %s in an MDX file, which ends in %j',
+    async (start, end) => {
+      const text = `${start}\n\nWords.\n\n# New\n\nText.\n${end}`;
+      const project = await fromFolder({ 'a.mdx': text });
+      await ingested(project);
+      const opened = await readForEditing(await openInMemory(project.dir, project.files));
+      const file = flatten(opened.project.binder).find(({ title }) => title === 'a')!;
+      const titles = file.children.map((item) =>
+        adaptiveTitleAsync(item, opened.documents.promises),
+      );
+      expect(await Promise.all(titles)).toEqual(['New']);
+      expect(await compiled(project)).toEqual({ 'a.mdx': text });
+    },
+  );
 
   it('writes the same Markdown where the compile has a form of its own', async () => {
     const project = await blank(ALIKE);

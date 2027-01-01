@@ -339,7 +339,7 @@ To give the Markdown form on stdin, write `-` in place of the file, such as `ite
 
 The text must be in UTF-8. `item import` and `item ingest` stop at a file in another encoding, and name it with the reason. An ingest by the rules of the Source step leaves out such a file, names it, and takes the others in. A byte order mark of UTF-8 does not come in.
 
-When the item changed in the project after your export, `item import` does not write it. To keep that change, export the item again and edit the new file. To replace that change with your file, add `--force` to `item import`.
+When the item changed in the project after your export, `item import` does not write it. To keep that change, export the item again and edit the new file. To replace that change with your file, add `--force` to `item import`. `--force` works only for whole items. When your file holds only a part of an item, export the item again.
 
 ### Add a picture
 
@@ -357,7 +357,7 @@ The command names each picture that it reads from outside the project in a warni
 
 ### Edit one part of an item
 
-To export only the text under one heading, add a text form to the selector:
+To export only the text under one heading, add a text form to the selector. Use the same selector for the import:
 
 ```
 scriv-tools item export Notes.scriv 'path:Draft/Chapter 1' heading:Setup -o setup
@@ -641,7 +641,7 @@ These are raw markup with each compile:
 
 `--dry-run` lists each block that comes in as raw markup, with its text and the reason. With `--json`, the reason is in `why`, as a code, and in `says`, in words.
 
-In an MDX file, the `import` and `export` lines are raw markup, and so is a block in braces, such as a comment. Each line of such code stays on a line of its own. The code of an `import` or an `export` ends at the first empty line where no bracket is open. An element with a fenced code block in it is one block of raw markup, with the empty lines of that code. An indent makes no code in an MDX file.
+In an MDX file, the `import` and `export` lines are raw markup, and so is a block in braces, such as a comment. Each line of such code stays on a line of its own. The code of an `import` or an `export` ends at the first empty line where no bracket is open. An element with a fenced code block in it is one block of raw markup, with the empty lines of that code. A comment in HTML is one block up to its end, with each empty line in it. So is a `<pre>`, `<script>`, `<style>` or `<textarea>` element. An end tag in a fenced code block ends nothing. A component with one of these names, such as `<Script>`, starts with a capital letter. It ends at the first empty line that is in no fenced code block and in no braces. So does an element that has no end tag. A comment with no end stops at the first empty line that is in no fenced code block. Each block ends with the quote or the list item that holds it. An indent makes no code in an MDX file.
 
 The compile has a form of its own for these parts. They change the characters of a file, not its meaning. `--dry-run` names each such form that it finds in a file once, with a count and the first line. It also lists each kind of change once for the whole folder, in plain words. The list gives the number of files, and one place of a file before and after:
 
@@ -1285,7 +1285,7 @@ For the text or the notes of a page, git diffs one line for each paragraph. Each
 scriv-tools version merge base/Notes.scriv Notes.scriv theirs/Notes.scriv
 ```
 
-When both versions changed the same thing, the value of ours stays. The command lists the conflict, and exits with status 5. A new paragraph that both versions have is there once. Two new paragraphs at one place that share at least half of their words are a conflict. To use one side for each conflict in the text of an item, add `--take ours` or `--take theirs`. A synopsis that theirs changed is a conflict too when the file of either version has bytes that are not UTF-8. The conflict names the file.
+When both versions changed the same thing, the value of ours stays. The command lists the conflict, and exits with status 5. Words that one version adds stay between the words that the person typed them between. That is also true where the other version splits or joins paragraphs near them. Words that one version adds right where the other splits a paragraph are a conflict. So are different words that both versions add at one place. In a table or a note, a split of a paragraph that the other version changed can be a conflict too. A new paragraph that both versions have is there once. Two new paragraphs at one place that share at least half of their words are a conflict. To use one side for each conflict in the text of an item, add `--take ours` or `--take theirs`. A synopsis that theirs changed is a conflict too when the file of either version has bytes that are not UTF-8. The conflict names the file.
 
 A block of lines in one style, such as a code block or a quote, stays one block. A line that theirs adds to it goes in beside its other lines, also where ours adds something at the same place. The same is true for an item of a list. Two blocks side by side stay two. A paragraph that becomes a list item, or is one no more, keeps its font, size and tab stops. The Keep with Next and the header level of a paragraph merge too.
 
