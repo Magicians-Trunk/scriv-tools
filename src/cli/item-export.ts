@@ -183,6 +183,7 @@ export async function runItemExport(
   const roles = await formRolesOf(model, args.mapping);
   const form = {
     places,
+    selector: [...args.selector],
     roles,
     ...askedFormat(args),
     options: { ...args, ...textOptions(args), onWarning: printWarning },

@@ -339,7 +339,7 @@ To give the Markdown form on stdin, write `-` in place of the file, such as `ite
 
 The text must be in UTF-8. `item import` and `item ingest` stop at a file in another encoding, and name it with the reason. An ingest by the rules of the Source step leaves out such a file, names it, and takes the others in. A byte order mark of UTF-8 does not come in.
 
-When the item changed in the project after your export, `item import` does not write it. To keep that change, export the item again and edit the new file. To replace that change with your file, add `--force` to `item import`. `--force` works only for whole items. With a text form in the selector, export the item again.
+When the item changed in the project after your export, `item import` does not write it. To keep that change, export the item again and edit the new file. To replace that change with your file, add `--force` to `item import`. `--force` works only for whole items. When your file holds only a part of an item, export the item again.
 
 ### Add a picture
 
@@ -357,7 +357,7 @@ The command names each picture that it reads from outside the project in a warni
 
 ### Edit one part of an item
 
-To export only the text under one heading, add a text form to the selector:
+To export only the text under one heading, add a text form to the selector. Use the same selector for the import:
 
 ```
 scriv-tools item export Notes.scriv 'path:Draft/Chapter 1' heading:Setup -o setup

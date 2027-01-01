@@ -41,7 +41,7 @@ import { holdsFormatting } from '../edit/note-formatting.ts';
 import { PlainLooks } from '../rtf/plain-look.ts';
 import type { PlainLook } from '../rtf/plain-look.ts';
 import type { StyleRoles } from './style-mapping.ts';
-import { blocksOf, readItems, shownOf, shownParagraphs } from './item-forms.ts';
+import { blocksOf, readItems, shownOf, shownParagraphs, wholeOf } from './item-forms.ts';
 import type {
   FormEdits,
   ImportEdits,
@@ -337,51 +337,17 @@ export async function blockEdits(
 }
 
 /**
- * The stretches of an item that can hold the words of a form: the one that the form shows now, and, for
- * a part, each longer one around it with as many paragraphs of text as the form has. An edit of the
- * form that is in the project can leave the selector with fewer of its paragraphs.
- */
-function stretchesFor(now: ReadItem, size: number): ReadItem[] {
-  const stretches = [now];
-  if (!now.placeCount) {
-    return stretches;
-  }
-  for (let first = now.first; first >= 0; first -= 1) {
-    let end = first;
-    for (let left = size; left > 0 && end < now.read.length; end += 1) {
-      left -= now.read[end]!.text.length > 0 ? 1 : 0;
-    }
-    if (end < now.first + now.count) {
-      break;
-    }
-    stretches.push({ ...now, first, count: end - first });
-  }
-  return stretches;
-}
-
-/**
  * Whether the project has what a form holds for an item, so that its edits are none. It makes them in
  * a copy of the styles, which an edit can add to.
- *
- * @param now - The item as it is now.
- * @param size - How many paragraphs of text the form has.
- * @param editsOf - Gives the edits of the form over a stretch of the item.
  */
 async function isInPlace(
   model: ItemsModel,
   roles: StyleRoles,
-  now: ReadItem,
-  size: number,
-  editsOf: (trial: ItemsModel, over: ReadItem[], trialRoles: StyleRoles) => Promise<ImportEdits>,
+  editsOf: (trial: ItemsModel, trialRoles: StyleRoles) => Promise<ImportEdits>,
 ): Promise<boolean> {
-  for (const stretch of stretchesFor(now, size)) {
-    const project = { ...model.project, styles: [...model.project.styles] };
-    const { edits, refused } = await editsOf({ ...model, project }, [stretch], { ...roles });
-    if (edits.length + refused.length === 0) {
-      return true;
-    }
-  }
-  return false;
+  const project = { ...model.project, styles: [...model.project.styles] };
+  const { edits, refused } = await editsOf({ ...model, project }, { ...roles });
+  return edits.length + refused.length === 0;
 }
 
 /**
@@ -400,13 +366,10 @@ export async function structuredEdits(
     ...options,
     items,
     shown: (each) => shownOf(each, roles),
+    whole: (each) => wholeOf(each, roles),
     isAsExported: false,
-    isHeld: (form, now) => {
-      const size = form.paragraphs.filter(({ text }) => text.length > 0).length;
-      return isInPlace(model, roles, now, size, (trial, over, trialRoles) =>
-        itemEdits(trial, over, [form], trialRoles),
-      );
-    },
+    isHeld: (form, now) =>
+      isInPlace(model, roles, (trial, trialRoles) => itemEdits(trial, [now], [form], trialRoles)),
   });
   const made = await itemEdits(model, items, toTake, roles);
   return {
@@ -444,13 +407,12 @@ export async function markdownEdits(
     ...options,
     items,
     shown: (each) => blocksOf(each, roles),
+    whole: (each) => wholeOf(each, roles),
     isAsExported: isSealedMarkdown(markdown),
-    isHeld: (form, now) => {
-      const size = form.blocks.filter(({ atoms }) => atoms.length > 0).length;
-      return isInPlace(model, roles, now, size, (trial, over, trialRoles) =>
-        blockEdits(trial, over, [form], trialRoles, reading),
-      );
-    },
+    isHeld: (form, now) =>
+      isInPlace(model, roles, (trial, trialRoles) =>
+        blockEdits(trial, [now], [form], trialRoles, reading),
+      ),
   });
   const { left: _left, ...made } = await blockEdits(model, items, groups, roles, reading);
   const changed = new Set(made.edits.map(({ item }) => item));
@@ -490,10 +452,10 @@ export async function importItems(
   model: ItemsModel,
   items: BinderItem[],
   { file, content }: { file: string; content: string },
-  { places, roles }: ItemsForm,
+  { places, selector, roles }: ItemsForm,
   options: ImportOptions = {},
 ): Promise<ImportEdits> {
-  const read = await readItems(model, items, places);
+  const read = await readItems(model, items, places, selector);
   if (!file.endsWith('.json')) {
     return await markdownEdits(model, read, content, roles, options);
   }

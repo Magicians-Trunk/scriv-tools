@@ -394,9 +394,10 @@ describe('item import of a file with an item that its export showed nothing of',
       fs.writeFileSync(files.structured, JSON.stringify([box, ...under]));
       await printed(...args, ...options);
       expect(diskText(dir)).toEqual(before);
-      fs.writeFileSync(files.structured, JSON.stringify([withWords(box, 'new words'), ...under]));
+      const edited = JSON.stringify([box, ...under]).replace('"mid box"', '"mid box, new"');
+      fs.writeFileSync(files.structured, edited);
       await printed(...args, ...options);
-      expect(await holding(dir, 'new words')).toEqual(['BOX']);
+      expect(await holding(dir, 'mid box, new')).toEqual(['BOX']);
       expect(await holding(dir, 'mid note')).toEqual(['NOTE']);
     },
   );

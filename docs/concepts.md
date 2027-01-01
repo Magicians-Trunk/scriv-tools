@@ -192,6 +192,8 @@ After the text of each item, the export adds its compiled text. The compiled tex
 
 Each item in an export file has a seal. The seal records the text of the item at the time of the export. `item import` uses the seal to find a change made in the project after the export.
 
+An export with a text form can hold only a part of an item. The file then has a mark that says so. The mark has the selector of the export, and seals for the text before and after the part. In the Markdown file, it is the comment that starts with `<!-- part of`, after the compiled text. In the JSON file, it is the `part` field of the item. Do not change it.
+
 `item import` reads the items in the project again before it writes. It uses only the text of each item. It never puts the compiled text into an item.
 
 `item import` does not write an item in these conditions:
@@ -200,10 +202,12 @@ Each item in an export file has a seal. The seal records the text of the item at
 * The item changed in the project after the export. Your file would remove that change.
 * The item has no seal.
 * The item is in the file more than one time, and one of the copies has an edit. Keep one copy of it, with your changes, and import the file again.
-* The selector has a text form, and the text that it names in the item is not as it was at the export. The place of your text is then not known. Export the item by its ID, and make the edit there.
+* The file holds only a part of the item, and you import it with a selector that names other text. The command shows the selector of the export.
+* The file holds only a part of the item, and the part is not as it was at the export. The place of your text is then not known. Export the item by its ID, and make the edit there.
+* The file has a new paragraph at the edge of a part, and the text beside it changed in the project after the export. The command then cannot know if the new paragraph is there already.
 * The file has text for an item whose text the text form of the selector does not match. Export the item by its ID, and make the edit there.
 
-`--force` writes an item that changed in the project after the export. It replaces that change with the text in your file. `--force` also writes an item that has no seal. It never writes an item whose compiled text you changed, or an item in one of the last three conditions. With a text form in the selector, it also does not write an item that has no seal.
+`--force` writes an item that changed in the project after the export. It replaces that change with the text in your file. `--force` also writes an item that has no seal. It never writes an item whose compiled text you changed, or an item in one of the last five conditions. It also does not write a part of an item that has no seal.
 
 `item import` passes over an item that has nothing to write, and does not tell you. This is so in three conditions: the file holds the item more than one time with no edit, the project already has the text in the file, or the export showed no text of the item.
 

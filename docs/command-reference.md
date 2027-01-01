@@ -75,7 +75,7 @@ scriv-tools item export PROJECT SELECTOR -o PATH [--replace] [--dry-run] [--json
 
 `item export` writes the items that the selector names, with the items under them, to `PATH.md` and `PATH.json`. With a text form in the selector, it writes only the items whose text the text form names, as `item find` lists them. The Markdown file is for text, headings, lists, quotes and code. The JSON file holds the paragraphs of each item as typed data, for all other changes.
 
-After the text of each item, both files hold its compiled text, which is read-only. In Markdown, the compiled text is a fenced block between the comments `<!-- compiled ID ... -->` and `<!-- end of compiled ID -->`. In JSON, it is the `compiled` field. For an item that the compile leaves out, the file says so. Each item also has a seal. The compile turns the code blocks setting off for a style with a fence, as for `project compile`. The compile warns of each missing image in the project, as `project compile` does.
+After the text of each item, both files hold its compiled text, which is read-only. In Markdown, the compiled text is a fenced block between the comments `<!-- compiled ID ... -->` and `<!-- end of compiled ID -->`. In JSON, it is the `compiled` field. For an item that the compile leaves out, the file says so. When the file holds only a part of an item, a mark says so, with the selector of the export. Each item also has a seal. The compile turns the code blocks setting off for a style with a fence, as for `project compile`. The compile warns of each missing image in the project, as `project compile` does.
 
 **Options**
 
@@ -124,7 +124,7 @@ scriv-tools item import PROJECT SELECTOR FILE [--mapping FILE] [--refuse-outside
 * `FILE` - the changed `.md` or `.json` file, or `-` to read the Markdown form from stdin. It comes last, after the text form of the selector.
 * `--mapping FILE` - as for `item export`.
 * `--refuse-outside-files` - stop on a new picture outside the project, and on a file of the project that is a link out of it. Without it, the command takes the picture, and names it on stderr.
-* `--force` - write an item that has no seal, or that changed in the project after the export. The text in the file replaces that change. An item whose compiled text changed, or that the file holds more than one time with an edit, is still not written. With a text form in the selector, an item whose text is not as it was at the export is also not written.
+* `--force` - write an item that has no seal, or that changed in the project after the export. The text in the file replaces that change. An item whose compiled text changed, or that the file holds more than one time with an edit, is still not written. When the file holds only a part of an item, `--force` does not change what the command writes.
 
 **Exit status**
 
