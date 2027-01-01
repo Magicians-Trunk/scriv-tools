@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompileSettings>
+    <ProjectSettings>
+        <Content Scope="Included">
+            <Filter State="On" Exclude="No" Type="Custom" MetaDataFilterID="ready">
+                <CollectionID>58AF3362-D35F-4797-AA3B-CB07686E7ECC</CollectionID>
+                <Label>-1</Label>
+                <Status>-1</Status>
+            </Filter>
+        </Content>
+        <Replacements>
+            <Replacement WholeWord="Yes">
+                <Replace><![CDATA[cat]]></Replace>
+                <With><![CDATA[dog]]></With>
+            </Replacement>
+            <Replacement>
+                <Replace><![CDATA[night clerk]]></Replace>
+                <With><![CDATA[day clerk]]></With>
+            </Replacement>
+        </Replacements>
+        <Options>
+            <RemoveComments>Yes</RemoveComments>
+            <RemoveAnnotations>Yes</RemoveAnnotations>
+            <ResampleImages DPI="72">No</ResampleImages>
+            <ConvertTablesAndListToMMD>Yes</ConvertTablesAndListToMMD>
+            <PDF>
+                <Cover Bleed="9.0" BleedUnits="pt"/>
+                <Compression Enabled="No">
+                    <ImageResolutionCompressionType>Set</ImageResolutionCompressionType>
+                    <ImageResolution>150</ImageResolution>
+                    <CompressionQuality>0.5</CompressionQuality>
+                </Compression>
+            </PDF>
+            <Scriptwriting>
+                <IncludeTitles>Yes</IncludeTitles>
+                <IncludeSynopses>Yes</IncludeSynopses>
+                <CommentsAsScriptNotes>Yes</CommentsAsScriptNotes>
+            </Scriptwriting>
+            <Ebook>
+                <StartAfterFrontMatter>Yes</StartAfterFrontMatter>
+                <Cover>
+                    <ImageDocument Source="FrontMatter"/>
+                    <Title>Cover</Title>
+                    <SVG Width="600" Height="800"><![CDATA[]]></SVG>
+                </Cover>
+                <TOC PandocDepth="3">
+                    <HTML Generate="Yes">
+                        <Title>Contents</Title>
+                    </HTML>
+                </TOC>
+            </Ebook>
+        </Options>
+        <MetaData>
+            <ProjectTitle>545454</ProjectTitle>
+            <ProjectAbbreviatedTitle>545454</ProjectAbbreviatedTitle>
+            <EbookLanguage>en</EbookLanguage>
+            <FountainTitlePageMetaData>
+                <Value Key="Title"><![CDATA[<$projecttitle>]]></Value>
+                <Value Key="Author"><![CDATA[<$author>]]></Value>
+            </FountainTitlePageMetaData>
+            <MMDMetaData>
+                <Value Key="Title"><![CDATA[<$projecttitle>]]></Value>
+                <Value Key="Author"><![CDATA[<$author>]]></Value>
+            </MMDMetaData>
+        </MetaData>
+    </ProjectSettings>
+    <CurrentFileType>mmd</CurrentFileType>
+    <FormatSettings>
+        <Format ID="DEFAULT">
+            <SectionLayouts>
+                <Type ID="0018F31D-439E-49E8-B36C-5B58749DA133">NEW-PAGE-HEADER-WITH-TEXT</Type>
+                <Type ID="D3AEEAAF-3034-430B-BA07-31E989432FB2">TEXT-SECTION</Type>
+            </SectionLayouts>
+        </Format>
+        <Format ID="F88F6F9A-9C1F-46E9-A332-9C64F54FEE7C">
+            <SectionLayouts>
+                <Type ID="0018F31D-439E-49E8-B36C-5B58749DA133">AS-IS</Type>
+                <Type ID="039F6421-26A2-4587-8CBF-6B6A25281461">AS-IS</Type>
+                <Type ID="D3AEEAAF-3034-430B-BA07-31E989432FB2">778FA2E2-F67D-4803-B183-019F8B45528B</Type>
+            </SectionLayouts>
+        </Format>
+    </FormatSettings>
+    <LastUsedFormats>
+        <mmd>F88F6F9A-9C1F-46E9-A332-9C64F54FEE7C</mmd>
+        <Print>DEFAULT</Print>
+    </LastUsedFormats>
+</CompileSettings>

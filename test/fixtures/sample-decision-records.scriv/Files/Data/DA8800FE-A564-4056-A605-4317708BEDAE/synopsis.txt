@@ -1,0 +1,1 @@
+Short-lived branches, merged to main at least daily.

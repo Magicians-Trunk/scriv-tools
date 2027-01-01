@@ -1,0 +1,127 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}{\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}{\list\listtemplateid4\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid301\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid4}{\list\listtemplateid5\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid401\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid5}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}{\listoverride\listid5\listoverridecount0\ls5}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::5>Copy a section to another project
+\fs30 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::5>
+\f0\b0\fs26 To copy an item, with all the items under it, into another project, use <$Scr_Cs::0>
+\f2\fs22 item copy
+\f0\fs26 <!$Scr_Cs::0>. The project that you copy from does not change.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::4>scriv-tools item copy Notes.scriv 'path:Draft/Chapter 2' Book.scriv --to path:Draft
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::4>Give the target project last. Then give one of these options:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 --to
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - put the copy under the item that this selector names in the target. The copy goes last, or at the position that <$Scr_Cs::0>
+\f2\fs22 \cf0 --index
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> gives.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --replace
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - put the copy in the place of the item that this selector names in the target. The command deletes that item, and the items under it. They do not go to the Trash.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --new
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - make a new project at the <$Scr_Cs::0>
+\f2\fs22 \cf0 .scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> folder that you give. The copy goes in its Draft folder. The new project gets the compile format, the choices for that format, and the section types of the source. It also gets the Options and Replacements of the compile panel. Scrivener opens the new project on the copy.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>The command prints the binder ID of the copy. On stderr, it lists the files that it wrote and removed, and each thing that it added or left out.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::3>
+\fs28 What the copy keeps
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>\cf0 Each item keeps its title, synopsis, text, notes, snapshots, label, status and keywords. It also keeps its custom field values, icon, targets and Include in Compile. The text keeps its formatting.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>Each item keeps its binder ID. When the target already uses an ID, the copy gets a new ID, and the command tells you.\
+{\listtext	\uc0\u8226 	}Links and bookmarks between the copied items go to the copies.\
+{\listtext	\uc0\u8226 	}With <$Scr_Cs::0>
+\f2\fs22 \cf0 --replace
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, the IDs of the replaced items are free again. Thus a section that you copy out and back in keeps its IDs.\
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::1><$Scr_H::3><$Scr_Ps::3>
+\fs28 What the target gets
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>\cf0 The command adds to the target what the target does not have:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls3\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>Labels, statuses, keywords and list choices.\
+{\listtext	\uc0\u8226 	}Custom fields, with their definitions. A field with the same title as a field of the target, in any case, is the field of the target.\
+{\listtext	\uc0\u8226 	}Styles, section types and section layouts. When the target has one with the same name and the same formatting, the copy uses it. When the target has one with the same name and different formatting, the command adds one with a number in brackets after the name, such as "Note (2)", then "Note (3)". A later copy into that target uses the numbered one again.\
+{\listtext	\uc0\u8226 	}The default section type of a folder for its subdocuments. An item that got its type from a folder above the section gets that type as its own.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>The copy can go to a different level of the binder. Then, with <$Scr_Cs::0>
+\f2\fs22 --to
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 --replace
+\f0\fs26 <!$Scr_Cs::0>, a layout whose title hashes go by level keeps the old level of the item. Thus its titles stay the same.\
+With <$Scr_Cs::0>
+\f2\fs22 --new
+\f0\fs26 <!$Scr_Cs::0>, the project gets the section types and the layouts of the source as they are, each one time. Thus a title whose hashes go by level takes the hashes of its level in the new project. The command names the first ten titles that take other hashes than in the source, and counts the rest. With <$Scr_Cs::0>
+\f2\fs22 --json
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 titlesRehashed
+\f0\fs26 <!$Scr_Cs::0> has all of them.\
+An item can have a section type that the source does not list. In the new project, it takes the type that its place in the binder gives it, if any. The command names the item and that type.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::3>
+\fs28 What the copy leaves behind
+\fs26 <!$Scr_H::3><!$Scr_Ps::3>
+\f1\b\fs28 \cf0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls4\ilvl0
+\f0\b0\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>A bookmark to an item that you did not copy. A link to such an item becomes plain words. The command counts each.\
+{\listtext	\uc0\u8226 	}The Default Template for Subdocuments of a folder, or of a text with items under it.\
+{\listtext	\uc0\u8226 	}The choices of the compile panel and the settings of the compile format. These apply to the whole compile. When the two projects have different values, the command names them, and copies. A filter on a label, status or collection compares by its name, as each project gives its own IDs.\
+{\listtext	\uc0\u8226 	}A meaning of a style in the compile format, such as code span, that the target gives to a different style. The command names the style, and copies.\
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::1><$Scr_H::3><$Scr_Ps::3>
+\fs28 When the copy stops
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>\cf0 The command writes nothing, and names the item and the cause, in these conditions:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls5\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>The target has a custom field with the same title, in any case, but of a different type.\
+{\listtext	\uc0\u8226 	}A style, section type or layout needs a compile format that the target does not have as its own.\
+{\listtext	\uc0\u8226 	}The source and the target are the same project.\
+{\listtext	\uc0\u8226 	}The item, or the item that <$Scr_Cs::0>
+\f2\fs22 \cf0 --replace
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> names, is the Draft, Research or Trash folder.
+\fs26 \cf0 <!$Scr_Ps::1>
+\fs29\fsmilli14700 \cf1 \
+\pard\li720\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <$Scr_Ps::2>Coming from Scrivener - <$Scr_Cs::0>
+\f2\fs22 item copy
+\f0\fs26 <!$Scr_Cs::0> does what Documents > Copy to Project does, and copies more. Each item keeps its binder ID. Scrivener gives each copy a new ID. <$Scr_Cs::0>
+\f2\fs22 item copy
+\f0\fs26 <!$Scr_Cs::0> adds each style or section type that the target does not have. Scrivener copies one only to a project that has one of the same name. <$Scr_Cs::0>
+\f2\fs22 item copy
+\f0\fs26 <!$Scr_Cs::0> numbers a name that the target has with different formatting in brackets, such as "Note (2)". Add Imported Styles in Import Styles numbers it with no brackets, such as "Note 2". <$Scr_Cs::0>
+\f2\fs22 item copy
+\f0\fs26 <!$Scr_Cs::0> also copies the default section type of a folder. Scrivener does not.<!$Scr_Ps::2>}

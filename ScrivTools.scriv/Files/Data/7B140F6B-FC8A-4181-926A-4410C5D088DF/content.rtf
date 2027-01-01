@@ -1,0 +1,776 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}{\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}{\list\listtemplateid4\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid301\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid4}{\list\listtemplateid5\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid401\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid5}{\list\listtemplateid6\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid501\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid6}{\list\listtemplateid7\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid601\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid7}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}{\listoverride\listid5\listoverridecount0\ls5}{\listoverride\listid6\listoverridecount0\ls6}{\listoverride\listid7\listoverridecount0\ls7}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::4>Compile formats
+\fs30 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::4>
+\f2\b0\fs22 <$Scr_Cs::0>--format FORMAT
+\f0\fs26 <!$Scr_Cs::0> takes the name, file name or path of a compile format. Without it, a command uses the format that the project used last. The commands that act on the format itself take it as an argument, with no option. <$Scr_Cs::0>
+\f2\fs22 format use
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 format copy
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 format delete
+\f0\fs26 <!$Scr_Cs::0> need it. <$Scr_Cs::0>
+\f2\fs22 format set
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 format show
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 format export
+\f0\fs26 <!$Scr_Cs::0> use the last format without it. The commands that change a format change only the formats of the project, and save.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools format list
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Lists the compile formats of the project, with the file of each one.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format list PROJECT [--json]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+scriv-tools looks only in the <$Scr_Cs::0>
+\f2\fs22 Settings/Compile Formats
+\f0\fs26 <!$Scr_Cs::0> folder of the project.\
+The command prints one line for each format: the name and the file, with a tab between them. A format that shares its ID with another has a third column, <$Scr_Cs::0>
+\f2\fs22 shares its ID
+\f0\fs26 <!$Scr_Cs::0>. The command then also says on stderr how to give those formats new IDs.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls5\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the formats as a JSON array. Each object has the fields <$Scr_Cs::0>
+\f2\fs22 \cf0 name
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 file
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 sharesId
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. <$Scr_Cs::0>
+\f2\fs22 \cf0 sharesId
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> is true for a format that shares its ID with another.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format list Notes.scriv --json
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools format show
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Prints the design of a format as JSON.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format show PROJECT [FORMAT] [--json]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 FORMAT
+\f0\fs26 <!$Scr_Cs::0> is the name, file name or path of the format. Without it, the command takes the format that the project used last.\
+The output also gives the file of the format, and the layout that the project gives each section type. Its <$Scr_Cs::0>
+\f2\fs22 documentPrefix
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 documentSuffix
+\f0\fs26 <!$Scr_Cs::0> are the Document prefix and suffix of the format's Text Layout, empty for none (L&L manual 24.6, Text Layout). Scrivener gives a Document prefix only to a plain-text compile, so a MultiMarkdown compile writes none. Its <$Scr_Cs::0>
+\f2\fs22 clashes
+\f0\fs26 <!$Scr_Cs::0> field lists each set of styles whose output starts with the same text, with that text. A reader of the output cannot tell those styles apart. Text that only starts the same way as a longer text is no clash, because a reader takes the longer text first.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools format use
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Makes a format the one that the project compiles with.\
+A project keeps the last format of each file type. The command keeps the format under <$Scr_Cs::0>
+\f2\fs22 --file-type
+\f0\fs26 <!$Scr_Cs::0>. Without it, that is <$Scr_Cs::0>
+\f2\fs22 mmd
+\f0\fs26 <!$Scr_Cs::0> where the format has it, or the one type that the format has. A type other than <$Scr_Cs::0>
+\f2\fs22 mmd
+\f0\fs26 <!$Scr_Cs::0> becomes the current one of the project. A compile with no options still uses the last format for <$Scr_Cs::0>
+\f2\fs22 mmd
+\f0\fs26 <!$Scr_Cs::0>, where the project has one, and writes <$Scr_Cs::0>
+\f2\fs22 mmd
+\f0\fs26 <!$Scr_Cs::0> where the format has it. The command then says which <$Scr_Cs::0>
+\f2\fs22 --file-type
+\f0\fs26 <!$Scr_Cs::0> to give.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format use PROJECT FORMAT [--file-type TYPE] [--dry-run] [--json] [--quiet] [--remove-leftovers]
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools format new
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Makes a new format in the project.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format new PROJECT NAME [--dry-run] [--json] [--quiet] [--remove-leftovers]\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+The format has eight section layouts to start with, and no section type has one of them. The format becomes the format that the project compiles with. A name that a format of the project already has stops the command.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format new Notes.scriv Site\
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools format copy
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Copies a format into the project with a new name. The copy becomes the last format for the type that the original compiles to, as with <$Scr_Cs::0>
+\f2\fs22 format use
+\f0\fs26 <!$Scr_Cs::0>. The command says so where a compile with no options uses another format, or where the copy has no type of Markdown.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format copy PROJECT FORMAT NAME [--mapping FILE] [--dry-run] [--json] [--quiet] [--remove-leftovers]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+The copy has the same choices as the format, and becomes the format that the project compiles with. The copy also gets a language style for each language style of the project. A copy whose Code Block has no fence for a language to follow gets none of these styles. The command then says why on stderr. When the code blocks setting of the copy names a style with a fence, the command turns that setting off and says so on stderr.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls6\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 --mapping FILE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - as for <$Scr_Cs::0>
+\f2\fs22 \cf0 item export
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. The copy gets a style for each language of the code block style that the file names.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format copy Notes.scriv GitHub 'Notes Markdown'
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools format delete
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Deletes a format of the project, with its file. Another format of the same type becomes the last one. If there is none, the project keeps the last format of another type, or takes another format that has a type of Markdown. You cannot undo a delete, so the command asks first. To agree without a question, add <$Scr_Cs::0>
+\f2\fs22 --yes
+\f0\fs26 <!$Scr_Cs::0>.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format delete PROJECT FORMAT [--dry-run] [--json] [--quiet] [--remove-leftovers] [--yes] [--no-input]
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools format export
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Writes a compile format of the project to a <$Scr_Cs::0>
+\f2\fs22 .scrformat
+\f0\fs26 <!$Scr_Cs::0> file, for another project to import.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format export PROJECT [FORMAT] -o FILE [--replace] [--dry-run] [--json] [--quiet]\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+The file holds the format as the project holds it. Without <$Scr_Cs::0>
+\f2\fs22 FORMAT
+\f0\fs26 <!$Scr_Cs::0>, the command takes the format that the project used last. It prints the path of the file. It keeps a file that is already there, unless you add <$Scr_Cs::0>
+\f2\fs22 --replace
+\f0\fs26 <!$Scr_Cs::0>. It refuses a file in the project's own <$Scr_Cs::0>
+\f2\fs22 Settings/Compile Formats
+\f0\fs26 <!$Scr_Cs::0> folder.\
+
+\f1\b Exit status
+\f0\b0 \
+7 when the file is already there, and there is no <$Scr_Cs::0>
+\f2\fs22 --replace
+\f0\fs26 <!$Scr_Cs::0>. The command then writes nothing.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format export Notes.scriv Site -o Site.scrformat\
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools format import
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Imports <$Scr_Cs::0>
+\f2\fs22 .scrformat
+\f0\fs26 <!$Scr_Cs::0> files into the compile formats of the project.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format import PROJECT FILE... [--name FILE=NAME]... [--dry-run] [--json] [--quiet] [--remove-leftovers]\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+Each format takes a new ID. It keeps its own name, unless <$Scr_Cs::0>
+\f2\fs22 --name
+\f0\fs26 <!$Scr_Cs::0> gives it another. The project can't take a name that it already has, in any capitals. A name that two files of the import take counts as taken too. The command checks every file before it writes any. A taken name, a blank name, a file that is no compile format, a <$Scr_Cs::0>
+\f2\fs22 --name
+\f0\fs26 <!$Scr_Cs::0> for no file of the import, or two names for one file refuse the whole import. The error has a line for each, and the project stays as it was.\
+When the code blocks setting of a format names a style with a fence, the command turns that setting off and says so on stderr. Each format also gets a language style for each language style of the project. A format whose Code Block has no fence for a language to follow gets none of these styles. The command then says why on stderr.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls7\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 --name FILE=NAME
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the name of one file's format in the project. FILE is the path of the file, as the command line gives it or in full. Give it once for each file to rename. With one file, <$Scr_Cs::0>
+\f2\fs22 \cf0 --name NAME
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> is enough.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format import Essay.scriv Site.scrformat --name 'Site 2'\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>This imports Site.scrformat as Site 2.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format import Essay.scriv Site.scrformat Print.scrformat --name 'Print.scrformat=Print 2'\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>This imports both files, with the format of Print.scrformat as Print 2.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools format fix-ids
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Gives each compile format of the project that shares its ID with another a new ID.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format fix-ids PROJECT [--dry-run] [--json] [--quiet] [--remove-leftovers]\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+Every format of a shared ID gets a new ID, and none keeps the old one. The project's choices for the old ID go, so the section types of those formats have no layouts. The command says so on stderr. Give them again with <$Scr_Cs::0>
+\f2\fs22 format assign
+\f0\fs26 <!$Scr_Cs::0>. When the project last used the old ID, it now uses the first of those formats in <$Scr_Cs::0>
+\f2\fs22 format list
+\f0\fs26 <!$Scr_Cs::0>, under its new ID, and the command says so on stderr. With no formats that share an ID, the command writes nothing, and says so.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format fix-ids Notes.scriv\
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools format set
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Changes the settings of a format. Only the options given change.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format set PROJECT [FORMAT] [--name NAME] [--project-metadata yes|no] [--key KEY [--value VALUE]] [--paragraph-spacing yes|no] [--pandoc yes|no] [--closing-hashes yes|no] [--block-quote STYLE] [--code-block STYLE] [--code-span STYLE] [--caption STYLE] [--design FILE] [--dry-run] [--json] [--quiet] [--remove-leftovers]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 --name NAME
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the name of the format.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --project-metadata yes|no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - whether the format has a place for the metadata of the project. With <$Scr_Cs::0>
+\f2\fs22 \cf0 no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, a compile writes none of the metadata of the project.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --key KEY
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a metadata key of the format.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --value VALUE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the value of that key. Without <$Scr_Cs::0>
+\f2\fs22 \cf0 --value
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, the command removes the key.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --paragraph-spacing yes|no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - whether Convert to plain text changes paragraph spacing into empty lines.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --pandoc yes|no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - whether the format writes Pandoc syntax, not MultiMarkdown syntax. Pandoc syntax writes a link to a heading as a link to its anchor, <$Scr_Cs::0>
+\f2\fs22 \cf0 [text](#anchor)
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --closing-hashes yes|no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - whether a title ends with the hashes that start it.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --block-quote STYLE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the style of the format for block quotes, which starts each line with <$Scr_Cs::0>
+\f2\fs22 \cf0 >
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and a space. <$Scr_Cs::0>
+\f2\fs22 \cf0 ""
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> gives none.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --code-block STYLE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the style of the format for code blocks, which starts each line with a tab. <$Scr_Cs::0>
+\f2\fs22 \cf0 ""
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> gives none. When the style has a code fence, the command turns the setting off and says why on stderr.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --code-span STYLE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the style of the format for code spans, which puts backticks around its text. <$Scr_Cs::0>
+\f2\fs22 \cf0 ""
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> gives none.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --caption STYLE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the style of the format for captions. <$Scr_Cs::0>
+\f2\fs22 \cf0 ""
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> gives none.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --design FILE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a JSON file with a design as <$Scr_Cs::0>
+\f2\fs22 \cf0 format show
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> prints it, or a part of one. Use it for the parts of the design that no option names. Its <$Scr_Cs::0>
+\f2\fs22 \cf0 documentPrefix
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 documentSuffix
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> are the Document prefix and suffix of the format's Text Layout (L&L manual 24.6, Text Layout). An empty one takes it away. Its <$Scr_Cs::0>
+\f2\fs22 \cf0 countAllText
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 countNotes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 countFootnotes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> are Include all text, Only include: Notes and Count footnotes of the Statistics pane, each true or false (L&L manual 24.16, Statistics). In a format with no Statistics settings, the first one that is true adds them. The other Statistics settings are then off, so only that setting changes the counts. <$Scr_Cs::0>
+\f2\fs22 \cf0 countMainText
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 excludeFrontMatter
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 excludeBackMatter
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> are Only include: Main text, Exclude front matter and Exclude back matter. A design has no other setting of the pane. Its <$Scr_Cs::0>
+\f2\fs22 \cf0 plainTextConversion
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> is Convert to plain text, as <$Scr_Cs::0>
+\f2\fs22 \cf0 Off
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 Para
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 Spacing+Indents
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 \cf0 Script+Margin
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. <$Scr_Cs::0>
+\f2\fs22 \cf0 outlineIndent
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 outlineIndentPoints
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> are Add indent per outline level and its indent, in points (L&L manual 24.13, Transformations). The compile stops on <$Scr_Cs::0>
+\f2\fs22 \cf0 Spacing+Indents
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, on <$Scr_Cs::0>
+\f2\fs22 \cf0 Script+Margin
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and on <$Scr_Cs::0>
+\f2\fs22 \cf0 outlineIndent
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. <$Scr_Cs::0>
+\f2\fs22 \cf0 useCommentFormat
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 commentTemplate
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> are Use format for comments and its text. With <$Scr_Cs::0>
+\f2\fs22 \cf0 useCommentFormat
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> true and no text, the format takes Scrivener's own text. <$Scr_Cs::0>
+\f2\fs22 \cf0 latexDocumentClass
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> is the document class of the LaTeX Options, one of <$Scr_Cs::0>
+\f2\fs22 \cf0 None
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 Article
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 Manuscript
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 Memoir
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 Tufte Book
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 \cf0 Custom
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. With <$Scr_Cs::0>
+\f2\fs22 \cf0 None
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, the format adds no class, and the metadata has full control (L&L manual 24.12, LaTeX Options). It is empty where the file names no class, and a change never empties it. <$Scr_Cs::0>
+\f2\fs22 \cf0 latexHeader
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 latexBeginDocument
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 latexFooter
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> are the texts of a <$Scr_Cs::0>
+\f2\fs22 \cf0 Custom
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> class. <$Scr_Cs::0>
+\f2\fs22 \cf0 postProcess
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> is Post-process on command-line, which the compile skips. A layout takes <$Scr_Cs::0>
+\f2\fs22 \cf0 pagePadding
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, the empty lines at the top of a page. A style takes <$Scr_Cs::0>
+\f2\fs22 \cf0 bold
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 italic
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 headerLevel
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. A value in the file that a design does not take stops the command with exit status 2. Examples are text in place of true or false, an unknown letter case, and a key that a design does not have. The error names each such value and key, and the command changes nothing. A text with a character that no XML file can hold, such as U+0007, stops the command too, and the error gives the character's code.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format set Notes.scriv 'Notes Markdown' --pandoc yes
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools format metadata
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Changes the metadata of the project, as the Metadata tab of the compile panel does.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format metadata PROJECT [--clear] [--key KEY [--value VALUE]] [--dry-run] [--json] [--quiet] [--remove-leftovers] [--yes] [--no-input]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+A compile writes this metadata where its format has a place for it.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 --key KEY
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a metadata key of the project.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --value VALUE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the value of that key. Without <$Scr_Cs::0>
+\f2\fs22 \cf0 --value
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, the command removes the key.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --clear
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - remove all the keys first. The command asks before it does so, where the project has a key.\
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::1><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools format layout
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Prints, adds, copies, changes or removes a section layout of a format. Only the options given change.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format layout PROJECT LAYOUT [--format FORMAT] [--add | --copy NAME | --remove] [--name NAME] [--title yes|no] [--metadata yes|no] [--synopsis yes|no] [--text yes|no] [--notes yes|no] [--title-prefix TEXT] [--title-suffix TEXT] [--title-case CASE] [--prefix-case CASE] [--suffix-case CASE] [--title-style STYLE] [--prefix-style STYLE] [--suffix-style STYLE] [--text-style STYLE] [--run-in yes|no] [--hashes N|level] [--prefix-inside-hashes yes|no] [--suffix-inside-hashes yes|no] [--override-formatting yes|no] [--space-before TWIPS] [--space-after TWIPS] [--yes] [--no-input] [--dry-run] [--json] [--quiet] [--remove-leftovers]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+With no change, the command prints the layout as JSON. Its <$Scr_Cs::0>
+\f2\fs22 styles
+\f0\fs26 <!$Scr_Cs::0> has the name of the style of each part that the layout formats. A part with no style has an empty object.\
+<$Scr_Cs::0>
+\f2\fs22 --add
+\f0\fs26 <!$Scr_Cs::0> makes a layout with a title and the text, and the plain formatting samples of Scrivener. <$Scr_Cs::0>
+\f2\fs22 --copy
+\f0\fs26 <!$Scr_Cs::0> copies the layout, and changes the copy. <$Scr_Cs::0>
+\f2\fs22 --remove
+\f0\fs26 <!$Scr_Cs::0> removes the layout, unless a section type uses it.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls3\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 LAYOUT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the name of the layout.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --add
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - add a layout with this name.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --copy NAME
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - copy the layout to a new layout with this name, and change the copy.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --remove
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - remove the layout.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --name NAME
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the new name of the layout.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --title
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --metadata
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --synopsis
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --text
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --notes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> <$Scr_Cs::0>
+\f2\fs22 \cf0 yes|no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - whether the layout includes the title, metadata, synopsis, text or notes of the item.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --title-prefix TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the text before a title.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --title-suffix TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the text after a title.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --title-case CASE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --prefix-case CASE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --suffix-case CASE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the letters of the title, prefix or suffix: <$Scr_Cs::0>
+\f2\fs22 \cf0 Normal
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 Uppercase
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 SmallCaps
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 \cf0 Lowercase
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --title-style STYLE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --prefix-style STYLE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --suffix-style STYLE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --text-style STYLE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the paragraph style of the title, its prefix, its suffix or the text, by its name in the format. <$Scr_Cs::0>
+\f2\fs22 \cf0 ""
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> takes the style off. The compile uses the style of the text with Override text and notes formatting on.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --run-in yes|no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - whether the title runs into the text after it.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --hashes N|level
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - how many hashes start a title: a number, 0 for none, or <$Scr_Cs::0>
+\f2\fs22 \cf0 level
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> for one hash for each level of the item.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --prefix-inside-hashes yes|no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - whether the prefix of a title goes inside its hashes.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --suffix-inside-hashes yes|no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - whether the suffix of a title goes inside its hashes.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --override-formatting yes|no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - whether text in no style gets the text formatting of the layout (Override text and notes formatting).\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --space-before TWIPS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the space before each paragraph in the text formatting of the layout, in twips (20 twips are one point). 0 gives none.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --space-after TWIPS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the space after each paragraph, in twips. 0 gives none.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format layout Notes.scriv 'Folder Title' --copy 'Chapter Title' --title-prefix 'Chapter '
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools format assign
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Gives a section type a layout of a format.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format assign PROJECT TYPE LAYOUT [--format FORMAT] [--dry-run] [--json] [--quiet] [--remove-leftovers]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 As-Is
+\f0\fs26 <!$Scr_Cs::0> as the layout writes the text of the item with nothing added. When the format has a layout of its own with that name, the section type gets that layout. The command also makes the format the one that the project compiles with.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format assign Notes.scriv Heading 'Chapter Title'
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools format style
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Adds, changes or removes a style of a format. Only the options given change.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format style PROJECT STYLE [--format FORMAT] [--add Para|Char|Para+Char | --remove] [--prefix TEXT] [--suffix TEXT] [--line-prefix TEXT] [--line-suffix TEXT] [--delete-text yes|no] [--raw-markup yes|no] [--space-before TWIPS] [--space-after TWIPS] [--yes] [--no-input] [--dry-run] [--json] [--quiet] [--remove-leftovers]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+The style of a format tells what a compile writes around text in the project style of the same name.\
+When a change gives the style for code blocks a code fence, the command turns that setting of the format off and says why on stderr. The setting puts a tab before each line, which turns a fence into code.\
+A change to the Code Block style gives the format a language style for each language style of the project. When the Code Block has no fence for a language to follow, the command says why on stderr. A new fence for the Code Block style goes to each language style of the format too.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls4\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 STYLE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the name of the style.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --add Para|Char|Para+Char
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - add the style first, with this type. The command also adds it to the project, if the project has no style with that name. The new style starts with the formatting of the project style with that name.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --remove
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - remove the style from the format.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --prefix TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the text before a run of text in the style.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --suffix TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the text after a run of text in the style.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --line-prefix TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the text at the start of each line in the style.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --line-suffix TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the text at the end of each line in the style.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --delete-text yes|no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - whether a compile leaves out the text in the style.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --raw-markup yes|no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - whether the text in the style is markup that the compile writes as typed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --space-before TWIPS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --space-after TWIPS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the space before and after each paragraph in the formatting of the style, in twips. 0 gives none.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools format style Notes.scriv Aside --format 'Notes Markdown' --add Para --prefix '> '
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b See also
+\f0\b0 \
+{\field{\*\fldinst{HYPERLINK "tasks.md#change-a-compile-format"}}{\fldrslt Change a compile format}}}

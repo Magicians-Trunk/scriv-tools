@@ -1,0 +1,19 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;}
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 Every request needs a token in the <$Scr_Cs::0>
+\f1\fs22 Authorization
+\f0\fs26 <!$Scr_Cs::0> header.\
+\pard\li360\pardirnatural\partightenfactor0
+
+\f1\fs22 <$Scr_Ps::1>curl https://api.example.com/v1/users \\\
+  -H "Authorization: Bearer $API_TOKEN"\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::1>Create tokens in the dashboard, and give each one only the scopes it needs. A request with a missing or expired token gets <$Scr_Cs::0>
+\f1\fs22 401
+\f0\fs26 <!$Scr_Cs::0>, and a token without the scope gets <$Scr_Cs::0>
+\f1\fs22 403
+\f0\fs26 <!$Scr_Cs::0>.}

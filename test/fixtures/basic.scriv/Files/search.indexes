@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SearchIndexes Version="1.0">
+    <Documents>
+        <Document ID="AE1C5F94-14D2-4F38-A1E1-2620809F0027">
+            <Title>Part One</Title>
+        </Document>
+        <Document ID="FB3F99B8-AC21-456B-8819-6D8DB0630B6C">
+            <Title>Chapter One</Title>
+            <Text>It’s a “quoted” line — with two  spaces…
+Second paragraph.</Text>
+        </Document>
+        <Document ID="74E88DB4-5510-8B43-B125-ED181FB464A4">
+            <Text>Untitled first line
+Run make check now.</Text>
+        </Document>
+        <Document ID="48447BAA-FC9B-46E9-AED9-A5930020DA70">
+            <Title>Chapter Two</Title>
+            <Text>Before the list
+	•	First item
+	•	Second item
+After the list
+	1.	One
+	2.	Two
+A quoted line
+End.</Text>
+        </Document>
+        <Document ID="937B2E3E-045D-8231-8FAD-96A6D28FD08D">
+            <Title>Section A</Title>
+            <Text>Deep text.</Text>
+        </Document>
+        <Document ID="72C900B6-C485-8DF0-9A91-598BB6E15A91">
+            <Title>Deep Folder</Title>
+        </Document>
+        <Document ID="B3615891-ACE7-8E40-8E02-50F0CA82F3EE">
+            <Title>Deepest</Title>
+            <Text>Bottom.</Text>
+        </Document>
+        <Document ID="F385BFE4-1551-8CA3-8278-1199439000D5">
+            <Title>Part Two</Title>
+        </Document>
+        <Document ID="162AAFE4-AC54-8CB4-874B-4E8613DBB0D4">
+            <Title>Left Out</Title>
+            <Text>Not compiled.</Text>
+        </Document>
+    </Documents>
+</SearchIndexes>

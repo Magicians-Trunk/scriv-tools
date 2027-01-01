@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ScrivenerProject Identifier="E550AF22-42B2-8D0B-9969-22012236ED65" Version="2.0" Creator="SCRMAC-3.5.2-17487" Device="Mac" Author="" Modified="2026-12-17 09:00:00 +0000" ModID="3005B49E-8BE4-8607-8F62-413416FCE314">
+    <Binder>
+        <BinderItem UUID="C548032F-FD68-82FA-ACB0-F98548CEDBEB" Type="DraftFolder" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+            <Title>Draft</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <Children>
+                <BinderItem UUID="315B58D1-9D43-8F54-BC25-B6593453F31A" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+                <BinderItem UUID="DE8B81C5-6CB5-8CB7-9D27-7EA26DCC3374" Type="Folder" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                    <Title>Layouts</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <Children>
+                        <BinderItem UUID="A3E39D67-38D6-8FE8-9CF7-9704C7A91EB2" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Outline 2</Title>
+                            <MetaData>
+                                <SectionType>056325A7-F5C3-8A0A-B5AC-0D5CFFADD642</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                            <Children>
+                                <BinderItem UUID="2EFC5AC5-3E8C-8677-B8DF-ED8C56AE2014" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                                    <Title>Outline 3</Title>
+                                    <MetaData>
+                                        <SectionType>056325A7-F5C3-8A0A-B5AC-0D5CFFADD642</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                    <Children>
+                                        <BinderItem UUID="12C758CA-710B-8E7B-9FA4-A726A2BFD702" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                                            <Title>Outline 4</Title>
+                                            <MetaData>
+                                                <SectionType>056325A7-F5C3-8A0A-B5AC-0D5CFFADD642</SectionType>
+                                                <IncludeInCompile>Yes</IncludeInCompile>
+                                            </MetaData>
+                                            <TextSettings>
+                                                <TextSelection>0,0</TextSelection>
+                                            </TextSettings>
+                                            <Children>
+                                                <BinderItem UUID="AB9ACCC8-C348-82EC-8960-2E078F998562" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                                                    <Title>Outline 5</Title>
+                                                    <MetaData>
+                                                        <SectionType>056325A7-F5C3-8A0A-B5AC-0D5CFFADD642</SectionType>
+                                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                                    </MetaData>
+                                                    <TextSettings>
+                                                        <TextSelection>0,0</TextSelection>
+                                                    </TextSettings>
+                                                    <Children>
+                                                        <BinderItem UUID="B3545DF0-A3E2-8ECE-9AA2-38CBD17A0AA5" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                                                            <Title>Outline 6</Title>
+                                                            <MetaData>
+                                                                <SectionType>056325A7-F5C3-8A0A-B5AC-0D5CFFADD642</SectionType>
+                                                                <IncludeInCompile>Yes</IncludeInCompile>
+                                                            </MetaData>
+                                                            <TextSettings>
+                                                                <TextSelection>0,0</TextSelection>
+                                                            </TextSettings>
+                                                            <Children>
+                                                                <BinderItem UUID="301603B2-C15D-8936-9EB0-D005D625A34F" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                                                                    <Title>Outline 7</Title>
+                                                                    <MetaData>
+                                                                        <SectionType>056325A7-F5C3-8A0A-B5AC-0D5CFFADD642</SectionType>
+                                                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                                                    </MetaData>
+                                                                    <TextSettings>
+                                                                        <TextSelection>0,0</TextSelection>
+                                                                    </TextSettings>
+                                                                </BinderItem>
+                                                            </Children>
+                                                        </BinderItem>
+                                                    </Children>
+                                                </BinderItem>
+                                            </Children>
+                                        </BinderItem>
+                                    </Children>
+                                </BinderItem>
+                            </Children>
+                        </BinderItem>
+                        <BinderItem UUID="907A9CBA-61CA-83BB-AAFF-CC7129A700A4" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>List Single</Title>
+                            <MetaData>
+                                <SectionType>A38D2D0C-2032-8A42-A685-6F1B82B27FCB</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                            <Children>
+                                <BinderItem UUID="E9555205-D42B-8D2D-9472-07460E3C29C2" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                                    <Title>Ends in Single</Title>
+                                    <MetaData>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                            </Children>
+                        </BinderItem>
+                        <BinderItem UUID="D3A64F7F-CEE5-853C-8D81-26369FFBC4C1" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>After Single</Title>
+                            <MetaData>
+                                <SectionType>211BF41F-E522-8E20-B0CE-8B5283AAA701</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="0C5CEB9C-C708-8F2F-8C60-2F2E1EA49893" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>List PageBreak</Title>
+                            <MetaData>
+                                <SectionType>A38D2D0C-2032-8A42-A685-6F1B82B27FCB</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                            <Children>
+                                <BinderItem UUID="5FA61B9A-DADF-8EA2-849E-17162500CF5B" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                                    <Title>Ends in PageBreak</Title>
+                                    <MetaData>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                            </Children>
+                        </BinderItem>
+                        <BinderItem UUID="D03F672E-A61E-8C2D-9317-366B6AC8CB08" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>After PageBreak</Title>
+                            <MetaData>
+                                <SectionType>10510F20-FF50-829E-AF90-43C6FBBDFCD4</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="1E5FD069-D867-843B-989D-736B4797179A" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>List Custom</Title>
+                            <MetaData>
+                                <SectionType>A38D2D0C-2032-8A42-A685-6F1B82B27FCB</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                            <Children>
+                                <BinderItem UUID="866C0BE8-BAA3-8D93-BEF8-9DD61CECF2FE" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                                    <Title>Ends in Custom</Title>
+                                    <MetaData>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                            </Children>
+                        </BinderItem>
+                        <BinderItem UUID="F30CAD0E-019F-8C25-9022-6239C86F8ABF" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>After Custom</Title>
+                            <MetaData>
+                                <SectionType>AC2332C5-CCD9-822C-8E54-4EA1DDE74ADD</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="7014F75A-2FFA-8BE0-82CF-1F1BCED63360" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Own Page Break</Title>
+                            <MetaData>
+                                <SectionType>AF8D82E1-2C6E-8DBD-9195-99F757832D80</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="A4948714-E75A-8868-B177-4E2E7AFF17E4" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Separator After</Title>
+                            <MetaData>
+                                <SectionType>3F4A0527-2944-8F4D-9D9D-5D313990FF45</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="5BCE2280-77F5-82C6-9777-F36F4F425133" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <MetaData>
+                                <SectionType>F5F1F35F-B519-8E7F-9B1C-71B7A7E7AE15</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="3D88E885-F253-890A-A1DD-762A03CBE013" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>The 1st Day</Title>
+                            <MetaData>
+                                <SectionType>B9086FEC-7A42-86E3-BB9F-3027BF956D11</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>place</FieldID>
+                                        <Value>The 3rd of the metadata</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="674FCC4E-8935-8F6C-A753-8D18C232F33E" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Suffix after a Space</Title>
+                            <MetaData>
+                                <SectionType>9C510AB4-8B32-815F-BF25-2D215B2BFC6C</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="E36A89BB-F911-88FB-89E8-7DDC6A3A0D2D" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Suffix after Returns</Title>
+                            <MetaData>
+                                <SectionType>5C127D10-4249-869C-98B4-C7D959BB3C5F</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="8884ED50-9940-8A0A-8367-F61DBA994E10" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Wildcard</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+                <BinderItem UUID="22357E60-3232-885D-A70F-4D9E4E3B78BB" Type="Folder" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                    <Title>Notes</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <Children>
+                        <BinderItem UUID="E415B642-B2A1-8674-8B63-83A6647629FA" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Kept Comment</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="4DA5B698-1E47-81EF-A580-9AA9C66AED38" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Annotation over Paragraphs</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="1F9742CE-F2B9-8F0F-A02C-BF377F104B8B" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Annotation in a Cell</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+                <BinderItem UUID="25C7A34E-A84B-85E4-AEC7-E70A400C263B" Type="Folder" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                    <Title>Rich Text</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <Children>
+                        <BinderItem UUID="DAD23E8E-2FFB-8B9A-9245-306B9D592A88" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Marked Words</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="61B9485F-5F39-8C0D-9904-A846AAB2676A" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Emptied Paragraph</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="356B47EB-DAF0-851D-8151-59A14A1A2223" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Picture between Paragraphs</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="479C5491-A4E8-8AE9-9DF8-5E4AD322A468" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Table to Include</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="A0EC8F66-35F2-863C-8E0B-340CB0CEC365" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Table Included</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+                <BinderItem UUID="7015E3BE-054A-87D3-8BB3-188DC542E0BA" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                    <Title>Last</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+            </Children>
+        </BinderItem>
+        <BinderItem UUID="EC006F59-D921-899F-885F-4BF0D7677E03" Type="ResearchFolder" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+            <Title>Research</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <Children>
+                <BinderItem UUID="BDCF0C95-8DA4-83F4-8984-8C1F5E033D95" Type="Folder" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                    <Title>Table Edits</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <Children>
+                        <BinderItem UUID="51453AFB-2B95-863C-A345-EEF58E5D02CD" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Merged Cells</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="5D14BFF7-983A-86CD-B9DF-8A9E14F9622D" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Styled Cells</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="13D0E1F9-E3F5-83F7-9DCC-207A66D96F30" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Nested Table</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="58DAA6FA-C850-84C7-8054-D88A4C362179" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>Note into a Table</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="E67D6AA9-60F1-89D8-8EE1-3A46CEBFDF84" Type="Text" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+                            <Title>New Comment</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+            </Children>
+        </BinderItem>
+        <BinderItem UUID="3E917FE2-AD08-861E-B289-2E38C6DA36EB" Type="TrashFolder" Created="2026-12-17 09:00:00 +0000" Modified="2026-12-17 09:00:00 +0000">
+            <Title>Trash</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+        </BinderItem>
+    </Binder>
+    <Collections>
+        <Collection Type="Binder" ID="65406815-FBD6-8BB3-ADD4-799B46B74C6F" Color="0.112547 0.112547 0.112547">
+            <Title>Binder</Title>
+        </Collection>
+        <Collection Type="RecentSearch" ID="825667E6-C2EE-8519-AB63-88ED19716A41" Color="0.190666 0.172707 0.216531">
+            <Title>Search Results</Title>
+        </Collection>
+    </Collections>
+    <SectionTypes>
+        <TypeDefinitions>
+            <Type ID="8CEA2386-3181-8210-91E8-9302B845FFDE">Heading</Type>
+            <Type ID="D94B74A9-C616-82EE-BAEF-F7B478759288">Sub-Heading</Type>
+            <Type ID="51F985BC-9C59-8BF6-B4F3-A14BCDC14701">Section</Type>
+            <Type ID="056325A7-F5C3-8A0A-B5AC-0D5CFFADD642">Outline Number</Type>
+            <Type ID="A38D2D0C-2032-8A42-A685-6F1B82B27FCB">Late Suffix</Type>
+            <Type ID="211BF41F-E522-8E20-B0CE-8B5283AAA701">After Single</Type>
+            <Type ID="10510F20-FF50-829E-AF90-43C6FBBDFCD4">After PageBreak</Type>
+            <Type ID="AC2332C5-CCD9-822C-8E54-4EA1DDE74ADD">After Custom</Type>
+            <Type ID="AF8D82E1-2C6E-8DBD-9195-99F757832D80">Own Page Break</Type>
+            <Type ID="3F4A0527-2944-8F4D-9D9D-5D313990FF45">Separator After</Type>
+            <Type ID="F5F1F35F-B519-8E7F-9B1C-71B7A7E7AE15">Untitled Prefix</Type>
+            <Type ID="B9086FEC-7A42-86E3-BB9F-3027BF956D11">Ordinals</Type>
+            <Type ID="9C510AB4-8B32-815F-BF25-2D215B2BFC6C">Suffix after a Space</Type>
+            <Type ID="5C127D10-4249-869C-98B4-C7D959BB3C5F">Suffix after Returns</Type>
+        </TypeDefinitions>
+        <LevelTypes>
+            <Folders>
+                <Type>8CEA2386-3181-8210-91E8-9302B845FFDE</Type>
+            </Folders>
+            <Containers>
+                <Type>51F985BC-9C59-8BF6-B4F3-A14BCDC14701</Type>
+            </Containers>
+            <Files>
+                <Type>51F985BC-9C59-8BF6-B4F3-A14BCDC14701</Type>
+            </Files>
+        </LevelTypes>
+    </SectionTypes>
+    <LabelSettings>
+        <Title>Label</Title>
+        <DefaultLabelID>-1</DefaultLabelID>
+        <Labels>
+            <Label ID="-1">No Label</Label>
+            <Label ID="0" Color="0.993495 0.701227 0.732594">Red</Label>
+            <Label ID="1" Color="0.995418 0.790968 0.65239">Orange</Label>
+            <Label ID="2" Color="0.99772 0.892753 0.652574">Yellow</Label>
+            <Label ID="3" Color="0.715848 0.948734 0.697698">Green</Label>
+            <Label ID="4" Color="0.702312 0.888297 0.97426">Blue</Label>
+            <Label ID="5" Color="0.957564 0.766768 0.999625">Purple</Label>
+        </Labels>
+    </LabelSettings>
+    <StatusSettings>
+        <Title>Status</Title>
+        <DefaultStatusID>-1</DefaultStatusID>
+        <StatusItems>
+            <Status ID="-1">No Status</Status>
+            <Status ID="0">To Do</Status>
+            <Status ID="1">In Progress</Status>
+            <Status ID="2">First Draft</Status>
+            <Status ID="3">Revised Draft</Status>
+            <Status ID="4">Final Draft</Status>
+            <Status ID="5">Done</Status>
+        </StatusItems>
+    </StatusSettings>
+    <CustomMetaDataSettings>
+        <MetaDataField ID="place" Type="Text" Wraps="No" Align="Left">
+            <Title>Place</Title>
+        </MetaDataField>
+    </CustomMetaDataSettings>
+    <ProjectTargets Notify="No">
+        <DraftTarget Type="Words" CountIncludedOnly="Yes" CurrentCompileGroupOnly="No" Deadline="2026-12-17 09:00:00 +0000" IgnoreDeadline="Yes">0</DraftTarget>
+        <SessionTarget Type="Words" CountDraftOnly="Yes" AllowNegatives="Yes" NextResetDate="2026-12-18 09:00:00 +0000" ResetType="Time" ResetTime="00:00" DeterminedFromDeadline="No" WritingDays="" CanWriteOnDeadlineDate="No">0</SessionTarget>
+        <PreviousSession Words="0" Characters="0" Date="2026-12-17 09:00:00 +0000"/>
+    </ProjectTargets>
+    <RecentWritingHistory Date="2026-12-17 09:00:00 +0000">
+        <DraftWordCount>0</DraftWordCount>
+        <DraftCharCount>0</DraftCharCount>
+        <OtherWordCount>0</OtherWordCount>
+        <OtherCharCount>0</OtherCharCount>
+    </RecentWritingHistory>
+    <PrintSettings PaperSize="612.0,792.0" LeftMargin="72.0" RightMargin="72.0" TopMargin="90.0" BottomMargin="90.0" PaperType="na-letter" Orientation="Portrait" HorizontalPagination="Clip" VerticalPagination="Auto" ScaleFactor="1.0" HorizontallyCentered="Yes" VerticallyCentered="Yes" Collates="Yes" PagesAcross="1" PagesDown="1"/>
+</ScrivenerProject>

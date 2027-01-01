@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SearchIndexes Version="1.0">
+    <Documents>
+        <Document ID="A0000000-0000-4000-8000-000000000001">
+            <Title>Placeholders</Title>
+        </Document>
+        <Document ID="D72093EE-5182-8335-85BA-18997A6121A3">
+            <Title>Dates now</Title>
+            <Text>year &lt;$year&gt; | iso &lt;$date:yyyy-MM-dd&gt;
+short &lt;$shortdate&gt; | medium &lt;$mediumdate&gt; | long &lt;$longdate&gt; | full &lt;$fulldate&gt;
+month &lt;$month&gt; &lt;$shortmonth&gt; &lt;$numericalmonth&gt; &lt;$shortnumericalmonth&gt; | day &lt;$day&gt; &lt;$longday&gt; | weekday &lt;$weekday&gt; &lt;$shortweekday&gt;</Text>
+        </Document>
+        <Document ID="3C9B1A5E-4FC9-8857-8AA6-395679F555BD">
+            <Title>Binder dates</Title>
+            <Text>created &lt;$createdDate&gt; | &lt;$shortCreatedDate&gt; | &lt;$mediumCreatedDate&gt; | &lt;$longCreatedDate&gt; | &lt;$fullCreatedDate&gt;
+times &lt;$createdTime&gt; | &lt;$mediumCreatedTime&gt; | modified &lt;$modifiedDate&gt;</Text>
+        </Document>
+        <Document ID="A0000000-0000-4000-8000-000000000002">
+            <Title>Stats</Title>
+            <Text>words &lt;$wc&gt; &lt;$wc100&gt; chars &lt;$cc&gt; &lt;$cc100&gt; docs &lt;$doccount&gt; link &lt;$linkID&gt;</Text>
+        </Document>
+        <Document ID="BC7AD9B2-4138-89AE-AD33-D5BC03F18E60">
+            <Title>Numbering ahn</Title>
+        </Document>
+        <Document ID="02AC8453-1EE2-8B62-B00F-756E5F856FD2">
+            <Title>ahn one</Title>
+            <Text>ahn &lt;$ahn&gt;</Text>
+        </Document>
+        <Document ID="710A6744-DFC3-844F-8B64-FB51C0A1D0A9">
+            <Title>ahn deep</Title>
+            <Text>ahn &lt;$ahn&gt;</Text>
+        </Document>
+        <Document ID="0CF333A0-E836-8350-A894-7010241BD0AA">
+            <Title>ahn two</Title>
+            <Text>ahn &lt;$ahn&gt;</Text>
+        </Document>
+        <Document ID="F5EA2537-BA3C-8422-927D-B5100EC839A5">
+            <Title>ahn plain</Title>
+            <Text>no tag</Text>
+        </Document>
+        <Document ID="B4050F3C-B57A-89E5-9CB7-88ACDA9D0E07">
+            <Title>ahn three</Title>
+            <Text>ahn &lt;$ahn&gt;</Text>
+        </Document>
+        <Document ID="85F661F1-8940-886D-9252-C59215C4E018">
+            <Title>Numbering aon</Title>
+        </Document>
+        <Document ID="C261B3A6-6910-8EA1-B61A-CA8A37FB7F45">
+            <Title>aon one</Title>
+            <Text>aon &lt;$aon&gt;</Text>
+        </Document>
+        <Document ID="A5BFCA6B-DF66-882D-B801-A7A7E78FDE87">
+            <Title>aon deep</Title>
+            <Text>aon &lt;$aon&gt;</Text>
+        </Document>
+        <Document ID="8579AE5F-F775-888F-8136-8DB258917F2D">
+            <Title>aon two</Title>
+            <Text>aon &lt;$aon&gt;</Text>
+        </Document>
+        <Document ID="8DC21711-7B27-810F-8522-DDDBD0E4D624">
+            <Title>aon plain</Title>
+            <Text>no tag</Text>
+        </Document>
+        <Document ID="4F53B81A-FA77-8ABA-BAED-7D75012271AC">
+            <Title>aon three</Title>
+            <Text>aon &lt;$aon&gt;</Text>
+        </Document>
+        <Document ID="7D1E7C17-D89F-8B9E-8B33-B9539ADD636F">
+            <Title>Numbering hn_0</Title>
+        </Document>
+        <Document ID="6B8B0D4B-85DE-8A1C-AF1F-82C928B1FEF2">
+            <Title>hn_0 one</Title>
+            <Text>hn_0 &lt;$hn_0&gt;</Text>
+        </Document>
+        <Document ID="4E8740D7-5F63-88A6-873E-6D0B8FB90476">
+            <Title>hn_0 deep</Title>
+            <Text>hn_0 &lt;$hn_0&gt;</Text>
+        </Document>
+        <Document ID="BEC05521-B5B1-8407-8A25-0F58E400A5D4">
+            <Title>hn_0 two</Title>
+            <Text>hn_0 &lt;$hn_0&gt;</Text>
+        </Document>
+        <Document ID="06FAB9DB-74E8-897C-A444-23A9157C5E25">
+            <Title>hn_0 plain</Title>
+            <Text>no tag</Text>
+        </Document>
+        <Document ID="EB80D4D3-2BE4-850C-9665-BC9021793057">
+            <Title>hn_0 three</Title>
+            <Text>hn_0 &lt;$hn_0&gt;</Text>
+        </Document>
+        <Document ID="4B2ABD39-6C86-81A0-8B28-071CAF2C238B">
+            <Title>Numbering hn_level1</Title>
+        </Document>
+        <Document ID="37B0E694-0D83-81B4-B301-A642252A3CC5">
+            <Title>hn_level1 one</Title>
+            <Text>hn_level1 &lt;$hn_level1&gt;</Text>
+        </Document>
+        <Document ID="438A018F-94CF-848D-94A6-5909F90E072B">
+            <Title>hn_level1 deep</Title>
+            <Text>hn_level1 &lt;$hn_level1&gt;</Text>
+        </Document>
+        <Document ID="B969A9EC-1D7C-8D16-B7F9-51067E95D818">
+            <Title>hn_level1 two</Title>
+            <Text>hn_level1 &lt;$hn_level1&gt;</Text>
+        </Document>
+        <Document ID="B51BF2B7-5E5A-8093-BCA9-D9B90FD4EAF1">
+            <Title>hn_level1 plain</Title>
+            <Text>no tag</Text>
+        </Document>
+        <Document ID="93C07F5E-3E89-8AA8-BAA9-10D6947F5A1F">
+            <Title>hn_level1 three</Title>
+            <Text>hn_level1 &lt;$hn_level1&gt;</Text>
+        </Document>
+        <Document ID="91C2CF83-BBAB-802B-9B80-AA8718A8F57C">
+            <Title>Text</Title>
+        </Document>
+        <Document ID="B2D9462D-AD62-8C70-AC5D-CB0DF1CA9509">
+            <Title>Nested lists</Title>
+            <Text>Before
+	•	one
+	◦	one inner
+	◦	two inner
+	•	two
+	1.	first
+	a.	first inner
+	2.	second
+After</Text>
+        </Document>
+        <Document ID="A0000000-0000-4000-8000-000000000135">
+            <Title>Line breaks</Title>
+            <Text>one two three
+	•	item continued
+After</Text>
+        </Document>
+        <Document ID="A0000000-0000-4000-8000-000000000136">
+            <Title>Footnotes kept</Title>
+            <Text>Text with a notethe footnote and more.</Text>
+        </Document>
+        <Document ID="A0000000-0000-4000-8000-000000000137">
+            <Title>Annotations kept</Title>
+            <Text>Text an annotation more.</Text>
+        </Document>
+        <Document ID="A0000000-0000-4000-8000-000000000138">
+            <Title>Comments kept</Title>
+            <Text>Some commented words here.</Text>
+            <Comments>the comment text</Comments>
+        </Document>
+        <Document ID="A0000000-0000-4000-8000-000000000139">
+            <Title>Preserve formatting</Title>
+            <Text>Raw *kept as typed* done.</Text>
+        </Document>
+        <Document ID="B3BB63B3-A4F2-8357-A4BE-EED8CEAA478C">
+            <Title>Struck text</Title>
+            <Text>keep gone kept</Text>
+        </Document>
+        <Document ID="18FDA113-DFED-8EEC-B801-7D88FBEC1216">
+            <Title>Links</Title>
+            <Text>Web example and doc the stats.</Text>
+        </Document>
+        <Document ID="A78C009D-F159-8D06-BF45-7822DCDAF16D">
+            <Title>Heading on list item</Title>
+            <Text>Intro
+	•	Streaming Service
+After</Text>
+        </Document>
+        <Document ID="3C435265-B422-8E51-807A-22E01135B6F0">
+            <Title>Deleted style</Title>
+            <Text>Kept line
+This line is deleted
+Also kept</Text>
+        </Document>
+        <Document ID="A6B54E50-AC0F-8DE9-9209-E627334026D8">
+            <Title>Filtered out</Title>
+            <Text>This document has the Blue label.</Text>
+        </Document>
+        <Document ID="E34390F1-25E9-8F57-A924-2E5D534D0875">
+            <Title>Tables</Title>
+        </Document>
+        <Document ID="A0000000-0000-4000-8000-000000000146">
+            <Title>Vertical merge</Title>
+            <Text>H1
+H2
+tall
+r1
+r2
+</Text>
+        </Document>
+        <Document ID="4FD1A968-8BA5-808C-861C-97C91F10981F">
+            <Title>Two paragraph cell</Title>
+            <Text>H1
+H2
+line one
+line two
+b
+</Text>
+        </Document>
+        <Document ID="D665F496-F85E-8BEE-A8B5-454DBC880FE7">
+            <Title>Justified cell</Title>
+            <Text>H1
+H2
+j
+b
+</Text>
+        </Document>
+        <Document ID="3D7302F0-35EB-8542-BDBB-5F3BAC5E69B4">
+            <Title>Uneven rows</Title>
+            <Text>H1
+H2
+H3
+a
+b
+</Text>
+        </Document>
+        <Document ID="ED6DA9AA-7C0F-8EF6-AD4B-0E2B59074110">
+            <Title>Layouts</Title>
+        </Document>
+        <Document ID="BD2CA666-7A3C-86A6-BB09-F61CB4087304">
+            <Title>Metadata</Title>
+            <Text>Body of Metadata</Text>
+        </Document>
+        <Document ID="959E0475-2175-81B8-9B1D-19B1E19FC5D6">
+            <Title>Title Prefix</Title>
+            <Text>Body of Title Prefix</Text>
+        </Document>
+        <Document ID="94640905-3A28-84F5-AC40-AF4FF3FF76AE">
+            <Title>Two Hashes</Title>
+            <Text>Body of Two Hashes</Text>
+        </Document>
+        <Document ID="8F45F0A8-E2C8-88A0-A899-8AFB71E138D6">
+            <Title>No Hashes</Title>
+            <Text>Body of No Hashes</Text>
+        </Document>
+        <Document ID="1A96D92C-383C-81C7-A08A-D35824CA48A4">
+            <Title>Uppercase</Title>
+            <Text>Body of Uppercase</Text>
+        </Document>
+        <Document ID="AD4E6EA0-0EC1-8EC4-B728-D848A5592869">
+            <Title>Run In</Title>
+            <Text>Body of Run In</Text>
+        </Document>
+        <Document ID="9BE96379-2651-8ADB-B6F9-5D5AE82E200E">
+            <Title>Hashes Inside</Title>
+            <Text>Body of Hashes Inside</Text>
+        </Document>
+        <Document ID="BC15C9CC-A081-8D72-8108-80722976379C">
+            <Title>Page Break</Title>
+            <Text>Body of Page Break</Text>
+        </Document>
+        <Document ID="AB2B1852-01E7-85E9-A7A6-0CE135E80D2B">
+            <Title>Page Break child</Title>
+            <Text>Child of Page Break</Text>
+        </Document>
+        <Document ID="73F9F6CD-27D9-84BD-B332-403668E784DA">
+            <Title>Custom Break</Title>
+            <Text>Body of Custom Break</Text>
+        </Document>
+        <Document ID="EEE19F45-6ACB-8732-8C6E-6CE69C9BE2C4">
+            <Title>Custom Break child</Title>
+            <Text>Child of Custom Break</Text>
+        </Document>
+        <Document ID="C2DD5D57-E881-8391-A7F4-46B2351BA2EC">
+            <Title>After Override</Title>
+            <Text>Body of After Override</Text>
+        </Document>
+        <Document ID="D2C7A7A4-B613-8154-97B9-A1B031958F05">
+            <Title>After Override child</Title>
+            <Text>Child of After Override</Text>
+        </Document>
+        <Document ID="32878474-7BBA-807E-9874-4DA131BA283A">
+            <Title>Padding</Title>
+            <Text>Body of Padding</Text>
+        </Document>
+        <Document ID="DE6F8C76-843C-82D9-B918-53BC45EC31FF">
+            <Title>Upper Words</Title>
+            <Text>Body of Upper Words</Text>
+        </Document>
+        <Document ID="85C2ADDF-BDB9-802D-B16B-FB13AE68CCE6">
+            <Title>Placement</Title>
+            <Text>Body of Placement</Text>
+        </Document>
+        <Document ID="3E7A6D08-31CD-8437-8203-140EE39F2C50">
+            <Title>Placement child</Title>
+            <Text>Child of Placement</Text>
+        </Document>
+        <Document ID="21CF4189-DBAC-8F45-B500-C39F657CBFCC">
+            <Title>Blank Lines</Title>
+            <Text>Body of Blank Lines
+
+after a blank line</Text>
+        </Document>
+        <Document ID="66FDF256-56B2-8859-A33F-4C33281F642C">
+            <Title>Metadata labelled</Title>
+            <Text>Has label and status</Text>
+        </Document>
+        <Document ID="A0000000-0000-4000-8000-000000000003">
+            <Title>Front Matter</Title>
+        </Document>
+        <Document ID="6F66C1C6-5DD1-8F3E-A9F8-32D4DDD3F8EC">
+            <Title>Title page</Title>
+            <Text>Front matter page</Text>
+        </Document>
+    </Documents>
+</SearchIndexes>

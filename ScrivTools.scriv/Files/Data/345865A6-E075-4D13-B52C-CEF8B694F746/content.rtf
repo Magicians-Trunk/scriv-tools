@@ -1,0 +1,102 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::3>Save a project
+\fs28 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::3>
+\f2\b0\fs22 <$Scr_Cs::0>saveProject
+\f0\fs26 <!$Scr_Cs::0> writes the project back as Scrivener writes it, through the file system that the project came from, and is async. It writes only these files:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>The <$Scr_Cs::0>
+\f2\fs22 \cf0 .scrivx
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file, styles and compile settings, where the models no longer match the files.\
+{\listtext	\uc0\u8226 	}The documents and formats that it gets.\
+{\listtext	\uc0\u8226 	}The snapshot RTF files and <$Scr_Cs::0>
+\f2\fs22 \cf0 snapshot.indexes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> entries that an item's change names.\
+{\listtext	\uc0\u8226 	}The lines of <$Scr_Cs::0>
+\f2\fs22 \cf0 docs.checksum
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> that do not match their files.\
+{\listtext	\uc0\u8226 	}For a project read from a file system, each file that a call wrote or removed in its files in memory since the last save, such as the files of <$Scr_Cs::0>
+\f2\fs22 \cf0 copySection
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. The save writes these first.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>Where a save writes a style, a comment, a format or a new text that has no font, it gives it one. Scrivener ignores a style with no font.\
+It gives a date to each item whose documents changed, and to the project, as Scrivener does. See {\field{\*\fldinst{HYPERLINK "concepts.md#saves-and-scrivener"}}{\fldrslt Saves and Scrivener}} for how a save keeps files safe.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::2>const \{ written, warnings \} = await saveProject(project, \{ documents: changed \});<!$Scr_Ps::2>
+\f3 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\f0\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}
+\f2\fs22 \cf0 <$Scr_Ps::1><$Scr_Cs::0>saveProject
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> takes a <$Scr_Cs::0>
+\f2\fs22 \cf0 ProjectChanges
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>: the changed documents and formats, <$Scr_Cs::0>
+\f2\fs22 \cf0 removeLeftovers
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, and <$Scr_Cs::0>
+\f2\fs22 \cf0 beforeWrite
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. The save calls <$Scr_Cs::0>
+\f2\fs22 \cf0 beforeWrite
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> right before its first write, when each earlier save of the project is done. Where <$Scr_Cs::0>
+\f2\fs22 \cf0 beforeWrite
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> rejects, the save writes nothing.\
+{\listtext	\uc0\u8226 	}A save that finds a temporary file that a crash left throws a <$Scr_Cs::0>
+\f2\fs22 \cf0 LeftoverWritesError
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, which names each file. It changes nothing. With <$Scr_Cs::0>
+\f2\fs22 \cf0 removeLeftovers
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, the save removes these files first.\
+{\listtext	\uc0\u8226 	}It gives a <$Scr_Cs::0>
+\f2\fs22 \cf0 SaveResult
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>: the files that it wrote and removed, its warnings, and the entries of the records of Scrivener that it changed (<$Scr_Cs::0>
+\f2\fs22 \cf0 records
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>).\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 layRecords
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> puts such entries over a newer copy of a record, such as the copy that Scrivener writes again.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 RECORD_FILES
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> names the two records.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>A save first reads the files that it compares, and no other file of the project. A read that fails stops the save, which then writes nothing. Then the save takes the project and the changes as they are, all at once. An edit that a program makes before that is in the save. The next save writes an edit that comes later. The same is true of a file that the program writes in the files in memory during the save. Two saves of one project go one after the other. The second starts when the first ends, and takes the project as it is then.\
+A project that <$Scr_Cs::0>
+\f2\fs22 openInMemory
+\f0\fs26 <!$Scr_Cs::0> opened has no file system, so its save writes only to its files in memory.\
+<$Scr_Cs::0>
+\f2\fs22 holdProjects
+\f0\fs26 <!$Scr_Cs::0> runs work of your own on projects of the disk while no other program of the same user writes them. Each call that saves takes the same lock. A call inside <$Scr_Cs::0>
+\f2\fs22 holdProjects
+\f0\fs26 <!$Scr_Cs::0> does not wait for it again. <$Scr_Cs::0>
+\f2\fs22 heldOnDisk
+\f0\fs26 <!$Scr_Cs::0> does the same only where the file system is the disk. Where another program still writes the project after 10 seconds, the call throws a <$Scr_Cs::0>
+\f2\fs22 ProjectBusyError
+\f0\fs26 <!$Scr_Cs::0>, and does not run the work. For work that wrote something before, run its next step in <$Scr_Cs::0>
+\f2\fs22 afterWriting
+\f0\fs26 <!$Scr_Cs::0>, so that the error says what.\
+A save throws a <$Scr_Cs::0>
+\f2\fs22 ChangedSinceReadError
+\f0\fs26 <!$Scr_Cs::0> where a file that it changes is no longer as the project read it. <$Scr_Cs::0>
+\f2\fs22 refuseChangedProject
+\f0\fs26 <!$Scr_Cs::0> makes that check for a whole project. See {\field{\*\fldinst{HYPERLINK "concepts.md#saves-and-scrivener"}}{\fldrslt Saves and Scrivener}}.\
+<$Scr_Cs::0>
+\f2\fs22 writeProjectFiles
+\f0\fs26 <!$Scr_Cs::0> writes the other files of a project, as <$Scr_Cs::0>
+\f2\fs22 readProjectFiles
+\f0\fs26 <!$Scr_Cs::0> gives them. <$Scr_Cs::0>
+\f2\fs22 showItem
+\f0\fs26 <!$Scr_Cs::0> makes an item the one that Scrivener opens the project on, as <$Scr_Cs::0>
+\f2\fs22 item show
+\f0\fs26 <!$Scr_Cs::0> does. Both write through the same safe write as the save, and are async.\
+A save gives a warning when Scrivener can have the project open.}

@@ -1,0 +1,58 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs36 <$Scr_H::1><$Scr_Ps::3>The library
+\fs34 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs36 <!$Scr_H::1><!$Scr_Ps::3>
+\f0\b0\fs26 The package is also a TypeScript library. The library does all the work that the command line does. It reads a project into typed models. A program can change the models, and save them back as Scrivener writes them. The compile reads only the models. Thus a compile of changed models gives the same text as a Scrivener compile of the changed project.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::2>import \{ compileModel, readModel \} from 'scriv-tools';
+\f3 \
+
+\f2 const markdown = await compileModel(await readModel('Notes.scriv'));
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::2>The pages of this part:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>{\field{\*\fldinst{HYPERLINK "#read-a-project"}}{\fldrslt Read a project}}\
+{\listtext	\uc0\u8226 	}{\field{\*\fldinst{HYPERLINK "#change-a-project"}}{\fldrslt Change a project}}\
+{\listtext	\uc0\u8226 	}{\field{\*\fldinst{HYPERLINK "#save-a-project"}}{\fldrslt Save a project}}\
+{\listtext	\uc0\u8226 	}{\field{\*\fldinst{HYPERLINK "#compile-from-a-program"}}{\fldrslt Compile from a program}}\
+{\listtext	\uc0\u8226 	}{\field{\*\fldinst{HYPERLINK "#the-compile-rules"}}{\fldrslt The compile rules}}\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 setUpGit
+\f0\fs26 <!$Scr_Cs::0>, from <$Scr_Cs::0>
+\f2\fs22 scriv-tools/git
+\f0\fs26 <!$Scr_Cs::0>, sets up a git repository as <$Scr_Cs::0>
+\f2\fs22 scriv-tools git setup
+\f0\fs26 <!$Scr_Cs::0> does. <$Scr_Cs::0>
+\f2\fs22 gitSetupNeeds
+\f0\fs26 <!$Scr_Cs::0>, from the same place, gives what <$Scr_Cs::0>
+\f2\fs22 setUpGit
+\f0\fs26 <!$Scr_Cs::0> would write, and writes nothing. <$Scr_Cs::0>
+\f2\fs22 driverMissing
+\f0\fs26 <!$Scr_Cs::0> says why git finds no scriv-tools that runs. <$Scr_Cs::0>
+\f2\fs22 movedFiles
+\f0\fs26 <!$Scr_Cs::0> also gives the files of a folder that moved since the last commit. <$Scr_Cs::0>
+\f2\fs22 copies
+\f0\fs26 <!$Scr_Cs::0> holds those with the same bytes as another, which it does not pair. <$Scr_Cs::0>
+\f2\fs22 alike
+\f0\fs26 <!$Scr_Cs::0> holds the pairs whose bytes on the disk differ. <$Scr_Cs::0>
+\f2\fs22 movedSinceCommit
+\f0\fs26 <!$Scr_Cs::0> does the same, and gives none where the folder has no last commit. All of them run on Node alone.\
+The {\field{\*\fldinst{HYPERLINK "https://grimspec.com/scriv-tools/reference/api"}}{\fldrslt library reference}} has each function and type. To make it in this package, run <$Scr_Cs::0>
+\f2\fs22 vp run docs:reference
+\f0\fs26 <!$Scr_Cs::0>.}

@@ -1,0 +1,67 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sa280\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs36 <$Scr_H::1><$Scr_Ps::2>Agent Instructions
+\fs40 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs36 <!$Scr_H::1><!$Scr_Ps::2>
+\f0\b0\fs26 These are the rules for the documentation of this package.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>The pages of this package are in <$Scr_Cs::0>
+\f2\fs22 \cf0 ScrivTools.scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, its docs project. <$Scr_Cs::0>
+\f2\fs22 \cf0 vp run docs:sync
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> writes <$Scr_Cs::0>
+\f2\fs22 \cf0 README.md
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 AGENTS.md
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 CLAUDE.md
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and the pages in <$Scr_Cs::0>
+\f2\fs22 \cf0 docs/
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> from it. Never edit these files.\
+{\listtext	\uc0\u8226 	}Change a page only in the docs project, through the scriv-tools CLI. To change text, export the page, edit the export, and import it. To change the binder, use <$Scr_Cs::0>
+\f2\fs22 \cf0 item add
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 item move
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 item trash
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 item set
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and the other binder commands.\
+{\listtext	\uc0\u8226 	}Never edit a file in a <$Scr_Cs::0>
+\f2\fs22 \cf0 .scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> folder.\
+{\listtext	\uc0\u8226 	}A larger repository can hold this package as a folder, and make <$Scr_Cs::0>
+\f2\fs22 \cf0 ScrivTools.scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> from a docs project of its own. There, change the pages as the <$Scr_Cs::0>
+\f2\fs22 \cf0 AGENTS.md
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> at its root says.\
+{\listtext	\uc0\u8226 	}When the CLI cannot make a change, stop and say so.\
+{\listtext	\uc0\u8226 	}An editor tool or the shell can write an escape, such as <$Scr_Cs::0>
+\f2\fs22 \cf0 \\uNNNN
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, as the real character. Check the bytes on the disk after you write one.\
+{\listtext	\uc0\u8226 	}To learn a command, run <$Scr_Cs::0>
+\f2\fs22 \cf0 scriv-tools <command> --help
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. <$Scr_Cs::0>
+\f2\fs22 \cf0 docs/tasks.md
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> has the tasks, and <$Scr_Cs::0>
+\f2\fs22 \cf0 docs/command-reference.md
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> has the full command reference.\
+{\listtext	\uc0\u8226 	}Each document has one typed model. Each other form (RTF, Markdown, JSON, the editor) is a transform at the edge of the model. Only that edge works with strings. A compile format tells what a compile writes. It never tells what an edit can do.\
+{\listtext	\uc0\u8226 	}After each change, look for string operations (regex, slice, trim, replace, split) on a structured format. The parsed model must do that work. Move the work into the model, or tell why Scrivener itself defines that part as text. Put trims with the same cause into one named rule.\
+{\listtext	\uc0\u8226 	}scriv-tools is the Scrivener file format and nothing more. No editor concept goes in it: no session, no panel state and no interface words. What an editor makes from it stays in the editor, as calls to the library.\
+{\listtext	\uc0\u8226 	}GitHub is one compile format, as the formats of Scrivener are. It writes what its settings tell it. A behaviour that only code needs is a named setting of each format, which the GitHub format turns on. No code checks which format it is. There is no GitHub mode, and no switch for the reader of the Markdown.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>In a larger repository, the rules of the <$Scr_Cs::0>
+\f2\fs22 AGENTS.md
+\f0\fs26 <!$Scr_Cs::0> at its root apply here too.}

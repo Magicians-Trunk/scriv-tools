@@ -1,0 +1,69 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::3>Compile from a program
+\fs30 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::3>
+\f0\b0\fs26 The compile reads a <$Scr_Cs::0>
+\f2\fs22 ScrivenerModel
+\f0\fs26 <!$Scr_Cs::0> from <$Scr_Cs::0>
+\f2\fs22 readModel
+\f0\fs26 <!$Scr_Cs::0>. Each of these is async, except <$Scr_Cs::0>
+\f2\fs22 outputDifference
+\f0\fs26 <!$Scr_Cs::0>:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 compileModel
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the compiled text.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 compileWithImages
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the text, and the images that it names.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 compileOutputs
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives each file that a compile writes to an output. With a custom field, it gives one file for each value.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 outputDifference
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - tells how a file is different from one of those files, as <$Scr_Cs::0>
+\f2\fs22 \cf0 --check
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> does.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 imagesRead
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the path of each image and each included text file outside the project's folder that a compile reads. A program whose project lives in memory takes these files in first, so that the compile finds them. An included text file can name more files, so the program asks again once it has taken one in.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 takeInImages
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - takes all those files in, for a project that <$Scr_Cs::0>
+\f2\fs22 \cf0 openProject
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> opened. Call it before the compile. A program whose project in memory is not at its real place gives the model an <$Scr_Cs::0>
+\f2\fs22 \cf0 imageSource
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> instead: the real folder of the project, the home folder, and how to look for an image and read it.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 \cf0 <!$Scr_Ps::1><$Scr_Ps::2>import \{ compileOutputs, readModel \} from 'scriv-tools';
+\f3 \
+
+\f2 const \{ files \} = await compileOutputs(await readModel('Notes.scriv'), '.', \{ field: 'targetfile' \});
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::2><$Scr_Cs::0>
+\f2\fs22 readModel
+\f0\fs26 <!$Scr_Cs::0> takes the compile format as its second argument: a name, a file name or a path. To choose the file type too, give it <$Scr_Cs::0>
+\f2\fs22 \{ format, fileType \}
+\f0\fs26 <!$Scr_Cs::0>. <$Scr_Cs::0>
+\f2\fs22 fileTypesOf
+\f0\fs26 <!$Scr_Cs::0> gives the file types of Markdown that a format has.\
+
+\f2\fs22 <$Scr_Cs::0>prepareCompile
+\f0\fs26 <!$Scr_Cs::0> stops at the half-way point, and is async. It gives each section after evaluation, as text that keeps its marks. <$Scr_Cs::0>
+\f2\fs22 writeCompile
+\f0\fs26 <!$Scr_Cs::0> then writes it. A program can change the prepared compile. But the output is the same as the output of Scrivener only when the program makes no change.\
+See {\field{\*\fldinst{HYPERLINK "tasks.md#compile-a-project"}}{\fldrslt Compile a project}}.}

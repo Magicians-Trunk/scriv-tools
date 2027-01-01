@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompileSettings>
+    <ProjectSettings>
+        <Content Scope="Included">
+            <Filter State="On" Exclude="Yes" Type="Label">
+                <Label>4</Label>
+                <Status>-1</Status>
+            </Filter>
+        </Content>
+        <Options>
+            <ResampleImages DPI="72">No</ResampleImages>
+            <DeleteStruckThroughText>Yes</DeleteStruckThroughText>
+            <ConvertTablesAndListToMMD>Yes</ConvertTablesAndListToMMD>
+            <ConvertLinksToMMD>Yes</ConvertLinksToMMD>
+            <PDF>
+                <Cover Bleed="9.0" BleedUnits="pt"/>
+                <Compression Enabled="No">
+                    <ImageResolutionCompressionType>Set</ImageResolutionCompressionType>
+                    <ImageResolution>150</ImageResolution>
+                    <CompressionQuality>0.5</CompressionQuality>
+                </Compression>
+            </PDF>
+            <Scriptwriting>
+                <IncludeTitles>Yes</IncludeTitles>
+                <IncludeSynopses>Yes</IncludeSynopses>
+                <CommentsAsScriptNotes>Yes</CommentsAsScriptNotes>
+            </Scriptwriting>
+            <Ebook>
+                <StartAfterFrontMatter>Yes</StartAfterFrontMatter>
+                <Cover>
+                    <ImageDocument Source="FrontMatter"/>
+                    <Title>Cover</Title>
+                    <SVG Width="600" Height="800"><![CDATA[]]></SVG>
+                </Cover>
+                <TOC PandocDepth="3">
+                    <HTML Generate="Yes">
+                        <Title>Contents</Title>
+                    </HTML>
+                </TOC>
+            </Ebook>
+        </Options>
+        <MetaData>
+            <ProjectTitle>Outstanding Fixture Title</ProjectTitle>
+            <ProjectAbbreviatedTitle>Outstanding Fixture Abbrv Title</ProjectAbbreviatedTitle>
+            <Authors>
+                <Author Role="aut">First Author</Author>
+                <Author Role="aut">Second Author</Author>
+            </Authors>
+            <Surname>Surname Field</Surname>
+            <Forename>Forename Field</Forename>
+            <EbookLanguage>en</EbookLanguage>
+            <FountainTitlePageMetaData>
+                <Value Key="Title"><![CDATA[<$projecttitle>]]></Value>
+                <Value Key="Author"><![CDATA[<$author>]]></Value>
+            </FountainTitlePageMetaData>
+            <MMDMetaData>
+                <Value Key="Title"><![CDATA[<$projecttitle>]]></Value>
+                <Value Key="Author"><![CDATA[<$author>]]></Value>
+            </MMDMetaData>
+        </MetaData>
+    </ProjectSettings>
+    <CurrentFileType>mmd</CurrentFileType>
+    <FormatSettings>
+        <Format ID="DEFAULT">
+            <SectionLayouts>
+                <Type ID="2BFC3FFE-480C-8FDA-8BBD-4743DE6C24F0">NEW-PAGE-HEADER-WITH-TEXT</Type>
+                <Type ID="B69CB576-62A8-8223-81F3-AA57E3E386C0">TEXT-SECTION</Type>
+            </SectionLayouts>
+        </Format>
+        <Format ID="F2000000-0000-4000-8000-000000000001">
+            <SectionLayouts>
+                <Type ID="2BFC3FFE-480C-8FDA-8BBD-4743DE6C24F0">227AB5A7-07C6-8C89-8BBE-36440F575CBA</Type>
+                <Type ID="B69CB576-62A8-8223-81F3-AA57E3E386C0">A29F765A-EBF7-869F-A1D0-25D50693E374</Type>
+                <Type ID="218BEEBC-5879-8A69-90BC-89A3CFD341ED">616AB66D-5D4A-8A70-8DEB-EA708632E401</Type>
+                <Type ID="C88E31BA-D5AE-86C8-918C-2BB4F01777BC">68EB89E0-6D1B-836C-909E-C80C5A03619F</Type>
+                <Type ID="D5B649AA-49F1-8FCB-A580-415B0E02DC45">9C6A9019-3C73-8F11-9347-886596B9E6C4</Type>
+                <Type ID="C1AF7795-0B2C-83AA-B38F-EB28BE48E08A">CCD21340-A79A-8A22-AB04-45454C9DD9F4</Type>
+                <Type ID="A2010310-D62C-8DFE-8E34-14581289850C">6B87CD76-8016-8F88-AF23-974F92AEE644</Type>
+                <Type ID="7ED5401F-56A3-84E9-816A-BE3D01FA5556">152E52B7-09F8-8AFF-BD31-3ED6295A38B2</Type>
+                <Type ID="2CD588B1-D0BF-8C64-A3B4-9E554C1B0E69">BF45D4DE-5180-839D-91CD-3BBB5B630A98</Type>
+                <Type ID="8E326512-A81C-8BE4-AEEB-A089627C6FE2">8F295F67-BCAC-83AF-B3B5-68B7A13D86BA</Type>
+                <Type ID="B834D311-6027-8AAB-B733-3FEA87CE44B6">31E6405B-21D9-83E9-8F04-BF75657BCFC7</Type>
+                <Type ID="6B30D3E2-BE64-84E7-B455-7A12017F0A37">F637D0F2-A54B-83D8-9D6C-6C428E0BDA1A</Type>
+                <Type ID="F6DBDDF2-BFDF-8E99-86BC-5C838B03B6F6">8E62E872-0871-8D87-B65E-63EE4A0AE54F</Type>
+                <Type ID="DBDC4372-C60D-8AC4-968D-4B52BCAF917B">3F0C8E56-9AA6-808B-AE32-F4E59D688F11</Type>
+                <Type ID="2B93DC3C-58D4-86A4-92CE-B4AFF915F189">BCC1266D-A1AD-8605-98C8-0D9AEBD4A714</Type>
+                <Type ID="F57D05B7-AB29-8539-9D8E-925936674FF7">D057F747-CA3E-83AE-88CF-217D2A3E9DBB</Type>
+            </SectionLayouts>
+            <FrontAndBackMatter>
+                <DefaultFrontMatter Add="Yes">A0000000-0000-4000-8000-000000000003</DefaultFrontMatter>
+            </FrontAndBackMatter>
+        </Format>
+    </FormatSettings>
+    <LastUsedFormats>
+        <mmd>F2000000-0000-4000-8000-000000000001</mmd>
+    </LastUsedFormats>
+</CompileSettings>

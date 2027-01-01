@@ -1,0 +1,191 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;\f4\fswiss\fcharset0 ArialMT;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}.}{\leveltext\leveltemplateid101\'02\'00.;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listname ;}\listid2}{\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::5>Add, move and delete items
+\fs34 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::5>
+\f0\b0\fs26 Each command on this page works on one item, which a selector names. <$Scr_Cs::0>
+\f2\fs22 trash empty
+\f0\fs26 <!$Scr_Cs::0> takes no selector. Each command saves the project.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::3>
+\fs28 Add an item
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>\cf0 To add a text under an item, use <$Scr_Cs::0>
+\f2\fs22 item add
+\f0\fs26 <!$Scr_Cs::0>:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::4>scriv-tools item add Notes.scriv path:Draft --title 'Chapter 2'
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::4>The command prints the binder ID of the new item. The new item gets the label and status that the project gives new items. A copy of a template keeps those of the template (see: Set up document templates).\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>To add a folder, add <$Scr_Cs::0>
+\f2\fs22 \cf0 --folder
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}To put the item at a position among the other items, add <$Scr_Cs::0>
+\f2\fs22 \cf0 --index
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. 0 is the first position.\
+{\listtext	\uc0\u8226 	}To add the item at the top of the binder, above the Draft folder, add <$Scr_Cs::0>
+\f2\fs22 \cf0 --top
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and give no selector.\
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::1><$Scr_H::3><$Scr_Ps::3>
+\fs28 Move an item
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>\cf0 To move an item under another item, use <$Scr_Cs::0>
+\f2\fs22 item move
+\f0\fs26 <!$Scr_Cs::0> with <$Scr_Cs::0>
+\f2\fs22 --to
+\f0\fs26 <!$Scr_Cs::0>:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::4>scriv-tools item move Notes.scriv 'path:Draft/Chapter 2' --to path:Draft --index 0
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::4>Without <$Scr_Cs::0>
+\f2\fs22 --index
+\f0\fs26 <!$Scr_Cs::0>, the item goes last.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::3>
+\fs28 Trash and delete an item
+\fs26 <!$Scr_H::3><!$Scr_Ps::3>
+\f1\b\fs28 \cf0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\f4\b0\fs29\fsmilli14700 {\listtext	1.	}<$Scr_Ps::2>Move the item to the Trash with <$Scr_Cs::0>
+\f2\fs22 item trash
+\f4\fs29\fsmilli14700 <!$Scr_Cs::0>.\
+{\listtext	2.	}Delete the item from the Trash with <$Scr_Cs::0>
+\f2\fs22 item delete
+\f4\fs29\fsmilli14700 <!$Scr_Cs::0>. The command deletes the items under it too.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <!$Scr_Ps::2><$Scr_Ps::4>scriv-tools item trash Notes.scriv 'path:Draft/Chapter 2'
+\f3 \
+
+\f2 scriv-tools item delete Notes.scriv 'path:Trash/Chapter 2'
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::4>To delete all the items in the Trash, use <$Scr_Cs::0>
+\f2\fs22 trash empty
+\f0\fs26 <!$Scr_Cs::0>. <$Scr_Cs::0>
+\f2\fs22 item delete
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 trash empty
+\f0\fs26 <!$Scr_Cs::0> list the files that they remove. You cannot undo them, so they ask first. To agree without a question, add <$Scr_Cs::0>
+\f2\fs22 --yes
+\f0\fs26 <!$Scr_Cs::0>.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::3>
+\fs28 Change an item to a folder or a text
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>\cf0 To change the type of an item, use <$Scr_Cs::0>
+\f2\fs22 item convert
+\f0\fs26 <!$Scr_Cs::0> with <$Scr_Cs::0>
+\f2\fs22 --to folder
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 --to text
+\f0\fs26 <!$Scr_Cs::0>:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::4>scriv-tools item convert Notes.scriv 'path:Draft/Chapter 2' --to folder
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::4>Only the type changes. The text, synopsis, notes and the items under the item stay.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::3>
+\fs28 Change the details of an item
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>\cf0 To change the details of an item, use <$Scr_Cs::0>
+\f2\fs22 item set
+\f0\fs26 <!$Scr_Cs::0>. Only the options that you give change:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::4>scriv-tools item set Notes.scriv 'path:Draft/Chapter 2' --status Done --compile no
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f2 <!$Scr_Ps::4><$Scr_Cs::0>item set
+\f0\fs26 <!$Scr_Cs::0> changes the title, synopsis, notes, label, status, section type, a custom field, and whether the compile includes the item. For a custom field, give its ID with <$Scr_Cs::0>
+\f2\fs22 --field
+\f0\fs26 <!$Scr_Cs::0> and its value with <$Scr_Cs::0>
+\f2\fs22 --value
+\f0\fs26 <!$Scr_Cs::0>. Without <$Scr_Cs::0>
+\f2\fs22 --value
+\f0\fs26 <!$Scr_Cs::0>, the field becomes empty.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::3>
+\fs28 Set up document templates
+\fs26 <!$Scr_H::3><!$Scr_Ps::3>
+\f1\b\fs28 \cf0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls3\ilvl0
+\f0\b0\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>To make a folder outside the Draft folder and the Trash the Templates folder of the project, use <$Scr_Cs::0>
+\f2\fs22 \cf0 item set --templates-folder yes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. To make it a usual folder again, use <$Scr_Cs::0>
+\f2\fs22 \cf0 no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}To choose the template for the new texts in a folder, or in a text with items under it, use <$Scr_Cs::0>
+\f2\fs22 \cf0 item set --default-template
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> with a selector for the template. The folder can also be the Draft or Research folder. To make new texts plain again, give <$Scr_Cs::0>
+\f2\fs22 \cf0 ""
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}To add a copy of the default template, use <$Scr_Cs::0>
+\f2\fs22 \cf0 item add
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> on the folder. To add a plain text there, add <$Scr_Cs::0>
+\f2\fs22 \cf0 --plain
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}To add a copy of any template, use <$Scr_Cs::0>
+\f2\fs22 \cf0 item add --template
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> with a selector for the template.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>The template must be in the Templates folder. When the project has no Templates folder, <$Scr_Cs::0>
+\f2\fs22 --default-template
+\f0\fs26 <!$Scr_Cs::0> stops.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::3>
+\fs28 Choose the item that Scrivener opens on
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>\cf0 To make Scrivener open the project on an item, use <$Scr_Cs::0>
+\f2\fs22 item show
+\f0\fs26 <!$Scr_Cs::0>:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::4>scriv-tools item show Notes.scriv 'path:Draft/Chapter 2'
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::4>Scrivener then shows the item in the editor, and selects it in the binder.}

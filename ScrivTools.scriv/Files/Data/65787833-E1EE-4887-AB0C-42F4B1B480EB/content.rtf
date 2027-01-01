@@ -1,0 +1,87 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs36 <$Scr_H::1><$Scr_Ps::2>Command reference
+\fs34 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs36 <!$Scr_H::1><!$Scr_Ps::2>
+\f0\b0\fs26 This part describes each command of scriv-tools. The groups and their order are the same as in <$Scr_Cs::0>
+\f2\fs22 scriv-tools --help
+\f0\fs26 <!$Scr_Cs::0>, with the most used commands first. <$Scr_Cs::0>
+\f2\fs22 scriv-tools <command> --help
+\f0\fs26 <!$Scr_Cs::0> shows the same options in the terminal, with examples. The {\field{\*\fldinst{HYPERLINK "https://grimspec.com/scriv-tools/reference/cli"}}{\fldrslt command line reference}} gives them too, from the command definitions.\
+The synopses use these conventions:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 PROJECT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a project: the <$Scr_Cs::0>
+\f2\fs22 \cf0 .scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> folder, or the <$Scr_Cs::0>
+\f2\fs22 \cf0 .scrivx
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file in the <$Scr_Cs::0>
+\f2\fs22 \cf0 .scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. See {\field{\*\fldinst{HYPERLINK "concepts.md"}}{\fldrslt Concepts}}.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 SELECTOR
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a selector. See {\field{\*\fldinst{HYPERLINK "concepts.md#selectors"}}{\fldrslt Selectors}}.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 [ ]
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - an optional argument.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 a | b
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - one of the two values.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 ...
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - one or more of the argument.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>All commands follow these rules:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>Each command exits with status 0 when it did all of its work. It exits with 1 when it failed, and the cause is on stderr.\
+{\listtext	\uc0\u8226 	}Each command can also exit with 2, 3 or 4. 2 is a command line that is not correct, and 3 is a project, file, item or other part of the project that is not there. 4 is a file that the system does not let the command use.\
+{\listtext	\uc0\u8226 	}The Exit status part of a command gives the causes that are special to that command.\
+{\listtext	\uc0\u8226 	}An option that the command does not have stops the command.\
+{\listtext	\uc0\u8226 	}An argument that is not correct stops the command before it writes.\
+{\listtext	\uc0\u8226 	}A command that acts on whole items stops with exit status 2 on a <$Scr_Cs::0>
+\f2\fs22 \cf0 heading:
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 \cf0 text:
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> form in its selector. See {\field{\*\fldinst{HYPERLINK "concepts.md#selectors"}}{\fldrslt Selectors}}.\
+{\listtext	\uc0\u8226 	}A command that saves writes the paths of the files that it wrote to stdout. A command that prints an ID writes them to stderr.\
+{\listtext	\uc0\u8226 	}A command that saves takes <$Scr_Cs::0>
+\f2\fs22 \cf0 --dry-run
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 --quiet
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. <$Scr_Cs::0>
+\f2\fs22 \cf0 project new
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 project scrub
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 git setup
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> take only <$Scr_Cs::0>
+\f2\fs22 \cf0 --dry-run
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. See {\field{\*\fldinst{HYPERLINK "concepts.md#output"}}{\fldrslt Output}}.\
+{\listtext	\uc0\u8226 	}A command that deletes asks first, and takes <$Scr_Cs::0>
+\f2\fs22 \cf0 --yes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 --no-input
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. See {\field{\*\fldinst{HYPERLINK "concepts.md#questions-in-the-terminal"}}{\fldrslt Questions in the terminal}}.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 scriv-tools --version
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> prints the version. A release also prints the commit that it came from.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>See {\field{\*\fldinst{HYPERLINK "concepts.md#arguments-output-and-exit-status"}}{\fldrslt Arguments, output and exit status}}.}

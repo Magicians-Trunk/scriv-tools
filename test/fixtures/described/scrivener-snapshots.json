@@ -1,0 +1,15 @@
+{
+  "looks": [
+    {"settings":{"rtf":1,"ansi":true,"ansicpg":1252,"cocoartf":2908,"cocoatextscaling":0,"cocoaplatform":0,"deftab":720},"fonts":[{"name":"Helvetica","family":"swiss","charset":0},{"name":"Arial-BoldItalicMT","family":"swiss","charset":0}],"colors":[null,{"red":255,"green":255,"blue":255},{"red":0,"green":0,"blue":0,"expanded":{"space":"cssrgb","values":[0,0,0]}}],"lists":[],"listOverrides":[]},
+    {"defaultTab":720,"naturalDirection":true,"tightenFactor":0},
+    {"kind":"document","format":{"font":{"name":"Helvetica","family":"swiss","charset":0},"size":12,"color":{"red":0,"green":0,"blue":0,"expanded":{"space":"cssrgb","values":[0,0,0]}},"expand":{"quarterPoints":0,"twips":0},"kerning":0,"italic":false,"bold":false}},
+    {"font":{"name":"Helvetica","family":"swiss","charset":0},"size":12,"color":{"red":0,"green":0,"blue":0,"expanded":{"space":"cssrgb","values":[0,0,0]}},"expand":{"quarterPoints":0,"twips":0},"kerning":0},
+    {"font":{"name":"Arial-BoldItalicMT","family":"swiss","charset":0},"size":14.7,"color":{"red":0,"green":0,"blue":0,"expanded":{"space":"cssrgb","values":[0,0,0]}},"expand":{"quarterPoints":0,"twips":0},"kerning":0,"italic":true,"bold":true},
+    {"font":{"name":"Helvetica","family":"swiss","charset":0},"size":12,"color":{"red":0,"green":0,"blue":0,"expanded":{"space":"cssrgb","values":[0,0,0]}},"expand":{"quarterPoints":0,"twips":0},"kerning":0,"italic":false,"bold":false}
+  ],
+  "files": {
+    "9A858B28-B1DB-469C-833D-8ACA106361DA.snapshots/2026-11-11-18-59-27-0500.rtf": {"text":{"$text":[0,[1,2,[["<$Scr_Ps::0>",3],["This is a test fixture for scriv-tools.",4],["<!$Scr_Ps::0>",5]]]]}},
+    "9A858B28-B1DB-469C-833D-8ACA106361DA.snapshots/index.xml": {"version":"1.0","snapshots":[{"title":"Untitled (Fixture Status)","date":"2026-11-11 18:59:27 -0500","styleIds":"CF708DF8-E7A5-4BE5-9C3A-F170850425DC"}]},
+    "9A858B28-B1DB-469C-833D-8ACA106361DA.snapshots/snapshot.indexes": {"version":"1.0","binderId":"9A858B28-B1DB-469C-833D-8ACA106361DA","snapshots":[{"date":"2026-11-11 18:59:27 -0500","title":"Untitled (Fixture Status)","text":"This is a test fixture for scriv-tools."}]}
+  }
+}

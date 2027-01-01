@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Styles>
+    <Style Name="Heading 1" ID="F145340F-08D8-4820-9662-CB4A2442AA18" Type="Para+Char" FontChange="Size" Shortcut="4">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;}
+{\colortbl;\red255\green255\blue255;}
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 <$ScrKeepWithNext><$Scr_H::1>
+\f1\b\fs40 Attributes
+\f0\b0\fs26 <!$Scr_H::1>}]]></Format>
+    </Style>
+    <Style Name="Heading 2" ID="F30D1A80-A26C-4E1D-93E9-44668BC81780" Type="Para+Char" FontChange="Size" Shortcut="5">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;}
+{\colortbl;\red255\green255\blue255;}
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 <$ScrKeepWithNext><$Scr_H::2>
+\f1\b\fs34 Attributes
+\f0\b0\fs26 <!$Scr_H::2>}]]></Format>
+    </Style>
+    <Style Name="Heading 3" ID="98764CBC-E665-48CB-8836-D68BFE150DD6" Type="Para+Char" FontChange="Size">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;}
+{\colortbl;\red255\green255\blue255;}
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 <$ScrKeepWithNext><$Scr_H::3>
+\f1\b\fs30 Attributes
+\f0\b0\fs26 <!$Scr_H::3>}]]></Format>
+    </Style>
+    <Style Name="Heading 4" ID="9165D450-C786-4DF2-8626-3D46C61E7BFF" Type="Para+Char" FontChange="Size">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;}
+{\colortbl;\red255\green255\blue255;}
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 <$ScrKeepWithNext><$Scr_H::4>
+\f1\b\fs28 Attributes
+\f0\b0\fs26 <!$Scr_H::4>}]]></Format>
+    </Style>
+    <Style Name="Heading 5" ID="985CDBEB-10DD-4C68-ACC7-5B00350EFC9D" Type="Para+Char" FontChange="Size">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;}
+{\colortbl;\red255\green255\blue255;}
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 <$ScrKeepWithNext><$Scr_H::5>
+\f1\b Attributes
+\f0\b0 <!$Scr_H::5>}]]></Format>
+    </Style>
+    <Style Name="Heading 6" ID="85A73814-0774-4147-A49F-ED2A03110367" Type="Para+Char" FontChange="Size">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;}
+{\colortbl;\red255\green255\blue255;}
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 <$ScrKeepWithNext><$Scr_H::6>
+\f1\b Attributes
+\f0\b0 <!$Scr_H::6>}]]></Format>
+    </Style>
+    <Style Name="Centered Text" ID="B31205FB-505F-440A-8928-ED2FF487A202" Type="Para" Shortcut="1">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+\pard\sa280\pardirnatural\qc\partightenfactor0
+
+\f0\fs26 \cf0 Attributes}]]></Format>
+    </Style>
+    <Style Name="Block Quote" ID="0546B519-A73D-4193-92D5-1A6463A7905D" Type="Para" Shortcut="2">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica-Oblique;}
+{\colortbl;\red255\green255\blue255;}
+\pard\li720\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 Attributes}]]></Format>
+    </Style>
+    <Style Name="Attribution" ID="34C9F4F2-1DF7-42B4-BB08-2E44EEBB5680" Type="Para" Shortcut="">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+\pard\li720\sa280\pardirnatural\qr\partightenfactor0
+
+\f0\fs26 \cf0 Attributes}]]></Format>
+    </Style>
+    <Style Name="Code Block" ID="237B2D02-0623-49A1-8086-A6C660847175" Type="Para+Char" FontChange="Face+Size" Next="237B2D02-0623-49A1-8086-A6C660847175">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red255\green255\blue255;}
+\pard\li360\pardirnatural\partightenfactor0
+
+\f0\fs22 \cf0 Attributes}]]></Format>
+    </Style>
+    <Style Name="Code Span" ID="15DB76D0-75FB-404C-AED6-A4604597D93E" Type="Char" FontChange="Face+Size">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red255\green255\blue255;}
+\pard\pardirnatural\partightenfactor0
+
+\f0\fs22 \cf0 Attributes}]]></Format>
+    </Style>
+    <Style Name="Bullet List" ID="492C5B67-D2B4-4859-BFF0-44F3AEAC7B84" Type="Para">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 Attributes}]]></Format>
+        <Lists>
+            <ListItem>{disc}</ListItem>
+        </Lists>
+    </Style>
+    <Style Name="Numbered List" ID="04513EED-79D2-49A9-8FA1-ABE0BCC10F70" Type="Para">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 Attributes}]]></Format>
+        <Lists>
+            <ListItem>{decimal}.</ListItem>
+        </Lists>
+    </Style>
+    <Style Name="Caption" ID="A9A35E5F-4551-4B56-8BA1-361E36160FBF" Type="Para" Shortcut="3">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica-Oblique;}
+{\colortbl;\red255\green255\blue255;}
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs22 \cf0 Attributes}]]></Format>
+    </Style>
+    <Style Name="Strong" ID="6D228B17-9393-4153-8447-A6741B328ECB" Type="Char">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica-Bold;}
+{\colortbl;\red255\green255\blue255;}
+\pard\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 Attributes}]]></Format>
+    </Style>
+    <Style Name="Emphasis" ID="0D5B93BD-8D39-43C9-B613-13F9F08C93B2" Type="Char">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica-Oblique;}
+{\colortbl;\red255\green255\blue255;}
+\pard\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 Attributes}]]></Format>
+    </Style>
+    <Style Name="Note" ID="1871BB93-737B-4040-8BDD-B695C54DF418" Type="Para">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+\pard\li720\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 Attributes}]]></Format>
+    </Style>
+    <Style Name="Keyboard" ID="C869286E-E2BE-43F1-9145-988772A9CFB8" Type="Char" FontChange="Face+Size">
+        <Format><![CDATA[{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red255\green255\blue255;}
+\pard\pardirnatural\partightenfactor0
+
+\f0\fs22 \cf0 Attributes}]]></Format>
+    </Style>
+</Styles>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompileSettings>
+    <ProjectSettings>
+        <Content Scope="Included">
+            <Filter State="Off" Exclude="No" Type="Label">
+                <Label>-1</Label>
+                <Status>-1</Status>
+            </Filter>
+        </Content>
+        <Options>
+            <RemoveComments>Yes</RemoveComments>
+            <RemoveAnnotations>Yes</RemoveAnnotations>
+            <ResampleImages DPI="72">No</ResampleImages>
+            <ConvertTablesAndListToMMD>Yes</ConvertTablesAndListToMMD>
+            <ConvertLinksToMMD>Yes</ConvertLinksToMMD>
+            <PDF>
+                <Cover Bleed="9.0" BleedUnits="pt"/>
+                <Compression Enabled="No">
+                    <ImageResolutionCompressionType>Set</ImageResolutionCompressionType>
+                    <ImageResolution>150</ImageResolution>
+                    <CompressionQuality>0.5</CompressionQuality>
+                </Compression>
+            </PDF>
+            <Scriptwriting>
+                <IncludeTitles>Yes</IncludeTitles>
+                <IncludeSynopses>Yes</IncludeSynopses>
+                <CommentsAsScriptNotes>Yes</CommentsAsScriptNotes>
+            </Scriptwriting>
+            <Ebook>
+                <StartAfterFrontMatter>Yes</StartAfterFrontMatter>
+                <Cover>
+                    <ImageDocument Source="FrontMatter"/>
+                    <Title>Cover</Title>
+                    <SVG Width="600" Height="800"><![CDATA[]]></SVG>
+                </Cover>
+                <TOC PandocDepth="3">
+                    <HTML Generate="Yes">
+                        <Title>Contents</Title>
+                    </HTML>
+                </TOC>
+            </Ebook>
+        </Options>
+        <MetaData>
+            <ProjectTitle>astral-italics</ProjectTitle>
+            <ProjectAbbreviatedTitle>astral-italics</ProjectAbbreviatedTitle>
+            <Authors>
+                <Author Role="aut"></Author>
+            </Authors>
+            <EbookLanguage>en</EbookLanguage>
+            <FountainTitlePageMetaData>
+                <Value Key="Title"><![CDATA[<$projecttitle>]]></Value>
+                <Value Key="Author"><![CDATA[<$author>]]></Value>
+            </FountainTitlePageMetaData>
+        </MetaData>
+    </ProjectSettings>
+    <CurrentFileType>mmd</CurrentFileType>
+    <FormatSettings>
+        <Format ID="DEFAULT">
+            <SectionLayouts>
+                <Type ID="6D839F06-84FD-4D26-8963-13EB42BA7DB1">NEW-PAGE-HEADER-WITH-TEXT</Type>
+                <Type ID="9F17ADB9-DAEF-41A9-9F08-F34A61F7CDE2">TEXT-SECTION</Type>
+            </SectionLayouts>
+        </Format>
+        <Format ID="C9EFD991-34AB-465D-BE6E-D55C49B41A1A">
+            <SectionLayouts>
+                <Type ID="6D839F06-84FD-4D26-8963-13EB42BA7DB1">8C67CCE6-5DC5-4E6A-A666-E2C4CCD3C39C</Type>
+                <Type ID="05594337-6AAF-4DE9-8446-048F07DE4229">438A404C-01D7-4D7A-8460-170B92B7EDFA</Type>
+                <Type ID="9F17ADB9-DAEF-41A9-9F08-F34A61F7CDE2">438A404C-01D7-4D7A-8460-170B92B7EDFA</Type>
+            </SectionLayouts>
+        </Format>
+    </FormatSettings>
+    <LastUsedFormats>
+        <mmd>C9EFD991-34AB-465D-BE6E-D55C49B41A1A</mmd>
+    </LastUsedFormats>
+</CompileSettings>

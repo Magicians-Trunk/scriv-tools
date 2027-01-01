@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vite-plus/test';
+import { BLOCK_EDITS, randomBlocks, SPACING_NAMES } from '../../test/random-blocks.ts';
+
+/** The seeds of the made-up files. */
+const SEEDS = [9, 10, 11, 12];
+
+describe.each(['item ingest', 'project uncompile'] as const)(
+  '%s: made-up files of blocks, set apart in each way',
+  (command) => {
+    const cases = SPACING_NAMES.flatMap((spacing) =>
+      BLOCK_EDITS.flatMap((kind) => SEEDS.map((seed) => ({ spacing, kind, seed }))),
+    );
+
+    it.each(cases)(
+      'takes each edit in or names it, with the lists and tables of the file: $spacing, $kind, seed $seed',
+      async ({ spacing, kind, seed }) => {
+        const results = await randomBlocks(seed, 1, kind, spacing, command);
+        expect(results.filter(({ came }) => came === 'silent')).toEqual([]);
+        expect(results.filter(({ misnumbered }) => misnumbered.length > 0)).toEqual([]);
+        expect(results.filter(({ hasTables }) => !hasTables)).toEqual([]);
+      },
+    );
+
+    it.each(
+      (['spaced, typed', 'unspaced, typed'] as const).flatMap((spacing) =>
+        SEEDS.map((seed) => [spacing, seed] as const),
+      ),
+    )(
+      'takes in each delete in an item with an empty paragraph between its blocks: %s, seed %i',
+      async (spacing, seed) => {
+        const results = await randomBlocks(seed, 1, 'gone', spacing, command);
+        expect(results.filter(({ came }) => came === 'named')).toEqual([]);
+      },
+    );
+  },
+);

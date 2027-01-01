@@ -1,0 +1,216 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}{\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::3>Read a project
+\fs30 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::3>
+\f0\b0\fs26 Three functions read a project at three depths:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 openProject
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the <$Scr_Cs::0>
+\f2\fs22 \cf0 Project
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>: all that its <$Scr_Cs::0>
+\f2\fs22 \cf0 .scrivx
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file, styles and compile settings hold.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 readForEditing
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives an <$Scr_Cs::0>
+\f2\fs22 \cf0 EditingModel
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>: the project and its documents, to change. It reads no compile format. The stylesheet tells what each style means.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 readModel
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives a <$Scr_Cs::0>
+\f2\fs22 \cf0 ScrivenerModel
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>: the project and its documents, with the compile settings and a format, to compile. The format is a name, file name or path. Without it, <$Scr_Cs::0>
+\f2\fs22 \cf0 readModel
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> uses the format that the project used last. It throws for a format with a setting that stops the compile. With <$Scr_Cs::0>
+\f2\fs22 \cf0 isStopRead: true
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> beside the format, it reads such a format too, for what the format holds.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>Each function takes the <$Scr_Cs::0>
+\f2\fs22 .sc
+\f0\fs26 <!$Scr_Cs::0><$Scr_Cs::0>
+\f2\fs22 riv
+\f0\fs26 <!$Scr_Cs::0> folder or the <$Scr_Cs::0>
+\f2\fs22 .scrivx
+\f0\fs26 <!$Scr_Cs::0> file. <$Scr_Cs::0>
+\f2\fs22 readForEditing
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 readModel
+\f0\fs26 <!$Scr_Cs::0> also take a project that is already open. The functions read documents from the project files when they need them.\
+The library reaches a project's files in one way: the promise form of <$Scr_Cs::0>
+\f2\fs22 @magicians/filesystem
+\f0\fs26 <!$Scr_Cs::0>, one file layer over the disk, memory and a browser. So each call that reads or writes a file is async, over a project in memory too. <$Scr_Cs::0>
+\f2\fs22 openProject
+\f0\fs26 <!$Scr_Cs::0> reads the <$Scr_Cs::0>
+\f2\fs22 .scrivx
+\f0\fs26 <!$Scr_Cs::0> file, the styles, the compile settings and the list of the project's files. The project reads each other file when a call first needs it, and then keeps it in memory. Two calls that need one file at the same time share one read. The second argument of <$Scr_Cs::0>
+\f2\fs22 openProject
+\f0\fs26 <!$Scr_Cs::0> is the file system to read, a <$Scr_Cs::0>
+\f2\fs22 FileCalls
+\f0\fs26 <!$Scr_Cs::0>, and the disk by default. It gives the <$Scr_Cs::0>
+\f2\fs22 Project
+\f0\fs26 <!$Scr_Cs::0> in the layer's memory file system, with the file system that it came from, where a save writes it back. Given a path, <$Scr_Cs::0>
+\f2\fs22 readForEditing
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 readModel
+\f0\fs26 <!$Scr_Cs::0> open the project the same way.\
+A read that fails stops the call, and the error names the file. The next call that needs the file reads it again. A file that changed on the file system after the project opened does not read. Open the project again to read it.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::2>import \{ findItems, readForEditing \} from 'scriv-tools';
+\f3 \
+
+\f2 const \{ project, documents \} = await readForEditing('Notes.scriv');
+\f3 \
+
+\f2 const chapters = await findItems(project, documents.promises, \{ kind: 'path', path: 'Draft/Chapter 1' \});<!$Scr_Ps::2>
+\f3 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\f0\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}
+\f2\fs22 \cf0 <$Scr_Ps::1><$Scr_Cs::0>parseSelector
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - reads a selector.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 findItems
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 findOneItem
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 findText
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - find what a selector names. Each is async, and takes the documents as promises. See {\field{\*\fldinst{HYPERLINK "concepts.md#selectors"}}{\fldrslt Selectors}}.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 projectStructureAsync
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the binder, as <$Scr_Cs::0>
+\f2\fs22 \cf0 binder show
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> prints it. It is async, and takes the documents as promises.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 shownTitle
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the title that the binder shows for an item: its own, or else the one that its synopsis or its text gives it. It is async, and takes the project.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 readText
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the text of one document, as a compile of that document writes it. It is async.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 readProjectFiles
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the other files of a project from the files that it gets, as <$Scr_Cs::0>
+\f2\fs22 \cf0 project files
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> prints them. It is async.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 projectLists
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the lists, as <$Scr_Cs::0>
+\f2\fs22 \cf0 project lists
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> prints them.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 listFormats
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 showFormat
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - give the formats, as <$Scr_Cs::0>
+\f2\fs22 \cf0 format list
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 format show
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> print them. Both are async. <$Scr_Cs::0>
+\f2\fs22 \cf0 readFormatFile
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> reads one <$Scr_Cs::0>
+\f2\fs22 \cf0 .scrformat
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file, and is async. Its last argument is the file system to read, a <$Scr_Cs::0>
+\f2\fs22 \cf0 FileCalls
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, and the disk by default.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 styleClashes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the styles of a format whose output starts with the same text, as the <$Scr_Cs::0>
+\f2\fs22 \cf0 clashes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> field of <$Scr_Cs::0>
+\f2\fs22 \cf0 format show
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> lists them. <$Scr_Cs::0>
+\f2\fs22 \cf0 styleOpening
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> gives the text that the output of one style starts with.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 sharingIds
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the formats that share an ID with another, as <$Scr_Cs::0>
+\f2\fs22 \cf0 format list
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> marks them.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 listTemplates
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 readTemplate
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - read project templates. Both are async. Their last argument is the file system to read, a <$Scr_Cs::0>
+\f2\fs22 \cf0 FileCalls
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, and the disk by default.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 readFavourites
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the items that Scrivener's Move To menu or Append Selection to Document menu puts first, the most used first. It is async. Its second argument is the file system that holds the project, a <$Scr_Cs::0>
+\f2\fs22 \cf0 FileCalls
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 readSnapshots
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 snapshotText
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - give the snapshots of an item, and the RTF of one. Both are async. Their last argument is the file system to read, a <$Scr_Cs::0>
+\f2\fs22 \cf0 FileCalls
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, and the disk by default.<!$Scr_Ps::1>\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 A project can also live in memory, with no file system behind it. <$Scr_Cs::0>
+\f2\fs22 openInMemory
+\f0\fs26 <!$Scr_Cs::0> opens a project whose files are in memory already. It is async. It reads the <$Scr_Cs::0>
+\f2\fs22 .scrivx
+\f0\fs26 <!$Scr_Cs::0> file, the styles and the compile settings, and no other file. <$Scr_Cs::0>
+\f2\fs22 memoryFiles
+\f0\fs26 <!$Scr_Cs::0> gives files that live in a memory file system of <$Scr_Cs::0>
+\f2\fs22 @magicians/filesystem
+\f0\fs26 <!$Scr_Cs::0>. Their <$Scr_Cs::0>
+\f2\fs22 promises
+\f0\fs26 <!$Scr_Cs::0> gives them as a <$Scr_Cs::0>
+\f2\fs22 FileCalls
+\f0\fs26 <!$Scr_Cs::0>, and each call of the library reads a project's files through it. It also fits a call that takes a file system, such as <$Scr_Cs::0>
+\f2\fs22 readSnapshots
+\f0\fs26 <!$Scr_Cs::0>. The edits of the binder are synchronous, since they read no file. An edit of text is async, since a new picture can wait for its file. A call that opens a project, or reads a template, a compile format, the favourites or a snapshot, is async, over any project. So is a call that selects, searches, replaces, copies or pastes. So is one that exports, imports, ingests or classifies Markdown. So is a compile. It reads each document when it comes to it, and only those that it compiles, names or includes. A read that fails stops the compile, and the error names the file. <$Scr_Cs::0>
+\f2\fs22 projectDocuments
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 keptDocuments
+\f0\fs26 <!$Scr_Cs::0> give the documents. Their <$Scr_Cs::0>
+\f2\fs22 promises
+\f0\fs26 <!$Scr_Cs::0> read each file when a call needs it. The files keep track of what changed:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls3\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 writeAll
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - writes and removes files in one step, with the folders that they need. It is async. Where one change fails, the files stay as they were.\
+{\listtext	\uc0\u8226 	}
+\f2\fs22 \cf0 <$Scr_Cs::0>takeChanges
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the files written and removed since the last call, to write back where they came from.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 checkpoint
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives what takes every file back to how it was then, for a call that can stop part way.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 stamps
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives a stamp for each file, which changes when its bytes change. Each read gives a new array, so the stamps tell whether a file changed. The first read of a file through <$Scr_Cs::0>
+\f2\fs22 \cf0 promises
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> keeps its stamp.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 unread
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 takeIn
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a file can be held by its path alone. A call through <$Scr_Cs::0>
+\f2\fs22 \cf0 promises
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> then reads it from where the files came from, if <$Scr_Cs::0>
+\f2\fs22 \cf0 memoryFiles
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> got an origin. With no origin, a read of it fails until the files hold its bytes. <$Scr_Cs::0>
+\f2\fs22 \cf0 takeIn
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> takes in those bytes, or a file that another app wrote or removed, with no change to write back. <$Scr_Cs::0>
+\f2\fs22 \cf0 takeInUnread
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> takes in a file by its path alone. <$Scr_Cs::0>
+\f2\fs22 \cf0 unread
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> gives the path of each file held so, and <$Scr_Cs::0>
+\f2\fs22 \cf0 isUnread
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> tells it of one file.<!$Scr_Ps::1>}

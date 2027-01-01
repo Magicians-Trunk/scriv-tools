@@ -1,0 +1,284 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;\f4\fswiss\fcharset0 ArialMT;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}{\list\listtemplateid3\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}.}{\leveltext\leveltemplateid201\'02\'00.;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listname ;}\listid3}{\list\listtemplateid4\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}.}{\leveltext\leveltemplateid301\'02\'00.;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listname ;}\listid4}{\list\listtemplateid5\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid401\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid5}{\list\listtemplateid6\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid501\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid6}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}{\listoverride\listid5\listoverridecount0\ls5}{\listoverride\listid6\listoverridecount0\ls6}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::5>Compare and merge versions
+\fs34 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::5>
+\f0\b0\fs26 These commands work on two or three versions of a project, such as two checkouts of one repository. They read only the compile formats in the projects, never the formats of Scrivener or your formats.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::3>
+\fs28 Compare two versions
+\f1\b \cf0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>
+\f2\fs22 \cf0 <$Scr_Ps::4>scriv-tools version compare before/Notes.scriv Notes.scriv
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f2 <!$Scr_Ps::4><$Scr_Cs::0>version compare
+\f0\fs26 <!$Scr_Cs::0> shows what changed, part by part: the binder, the text and notes of each item, synopses, styles, compile settings and formats, and project settings. In the text of an item, these marks show each paragraph:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 -
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a paragraph that went.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 +
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a paragraph that came.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 ~
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a paragraph whose words stayed, and whose look changed.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>When the two versions read the same, <$Scr_Cs::0>
+\f2\fs22 version compare
+\f0\fs26 <!$Scr_Cs::0> prints nothing. A different save date is not a change. Neither is what Scrivener records of your writing sessions. To see the full comparison as JSON, add <$Scr_Cs::0>
+\f2\fs22 --json
+\f0\fs26 <!$Scr_Cs::0>.\
+A custom field shows as <$Scr_Cs::0>
+\f2\fs22 custom.
+\f0\fs26 <!$Scr_Cs::0> and its title, such as <$Scr_Cs::0>
+\f2\fs22 custom.Owner
+\f0\fs26 <!$Scr_Cs::0>. When two labels, statuses, keywords, section types or custom fields have one name, each shows its ID after the name. The writing targets are there too: <$Scr_Cs::0>
+\f2\fs22 target
+\f0\fs26 <!$Scr_Cs::0> for the target of an item, and <$Scr_Cs::0>
+\f2\fs22 targets
+\f0\fs26 <!$Scr_Cs::0> for those of the project.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::3>
+\fs28 See a change in git
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>
+\f2\fs22 \cf0 <$Scr_Cs::0>git diff
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 git log -p
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 git show
+\f0\fs26 <!$Scr_Cs::0> print a change to a project as text, not as RTF and XML.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls4\ilvl0
+\f4\fs29\fsmilli14700 {\listtext	1.	}<$Scr_Ps::2>Set up git. See {\field{\*\fldinst{HYPERLINK "#set-up-git-to-merge-projects"}}{\fldrslt Set up git to merge projects}}.\
+{\listtext	2.	}Use the git commands as before.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <!$Scr_Ps::2><$Scr_Ps::4>git diff\
+git log -p Notes.scriv\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::4>For the text or the notes of a page, git diffs one line for each paragraph. Each footnote, annotation, link and picture has a line of its own under its paragraph. The line of a link gives its words and its target. The line of a picture gives its name and a short checksum of its file. For the <$Scr_Cs::0>
+\f2\fs22 .scrivx
+\f0\fs26 <!$Scr_Cs::0> file, git diffs the title of each binder item, then the ID and the fields of the item. The project settings come last. The header of each change names the item above it. The dates that a save writes are not in the text.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls5\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>Git gives scriv-tools each committed version of a page as a copy with no path and no project. So the text of a page does not name its item. The path in the diff has the ID of the item.\
+{\listtext	\uc0\u8226 	}A change to only the look of a page shows no lines. To see it, use <$Scr_Cs::0>
+\f2\fs22 \cf0 version compare
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}A file that is not whole, such as one with conflict marks or one cut off, shows as it is. A line on stderr names it.\
+{\listtext	\uc0\u8226 	}Git needs a <$Scr_Cs::0>
+\f2\fs22 \cf0 scriv-tools
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> on your PATH that has <$Scr_Cs::0>
+\f2\fs22 \cf0 version textconv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. Without it, git stops at the first page or <$Scr_Cs::0>
+\f2\fs22 \cf0 .scrivx
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file with <$Scr_Cs::0>
+\f2\fs22 \cf0 fatal: unable to read files to diff
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. To see the diff with no scriv-tools, add <$Scr_Cs::0>
+\f2\fs22 \cf0 --no-textconv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>: <$Scr_Cs::0>
+\f2\fs22 \cf0 git diff --no-textconv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}To see the RTF and XML, add <$Scr_Cs::0>
+\f2\fs22 \cf0 --no-textconv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> to the git command.\
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::1><$Scr_H::3><$Scr_Ps::3>
+\fs28 Merge a version into yours
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>
+\f2\fs22 \cf0 <$Scr_Cs::0>version merge
+\f0\fs26 <!$Scr_Cs::0> takes a base and two versions made from it, ours and theirs. It saves into ours what theirs changed after the base.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::4>scriv-tools version merge base/Notes.scriv Notes.scriv theirs/Notes.scriv
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::4>When both versions changed the same thing, the value of ours stays. The command lists the conflict, and exits with status 5. A new paragraph that both versions have is there once. Two new paragraphs at one place that share at least half of their words are a conflict. To use one side for each conflict in the text of an item, add <$Scr_Cs::0>
+\f2\fs22 --take ours
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 --take theirs
+\f0\fs26 <!$Scr_Cs::0>. A synopsis that theirs changed is a conflict too when the file of either version has bytes that are not UTF-8. The conflict names the file.\
+A block of lines in one style, such as a code block or a quote, stays one block. A line that theirs adds to it goes in beside its other lines, also where ours adds something at the same place. The same is true for an item of a list. Two blocks side by side stay two. A paragraph that becomes a list item, or is one no more, keeps its font, size and tab stops. The Keep with Next and the header level of a paragraph merge too.\
+A style that one version removed stays where a merged item uses it. Two styles that have one name after the merge are a conflict, and both stay.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::3>
+\fs28 Merge a git branch
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>\cf0 To merge a branch or commit into the current branch with the merge drivers of scriv-tools, use <$Scr_Cs::0>
+\f2\fs22 git merge
+\f0\fs26 <!$Scr_Cs::0>:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::4>scriv-tools git merge origin/main
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::4>First, set up git. See {\field{\*\fldinst{HYPERLINK "#set-up-git-to-merge-projects"}}{\fldrslt Set up git to merge projects}}.\
+The command does not merge, and exits with status 1, in these conditions:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>The ref names no commit.\
+{\listtext	\uc0\u8226 	}HEAD is detached.\
+{\listtext	\uc0\u8226 	}The ref is the current branch.\
+{\listtext	\uc0\u8226 	}A merge is already in progress.\
+{\listtext	\uc0\u8226 	}The working tree has changes that are not committed.\
+{\listtext	\uc0\u8226 	}The merge drivers are not set, or a driver does not run. The command shows what the driver said.\
+{\listtext	\uc0\u8226 	}The <$Scr_Cs::0>
+\f2\fs22 \cf0 .gitattributes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> of the current branch and of the ref do not have the <$Scr_Cs::0>
+\f2\fs22 \cf0 .scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> merge rules.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>When the <$Scr_Cs::0>
+\f2\fs22 .gitattributes
+\f0\fs26 <!$Scr_Cs::0> of the current branch does not have the rules, the command uses the rules of the ref. It never fetches, pushes or aborts.\
+Two branches that change different items merge without a conflict. So do two branches that change different paragraphs of one item, or different words of one paragraph. The command makes the merge commit itself, with the message that git gives it, so no git hook runs on that commit. When both branches changed the same words of an item, the merge stays in progress, and the command exits with status 5. The command lists the conflicted files in three groups: <$Scr_Cs::0>
+\f2\fs22 .scriv
+\f0\fs26 <!$Scr_Cs::0> pages, files that a driver merged, and other files. The working tree has the merged item, with the words of ours where both branches changed them.\
+Before the commit, the command looks in the merged pages for a style that the merged list of styles lacks, and puts it back in the list. This happens when one branch removed a style, or the whole list, and a page of the other one uses the style. When the style then has the name of another one, the merge stops before its commit, and the command names both. For a <$Scr_Cs::0>
+\f2\fs22 git merge
+\f0\fs26 <!$Scr_Cs::0> without scriv-tools, the hook that <$Scr_Cs::0>
+\f2\fs22 git setup
+\f0\fs26 <!$Scr_Cs::0> sets does the same work.\
+The command makes the merge commit with isomorphic-git, which has two limits. It reads only versions 2 and 3 of the git index. In a clone with <$Scr_Cs::0>
+\f2\fs22 index.version=4
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 feature.manyFiles
+\f0\fs26 <!$Scr_Cs::0>, the merge stays in progress, and the command says that the commit failed. The merge commit also writes no reflog entry, so <$Scr_Cs::0>
+\f2\fs22 git reflog
+\f0\fs26 <!$Scr_Cs::0> does not show it.\
+To resolve a conflict in an item:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls3\ilvl0
+\f4\fs29\fsmilli14700 {\listtext	1.	}<$Scr_Ps::2>Export the item.\
+{\listtext	2.	}Put the changes of both branches in the export file.\
+{\listtext	3.	}Import the file. The import writes the <$Scr_Cs::0>
+\f2\fs22 docs.checksum
+\f4\fs29\fsmilli14700 <!$Scr_Cs::0> line of the item again.\
+{\listtext	4.	}Commit the merge with git.\
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::2><$Scr_H::3><$Scr_Ps::3>
+\fs28 Merge one file
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>
+\f2\fs22 \cf0 <$Scr_Cs::0>version merge-scrivx
+\f0\fs26 <!$Scr_Cs::0> merges one <$Scr_Cs::0>
+\f2\fs22 .scrivx
+\f0\fs26 <!$Scr_Cs::0> file, and writes the result over ours. It merges the items by ID and by field. The Draft, Research and Trash folders and the Binder and search results collections merge by kind, since a project has one of each. The dates that a save writes never conflict. <$Scr_Cs::0>
+\f2\fs22 version merge-checksums
+\f0\fs26 <!$Scr_Cs::0> merges one <$Scr_Cs::0>
+\f2\fs22 docs.checksum
+\f0\fs26 <!$Scr_Cs::0> file, line by line for each file. When both changed the checksum of the RTF file of a page, the line takes the checksum of the page as <$Scr_Cs::0>
+\f2\fs22 version merge-page
+\f0\fs26 <!$Scr_Cs::0> merges it. When both changed the checksum of another file, ours stays, and the command lists the conflict.\
+<$Scr_Cs::0>
+\f2\fs22 version merge-page
+\f0\fs26 <!$Scr_Cs::0> merges one file of a page, the text or the notes of an item: its RTF, its <$Scr_Cs::0>
+\f2\fs22 .styles
+\f0\fs26 <!$Scr_Cs::0> or its <$Scr_Cs::0>
+\f2\fs22 .comments
+\f0\fs26 <!$Scr_Cs::0>. It merges by paragraph and by word, as <$Scr_Cs::0>
+\f2\fs22 version merge
+\f0\fs26 <!$Scr_Cs::0> merges the text of an item, and writes each file as the merged page has it. It reads the three versions of the whole page, and the styles of the project, from the commits that git merge joins. When both changed the same words, the words of ours stay, and the command lists the conflict.\
+<$Scr_Cs::0>
+\f2\fs22 version merge-styles
+\f0\fs26 <!$Scr_Cs::0> merges the <$Scr_Cs::0>
+\f2\fs22 Files/styles.xml
+\f0\fs26 <!$Scr_Cs::0> file of a project, its list of styles. Each style merges by its ID. A style that one side removed stays in the list where a merged page uses it. When both changed the same style, ours stays, and the command lists the conflict. Two styles that share a name after the merge are a conflict too.\
+A rebase, cherry-pick or revert gives a merge driver no record of the commit that it applies. So when one of them reaches a page that both sides changed, the page and its <$Scr_Cs::0>
+\f2\fs22 docs.checksum
+\f0\fs26 <!$Scr_Cs::0> line stay in conflict. The list of styles stays in conflict too, when both sides changed it and one of them removed a style. Where only one side changed the list, git takes it as it is, and the hooks of <$Scr_Cs::0>
+\f2\fs22 git setup
+\f0\fs26 <!$Scr_Cs::0> do not run. So a rebase or cherry-pick can leave a list that lacks a style that a page uses, with no word of it. A compile warns of each such page. Take main into a branch by merge. A merge on a base that git makes itself, when two branches have more than one merge base, stays in conflict in the same way.\
+A page in conflict has no marks in its file. The file holds one side alone where both sides changed the same place, and <$Scr_Cs::0>
+\f2\fs22 git add
+\f0\fs26 <!$Scr_Cs::0> keeps that side. In a merge, a cherry-pick or a stash pop, that is the side of the current branch. In a rebase, it is the side of the branch that you rebase onto, and not of your own commit. Where one side deleted a file that the other changed, git keeps the changed file, on whichever side it is, and says so. The driver names each page that both sides changed by its title, with the side that the file holds. It also gives the git commands for the other side:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls6\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 git show --textconv ':3:PATH'
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - prints the text of the other side. <$Scr_Cs::0>
+\f2\fs22 \cf0 PATH
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> is the path of the file from the top of the repository.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 git restore --theirs -- 'FILES'
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - takes the other side of each file of the text in conflict. <$Scr_Cs::0>
+\f2\fs22 \cf0 FILES
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> is the pattern that the driver gives for the files of the text. A file that the other side deleted goes. Then <$Scr_Cs::0>
+\f2\fs22 \cf0 git add
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> resolves the conflict.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>The four commands take their files in the order of a git merge driver, with the repository path last. Thus git can run them as merge drivers. <$Scr_Cs::0>
+\f2\fs22 git setup
+\f0\fs26 <!$Scr_Cs::0> sets them up. The four commands exit with status 5 when there is a conflict.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::3>
+\fs28 Move a change to a third project
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>
+\f2\fs22 \cf0 <$Scr_Cs::0>version edits
+\f0\fs26 <!$Scr_Cs::0> prints, as JSON, the edits that turn one version into another. <$Scr_Cs::0>
+\f2\fs22 version apply
+\f0\fs26 <!$Scr_Cs::0> makes those edits on a third project, which is the same as the first version, and saves it.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::4>scriv-tools version edits before/Notes.scriv after/Notes.scriv
+\f3 \
+
+\f2 scriv-tools version apply Notes.scriv before/Notes.scriv after/Notes.scriv
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::4>To undo a change, give the two versions in the opposite order. When an edit names a thing that the project does not have, <$Scr_Cs::0>
+\f2\fs22 version apply
+\f0\fs26 <!$Scr_Cs::0> stops and writes nothing.\
+<$Scr_Cs::0>
+\f2\fs22 version rebase
+\f0\fs26 <!$Scr_Cs::0> moves the change that theirs made to one item over the change that ours made, as a merge does. It prints the edits to make on ours, with the conflicts, as JSON. It writes nothing. It exits with status 5 when there is a conflict.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::4>scriv-tools version rebase base/Notes.scriv Notes.scriv theirs/Notes.scriv --item ITEM_ID
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::4>Replace <$Scr_Cs::0>
+\f2\fs22 ITEM_ID
+\f0\fs26 <!$Scr_Cs::0> with the binder ID of the item.}

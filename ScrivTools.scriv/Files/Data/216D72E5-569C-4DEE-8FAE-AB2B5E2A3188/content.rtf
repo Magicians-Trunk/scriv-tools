@@ -1,0 +1,418 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}{\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}{\list\listtemplateid4\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid301\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid4}{\list\listtemplateid5\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid401\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid5}{\list\listtemplateid6\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid501\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid6}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}{\listoverride\listid5\listoverridecount0\ls5}{\listoverride\listid6\listoverridecount0\ls6}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::4>Change the binder
+\fs30 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::4>
+\f0\b0\fs26 Each command on this page saves the project. Each takes one item, which a selector names, except <$Scr_Cs::0>
+\f2\fs22 trash empty
+\f0\fs26 <!$Scr_Cs::0>. A selector that names more than one item stops the command with status 2.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools item add
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Adds a text or a folder under an item, and prints its binder ID.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item add PROJECT SELECTOR [--title TITLE] [--folder | --plain | --template SELECTOR] [--index N] [--dry-run] [--json] [--quiet] [--remove-leftovers]
+\f3 \
+
+\f2 scriv-tools item add PROJECT --top [--title TITLE] [--folder | --plain | --template SELECTOR] [--dry-run] [--json] [--quiet] [--remove-leftovers]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+In a folder with a default template, a new text is a copy of the template, with the items under it. Other new items get the label and status that the project gives new items. The paths of the files that the command wrote go to stderr.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 --title TITLE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the title of the item. Without it, a copy of a template keeps the title of the template.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --folder
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - add a folder, not a text.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --plain
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - add a plain text, also in a folder with a default template.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --template SELECTOR
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - add a copy of this template in the Templates folder, with the items under it.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --index N
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the position among the items under the parent, from 0. The default is last.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --top
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - add the item at the top of the binder, above the Draft folder. Give no selector.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+2 when the template is not in the Templates folder, or the project has no Templates folder. 3 when the selector of the template names nothing.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item add Notes.scriv path:Draft --title 'Chapter 2'
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools item show
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Makes an item the one that Scrivener opens the project on.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item show PROJECT SELECTOR [--dry-run] [--json] [--quiet]
+\f0\fs26 \
+\pard\sa280\pardirnatural\partightenfactor0
+<!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+Scrivener then shows the item in the editor, and selects it in the binder. The command lists the files that it wrote.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools item move
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Moves an item under a different item.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item move PROJECT SELECTOR --to SELECTOR [--index N] [--dry-run] [--json] [--quiet] [--remove-leftovers]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 --to SELECTOR
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the new parent. Necessary.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --index N
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the position under the new parent, from 0. The default is last.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item move Notes.scriv 'path:Draft/Chapter 2' --to path:Draft --index 0
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools item trash
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Moves an item to the Trash.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item trash PROJECT SELECTOR [--dry-run] [--json] [--quiet] [--remove-leftovers]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Exit status
+\f0\b0 \
+1 when the item is already in the Trash.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools item delete
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Deletes an item in the Trash, with the items under it, and lists the files that it removed.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item delete PROJECT SELECTOR [--dry-run] [--json] [--quiet] [--remove-leftovers] [--yes] [--no-input]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 item delete
+\f0\fs26 <!$Scr_Cs::0> removes the files of each item, with its snapshots. When the index of an item's snapshots cannot be read, its snapshots stay, and the command warns. You cannot undo a delete, so it asks first. To agree without a question, add <$Scr_Cs::0>
+\f2\fs22 --yes
+\f0\fs26 <!$Scr_Cs::0>. Without a yes, it changes nothing and exits with status 1.\
+
+\f1\b Exit status
+\f0\b0 \
+1 when the item is not in the Trash.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools trash empty
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Deletes all the items in the Trash, and lists the files that it removed.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools trash empty PROJECT [--dry-run] [--json] [--quiet] [--remove-leftovers] [--yes] [--no-input]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 trash empty
+\f0\fs26 <!$Scr_Cs::0> removes the files of each item, with its snapshots. When the index of an item's snapshots cannot be read, its snapshots stay, and the command warns. You cannot undo a delete, so it asks first. To agree without a question, add <$Scr_Cs::0>
+\f2\fs22 --yes
+\f0\fs26 <!$Scr_Cs::0>. Without a yes, it changes nothing and exits with status 1.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools item convert
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Changes a text to a folder, or a folder to a text. It does what Convert to Folder and Convert to File do in Scrivener.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item convert PROJECT SELECTOR --to folder|text [--dry-run] [--json] [--quiet] [--remove-leftovers]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+Only the type of the item changes. Its text, synopsis, notes and the items under it stay.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls3\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 --to folder|text
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the new type. Necessary.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item convert Notes.scriv 'path:Draft/Chapter 2' --to folder
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools item set
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Changes the details of an item. Only the options given change.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item set PROJECT SELECTOR [--title TITLE] [--synopsis TEXT] [--notes TEXT] [--label NAME] [--status NAME] [--section NAME] [--compile yes|no] [--field FIELD_ID [--value VALUE]] [--templates-folder yes|no] [--default-template SELECTOR] [--dry-run] [--json] [--quiet] [--remove-leftovers]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls4\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 --title TITLE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the title.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --synopsis TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the synopsis.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --notes TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the notes. The text replaces the notes.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --label NAME
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a label by name. <$Scr_Cs::0>
+\f2\fs22 \cf0 ""
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> clears it.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --status NAME
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a status by name. <$Scr_Cs::0>
+\f2\fs22 \cf0 ""
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> clears it.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --section NAME
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a section type by name. <$Scr_Cs::0>
+\f2\fs22 \cf0 ""
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> gives the item the section type of its level in the binder.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --compile yes|no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - whether the compile includes the item.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --field FIELD_ID
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the ID of a custom field to set.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --value VALUE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the value of that field. Without <$Scr_Cs::0>
+\f2\fs22 \cf0 --value
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, the field becomes empty.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --templates-folder yes|no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - whether the item is the Templates folder of the project. The item must be a folder outside the Draft folder and the Trash.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --default-template SELECTOR
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the template in the Templates folder for new texts in this folder, or in this text with items under it. The folder can also be the Draft or Research folder. <$Scr_Cs::0>
+\f2\fs22 \cf0 ""
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> makes new texts plain.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+1 when the custom field is not in the project. 2 when the item cannot be the Templates folder, or cannot take a default template. Also 2 when the project has no Templates folder, or the template is not in it. 3 when a label, status or section type is not in the project, or when the selector of the template names nothing.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item set Notes.scriv 'path:Draft/Chapter 2' --status Done --compile no
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools item copy
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Copies an item, with all the items under it, into a different project.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item copy PROJECT SELECTOR TARGET --to SELECTOR [--index N] [--dry-run] [--json] [--quiet] [--remove-leftovers] [--yes] [--no-input]
+\f3 \
+
+\f2 scriv-tools item copy PROJECT SELECTOR TARGET --replace SELECTOR [--dry-run] [--json] [--quiet] [--remove-leftovers] [--yes] [--no-input]
+\f3 \
+
+\f2 scriv-tools item copy PROJECT SELECTOR TARGET --new [--dry-run] [--json] [--quiet] [--yes] [--no-input]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 item copy
+\f0\fs26 <!$Scr_Cs::0> saves the target, and does not change the source. It prints the binder ID of the copy. On stderr, it lists the files that it wrote and removed, and what it added or left out. Each item keeps its binder ID, unless the target uses it. Styles, section types, section layouts and custom fields that the target does not have come with the copy. For one that the target has with different formatting, the copy takes the name with a number in brackets, such as "Note (2)". With <$Scr_Cs::0>
+\f2\fs22 --new
+\f0\fs26 <!$Scr_Cs::0>, it also names the first ten titles with other hashes, and counts the rest. <$Scr_Cs::0>
+\f2\fs22 titlesRehashed
+\f0\fs26 <!$Scr_Cs::0> in the JSON has all of them.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls5\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 TARGET
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the project to copy into. It comes last. With <$Scr_Cs::0>
+\f2\fs22 \cf0 --new
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, the <$Scr_Cs::0>
+\f2\fs22 \cf0 .scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> folder to make.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --to SELECTOR
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the item in the target to put the copy under.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --index N
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the position under that item, from 0. The default is last.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --replace SELECTOR
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the item in the target that the copy replaces. The command deletes that item and the items under it. They do not go to the Trash, so the command asks first. To agree without a question, add <$Scr_Cs::0>
+\f2\fs22 \cf0 --yes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --new
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - make the target as a new project, with the compile format and section types of the source. The copy goes in its Draft folder.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>Give one of <$Scr_Cs::0>
+\f2\fs22 --to
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 --replace
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 --new
+\f0\fs26 <!$Scr_Cs::0>.\
+
+\f1\b Exit status
+\f0\b0 \
+1 in these conditions. The command then writes nothing.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls6\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>The target has a custom field with the same title and a different type.\
+{\listtext	\uc0\u8226 	}A style, section type or layout needs a compile format that the target does not have.\
+{\listtext	\uc0\u8226 	}The source and the target are the same project.\
+{\listtext	\uc0\u8226 	}The item is the Draft, Research or Trash folder.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item copy Notes.scriv 'path:Draft/Chapter 2' Book.scriv --to path:Draft
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b See also
+\f0\b0 \
+{\field{\*\fldinst{HYPERLINK "tasks.md#copy-a-section-to-another-project"}}{\fldrslt Copy a section to another project}}}

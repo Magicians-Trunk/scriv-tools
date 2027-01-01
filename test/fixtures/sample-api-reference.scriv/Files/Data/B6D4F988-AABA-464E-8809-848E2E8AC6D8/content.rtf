@@ -1,0 +1,45 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}}
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 Creates a user and sends them an invitation.\
+<$ScrKeepWithNext>
+\f1\b\fs30 <$Scr_H::3><$Scr_Ps::0>Body
+\plain \f0\fs26 \cf0 <!$Scr_H::3><!$Scr_Ps::0>
+\f1\b\fs30 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\plain \f0\fs26 \cf0 {\listtext	\'95	}<$Scr_Ps::1><$Scr_Cs::2>
+\f2\fs22 email
+\f0\fs26 <!$Scr_Cs::2> - required, and unique in the organisation\
+{\listtext	\'95	}<$Scr_Cs::2>
+\f2\fs22 role
+\f0\fs26 <!$Scr_Cs::2> - <$Scr_Cs::2>
+\f2\fs22 admin
+\f0\fs26 <!$Scr_Cs::2> or <$Scr_Cs::2>
+\f2\fs22 member
+\f0\fs26 <!$Scr_Cs::2>; defaults to <$Scr_Cs::2>
+\f2\fs22 member
+\f0\fs26 <!$Scr_Cs::2>\
+\pard\sa280\pardirnatural\partightenfactor0
+<$ScrKeepWithNext>
+\f1\b\fs30 <!$Scr_Ps::1><$Scr_H::3><$Scr_Ps::0>Response\
+
+\plain \f0\fs26 \cf0 <!$Scr_H::3><!$Scr_Ps::0>Returns <$Scr_Cs::2>
+\f2\fs22 201
+\f0\fs26 <!$Scr_Cs::2> and the new user.\
+<$ScrKeepWithNext>
+\f1\b\fs30 <$Scr_H::3><$Scr_Ps::0>Errors
+\plain \f0\fs26 \cf0 <!$Scr_H::3><!$Scr_Ps::0>
+\f1\b\fs30 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\plain \f0\fs26 \cf0 {\listtext	\'95	}<$Scr_Ps::1><$Scr_Cs::2>
+\f2\fs22 409
+\f0\fs26 <!$Scr_Cs::2> - that address already has a user\
+{\listtext	\'95	}<$Scr_Cs::2>
+\f2\fs22 422
+\f0\fs26 <!$Scr_Cs::2> - the address or the role is not valid<!$Scr_Ps::1>}

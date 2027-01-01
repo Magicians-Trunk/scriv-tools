@@ -1,0 +1,795 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ScrivenerProject Identifier="068C142A-950C-8821-99D7-7D9B08CC3713" Version="2.0" Creator="SCRMAC-3.5.2-17487" Device="Mac" Author="" Modified="2026-11-20 23:20:04 -0500" ModID="1D14FE0A-5E0F-8FD7-8734-63000E5DAB01">
+    <Binder>
+        <BinderItem UUID="8D21FA44-28D9-8ADC-A7BE-1CB9D5A61481" Type="DraftFolder" Created="2026-11-20 23:20:04 -0500" Modified="2026-11-20 23:20:04 -0500">
+            <Title>Draft</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <Children>
+                <BinderItem UUID="73589D1A-AE40-4820-B917-A4E574D98719" Type="Folder" Created="2026-11-20 23:20:04 -0500" Modified="2026-11-20 23:20:04 -0500">
+                    <Title>scriv-tools</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <Children>
+                        <BinderItem UUID="D203A516-FF0E-400C-A716-60F5E3B3705E" Type="Text" Created="2026-11-11 03:43:45 -0500" Modified="2026-12-28 19:15:26 -0500">
+                            <Title>scriv-tools</Title>
+                            <MetaData>
+                                <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>targetfile</FieldID>
+                                        <Value>README.md</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>committed</FieldID>
+                                        <Value>Yes</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="AECF4D5A-1904-4C54-A202-CF3081982830" Type="Text" Created="2026-11-11 22:28:00 -0500" Modified="2026-12-28 19:15:26 -0500">
+                            <Title>Get started</Title>
+                            <MetaData>
+                                <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>targetfile</FieldID>
+                                        <Value>docs/getting-started.md</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>committed</FieldID>
+                                        <Value>Yes</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="06C675D9-A40E-48CE-9E83-F218327CD583" Type="Text" Created="2026-11-21 01:57:18 -0500" Modified="2026-12-28 19:15:26 -0500">
+                            <Title>Concepts</Title>
+                            <MetaData>
+                                <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>targetfile</FieldID>
+                                        <Value>docs/concepts.md</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>committed</FieldID>
+                                        <Value>Yes</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                            <Children>
+                                <BinderItem UUID="E3926216-5D89-448F-A2E4-4666E32E8997" Type="Text" Created="2026-11-11 22:28:00 -0500" Modified="2026-12-28 19:15:26 -0500">
+                                    <Title>Selectors</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/concepts.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="5FA0B283-123C-4D8C-B016-FC7A800C2853" Type="Text" Created="2026-11-21 01:57:20 -0500" Modified="2026-12-31 02:03:07 -0500">
+                                    <Title>Arguments, output and exit status</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/concepts.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="93F74186-C190-4437-B1C5-F3B20B554ACB" Type="Text" Created="2026-11-21 01:57:20 -0500" Modified="2026-12-28 19:15:26 -0500">
+                                    <Title>Export files and the compiled text</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/concepts.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="026CD36D-CB26-440E-8E31-E5556B158C07" Type="Text" Created="2026-11-11 22:28:04 -0500" Modified="2026-12-30 01:55:37 -0500">
+                                    <Title>Saves and Scrivener</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/concepts.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="DAE3E5DD-AA84-44B5-B5ED-DF7CD76C4209" Type="Text" Created="2026-11-30 13:52:47 -0500" Modified="2026-12-31 09:30:31 -0500">
+                                    <Title>What the compile writes</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/concepts.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="C4FD4FF9-12E0-4132-B073-F56FC8F8F20F" Type="Text" Created="2026-12-05 22:17:02 -0500" Modified="2026-12-30 21:47:39 -0500">
+                                    <Title>Code blocks and their languages</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/concepts.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                            </Children>
+                        </BinderItem>
+                        <BinderItem UUID="B39C7068-DF6E-4B7E-BDC7-3E9378ABF0C9" Type="Text" Created="2026-11-21 01:57:19 -0500" Modified="2026-12-28 19:15:26 -0500">
+                            <Title>Tasks</Title>
+                            <MetaData>
+                                <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>targetfile</FieldID>
+                                        <Value>docs/tasks.md</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>committed</FieldID>
+                                        <Value>Yes</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                            <Children>
+                                <BinderItem UUID="74287E1E-B138-4124-92CE-76590624D7E1" Type="Text" Created="2026-11-11 22:28:00 -0500" Modified="2026-12-31 02:35:27 -0500">
+                                    <Title>Compile a project</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/tasks.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="874053F3-85BA-4676-8A46-5DB6DB0ECCF6" Type="Text" Created="2026-11-11 22:28:00 -0500" Modified="2026-12-31 18:46:53 -0500">
+                                    <Title>Edit text</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/tasks.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="98D56E24-0C2F-4CD8-A13F-66EEC458A22F" Type="Text" Created="2026-11-11 22:28:01 -0500" Modified="2026-12-28 19:15:26 -0500">
+                                    <Title>Add, move and delete items</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/tasks.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="5BCA987E-5D43-4CF5-A5BD-2A3B22CEC5A3" Type="Text" Created="2026-11-21 01:57:20 -0500" Modified="2026-12-28 19:15:26 -0500">
+                                    <Title>Copy a section to another project</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/tasks.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="6B216F19-4A1F-44C0-9A0B-24CB9EEE78F6" Type="Text" Created="2026-11-11 22:28:01 -0500" Modified="2026-12-29 07:03:11 -0500">
+                                    <Title>Change the lists and styles</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/tasks.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="540A1D70-BC98-4ED0-8A75-D5302B57E4FA" Type="Text" Created="2026-11-11 22:28:02 -0500" Modified="2026-12-29 06:50:29 -0500">
+                                    <Title>Change a compile format</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/tasks.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="1A6BA952-D0BD-4AD5-A7B9-0DE875847877" Type="Text" Created="2026-11-11 22:28:02 -0500" Modified="2026-12-29 06:50:31 -0500">
+                                    <Title>Make and use project templates</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/tasks.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="76966CA4-66C7-4A7D-B39B-50F98BF0BEB5" Type="Text" Created="2026-11-11 22:28:01 -0500" Modified="2026-12-28 19:15:26 -0500">
+                                    <Title>Take and delete snapshots</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/tasks.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="5294FCFB-E82B-4F58-B66A-9326C6D30DA8" Type="Text" Created="2026-11-21 01:57:21 -0500" Modified="2026-12-30 01:55:39 -0500">
+                                    <Title>Set up git to merge projects</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/tasks.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="E3B25FA0-ADC7-4551-9D5D-7D8961D8694E" Type="Text" Created="2026-11-11 22:28:02 -0500" Modified="2026-12-28 19:15:26 -0500">
+                                    <Title>Compare and merge versions</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/tasks.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                            </Children>
+                        </BinderItem>
+                        <BinderItem UUID="65787833-E1EE-4887-AB0C-42F4B1B480EB" Type="Text" Created="2026-11-21 01:57:19 -0500" Modified="2026-12-28 19:15:26 -0500">
+                            <Title>Command reference</Title>
+                            <MetaData>
+                                <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>targetfile</FieldID>
+                                        <Value>docs/command-reference.md</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>committed</FieldID>
+                                        <Value>Yes</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                            <Children>
+                                <BinderItem UUID="16D48789-34CD-4EB3-9D32-461C7B4A19EC" Type="Text" Created="2026-11-21 01:57:22 -0500" Modified="2026-12-31 02:05:05 -0500">
+                                    <Title>Find and edit text</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/command-reference.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="216D72E5-569C-4DEE-8FAE-AB2B5E2A3188" Type="Text" Created="2026-11-21 01:57:23 -0500" Modified="2026-12-28 19:15:26 -0500">
+                                    <Title>Change the binder</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/command-reference.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="BB1A5DCC-B1E7-4752-81C2-AB32ED194298" Type="Text" Created="2026-11-21 01:57:22 -0500" Modified="2026-12-31 02:03:13 -0500">
+                                    <Title>Compile and read</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/command-reference.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="7B140F6B-FC8A-4181-926A-4410C5D088DF" Type="Text" Created="2026-11-21 01:57:23 -0500" Modified="2026-12-29 07:50:28 -0500">
+                                    <Title>Compile formats</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/command-reference.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="D6E9E0EA-D79C-4A79-A720-3902C92D3E94" Type="Text" Created="2026-11-21 01:57:23 -0500" Modified="2026-12-29 07:03:10 -0500">
+                                    <Title>The project's lists</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/command-reference.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="F2B6D218-DAE0-44A9-B75E-8B2E95A592B7" Type="Text" Created="2026-11-21 01:57:24 -0500" Modified="2026-12-28 19:15:26 -0500">
+                                    <Title>Snapshots and other files</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/command-reference.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="FDC6E65A-4907-4974-B2C7-B4BB781744E6" Type="Text" Created="2026-11-21 01:57:21 -0500" Modified="2026-12-30 11:23:15 -0500">
+                                    <Title>Make projects and templates</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/command-reference.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="B5B99305-A845-45D2-AD7A-4D3510845165" Type="Text" Created="2026-11-21 01:57:24 -0500" Modified="2026-12-28 19:15:26 -0500">
+                                    <Title>Versions and merges</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/command-reference.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="40C63614-0CCA-4CB4-97DA-A5542E048982" Type="Text" Created="2026-11-21 01:57:25 -0500" Modified="2026-12-30 01:55:40 -0500">
+                                    <Title>Git setup and this install</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/command-reference.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                            </Children>
+                        </BinderItem>
+                        <BinderItem UUID="D62D7A7F-EDE6-432C-9671-AF61DC373D7B" Type="Text" Created="2026-11-11 22:28:02 -0500" Modified="2026-12-28 19:15:26 -0500">
+                            <Title>The library</Title>
+                            <MetaData>
+                                <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>targetfile</FieldID>
+                                        <Value>docs/library.md</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>committed</FieldID>
+                                        <Value>Yes</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                            <Children>
+                                <BinderItem UUID="E6DCA220-CCAC-4F3B-B9D1-8BC4F8B4600B" Type="Text" Created="2026-11-11 22:28:03 -0500" Modified="2026-12-28 19:15:26 -0500">
+                                    <Title>Read a project</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/library.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="68C329A2-F3E8-4C82-A031-754902097781" Type="Text" Created="2026-11-11 22:28:03 -0500" Modified="2026-12-31 02:05:03 -0500">
+                                    <Title>Change a project</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/library.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="345865A6-E075-4D13-B52C-CEF8B694F746" Type="Text" Created="2026-11-11 22:28:03 -0500" Modified="2026-12-30 01:55:38 -0500">
+                                    <Title>Save a project</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/library.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="950A000D-83BD-47EA-B685-8E521BABE765" Type="Text" Created="2026-11-11 22:28:04 -0500" Modified="2026-12-28 19:15:26 -0500">
+                                    <Title>Compile from a program</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/library.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="5B612A40-BBB4-4C06-A853-C9BDAB92489B" Type="Text" Created="2026-12-06 16:31:47 -0500" Modified="2026-12-28 19:15:26 -0500">
+                                    <Title>The compile rules</Title>
+                                    <MetaData>
+                                        <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                        <CustomMetaData>
+                                            <MetaDataItem>
+                                                <FieldID>targetfile</FieldID>
+                                                <Value>docs/library.md</Value>
+                                            </MetaDataItem>
+                                        </CustomMetaData>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                            </Children>
+                        </BinderItem>
+                        <BinderItem UUID="82FE1633-27F5-4CBF-BD4C-144F1F1BDD44" Type="Text" Created="2026-11-16 22:23:56 -0500" Modified="2026-12-30 09:39:36 -0500">
+                            <Title>Develop scriv-tools</Title>
+                            <MetaData>
+                                <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>targetfile</FieldID>
+                                        <Value>docs/development.md</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>committed</FieldID>
+                                        <Value>Yes</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="ECD3E774-D367-4C50-81DF-C93EC324CC90" Type="Text" Created="2026-11-11 22:28:04 -0500" Modified="2026-11-30 09:07:51 -0500">
+                            <Title>License</Title>
+                            <MetaData>
+                                <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>targetfile</FieldID>
+                                        <Value>README.md</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="86852F0B-5671-4FAF-9CDB-4351DD078F1F" Type="Text" Created="2026-11-11 22:27:25 -0500" Modified="2026-12-28 19:15:26 -0500">
+                            <Title>Agents</Title>
+                            <MetaData>
+                                <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>targetfile</FieldID>
+                                        <Value>AGENTS.md</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>committed</FieldID>
+                                        <Value>Yes</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="3AE55A3C-BEB5-46F9-ACB2-3B01CDB42AD2" Type="Text" Created="2026-11-11 22:27:26 -0500" Modified="2026-11-30 13:31:24 -0500">
+                            <Title>Claude</Title>
+                            <MetaData>
+                                <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>targetfile</FieldID>
+                                        <Value>CLAUDE.md</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>committed</FieldID>
+                                        <Value>Yes</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+            </Children>
+        </BinderItem>
+        <BinderItem UUID="C454280E-3FE2-8130-ADA7-BFD454075FF4" Type="ResearchFolder" Created="2026-11-20 23:20:04 -0500" Modified="2026-11-20 23:20:04 -0500">
+            <Title>Research</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+        </BinderItem>
+        <BinderItem UUID="1FF5F9C0-816A-8DFA-8E6E-E2F3DF3CD76B" Type="TrashFolder" Created="2026-11-20 23:20:04 -0500" Modified="2026-11-20 23:20:04 -0500">
+            <Title>Trash</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+        </BinderItem>
+    </Binder>
+    <Collections>
+        <Collection Type="Binder" ID="14360CB5-1E61-8A98-913B-5F1F55836EA8" Color="0.112547 0.112547 0.112547">
+            <Title>Binder</Title>
+        </Collection>
+        <Collection Type="RecentSearch" ID="75EE73DD-6820-844A-BCA7-8C602BFE5271" Color="0.190666 0.172707 0.216531">
+            <Title>Search Results</Title>
+        </Collection>
+    </Collections>
+    <Keywords/>
+    <SectionTypes>
+        <TypeDefinitions>
+            <Type ID="A10DF75B-3244-4604-B29D-3D8A39AE5E19">Heading</Type>
+            <Type ID="F57630D5-1EA1-41C8-8630-3348E1F3F700">Sub-Heading</Type>
+            <Type ID="CD816472-0F79-4CA4-9DE5-4948CE0AADA7">Section</Type>
+            <Type ID="278797BA-97D8-4BA1-86FA-03C79DCA0D56">Skill</Type>
+            <Type ID="F35B9001-8EA9-48B9-996C-9AA3B2863AE9">Agent</Type>
+            <Type ID="C3DD8B6B-2AE5-44EE-B2C6-9C2A12C838DA">Agent with Tools</Type>
+            <Type ID="186ACFE2-187D-40F0-BCF7-01A72E451C48">Section (2)</Type>
+            <Type ID="B91E00FF-7E1C-4A93-9598-C25516EE8A07">Section (3)</Type>
+        </TypeDefinitions>
+        <LevelTypes>
+            <Folders>
+                <Type>A10DF75B-3244-4604-B29D-3D8A39AE5E19</Type>
+            </Folders>
+            <Containers>
+                <Type>CD816472-0F79-4CA4-9DE5-4948CE0AADA7</Type>
+            </Containers>
+            <Files>
+                <Type>CD816472-0F79-4CA4-9DE5-4948CE0AADA7</Type>
+            </Files>
+        </LevelTypes>
+    </SectionTypes>
+    <LabelSettings>
+        <Title>Label</Title>
+        <DefaultLabelID>-1</DefaultLabelID>
+        <Labels>
+            <Label ID="-1">No Label</Label>
+            <Label ID="0" Color="0.993495 0.701227 0.732594">Red</Label>
+            <Label ID="1" Color="0.995418 0.790968 0.65239">Orange</Label>
+            <Label ID="2" Color="0.99772 0.892753 0.652574">Yellow</Label>
+            <Label ID="3" Color="0.715848 0.948734 0.697698">Green</Label>
+            <Label ID="4" Color="0.702312 0.888297 0.97426">Blue</Label>
+            <Label ID="5" Color="0.957564 0.766768 0.999625">Purple</Label>
+        </Labels>
+    </LabelSettings>
+    <StatusSettings>
+        <Title>Status</Title>
+        <DefaultStatusID>-1</DefaultStatusID>
+        <StatusItems>
+            <Status ID="-1">No Status</Status>
+            <Status ID="0">To Do</Status>
+            <Status ID="1">In Progress</Status>
+            <Status ID="2">First Draft</Status>
+            <Status ID="3">Revised Draft</Status>
+            <Status ID="4">Final Draft</Status>
+            <Status ID="5">Done</Status>
+        </StatusItems>
+    </StatusSettings>
+    <CustomMetaDataSettings>
+        <MetaDataField ID="targetfile" Type="Text" Wraps="No" Align="Left">
+            <Title>Path</Title>
+        </MetaDataField>
+        <MetaDataField ID="committed" Type="Checkbox" Default="No">
+            <Title>Committed</Title>
+        </MetaDataField>
+    </CustomMetaDataSettings>
+    <ProjectTargets Notify="No">
+        <DraftTarget Type="Words" CountIncludedOnly="Yes" CurrentCompileGroupOnly="No" Deadline="2026-11-20 23:20:04 -0500" IgnoreDeadline="Yes">0</DraftTarget>
+        <SessionTarget Type="Words" CountDraftOnly="Yes" AllowNegatives="Yes" NextResetDate="2026-11-21 23:20:04 -0500" ResetType="Time" ResetTime="00:00" DeterminedFromDeadline="No" WritingDays="" CanWriteOnDeadlineDate="No">0</SessionTarget>
+        <PreviousSession Words="0" Characters="0" Date="2026-11-20 23:20:04 -0500"/>
+    </ProjectTargets>
+    <RecentWritingHistory Date="2026-11-20 23:20:04 -0500">
+        <DraftWordCount>0</DraftWordCount>
+        <DraftCharCount>0</DraftCharCount>
+        <OtherWordCount>0</OtherWordCount>
+        <OtherCharCount>0</OtherCharCount>
+    </RecentWritingHistory>
+    <PrintSettings PaperSize="612.0,792.0" LeftMargin="72.0" RightMargin="72.0" TopMargin="90.0" BottomMargin="90.0" PaperType="na-letter" Orientation="Portrait" HorizontalPagination="Clip" VerticalPagination="Auto" ScaleFactor="1.0" HorizontallyCentered="Yes" VerticallyCentered="Yes" Collates="Yes" PagesAcross="1" PagesDown="1"/>
+</ScrivenerProject>

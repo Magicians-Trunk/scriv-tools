@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompileSettings>
+    <ProjectSettings>
+        <Content Scope="Included">
+            <Filter State="Off" Exclude="No" Type="Label">
+                <Label>-1</Label>
+                <Status>-1</Status>
+            </Filter>
+        </Content>
+        <Options>
+            <RemoveComments>Yes</RemoveComments>
+            <RemoveAnnotations>Yes</RemoveAnnotations>
+            <ResampleImages DPI="72">No</ResampleImages>
+            <ConvertTablesAndListToMMD>Yes</ConvertTablesAndListToMMD>
+            <PDF>
+                <Cover Bleed="9.0" BleedUnits="pt"/>
+                <Compression Enabled="No">
+                    <ImageResolutionCompressionType>Set</ImageResolutionCompressionType>
+                    <ImageResolution>150</ImageResolution>
+                    <CompressionQuality>0.5</CompressionQuality>
+                </Compression>
+            </PDF>
+            <Scriptwriting>
+                <IncludeTitles>Yes</IncludeTitles>
+                <IncludeSynopses>Yes</IncludeSynopses>
+                <CommentsAsScriptNotes>Yes</CommentsAsScriptNotes>
+            </Scriptwriting>
+            <Ebook>
+                <StartAfterFrontMatter>Yes</StartAfterFrontMatter>
+                <Cover>
+                    <ImageDocument Source="FrontMatter"/>
+                    <Title>Cover</Title>
+                    <SVG Width="600" Height="800"><![CDATA[]]></SVG>
+                </Cover>
+                <TOC PandocDepth="3">
+                    <HTML Generate="Yes">
+                        <Title>Contents</Title>
+                    </HTML>
+                </TOC>
+            </Ebook>
+        </Options>
+        <MetaData>
+            <ProjectTitle>Notes Fixture</ProjectTitle>
+            <ProjectAbbreviatedTitle>Notes Fixture</ProjectAbbreviatedTitle>
+            <Authors>
+                <Author Role="aut">Ada Lovelace</Author>
+            </Authors>
+            <EbookLanguage>en</EbookLanguage>
+            <FountainTitlePageMetaData>
+                <Value Key="Title"><![CDATA[<$projecttitle>]]></Value>
+                <Value Key="Author"><![CDATA[<$author>]]></Value>
+            </FountainTitlePageMetaData>
+            <MMDMetaData>
+                <Value Key="Title"><![CDATA[<$projecttitle>]]></Value>
+                <Value Key="Author"><![CDATA[<$author>]]></Value>
+            </MMDMetaData>
+        </MetaData>
+    </ProjectSettings>
+    <CurrentFileType>mmd</CurrentFileType>
+    <FormatSettings>
+        <Format ID="DEFAULT">
+            <SectionLayouts>
+                <Type ID="2BFC3FFE-480C-8FDA-8BBD-4743DE6C24F0">NEW-PAGE-HEADER-WITH-TEXT</Type>
+                <Type ID="B69CB576-62A8-8223-81F3-AA57E3E386C0">TEXT-SECTION</Type>
+            </SectionLayouts>
+        </Format>
+        <Format ID="F1000000-0000-4000-8000-000000000001">
+            <SectionLayouts>
+                <Type ID="2BFC3FFE-480C-8FDA-8BBD-4743DE6C24F0">BB20289C-2147-8D7E-97B5-DB3BDCD0A0FC</Type>
+                <Type ID="B69CB576-62A8-8223-81F3-AA57E3E386C0">BB20289C-2147-8D7E-97B5-DB3BDCD0A0FC</Type>
+                <Type ID="49E4EF31-AD3C-8899-8F59-E9F3A7C40509">075B0B4A-71CD-84C4-816C-2BECBD3122B1</Type>
+                <Type ID="0392AA58-3465-877E-8276-EA4EA70D5B6C">C39963C8-DAC5-8C5F-8C0C-023BF08EB752</Type>
+                <Type ID="B10591AA-22A5-85DD-A3DC-290BA39CEB11">FE46865E-9F75-885E-9BB8-2FB61197252E</Type>
+            </SectionLayouts>
+        </Format>
+        <Format ID="F1000000-0000-4000-8000-000000000002">
+            <SectionLayouts>
+                <Type ID="2BFC3FFE-480C-8FDA-8BBD-4743DE6C24F0">DC746C13-49A3-8482-8976-C595BC9FEF12</Type>
+                <Type ID="B69CB576-62A8-8223-81F3-AA57E3E386C0">DC746C13-49A3-8482-8976-C595BC9FEF12</Type>
+                <Type ID="49E4EF31-AD3C-8899-8F59-E9F3A7C40509">06C09354-52B7-8BB0-84A3-1EA4223863A2</Type>
+                <Type ID="0392AA58-3465-877E-8276-EA4EA70D5B6C">462C53BC-7AE8-8470-A826-F4D4E764D829</Type>
+                <Type ID="B10591AA-22A5-85DD-A3DC-290BA39CEB11">400F68BA-CCB5-8669-8348-32508D88FCDC</Type>
+            </SectionLayouts>
+        </Format>
+    </FormatSettings>
+    <LastUsedFormats>
+        <mmd>F1000000-0000-4000-8000-000000000001</mmd>
+    </LastUsedFormats>
+</CompileSettings>

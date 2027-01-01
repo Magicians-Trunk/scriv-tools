@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ScrivenerProject Identifier="1C6A7D32-2A37-43AD-A6B2-E3238297BBF9" Version="2.0" Creator="SCRMAC-3.5.2-17487" Device="Mac" Author="" Modified="2026-11-11 19:18:53 -0500" ModID="A51962E4-CCAB-4D69-8354-57CAB007DD3C">
+    <Binder>
+        <BinderItem UUID="10A8198F-AFE8-4AFB-A1D3-AB887A8C27D6" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+            <Title>About This Template</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <TextSettings>
+                <TextSelection>0,0</TextSelection>
+            </TextSettings>
+        </BinderItem>
+        <BinderItem UUID="99F92534-B5E5-4096-B9C2-7595A99E5F50" Type="DraftFolder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+            <Title>API</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <Children>
+                <BinderItem UUID="0C00E394-B344-4A14-AAD2-7AF1AC782C08" Type="Folder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>Overview</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                    <Children>
+                        <BinderItem UUID="F5F856E6-AD8D-4408-9833-BA214EBC1C96" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Introduction</Title>
+                            <MetaData>
+                                <StatusID>0</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="F737C982-7E13-4786-9ADE-ED19E023A954" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Authentication</Title>
+                            <MetaData>
+                                <StatusID>0</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="E4D12F08-4E7B-483F-86E6-8C86AEA2753C" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Errors</Title>
+                            <MetaData>
+                                <StatusID>0</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="F0E621AE-112A-491B-B6F4-C31F45922B26" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Pagination</Title>
+                            <MetaData>
+                                <StatusID>0</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="EF7067A7-C7F8-4AE9-91B0-4A9A532058C2" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Rate Limits</Title>
+                            <MetaData>
+                                <StatusID>0</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+                <BinderItem UUID="86F36512-8CCD-411F-B6B5-FB49EFEB629F" Type="Folder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>Users</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                    <Children>
+                        <BinderItem UUID="B2677702-1C8D-40DE-B592-2E0CFD51BC05" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>List users</Title>
+                            <MetaData>
+                                <SectionType>AF94CBE4-4C2F-4557-B9CC-882D789EC979</SectionType>
+                                <LabelID>0</LabelID>
+                                <StatusID>0</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>route</FieldID>
+                                        <Value>/users</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>method</FieldID>
+                                        <Value>GET</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="B6D4F988-AABA-464E-8809-848E2E8AC6D8" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Create a user</Title>
+                            <MetaData>
+                                <SectionType>AF94CBE4-4C2F-4557-B9CC-882D789EC979</SectionType>
+                                <LabelID>0</LabelID>
+                                <StatusID>0</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>route</FieldID>
+                                        <Value>/users</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>method</FieldID>
+                                        <Value>POST</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="F37E727A-0A49-4B3C-8776-05A8CEC3EEA9" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Get a user</Title>
+                            <MetaData>
+                                <SectionType>AF94CBE4-4C2F-4557-B9CC-882D789EC979</SectionType>
+                                <LabelID>0</LabelID>
+                                <StatusID>0</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>route</FieldID>
+                                        <Value>/users/{id}</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>method</FieldID>
+                                        <Value>GET</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="13193F77-2473-4E6B-BAC6-295796B1AF36" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Delete a user</Title>
+                            <MetaData>
+                                <SectionType>AF94CBE4-4C2F-4557-B9CC-882D789EC979</SectionType>
+                                <LabelID>0</LabelID>
+                                <StatusID>0</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>route</FieldID>
+                                        <Value>/users/{id}</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>method</FieldID>
+                                        <Value>DELETE</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+                <BinderItem UUID="392BF358-65C9-4D32-A46F-72CC415B44DA" Type="Folder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>Webhooks</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                    <Children>
+                        <BinderItem UUID="9AD8AC24-4CD1-4FCE-855A-9BE795DCB72C" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Create a webhook</Title>
+                            <MetaData>
+                                <SectionType>AF94CBE4-4C2F-4557-B9CC-882D789EC979</SectionType>
+                                <LabelID>1</LabelID>
+                                <StatusID>0</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>route</FieldID>
+                                        <Value>/webhooks</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>method</FieldID>
+                                        <Value>POST</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+            </Children>
+        </BinderItem>
+        <BinderItem UUID="1A68EF62-677B-4601-BDE2-78A34A0353A1" Type="ResearchFolder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+            <Title>Notes</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <Children>
+                <BinderItem UUID="909DBF54-206C-40D4-8321-6B2FF8A22211" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>Endpoint Checklist</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+            </Children>
+        </BinderItem>
+        <BinderItem UUID="A766DCB5-A945-4C75-9CF2-C778FC7DCA0C" Type="TrashFolder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+            <Title>Trash</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+        </BinderItem>
+    </Binder>
+    <Collections>
+        <Collection Type="Binder" ID="9B45D9E5-B32D-4B24-AA2B-9BE820422059" Color="0.091141 0.091141 0.091141">
+            <Title>Binder</Title>
+        </Collection>
+        <Collection Type="RecentSearch" ID="298F981F-47D6-48B7-9876-C85538BB7126" Color="0.190666 0.172706 0.216531">
+            <Title>Search Results</Title>
+        </Collection>
+    </Collections>
+    <SectionTypes>
+        <TypeDefinitions>
+            <Type ID="679047D5-4238-4780-B63E-129C781DAD2F">Heading</Type>
+            <Type ID="374F8460-F202-486D-AB5B-635DA351C3F6">Sub-Heading</Type>
+            <Type ID="57AB0FCF-B4CB-4C37-8C01-E6AE8149B320">Section</Type>
+            <Type ID="15FBAD0B-F322-44F2-A953-8A78D916E4F0">Group</Type>
+            <Type ID="2E5FDB80-9E39-4660-977A-161845C87691">Guide</Type>
+            <Type ID="AF94CBE4-4C2F-4557-B9CC-882D789EC979">Endpoint</Type>
+        </TypeDefinitions>
+        <LevelTypes>
+            <Folders>
+                <Type>15FBAD0B-F322-44F2-A953-8A78D916E4F0</Type>
+            </Folders>
+            <Containers>
+                <Type>2E5FDB80-9E39-4660-977A-161845C87691</Type>
+            </Containers>
+            <Files>
+                <Type>2E5FDB80-9E39-4660-977A-161845C87691</Type>
+            </Files>
+        </LevelTypes>
+    </SectionTypes>
+    <LabelSettings>
+        <Title>Label</Title>
+        <DefaultLabelID>-1</DefaultLabelID>
+        <Labels>
+            <Label ID="-1">No Label</Label>
+            <Label ID="0" Color="0.7 0.89 0.97">Stable</Label>
+            <Label ID="1" Color="0.72 0.95 0.7">Beta</Label>
+            <Label ID="2" Color="1.0 0.89 0.65">Deprecated</Label>
+            <Label ID="3" Color="0.99 0.79 0.65">Internal</Label>
+        </Labels>
+    </LabelSettings>
+    <StatusSettings>
+        <Title>Status</Title>
+        <DefaultStatusID>-1</DefaultStatusID>
+        <StatusItems>
+            <Status ID="-1">No Status</Status>
+            <Status ID="0">Draft</Status>
+            <Status ID="1">Reviewed</Status>
+            <Status ID="2">Published</Status>
+        </StatusItems>
+    </StatusSettings>
+    <CustomMetaDataSettings>
+        <MetaDataField ID="method" Type="Text" Wraps="No" Align="Left">
+            <Title>Method</Title>
+        </MetaDataField>
+        <MetaDataField ID="route" Type="Text" Wraps="No" Align="Left">
+            <Title>Route</Title>
+        </MetaDataField>
+    </CustomMetaDataSettings>
+    <ProjectTargets Notify="No">
+        <DraftTarget Type="Words" CountIncludedOnly="Yes" CurrentCompileGroupOnly="No" Deadline="2026-11-11 05:36:17 -0500" IgnoreDeadline="Yes">0</DraftTarget>
+        <SessionTarget Type="Words" CountDraftOnly="Yes" AllowNegatives="Yes" NextResetDate="2026-11-12 00:00:00 -0500" ResetType="Time" ResetTime="00:00" DeterminedFromDeadline="No" WritingDays="" CanWriteOnDeadlineDate="No">0</SessionTarget>
+        <PreviousSession Words="0" Characters="0" Date="2026-11-11 19:18:45 -0500"/>
+    </ProjectTargets>
+    <RecentWritingHistory Date="2026-11-11 05:36:17 -0500">
+        <DraftWordCount>0</DraftWordCount>
+        <DraftCharCount>0</DraftCharCount>
+        <OtherWordCount>0</OtherWordCount>
+        <OtherCharCount>0</OtherCharCount>
+    </RecentWritingHistory>
+    <PrintSettings PaperSize="612.0,792.0" LeftMargin="72.0" RightMargin="72.0" TopMargin="90.0" BottomMargin="90.0" PaperType="na-letter" Orientation="Portrait" HorizontalPagination="Clip" VerticalPagination="Auto" ScaleFactor="1.0" HorizontallyCentered="Yes" VerticallyCentered="Yes" Collates="Yes" PagesAcross="1" PagesDown="1"/>
+</ScrivenerProject>

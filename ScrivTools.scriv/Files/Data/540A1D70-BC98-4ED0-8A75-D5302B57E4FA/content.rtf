@@ -1,0 +1,251 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;\f4\fswiss\fcharset0 ArialMT;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}{\list\listtemplateid3\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}.}{\leveltext\leveltemplateid201\'02\'00.;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listname ;}\listid3}{\list\listtemplateid4\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid301\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid4}{\list\listtemplateid5\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid401\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid5}{\list\listtemplateid6\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}.}{\leveltext\leveltemplateid501\'02\'00.;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listname ;}\listid6}}
+{\*\listoverridetable{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}{\listoverride\listid5\listoverridecount0\ls5}{\listoverride\listid6\listoverridecount0\ls6}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::6>Change a compile format
+\fs34 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::6>
+\f0\b0\fs26 A compile format tells the compile what to write. To list the compile formats of the project, use <$Scr_Cs::0>
+\f2\fs22 format list
+\f0\fs26 <!$Scr_Cs::0>:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::5>scriv-tools format list Notes.scriv
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::5>Each line gives the name and the file of one format. A format that shares its ID with another has a third column, <$Scr_Cs::0>
+\f2\fs22 shares its ID
+\f0\fs26 <!$Scr_Cs::0>. To get the list as JSON, add <$Scr_Cs::0>
+\f2\fs22 --json
+\f0\fs26 <!$Scr_Cs::0>.\
+
+\fs29\fsmilli14700 \cf1 scriv-tools reads only the formats of the project, in its <$Scr_Cs::0>
+\f2\fs22 \cf0 Settings/Compile Formats
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> folder. A change writes only the lines of the settings that change. Each other line of the format's file keeps its spelling, so git shows the change alone.\
+
+\fs26 \cf0 A command that takes <$Scr_Cs::0>
+\f2\fs22 --format
+\f0\fs26 <!$Scr_Cs::0> takes the name, file name or path of a format. Without <$Scr_Cs::0>
+\f2\fs22 --format
+\f0\fs26 <!$Scr_Cs::0>, it uses the format that the project used last.\
+<$Scr_Cs::0>
+\f2\fs22 format
+\f0\fs26 <!$Scr_Cs::0> shows and changes one format. Its subcommands:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 show
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the design of the format as JSON, with its file, the layout of each section type, and the styles that clash. Two styles clash when their output starts with the same text, so that a reader of the output cannot tell them apart.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 use
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the format that the project compiles with.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 new
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - make a new format.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 copy
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a copy of a format, with a new name.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 delete
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - delete a format of the project. It asks first, because you cannot undo a delete.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 set
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the settings of the format.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 metadata
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the metadata of the project. A format with a place for it writes it at the top.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 layout
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the section layouts of the format.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 assign
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the layout of a section type.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 style
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the styles of the format.\
+{\listtext	\uc0\u8226 	}
+\fs26 \cf0 <$Scr_Cs::0>
+\f2\fs22 export
+\f0\fs26 <!$Scr_Cs::0>
+\fs29\fsmilli14700 \cf1  - write a format to a <$Scr_Cs::0>
+\f2\fs22 \cf0 .scrformat
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file, for another project to import.
+\fs26 \cf0 \
+\ls5\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}
+\f2\fs22 \cf0 <$Scr_Cs::0>import
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - take <$Scr_Cs::0>
+\f2\fs22 \cf0 .scrformat
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> files into the formats of the project, each under a new ID.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 fix-ids
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - give each format that shares its ID with another a new ID.\
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::1><$Scr_H::3><$Scr_Ps::4>
+\fs28 Make a new format
+\f1\b \cf0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::4>
+\f2\fs22 \cf0 <$Scr_Ps::5>scriv-tools format new Notes.scriv Site\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::5>The format has eight section layouts to start with. Give each section type one of them with <$Scr_Cs::0>
+\f2\fs22 format assign
+\f0\fs26 <!$Scr_Cs::0>.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::4>
+\fs28 Copy a format and add a style to it
+\fs26 <!$Scr_H::3><!$Scr_Ps::4>
+\f1\b\fs28 \cf0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls3\ilvl0
+\f4\b0\fs29\fsmilli14700 {\listtext	1.	}<$Scr_Ps::2>Copy the format that the project compiles with. <$Scr_Cs::0>
+\f2\fs22 format copy
+\f4\fs29\fsmilli14700 <!$Scr_Cs::0> makes the copy the format that the project compiles with.\
+{\listtext	2.	}Add a style to the copy, with a prefix.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <!$Scr_Ps::2><$Scr_Ps::5>scriv-tools format copy Notes.scriv GitHub 'Notes Markdown'
+\f3 \
+
+\f2 scriv-tools format style Notes.scriv Aside --format 'Notes Markdown' --add Para --prefix '> '
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::5>The style of a format tells what the compile writes around text in the project style of the same name. Here, the compile puts <$Scr_Cs::0>
+\f2\fs22 >
+\f0\fs26 <!$Scr_Cs::0> and a space before text in the Aside style.\
+A copy also gets a language style for each language style of the project. Thus the copy also writes the language after the Code Block fence. A copy whose Code Block has no fence for a language to follow gets none of these styles, and the command says why. When the code blocks setting of the copy names a style with a fence, the command turns that setting off and says so. See {\field{\*\fldinst{HYPERLINK "concepts.md#code-blocks-and-their-languages"}}{\fldrslt Code blocks and their languages}}. If the project gives code blocks a style of another name, give its mapping file with <$Scr_Cs::0>
+\f2\fs22 --mapping
+\f0\fs26 <!$Scr_Cs::0>, as for <$Scr_Cs::0>
+\f2\fs22 item export
+\f0\fs26 <!$Scr_Cs::0>.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::4>
+\fs28 Fix compile formats that share an ID
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::4>\cf0 A copy of a format's file that another tool makes keeps the format's ID, such as a copy from a backup or a sync conflict. The project's compile settings name a format by its ID, so formats that share an ID share the project's choices for them. <$Scr_Cs::0>
+\f2\fs22 format list
+\f0\fs26 <!$Scr_Cs::0> marks each of them.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls6\ilvl0
+\f4\fs29\fsmilli14700 {\listtext	1.	}<$Scr_Ps::2>Give each format that shares an ID a new ID, with <$Scr_Cs::0>
+\f2\fs22 format fix-ids
+\f4\fs29\fsmilli14700 <!$Scr_Cs::0>.\
+{\listtext	2.	}Give the section types their layouts again, with <$Scr_Cs::0>
+\f2\fs22 format assign
+\f4\fs29\fsmilli14700 <!$Scr_Cs::0>. The fix removed the project's choices for the old ID, so the formats lost them.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::2>When the project last used the old ID, it now uses the first of those formats in <$Scr_Cs::0>
+\f2\fs22 format list
+\f0\fs26 <!$Scr_Cs::0>, under its new ID. The command says so.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::5>scriv-tools format fix-ids Notes.scriv\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::5>Then give each section type its layout:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::5>scriv-tools format assign Notes.scriv Section 'Title and Text' --format GitHub\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::5>Here, <$Scr_Cs::0>
+\f2\fs22 Section
+\f0\fs26 <!$Scr_Cs::0> is a section type of the project, and <$Scr_Cs::0>
+\f2\fs22 Title and Text
+\f0\fs26 <!$Scr_Cs::0> is a layout of the format GitHub.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::4>
+\fs28 Choose how links to headings look
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::4>\cf0 A format with MultiMarkdown syntax writes a link to a heading as Scrivener does: <$Scr_Cs::0>
+\f2\fs22 [text][]
+\f0\fs26 <!$Scr_Cs::0>. A format with Pandoc syntax writes a link to the anchor that GitHub gives the heading: <$Scr_Cs::0>
+\f2\fs22 [text](#anchor)
+\f0\fs26 <!$Scr_Cs::0>. A link to an item of another file names the file too: <$Scr_Cs::0>
+\f2\fs22 [text](page.md#anchor)
+\f0\fs26 <!$Scr_Cs::0>. Where the item is at the top of that file, the link names the file alone: <$Scr_Cs::0>
+\f2\fs22 [text](page.md)
+\f0\fs26 <!$Scr_Cs::0>. To set a format to Pandoc syntax, use <$Scr_Cs::0>
+\f2\fs22 format set --pandoc yes
+\f0\fs26 <!$Scr_Cs::0>:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::5>scriv-tools format set Notes.scriv 'Notes Markdown' --pandoc yes
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::5><$Scr_H::3><$Scr_Ps::4>
+\fs28 Add a layout
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::4>
+\f2\fs22 \cf0 <$Scr_Cs::0>format layout --add
+\f0\fs26 <!$Scr_Cs::0> makes a layout with the plain formatting samples of Scrivener. To start from a different layout, give that layout, and give the name of the new layout with <$Scr_Cs::0>
+\f2\fs22 --copy
+\f0\fs26 <!$Scr_Cs::0>:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::5>scriv-tools format layout Notes.scriv 'Folder Title' --copy 'Part Title'
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::5>Then use <$Scr_Cs::0>
+\f2\fs22 format assign
+\f0\fs26 <!$Scr_Cs::0> to give a section type that layout. To write the text of the items of a section type with nothing added, give it the layout <$Scr_Cs::0>
+\f2\fs22 As-Is
+\f0\fs26 <!$Scr_Cs::0>.\
+\pard\li720\sa280\pardirnatural\partightenfactor0
+<$Scr_Ps::3>Coming from Scrivener - The + button of the format designer copies the layout that you chose. <$Scr_Cs::0>
+\f2\fs22 format layout --add
+\f0\fs26 <!$Scr_Cs::0> makes a new layout from the plain formatting samples.\
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::4>
+\fs28 Turn paragraph spacing into empty lines
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::4>\cf0 When Convert to plain text is Paragraph spacing, the compile changes the space of each paragraph into empty lines. The space comes from the first of these that applies:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls4\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>The formatting of the format style, for text in that style.\
+{\listtext	\uc0\u8226 	}The text formatting of a layout that overrides formatting, for text in no style.\
+{\listtext	\uc0\u8226 	}The formatting in the editor.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>The space before a paragraph and the space after it come to empty lines apart. Each count is the space in points, divided by the size of the first text of the paragraph, and rounded. The empty line after a title takes the spacing of the title too. Where no document ID follows the title, the compile warns of these empty lines.\
+To set this space, use <$Scr_Cs::0>
+\f2\fs22 --space-before
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 --space-after
+\f0\fs26 <!$Scr_Cs::0> of <$Scr_Cs::0>
+\f2\fs22 format layout
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 format style
+\f0\fs26 <!$Scr_Cs::0>. Give the space in twips: 20 twips are one point. To override the formatting of a layout, use <$Scr_Cs::0>
+\f2\fs22 format layout --override-formatting yes
+\f0\fs26 <!$Scr_Cs::0>. To turn the conversion on or off, use <$Scr_Cs::0>
+\f2\fs22 format set --paragraph-spacing
+\f0\fs26 <!$Scr_Cs::0>.\
+The choices of the compile panel apply to all formats. See {\field{\*\fldinst{HYPERLINK "#change-the-choices-of-the-compile-panel"}}{\fldrslt Change the choices of the compile panel}}.}

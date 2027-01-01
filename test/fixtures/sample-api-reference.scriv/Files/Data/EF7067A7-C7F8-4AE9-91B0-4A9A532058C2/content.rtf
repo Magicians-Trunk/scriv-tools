@@ -1,0 +1,22 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}}
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 Each token may make 600 requests a minute. Every response says where you stand:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0{\listtext	\'95	}<$Scr_Ps::0><$Scr_Cs::1>
+\f1\fs22 X-RateLimit-Limit
+\f0\fs26 <!$Scr_Cs::1> - requests allowed in the window\
+{\listtext	\'95	}<$Scr_Cs::1>
+\f1\fs22 X-RateLimit-Remaining
+\f0\fs26 <!$Scr_Cs::1> - requests left in it\
+{\listtext	\'95	}<$Scr_Cs::1>
+\f1\fs22 X-RateLimit-Reset
+\f0\fs26 <!$Scr_Cs::1> - when it starts again, in Unix time\
+\pard\sa280\pardirnatural\partightenfactor0
+<!$Scr_Ps::0>Past the limit you get <$Scr_Cs::1>
+\f1\fs22 429
+\f0\fs26 <!$Scr_Cs::1>. Wait until the reset, then back off with some jitter.}

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompileSettings>
+    <ProjectSettings>
+        <Content Scope="Included">
+            <Filter State="Off" Exclude="No" Type="Collection">
+                <CollectionID>71528385-414F-8363-B446-C324C2C8DC52</CollectionID>
+                <Label>-1</Label>
+                <Status>-1</Status>
+                <MetaDataID>None</MetaDataID>
+            </Filter>
+        </Content>
+        <Options>
+            <RemoveComments>Yes</RemoveComments>
+            <ResampleImages DPI="72">No</ResampleImages>
+            <ConvertTablesAndListToMMD>Yes</ConvertTablesAndListToMMD>
+            <ConvertLinksToMMD>Yes</ConvertLinksToMMD>
+            <PDF>
+                <Cover Bleed="9.0" BleedUnits="pt"/>
+                <Compression Enabled="No">
+                    <ImageResolutionCompressionType>Set</ImageResolutionCompressionType>
+                    <ImageResolution>150</ImageResolution>
+                    <CompressionQuality>0.5</CompressionQuality>
+                </Compression>
+            </PDF>
+            <Scriptwriting>
+                <IncludeTitles>Yes</IncludeTitles>
+                <IncludeSynopses>Yes</IncludeSynopses>
+                <CommentsAsScriptNotes>Yes</CommentsAsScriptNotes>
+            </Scriptwriting>
+            <Ebook>
+                <StartAfterFrontMatter>Yes</StartAfterFrontMatter>
+                <Cover>
+                    <ImageDocument Source="FrontMatter"/>
+                    <Title>Cover</Title>
+                    <SVG Width="600" Height="800"><![CDATA[]]></SVG>
+                </Cover>
+                <TOC PandocDepth="3">
+                    <HTML Generate="Yes">
+                        <Title>Contents</Title>
+                    </HTML>
+                </TOC>
+            </Ebook>
+        </Options>
+        <MetaData>
+            <ProjectTitle>sitting-2</ProjectTitle>
+            <ProjectAbbreviatedTitle>sitting-2</ProjectAbbreviatedTitle>
+            <EbookLanguage>en</EbookLanguage>
+            <FountainTitlePageMetaData>
+                <Value Key="Title"><![CDATA[<$projecttitle>]]></Value>
+                <Value Key="Author"><![CDATA[<$author>]]></Value>
+            </FountainTitlePageMetaData>
+            <MMDMetaData>
+                <Value Key="Subject"><![CDATA[Types]]></Value>
+            </MMDMetaData>
+        </MetaData>
+    </ProjectSettings>
+    <CurrentFileType>txt</CurrentFileType>
+    <FormatSettings>
+        <Format ID="97784F22-438B-870C-8D26-5F524C94460C">
+            <SectionLayouts>
+                <Type ID="7D02B7A1-C699-8348-9F3A-84B2ED762918">FD031D9C-FCA2-8B11-AFDE-5C4C1ED3A20D</Type>
+                <Type ID="244CDA3A-27A0-8C77-BD7E-455D56774CEE">8BDC24C3-5FDD-892E-B311-AE149A136EFE</Type>
+                <Type ID="15A5EA5A-B537-8290-8ADB-6A210786A6F2">8BDC24C3-5FDD-892E-B311-AE149A136EFE</Type>
+            </SectionLayouts>
+        </Format>
+        <Format ID="DEFAULT">
+            <SectionLayouts>
+                <Type ID="7D02B7A1-C699-8348-9F3A-84B2ED762918">7F859FF8-FDEB-8319-89CC-FB58B28EA220</Type>
+                <Type ID="15A5EA5A-B537-8290-8ADB-6A210786A6F2">CEC0206B-9940-8811-A163-2F0EEBC25362</Type>
+            </SectionLayouts>
+        </Format>
+        <Format ID="71CC2886-F3B4-8D87-BDCF-7BBDE1701894">
+            <SectionLayouts>
+                <Type ID="7D02B7A1-C699-8348-9F3A-84B2ED762918">FD031D9C-FCA2-8B11-AFDE-5C4C1ED3A20D</Type>
+                <Type ID="244CDA3A-27A0-8C77-BD7E-455D56774CEE">8BDC24C3-5FDD-892E-B311-AE149A136EFE</Type>
+                <Type ID="15A5EA5A-B537-8290-8ADB-6A210786A6F2">FD031D9C-FCA2-8B11-AFDE-5C4C1ED3A20D</Type>
+            </SectionLayouts>
+            <FrontAndBackMatter>
+                <DefaultBackMatter Add="Yes">15E13942-0E48-8B98-B921-064FACAB05F9</DefaultBackMatter>
+                <PerFileTypeSettings>
+                    <mmd>
+                        <Back Add="Yes" Lock="Yes">E9957064-0D45-8BB6-9B44-0265381D1B04</Back>
+                    </mmd>
+                </PerFileTypeSettings>
+            </FrontAndBackMatter>
+        </Format>
+        <Format ID="ABA4712D-6E6F-89AF-A7DA-61E45D06BDA7">
+            <SectionLayouts>
+                <Type ID="7D02B7A1-C699-8348-9F3A-84B2ED762918">FD031D9C-FCA2-8B11-AFDE-5C4C1ED3A20D</Type>
+                <Type ID="244CDA3A-27A0-8C77-BD7E-455D56774CEE">8BDC24C3-5FDD-892E-B311-AE149A136EFE</Type>
+                <Type ID="15A5EA5A-B537-8290-8ADB-6A210786A6F2">FD031D9C-FCA2-8B11-AFDE-5C4C1ED3A20D</Type>
+            </SectionLayouts>
+        </Format>
+    </FormatSettings>
+    <LastUsedFormats>
+        <mmd>71CC2886-F3B4-8D87-BDCF-7BBDE1701894</mmd>
+        <txt>71CC2886-F3B4-8D87-BDCF-7BBDE1701894</txt>
+    </LastUsedFormats>
+</CompileSettings>

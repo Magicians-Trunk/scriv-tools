@@ -1,0 +1,540 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}{\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}{\list\listtemplateid4\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid301\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid4}{\list\listtemplateid5\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid401\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid5}{\list\listtemplateid6\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid701\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid6}{\list\listtemplateid7\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid601\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid7}{\list\listtemplateid8\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid701\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid8}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}{\listoverride\listid5\listoverridecount0\ls5}{\listoverride\listid6\listoverridecount0\ls6}{\listoverride\listid7\listoverridecount0\ls7}{\listoverride\listid8\listoverridecount0\ls8}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::4>Versions and merges
+\fs30 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::4>
+\f0\b0\fs26 These commands read only the compile formats in the projects, never the formats of Scrivener or of the user.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools version compare
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Shows what changed between two versions of a project.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools version compare WAS NOW [--json]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 version compare
+\f0\fs26 <!$Scr_Cs::0> shows the changes part by part: the binder, the text and notes of each item, synopses, styles, compile settings and formats, and project settings. In the text of an item, <$Scr_Cs::0>
+\f2\fs22 -
+\f0\fs26 <!$Scr_Cs::0> marks a paragraph that went, <$Scr_Cs::0>
+\f2\fs22 +
+\f0\fs26 <!$Scr_Cs::0> a paragraph that came, and <$Scr_Cs::0>
+\f2\fs22 ~
+\f0\fs26 <!$Scr_Cs::0> a paragraph whose look changed. For two versions that read the same, it prints nothing. A save date is not a change, and neither is what Scrivener records of the writing sessions. A custom field shows as <$Scr_Cs::0>
+\f2\fs22 custom.
+\f0\fs26 <!$Scr_Cs::0> and its title.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 WAS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 NOW
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the version before and the version after, each a project.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the full comparison as JSON, with each paragraph and each word that changed.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools version compare before/Notes.scriv Notes.scriv
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools version merge
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Merges theirs into ours, from a base that both came from, and saves ours.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools version merge BASE OURS THEIRS [--take ours|theirs] [--dry-run] [--json] [--quiet] [--remove-leftovers]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 version merge
+\f0\fs26 <!$Scr_Cs::0> saves into ours what theirs changed after the base. When both changed the same thing, the value of ours stays, and the command lists the conflict on stderr.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 BASE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the version that both came from.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 OURS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the version to merge into.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 THEIRS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the version to merge in.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --take ours|theirs
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the side whose words stay where both changed the same place in the text of an item. Without it, those places stay conflicts.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the files written and the conflicts as JSON.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+5 when there is a conflict. 2 when <$Scr_Cs::0>
+\f2\fs22 --take
+\f0\fs26 <!$Scr_Cs::0> is not <$Scr_Cs::0>
+\f2\fs22 ours
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 theirs
+\f0\fs26 <!$Scr_Cs::0>. The command then opens no project.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools version merge base/Notes.scriv Notes.scriv theirs/Notes.scriv
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools version merge-scrivx
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Merges one <$Scr_Cs::0>
+\f2\fs22 .scrivx
+\f0\fs26 <!$Scr_Cs::0> file, and writes the result over ours.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools version merge-scrivx BASE OURS THEIRS [PATH] [--json]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+Items merge by ID and by field. The Draft, Research and Trash folders and the Binder and search results collections merge by kind, since a project has one of each. The dates that a save writes never conflict. When both changed the same thing, ours stays, and the command lists the conflict. The arguments are in the order that git gives a merge driver. When the command cannot merge a file, it writes one line that names the path.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls3\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 BASE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 OURS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 THEIRS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the three <$Scr_Cs::0>
+\f2\fs22 \cf0 .scrivx
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> files.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 PATH
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the path of the file in the repository, which git gives as <$Scr_Cs::0>
+\f2\fs22 \cf0 %P
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. The messages use it.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the conflicts as JSON.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+5 when there is a conflict, and 1 when the command cannot merge the file.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>git config merge.scrivx.driver 'scriv-tools version merge-scrivx %O %A %B %P'
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools version merge-checksums
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Merges one <$Scr_Cs::0>
+\f2\fs22 Files/Data/docs.checksum
+\f0\fs26 <!$Scr_Cs::0> file, and writes the result over ours.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools version merge-checksums BASE OURS THEIRS [PATH] [--json]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+The checksum of each file comes from the side that changed it. When both changed the checksum of the RTF file of a page, the line takes the checksum of the page as <$Scr_Cs::0>
+\f2\fs22 version merge-page
+\f0\fs26 <!$Scr_Cs::0> merges it, from the commits that git merge joins. When both changed the checksum of another file, or the page does not merge, ours stays, and the command lists the conflict. The arguments are in the order that git gives a merge driver.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls4\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 BASE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 OURS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 THEIRS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the three <$Scr_Cs::0>
+\f2\fs22 \cf0 docs.checksum
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> files.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 PATH
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the path of the file in the repository, which git gives as <$Scr_Cs::0>
+\f2\fs22 \cf0 %P
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the conflicts as JSON.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+5 when there is a conflict, and 1 when the command cannot merge the file.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>git config merge.scriv-checksums.driver 'scriv-tools version merge-checksums %O %A %B %P'
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools version merge-page
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Merges one file of a page, its text or its notes, and writes the result over ours: its RTF, its <$Scr_Cs::0>
+\f2\fs22 .styles
+\f0\fs26 <!$Scr_Cs::0> or its <$Scr_Cs::0>
+\f2\fs22 .comments
+\f0\fs26 <!$Scr_Cs::0>.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools version merge-page BASE OURS THEIRS [PATH] [--json]\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+The page merges by paragraph and by word, as <$Scr_Cs::0>
+\f2\fs22 version merge
+\f0\fs26 <!$Scr_Cs::0> merges the text of an item, and the command writes the file as the merged page has it. A file that only one side changed comes out as that side wrote it. When both changed the same words, the words of ours stay, and the command lists the conflict. The command reads the three versions of the whole page, and the styles of the project, from the commits that git merge joins: HEAD, the commit that git names for the driver, and their merge base. A rebase, cherry-pick or revert names no commit for a driver, so there the file stays as ours has it, and the command lists the conflict with the reason. So does a version that git hands it that is not the file at its commit, as in a merge on a base that git makes itself. RTF in no item's folder, such as the RTF of a snapshot, merges on its own, with no styles or comments. The arguments are in the order that git gives a merge driver.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls6\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 BASE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 OURS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 THEIRS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the three versions of the file.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 PATH
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the path of the file in the repository, which git gives as <$Scr_Cs::0>
+\f2\fs22 \cf0 %P
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. Without it, the command takes the path of <$Scr_Cs::0>
+\f2\fs22 \cf0 OURS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the conflicts as JSON.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+5 when there is a conflict, and 1 when the command cannot merge the file.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>git config merge.scriv-page.driver 'scriv-tools version merge-page %O %A %B %P'\
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools version merge-styles
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Merges the <$Scr_Cs::0>
+\f2\fs22 Files/styles.xml
+\f0\fs26 <!$Scr_Cs::0> file of a project, its list of styles, and writes the result over ours.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools version merge-styles BASE OURS THEIRS [PATH] [--json]\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+Each style merges by its ID. When both changed the same style, the style of ours stays, and the command lists the conflict. Two styles that share a name after the merge are a conflict too. Both stay in the list, for you to give one of them another name. A style that one side removed stays in the list where a merged page uses it, and goes where none does. A page in conflict counts with the styles of both sides. To learn which styles the merged pages use, the command reads the pages from the commits that git merge joins: HEAD, the commit that git names for the driver, and their merge base. It reads them only where a side removed a style. A rebase, cherry-pick or revert names no commit for a driver. So there, when a side removed a style, the file stays as ours has it, and the command lists the conflict with the reason. The arguments are in the order that git gives a merge driver.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls7\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 BASE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 OURS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 THEIRS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the three versions of the file.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 PATH
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the path of the file in the repository, which git gives as <$Scr_Cs::0>
+\f2\fs22 \cf0 %P
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. Without it, the command takes the path of <$Scr_Cs::0>
+\f2\fs22 \cf0 OURS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the conflicts as JSON.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+5 when there is a conflict, and 1 when the command cannot merge the file.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>git config merge.scriv-styles.driver 'scriv-tools version merge-styles %O %A %B %P'\
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools version textconv
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Prints one file of a project as readable text, for git to diff.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools version textconv FILE\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 version textconv
+\f0\fs26 <!$Scr_Cs::0> prints what <$Scr_Cs::0>
+\f2\fs22 version compare
+\f0\fs26 <!$Scr_Cs::0> reads of the file. For the <$Scr_Cs::0>
+\f2\fs22 .rtf
+\f0\fs26 <!$Scr_Cs::0> file of a page, it prints a line for each paragraph. Under it comes a line for each footnote, annotation, link and picture in the paragraph. For a <$Scr_Cs::0>
+\f2\fs22 .scrivx
+\f0\fs26 <!$Scr_Cs::0> file, it prints the title of each binder item, with a <$Scr_Cs::0>
+\f2\fs22 #
+\f0\fs26 <!$Scr_Cs::0> for each level. The ID and the fields of the item follow, and the project settings come last. It leaves out the dates that a save writes. Any other file, such as a <$Scr_Cs::0>
+\f2\fs22 synopsis.txt
+\f0\fs26 <!$Scr_Cs::0> file, prints as it is.\
+Git runs the command once for each version of a file that it diffs. For a committed version, git gives it a copy of the file with no project around it, so the text of a page does not name its item. When a file is not whole, such as one with conflict marks or one cut off, the command prints the file as it is, and stderr says so. Git thus goes on with its diff.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls8\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 FILE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the file to print. Put <$Scr_Cs::0>
+\f2\fs22 \cf0 --
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> before a path that starts with a dash.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>git config diff.scriv.textconv 'scriv-tools version textconv --'\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b See also
+\f0\b0 \
+{\field{\*\fldinst{HYPERLINK "tasks.md#see-a-change-in-git"}}{\fldrslt See a change in git}}\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools version edits
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Prints, as JSON, the edits that turn one version of a project into another.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools version edits WAS NOW [--json]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+The edits are in the order that <$Scr_Cs::0>
+\f2\fs22 version apply
+\f0\fs26 <!$Scr_Cs::0> makes them. First come settings and styles, then compile settings and formats, the binder, and each item.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools version apply
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Makes on a project the edits between two versions, and saves the project.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools version apply PROJECT WAS NOW [--dry-run] [--json] [--quiet] [--remove-leftovers]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+Where the edits apply, the project must be the same as <$Scr_Cs::0>
+\f2\fs22 WAS
+\f0\fs26 <!$Scr_Cs::0>. Swap <$Scr_Cs::0>
+\f2\fs22 WAS
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 NOW
+\f0\fs26 <!$Scr_Cs::0> to undo a change.\
+
+\f1\b Exit status
+\f0\b0 \
+3 when an edit names a part that the project does not have. The command then writes nothing.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools version apply Notes.scriv before/Notes.scriv after/Notes.scriv
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools version rebase
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Moves the change that theirs made to one item over the change that ours made, as a merge does.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools version rebase BASE OURS THEIRS --item ID [--part content|notes] [--ties after|before] [--json]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 version rebase
+\f0\fs26 <!$Scr_Cs::0> prints, as JSON, the edits to make on ours, and the conflicts. The edits leave out the conflicts. It writes nothing.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls5\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 --item ID
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the binder ID of the item. Necessary.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --part content|notes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the part of the item: <$Scr_Cs::0>
+\f2\fs22 \cf0 content
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> for its text, or <$Scr_Cs::0>
+\f2\fs22 \cf0 notes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> for its notes. The default is <$Scr_Cs::0>
+\f2\fs22 \cf0 content
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --ties after|before
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - where the paragraphs of theirs go when both added paragraphs at one place. The default is <$Scr_Cs::0>
+\f2\fs22 \cf0 after
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+5 when there is a conflict.\
+2 when <$Scr_Cs::0>
+\f2\fs22 --item
+\f0\fs26 <!$Scr_Cs::0> is not a binder ID, or <$Scr_Cs::0>
+\f2\fs22 --part
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 --ties
+\f0\fs26 <!$Scr_Cs::0> has a value that the command does not take. The command then opens no project. 3 when ours has no item with that ID.}

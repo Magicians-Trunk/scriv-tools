@@ -1,0 +1,1 @@
+A host has less than ten percent of its disk free.

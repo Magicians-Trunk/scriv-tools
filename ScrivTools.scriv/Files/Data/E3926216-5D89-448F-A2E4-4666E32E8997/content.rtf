@@ -1,0 +1,100 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::3>Selectors
+\fs34 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::3>
+\f0\b0\fs26 A command that works on items takes a selector after the project. A selector names one or more items in the binder. It has one item form. It can have one text form after the item form. A text form can also be the whole selector. It then names text anywhere in the project.\
+The item forms:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 id:<ID>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the item with that binder ID. <$Scr_Cs::0>
+\f2\fs22 \cf0 binder show
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 item find
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> show the binder IDs.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 path:<binder path>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the titles from the top of the binder, with <$Scr_Cs::0>
+\f2\fs22 \cf0 /
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> between them, such as <$Scr_Cs::0>
+\f2\fs22 \cf0 path:Draft/Chapter 1
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. A title that contains <$Scr_Cs::0>
+\f2\fs22 \cf0 /
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> matches as one whole title. An item with no title has the title that the binder shows.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 field:<field ID>=<value>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - each item whose custom field has that value.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>The text forms make the selector name text in the items:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 heading:<text>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the heading with exactly that text. It includes the text under the heading, up to the next heading of the same level or a higher level.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 text:<text>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - each paragraph that contains that text.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>Only <$Scr_Cs::0>
+\f2\fs22 item find
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 item export
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 item import
+\f0\fs26 <!$Scr_Cs::0> use the text forms. The commands that act on whole items take no text form: <$Scr_Cs::0>
+\f2\fs22 item add
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 item show
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 item move
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 item trash
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 item delete
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 item convert
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 item set
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 item copy
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 item read
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 item ingest
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 snapshot list
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 snapshot take
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 snapshot read
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 snapshot delete
+\f0\fs26 <!$Scr_Cs::0>. A text form in their selector stops them with exit status 2. <$Scr_Cs::0>
+\f2\fs22 item find
+\f0\fs26 <!$Scr_Cs::0> looks for the text in the items and in all their subdocuments, as a search of a binder selection does. It shows each item whose text matches.\
+A command for one item, such as <$Scr_Cs::0>
+\f2\fs22 item move
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 item set
+\f0\fs26 <!$Scr_Cs::0>, stops when its selector names more than one item, or has no item form. A command also stops when its selector is not correct, or names no item. It then shows the error and the selector forms. When the selector names no item, the exit status is 3. In the other conditions, it is 2.\
+To see the items that a selector names before you change them, use <$Scr_Cs::0>
+\f2\fs22 item find
+\f0\fs26 <!$Scr_Cs::0>:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::2>scriv-tools item find Notes.scriv 'path:Draft/Chapter 1' heading:Setup
+\f0\fs26 <!$Scr_Ps::2>
+\f3\fs22 }

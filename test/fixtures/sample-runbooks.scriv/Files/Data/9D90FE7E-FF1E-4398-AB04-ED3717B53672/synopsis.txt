@@ -1,0 +1,1 @@
+Promote the replica when the primary is lost.

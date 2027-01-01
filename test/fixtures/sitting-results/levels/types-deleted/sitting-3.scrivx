@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ScrivenerProject Identifier="8C083FA3-72CC-8B5D-9795-BD7886083E05" Version="2.0" Creator="SCRMAC-3.5.2-17487" Device="Mac" Author="" Modified="2026-12-26 23:43:00 -0500" ModID="8B38C9EF-33AB-4C9A-838B-82539EB8A720">
+    <Binder>
+        <BinderItem UUID="18DEE603-03A9-83DC-AA26-970565E970F7" Type="DraftFolder" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+            <Title>Draft</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <Children>
+                <BinderItem UUID="7332DC54-8389-8A8B-8BDA-CBD9F9EBBD1D" Type="Text" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+                <BinderItem UUID="2F14931A-D613-8A4C-83D2-ACC0021AF6C1" Type="Folder" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                    <Title>Front</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                    <Children>
+                        <BinderItem UUID="16ADC4CB-DA20-8EA4-9E18-5454AC7557B3" Type="Text" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                            <Title>Front Page</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="DE01C361-A036-826F-A4BE-5B3AFC21BAAF" Type="Folder" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                            <Title>Front Inner</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                            <Children>
+                                <BinderItem UUID="D15B7B72-F309-8387-8BC7-D40FAE13A842" Type="Text" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                                    <Title>Front Inner Page</Title>
+                                    <MetaData>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="4B81B891-B478-8B0A-A93F-543A7BDCAA14" Type="Folder" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                                    <Title>Front Deep</Title>
+                                    <MetaData>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                    <Children>
+                                        <BinderItem UUID="0D2A86BF-F625-883C-B710-0D6C596E1B9A" Type="Text" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                                            <Title>Front Deep Page</Title>
+                                            <MetaData>
+                                                <IncludeInCompile>Yes</IncludeInCompile>
+                                            </MetaData>
+                                            <TextSettings>
+                                                <TextSelection>0,0</TextSelection>
+                                            </TextSettings>
+                                        </BinderItem>
+                                    </Children>
+                                </BinderItem>
+                            </Children>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+                <BinderItem UUID="ADBDC683-F9C5-8AFE-BAE6-B7F9E6E41E92" Type="Folder" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                    <Title>Part</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                    <Children>
+                        <BinderItem UUID="5A1F76AC-F5C1-8F3E-BAA1-7A3E7AEB9BB9" Type="Text" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                            <Title>Part Page</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="D3C11459-5D3A-88B0-9A69-84D314ED6E3D" Type="Folder" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-26 23:37:38 -0500">
+                            <Title>Chapter</Title>
+                            <MetaData>
+                                <SectionType ChildDefault="4CE0F7D9-98D5-8B4B-8756-DB7EFC77ACB8"></SectionType>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                            <Children>
+                                <BinderItem UUID="45EB1F7B-DE4E-8F00-A217-771A9F0852FB" Type="Text" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                                    <Title>Chapter Page</Title>
+                                    <MetaData>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="B7801928-04BD-88E9-BC73-7A62150B4425" Type="Folder" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                                    <Title>Scene</Title>
+                                    <MetaData>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                    <Children>
+                                        <BinderItem UUID="AA4F4A32-5304-88A9-953E-6FB5D31DB79C" Type="Text" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                                            <Title>Scene Page</Title>
+                                            <MetaData>
+                                                <IncludeInCompile>Yes</IncludeInCompile>
+                                            </MetaData>
+                                            <TextSettings>
+                                                <TextSelection>0,0</TextSelection>
+                                            </TextSettings>
+                                        </BinderItem>
+                                    </Children>
+                                </BinderItem>
+                            </Children>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+                <BinderItem UUID="BED7395E-4BAC-80E4-8CF1-4BC284250C47" Type="Folder" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                    <Title>Back</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                    <Children>
+                        <BinderItem UUID="DE8F32C2-4842-8C2F-AA04-6B0685A48E7F" Type="Text" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                            <Title>Back Page</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="A5DD7E2C-816B-858F-AE42-2E9E3A4FCB25" Type="Folder" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                            <Title>Back Inner</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                            <Children>
+                                <BinderItem UUID="E9D3821C-47DD-88C5-A87C-705655A8E615" Type="Text" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                                    <Title>Back Inner Page</Title>
+                                    <MetaData>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                </BinderItem>
+                                <BinderItem UUID="F27AAD85-AC4C-8813-BDE7-665A6798F972" Type="Folder" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                                    <Title>Back Deep</Title>
+                                    <MetaData>
+                                        <IncludeInCompile>Yes</IncludeInCompile>
+                                    </MetaData>
+                                    <TextSettings>
+                                        <TextSelection>0,0</TextSelection>
+                                    </TextSettings>
+                                    <Children>
+                                        <BinderItem UUID="2FD4CECD-CFBF-8597-BC73-727737434914" Type="Text" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                                            <Title>Back Deep Page</Title>
+                                            <MetaData>
+                                                <IncludeInCompile>Yes</IncludeInCompile>
+                                            </MetaData>
+                                            <TextSettings>
+                                                <TextSelection>0,0</TextSelection>
+                                            </TextSettings>
+                                        </BinderItem>
+                                    </Children>
+                                </BinderItem>
+                            </Children>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+            </Children>
+        </BinderItem>
+        <BinderItem UUID="EAF47B36-B8ED-80F7-84A5-24DC6F1FD699" Type="ResearchFolder" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+            <Title>Research</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+        </BinderItem>
+        <BinderItem UUID="4BF14592-E0F1-8322-94AF-2216F48F11AA" Type="Folder" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+            <Title>Works Front</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <TextSettings>
+                <TextSelection>0,0</TextSelection>
+            </TextSettings>
+            <Children>
+                <BinderItem UUID="5614B0B3-D808-881D-922B-B55E1CF72387" Type="Text" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                    <Title>Works Front Page</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+                <BinderItem UUID="B55BCCDF-E1CE-8E2B-BE6F-8626689A8BEA" Type="Folder" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                    <Title>Part</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                    <Children>
+                        <BinderItem UUID="56E55646-FCAF-804A-9241-CDEF30DE8033" Type="Text" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                            <Title>Works Front of Part</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+            </Children>
+        </BinderItem>
+        <BinderItem UUID="CA204A81-A88C-8F01-969B-740D814997BD" Type="Folder" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+            <Title>Works Back</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <TextSettings>
+                <TextSelection>0,0</TextSelection>
+            </TextSettings>
+            <Children>
+                <BinderItem UUID="7B6F715D-2C70-841A-993E-39C23B635F39" Type="Text" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                    <Title>Works Back Page</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+                <BinderItem UUID="DAF0E15B-8C16-865B-993A-FB8D6D10A339" Type="Folder" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                    <Title>Part</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                    <Children>
+                        <BinderItem UUID="E15487EC-FFB4-86E6-BAA5-16ADA91FB3C3" Type="Text" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+                            <Title>Works Back of Part</Title>
+                            <MetaData>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+            </Children>
+        </BinderItem>
+        <BinderItem UUID="B8420B16-F578-899A-964F-5A4F34CB526B" Type="TrashFolder" Created="2026-12-17 04:00:00 -0500" Modified="2026-12-17 04:00:00 -0500">
+            <Title>Trash</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+        </BinderItem>
+    </Binder>
+    <Collections>
+        <Collection Type="Binder" ID="3E5B10D3-F880-814D-8F4B-F56E41C0249D" Color="0.091141 0.091141 0.091141">
+            <Title>Binder</Title>
+        </Collection>
+        <Collection Type="RecentSearch" ID="57A2CDAE-AEBA-8A2D-A16D-13F7F67A3AC9" Color="0.190666 0.172706 0.216531">
+            <Title>Search Results</Title>
+        </Collection>
+        <Collection Type="Arbitrary" ID="C1A49C99-43E6-8334-90D5-9B60EA2EDDC0" Color="0.556863 0.709804 0.85098">
+            <Title>Levels</Title>
+            <BinderUUIDs>ADBDC683-F9C5-8AFE-BAE6-B7F9E6E41E92,D3C11459-5D3A-88B0-9A69-84D314ED6E3D,45EB1F7B-DE4E-8F00-A217-771A9F0852FB,B7801928-04BD-88E9-BC73-7A62150B4425</BinderUUIDs>
+        </Collection>
+    </Collections>
+    <SectionTypes>
+        <TypeDefinitions>
+            <Type ID="589F7F6B-E059-890D-98FA-156B431C8B34">Heading</Type>
+            <Type ID="AB717838-A04C-8AA7-BFC4-6830A4F7406D">Sub-Heading</Type>
+            <Type ID="4C2CD1D3-78DA-8FA5-830B-F57DAEC7CB1F">Section</Type>
+            <Type ID="7C598769-450B-8141-AA8D-0F973474593F">F2</Type>
+            <Type ID="4419E499-F9E3-88D3-BF98-1842540DFC73">F3</Type>
+            <Type ID="76E1161D-E019-8C43-90E7-07C2B7B72EFE">F4</Type>
+            <Type ID="A251467D-3C9D-8644-AD26-78E4FD376938">D1</Type>
+            <Type ID="327D9B8E-F767-8B97-BAA3-D97A126273B7">D2</Type>
+            <Type ID="4CE0F7D9-98D5-8B4B-8756-DB7EFC77ACB8">D4</Type>
+        </TypeDefinitions>
+        <LevelTypes>
+            <Folders>
+                <Type>589F7F6B-E059-890D-98FA-156B431C8B34</Type>
+                <Type>7C598769-450B-8141-AA8D-0F973474593F</Type>
+                <Type>4419E499-F9E3-88D3-BF98-1842540DFC73</Type>
+                <Type>76E1161D-E019-8C43-90E7-07C2B7B72EFE</Type>
+            </Folders>
+            <Containers>
+                <Type>4C2CD1D3-78DA-8FA5-830B-F57DAEC7CB1F</Type>
+            </Containers>
+            <Files>
+                <Type>A251467D-3C9D-8644-AD26-78E4FD376938</Type>
+                <Type>327D9B8E-F767-8B97-BAA3-D97A126273B7</Type>
+                <Type>589F7F6B-E059-890D-98FA-156B431C8B34</Type>
+                <Type>4CE0F7D9-98D5-8B4B-8756-DB7EFC77ACB8</Type>
+            </Files>
+        </LevelTypes>
+    </SectionTypes>
+    <LabelSettings>
+        <Title>Label</Title>
+        <DefaultLabelID>-1</DefaultLabelID>
+        <Labels>
+            <Label ID="-1">No Label</Label>
+            <Label ID="0" Color="0.993495 0.701227 0.732594">Red</Label>
+            <Label ID="1" Color="0.995418 0.790968 0.65239">Orange</Label>
+            <Label ID="2" Color="0.99772 0.892753 0.652574">Yellow</Label>
+            <Label ID="3" Color="0.715848 0.948734 0.697698">Green</Label>
+            <Label ID="4" Color="0.702312 0.888297 0.97426">Blue</Label>
+            <Label ID="5" Color="0.957564 0.766768 0.999625">Purple</Label>
+        </Labels>
+    </LabelSettings>
+    <StatusSettings>
+        <Title>Status</Title>
+        <DefaultStatusID>-1</DefaultStatusID>
+        <StatusItems>
+            <Status ID="-1">No Status</Status>
+            <Status ID="0">To Do</Status>
+            <Status ID="1">In Progress</Status>
+            <Status ID="2">First Draft</Status>
+            <Status ID="3">Revised Draft</Status>
+            <Status ID="4">Final Draft</Status>
+            <Status ID="5">Done</Status>
+        </StatusItems>
+    </StatusSettings>
+    <ProjectTargets Notify="No">
+        <DraftTarget Type="Words" CountIncludedOnly="Yes" CurrentCompileGroupOnly="No" Deadline="2026-12-17 04:00:00 -0500" IgnoreDeadline="Yes">0</DraftTarget>
+        <SessionTarget Type="Words" CountDraftOnly="Yes" AllowNegatives="Yes" NextResetDate="2026-12-27 00:00:00 -0500" ResetType="Time" ResetTime="00:00" DeterminedFromDeadline="No" WritingDays="" CanWriteOnDeadlineDate="No">0</SessionTarget>
+        <PreviousSession Words="0" Characters="0" Date="2026-12-26 23:36:40 -0500"/>
+    </ProjectTargets>
+    <RecentWritingHistory Date="2026-12-26 00:00:00 -0500">
+        <DraftWordCount>0</DraftWordCount>
+        <DraftCharCount>0</DraftCharCount>
+        <OtherWordCount>0</OtherWordCount>
+        <OtherCharCount>0</OtherCharCount>
+    </RecentWritingHistory>
+    <PrintSettings PaperSize="612.0,792.0" LeftMargin="72.0" RightMargin="72.0" TopMargin="90.0" BottomMargin="90.0" PaperType="na-letter" Orientation="Portrait" HorizontalPagination="Clip" VerticalPagination="Auto" ScaleFactor="1.0" HorizontallyCentered="Yes" VerticallyCentered="Yes" Collates="Yes" PagesAcross="1" PagesDown="1"/>
+</ScrivenerProject>

@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ScrivenerProject Identifier="B9C1ADE0-1598-4E68-B31A-F5BE6AE3B20A" Version="2.0" Creator="SCRMAC-3.5.2-17487" Device="Mac" Author="" Modified="2026-11-11 19:18:26 -0500" ModID="631C3A8B-49BE-4A5F-89D3-1608C8C58316">
+    <Binder>
+        <BinderItem UUID="4B052F92-7191-4A78-9071-81283E7991F9" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+            <Title>About This Template</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <TextSettings>
+                <TextSelection>0,0</TextSelection>
+            </TextSettings>
+        </BinderItem>
+        <BinderItem UUID="543C2DF3-9533-4BA4-BB13-ADFB41E54B68" Type="DraftFolder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+            <Title>Repository</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <Children>
+                <BinderItem UUID="4DF6C932-E7BA-44C5-B3EB-62EB27EC0175" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>README</Title>
+                    <MetaData>
+                        <LabelID>0</LabelID>
+                        <StatusID>0</StatusID>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                        <CustomMetaData>
+                            <MetaDataItem>
+                                <FieldID>path</FieldID>
+                                <Value>README.md</Value>
+                            </MetaDataItem>
+                        </CustomMetaData>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+                <BinderItem UUID="EBEB6DEA-7439-4062-918D-2DA1F1F0B4DD" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>CONTRIBUTING</Title>
+                    <MetaData>
+                        <LabelID>2</LabelID>
+                        <StatusID>0</StatusID>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                        <CustomMetaData>
+                            <MetaDataItem>
+                                <FieldID>path</FieldID>
+                                <Value>CONTRIBUTING.md</Value>
+                            </MetaDataItem>
+                        </CustomMetaData>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+                <BinderItem UUID="74014BA9-F1B0-471A-BDEC-EBE076891DF8" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>SECURITY</Title>
+                    <MetaData>
+                        <LabelID>2</LabelID>
+                        <StatusID>0</StatusID>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                        <CustomMetaData>
+                            <MetaDataItem>
+                                <FieldID>path</FieldID>
+                                <Value>SECURITY.md</Value>
+                            </MetaDataItem>
+                        </CustomMetaData>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+                <BinderItem UUID="5916ACC8-E14E-42D3-8022-099ADC0D6D1B" Type="Folder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>docs</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                    <Children>
+                        <BinderItem UUID="45914799-DA25-4128-AF0F-664E6D47A165" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Getting Started</Title>
+                            <MetaData>
+                                <LabelID>0</LabelID>
+                                <StatusID>0</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>path</FieldID>
+                                        <Value>docs/getting-started.md</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="C27366E0-008A-456C-AD88-7F129938DD59" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Configuration</Title>
+                            <MetaData>
+                                <LabelID>1</LabelID>
+                                <StatusID>0</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>path</FieldID>
+                                        <Value>docs/configuration.md</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="BB330DE8-3FE5-4129-B5EA-A76B3D8D0D01" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Architecture</Title>
+                            <MetaData>
+                                <LabelID>1</LabelID>
+                                <StatusID>0</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>path</FieldID>
+                                        <Value>docs/architecture.md</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="E3FC6DA8-0FA4-4400-8C49-807EBAC1370A" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Deployment</Title>
+                            <MetaData>
+                                <LabelID>0</LabelID>
+                                <StatusID>0</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>path</FieldID>
+                                        <Value>docs/deployment.md</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="A940F0D3-2EA4-4555-B0BA-10BDFE035C93" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Troubleshooting</Title>
+                            <MetaData>
+                                <LabelID>0</LabelID>
+                                <StatusID>0</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>path</FieldID>
+                                        <Value>docs/troubleshooting.md</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+            </Children>
+        </BinderItem>
+        <BinderItem UUID="4D8CAD5B-81BF-4765-8582-6C9C4FD86F2D" Type="ResearchFolder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+            <Title>Notes</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <Children>
+                <BinderItem UUID="E4BB01F7-C8A2-4906-B234-92A4E0170AEA" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>Style Rules</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+                <BinderItem UUID="92A1C6A1-8E8A-4FCB-A98C-70FB500D5685" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>Before Publishing</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+            </Children>
+        </BinderItem>
+        <BinderItem UUID="4540EE58-E9FF-4B97-A052-008866E05515" Type="TrashFolder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+            <Title>Trash</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+        </BinderItem>
+    </Binder>
+    <Collections>
+        <Collection Type="Binder" ID="5DD85544-6E04-4200-BD33-4D16A7E6804E" Color="0.091141 0.091141 0.091141">
+            <Title>Binder</Title>
+        </Collection>
+        <Collection Type="RecentSearch" ID="AAFABBD3-5597-4C7E-9657-A0DA0EF9364F" Color="0.190666 0.172706 0.216531">
+            <Title>Search Results</Title>
+        </Collection>
+    </Collections>
+    <SectionTypes>
+        <TypeDefinitions>
+            <Type ID="47C7621D-03FF-4095-B299-998AEC0401AE">Heading</Type>
+            <Type ID="14EA573F-0EE0-4825-AE14-9BD70890F89E">Sub-Heading</Type>
+            <Type ID="8287A206-0B60-4C8D-8E7D-A26C5C79D68D">Section</Type>
+        </TypeDefinitions>
+        <LevelTypes>
+            <Folders>
+                <Type>47C7621D-03FF-4095-B299-998AEC0401AE</Type>
+            </Folders>
+            <Containers>
+                <Type>8287A206-0B60-4C8D-8E7D-A26C5C79D68D</Type>
+            </Containers>
+            <Files>
+                <Type>8287A206-0B60-4C8D-8E7D-A26C5C79D68D</Type>
+            </Files>
+        </LevelTypes>
+    </SectionTypes>
+    <LabelSettings>
+        <Title>Label</Title>
+        <DefaultLabelID>-1</DefaultLabelID>
+        <Labels>
+            <Label ID="-1">No Label</Label>
+            <Label ID="0" Color="0.7 0.89 0.97">Guide</Label>
+            <Label ID="1" Color="0.72 0.95 0.7">Reference</Label>
+            <Label ID="2" Color="1.0 0.89 0.65">Policy</Label>
+            <Label ID="3" Color="0.99 0.79 0.65">Generated</Label>
+        </Labels>
+    </LabelSettings>
+    <StatusSettings>
+        <Title>Status</Title>
+        <DefaultStatusID>-1</DefaultStatusID>
+        <StatusItems>
+            <Status ID="-1">No Status</Status>
+            <Status ID="0">To Do</Status>
+            <Status ID="1">Draft</Status>
+            <Status ID="2">In Review</Status>
+            <Status ID="3">Published</Status>
+        </StatusItems>
+    </StatusSettings>
+    <CustomMetaDataSettings>
+        <MetaDataField ID="path" Type="Text" Wraps="No" Align="Left">
+            <Title>Path</Title>
+        </MetaDataField>
+    </CustomMetaDataSettings>
+    <ProjectTargets Notify="No">
+        <DraftTarget Type="Words" CountIncludedOnly="Yes" CurrentCompileGroupOnly="No" Deadline="2026-11-11 05:36:17 -0500" IgnoreDeadline="Yes">0</DraftTarget>
+        <SessionTarget Type="Words" CountDraftOnly="Yes" AllowNegatives="Yes" NextResetDate="2026-11-12 00:00:00 -0500" ResetType="Time" ResetTime="00:00" DeterminedFromDeadline="No" WritingDays="" CanWriteOnDeadlineDate="No">0</SessionTarget>
+        <PreviousSession Words="0" Characters="0" Date="2026-11-11 19:18:18 -0500"/>
+    </ProjectTargets>
+    <RecentWritingHistory Date="2026-11-11 05:36:17 -0500">
+        <DraftWordCount>0</DraftWordCount>
+        <DraftCharCount>0</DraftCharCount>
+        <OtherWordCount>0</OtherWordCount>
+        <OtherCharCount>0</OtherCharCount>
+    </RecentWritingHistory>
+    <PrintSettings PaperSize="612.0,792.0" LeftMargin="72.0" RightMargin="72.0" TopMargin="90.0" BottomMargin="90.0" PaperType="na-letter" Orientation="Portrait" HorizontalPagination="Clip" VerticalPagination="Auto" ScaleFactor="1.0" HorizontallyCentered="Yes" VerticallyCentered="Yes" Collates="Yes" PagesAcross="1" PagesDown="1"/>
+</ScrivenerProject>

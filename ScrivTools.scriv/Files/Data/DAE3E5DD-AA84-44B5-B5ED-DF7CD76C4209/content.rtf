@@ -1,0 +1,289 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::2>What the compile writes
+\plain \f0\fs26 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f1\b\fs29\fsmilli14700 \cf0 <!$Scr_H::2><!$Scr_Ps::2>
+\f0\b0\fs26 A compile writes the project as one MultiMarkdown text, or as Pandoc Markdown when the format writes Pandoc's syntax. It can also write the Markdown for another file type, such as LaTeX or Word. See {\field{\*\fldinst{HYPERLINK "tasks.md#compile-for-another-file-type"}}{\fldrslt Compile for another file type}}. It works in the order of the Scrivener manual. First come the binder items, then their section types and section layouts. Then come the styles, separators, replacements, placeholders and transformations. The metadata block comes last.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::0>Items - the compile takes the items of the front matter folder, then the Draft folder, then the back matter folder, in binder order. A compile group takes part of the Draft folder in place of all of it, and decides whether the front and back matter come too. See {\field{\*\fldinst{HYPERLINK "tasks.md#compile-part-of-the-project"}}{\fldrslt Compile part of the project}}. A file type's own front or back matter replaces the default where it is locked to that file type. Include in Compile decides which items go in. A filter by label, status or custom metadata keeps or leaves out more items. An item that the compile leaves out still gives the items under it that go in.\
+{\listtext	\uc0\u8226 	}Metadata document - when the first item is called "Metadata", "Meta-data" or "Meta data", in any case, its text does not compile as a section. Its text goes through the replacements and placeholders, and joins the metadata block. Its rows go where the format has its place for the metadata of the project.\
+{\listtext	\uc0\u8226 	}Metadata block - each row of the project's metadata and of the format's is a line, such as <$Scr_Cs::1>
+\f2\fs22 \cf0 Title: Notes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. Each line but the last ends in two spaces, and an empty line follows the block. The rows of the project go where the format has its place for them. With Pandoc's syntax, the block is between two <$Scr_Cs::1>
+\f2\fs22 \cf0 ---
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> lines, and the names of those rows are in small letters. The names in a metadata document stay as typed.\
+{\listtext	\uc0\u8226 	}Section types - an item takes its own section type. Without one, it takes the type that the nearest item above it sets for its subdocuments. Without that, it takes the type for its level from the project's settings. The level is the item's place in the binder, also in a front or back matter folder and in a compile group. An item directly in the Draft folder, or in a folder at the top of the binder, is at level 1.\
+{\listtext	\uc0\u8226 	}Section layouts - the format gives each section type a layout. The layout's title, prefix, suffix and parts shape the item. A layout can set the opening words of the text in capitals. It does so after a page break and after any other separator, with Uppercase even when section is not after a page break on or off. A section prefix or suffix keeps its lists, tables, links and pictures. With Convert rich text to MultiMarkdown on, its lists, tables and links are plain text there, and its pictures stay out. An empty line sets such a list or table apart from the paragraph next to it. A style in the prefix or suffix takes effect there, but the text that the style writes stays out. A suffix that starts with a list, with no paragraph break before it, runs on into the text before it. The first item of that list then stays as it is in the editor. A prefix that ends with a list, with no paragraph break after it, runs on into the title. The compile stops on a table at the start of a suffix, with no paragraph break before it. With Convert to plain text set to Paragraph spacing, the title line and each subtitle write the empty lines of their paragraph spacing. A prefix with one paragraph that runs into the title gives the line its own spacing. A suffix that runs into the text writes no empty lines of its own. The compile writes none for any other prefix or suffix with paragraph spacing, or for a title that runs into the text, and warns. A layout can add the item's metadata, synopsis and notes next to its text. The metadata has a line for each date of the item, its status and its label. Then it has a line of the item's keywords in the item's own order, when it has some. Last comes a line for each custom field with a value. A List field writes the name of its choice, or of its none. A Checkbox field writes Yes or No, and a Date field writes its date in the format of the field. The notes go before the text, unless Place notes after main text is on. An empty line sets each part apart, and a part that holds nothing is left out. With more than one of these parts and subtitles on, each part gets a heading, such as <$Scr_Cs::1>
+\f2\fs22 \cf0 **Synopsis**
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. A prefix can follow the title, and a suffix can follow the subdocuments of the item. Such a suffix runs on into a list whose last item has no paragraph break. The compile then stops where the next separator is a single return and the next section has no heading. It writes an empty line before a custom separator there, and warns of one that is not <$Scr_Cs::1>
+\f2\fs22 \cf0 * * *
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>.\
+{\listtext	\uc0\u8226 	}Titles - a title gets one <$Scr_Cs::1>
+\f2\fs22 \cf0 #
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> for each level of the item in the binder, or a fixed number of hashes. The items of a folder that is the compile group count their levels from that folder. Each document of a collection is at level 1. The format can also close it with hashes, or set it in capitals. A title prefix and a title suffix stand inside the hashes, or outside them. With no hashes, the title is a plain line, and the text starts on the next line. A layout with no title but with a title prefix or suffix still writes a heading, which holds that prefix or suffix alone. A title that is empty, or that holds only spaces, counts as no title. An item with no title gets no title line, and <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$title>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> gives its first line of text. With Include placeholder titles for untitled items on, such an item takes the name that the binder shows for it. With Do not add prefix or suffix to placeholder titles on, it takes no title prefix or suffix.\
+{\listtext	\uc0\u8226 	}Separators - a separator of an empty line leaves one, and so does a single return before a heading. Before other text, a single return is a line break. A page break writes a <$Scr_Cs::1>
+\f2\fs22 \cf0 ----
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> line. For LaTeX and PDF, it writes a line of raw LaTeX, <$Scr_Cs::1>
+\f2\fs22 \cf0 \\newpage
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. Custom text goes on its own line. A section can be a prefix alone. Before custom text, it keeps the empty lines at the end of its prefix. A separator of a return counts those lines as its own. An image placeholder in it writes the image. Every other placeholder tells of the section after the separator, also in a separator that goes after a section. A counter there counts before the ones in that section. In a compile to many files, the separators of a file tell of the sections of that file, and a separator that no file holds counts nothing. An ingest finds such a separator only where it holds text beside its placeholders, and where the section after it gives its title or its count. Any other line like it stays in the text. In an uncompile, a renamed heading comes in with its separator as it was, or with the new title in it. The next compile writes the separator. A text after a text, or a folder after a folder, gets the "between" separator. A text after a folder, or a folder after a text, gets the "before" separator. A layout's "after" separator takes the place of the separator that follows its items. A layout can set separators of its own. A layout's blank line separator takes the place of each empty line in the text. With Ignore blank lines using styles, an empty line in a paragraph style stays empty where the styled text around it holds content, such as a line of spaces. A layout can pad the top of its page, which writes nothing, since Markdown has no pages.\
+{\listtext	\uc0\u8226 	}Styles - the compile matches each named style of the project to the style of the same name in the format. The format says what each style writes, and a style can delete its text. A paragraph whose text a style deletes still leaves an empty line. A style writes its paragraph prefix at the start of each paragraph, and its paragraph suffix at the end. A paragraph style that goes on over several paragraphs writes its prefix and its suffix once. A character style writes them in each paragraph. Where a character style ends and starts again with nothing between, it writes them once. Where a style deletes the text between the two, the second prefix goes in front of the first one, such as <$Scr_Cs::1>
+\f2\fs22 \cf0 \{\{one\} two\}
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. Raw markup takes placeholders, replacements and straight punctuation as other text does. Where a paragraph style and a character style have one name, each counts for its own kind of text.\
+{\listtext	\uc0\u8226 	}Layout styles - a layout can put its title, title prefix, title suffix, metadata, synopsis, notes and text in a style of the format. Each part then takes what the style writes, deletes or keeps as raw markup. The text and the notes take a style only with Override text and notes formatting on, and their styled text ignores it. A character style that goes on from one part of a title to the next writes its prefix and suffix once. The compile stops on a style that writes text on the subtitles, and on a paragraph style that writes text on a title with hashes.\
+{\listtext	\uc0\u8226 	}Rich text - with Convert rich text to MultiMarkdown off, only what a style writes around its text gives it marks. The compile leaves out other bold and italic text, and warns once for each document and look. Code takes the style of code spans alone, so the marks of bold text close before code in it, and open again after it. A compile can put the marks of a look around the code too, with <$Scr_Cs::1>
+\f2\fs22 \cf0 --looks-around-code yes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. The compile of a <$Scr_Cs::1>
+\f2\fs22 \cf0 .grimspec
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> does so. Scrivener has no such setting, so it compiles that text with the marks closed. With it on, bold and italic text goes between its marks. So does text that a style of the format makes bold or italic. The bold and the italics of a layout write no marks. The compile writes those marks around each line, after a heading's hashes, a list marker or a quote's <$Scr_Cs::1>
+\f2\fs22 \cf0 >
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. It writes them only where a CommonMark reader reads the text as bold or italic. The marks go around the prefix and the suffix of a style too. Text beside it in the same look goes in one pair of marks with it. A prefix and suffix that write the marks themselves get no more. Where a reader would not read them there, they go around the text alone, and the compile warns. It also warns of a line that holds only a prefix or a suffix, and of a line inside code or HTML, which get no marks. Elsewhere, the compile writes no marks and warns. A paragraph with an HTML header level becomes a heading, with a hash for each level. For a paragraph in a style, only the level of the style counts. The spaces at the start of a paragraph go. An empty line sets each paragraph apart from the next, except inside a code block or raw markup. An empty paragraph is an empty line of its own, also where a placeholder leaves it empty. That splits a table, a code fence or front matter that you type over several paragraphs. The compile warns of each one, and names its document. Mark such a block as raw markup, with a style that is raw markup, or with Preserve Formatting and Treat "Preserve Formatting" as raw markup. The compile writes underlined text, superscript and subscript as plain words, and warns. Struck-through text goes between two pairs of tildes, such as <$Scr_Cs::1>
+\f2\fs22 \cf0 ~~text~~
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, in a format for GitHub's Markdown, with Convert rich text to MultiMarkdown on or off. Such a format has Use Pandoc syntax on, and a style that writes an alert, such as <$Scr_Cs::1>
+\f2\fs22 \cf0 > [!NOTE]
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. The spaces at the ends of the text stay outside the tildes. In code, where a reader would show the tildes, the text gets none, and the compile warns. It also warns where a replacement puts other text in the place of struck text and the text before it, and where the struck text is an include. Any other format writes the text as plain words, and the compile warns. Escape special characters puts a backslash before each mark that Markdown reads. It does so in the text, in what a style writes around the text, and in what a replacement writes in it. A placeholder in the text that the compile leaves as written takes them too. A title keeps its marks as typed, and a link to it escapes them. Escape special characters also puts one before a number, a dash or a plus sign that would start a list. A star with a space on each side, and a line of dashes, stay as they are. An ampersand becomes <$Scr_Cs::1>
+\f2\fs22 \cf0 &amp;
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. The replacements and transformations match the text as typed, and the escapes come after them. Treat "Preserve Formatting" as raw markup keeps such text as typed. With Escape special characters off, the compile still puts a backslash before a star and an underscore, and before no other mark. A star with a space on each side stays as it is.\
+{\listtext	\uc0\u8226 	}Lists - a bullet becomes <$Scr_Cs::1>
+\f2\fs22 \cf0 *
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> and a space, and a number becomes <$Scr_Cs::1>
+\f2\fs22 \cf0 1.
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> and a space. An item that shows a number in a list of bullets takes a number too. Each level of a list adds four spaces. An inner item in a list style, such as Bullet List or Numbered List, adds none, and counts on in the outer list. To keep its indent, name one with <$Scr_Cs::1>
+\f2\fs22 \cf0 --list-indent
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. The numbers of each level count up, such as <$Scr_Cs::1>
+\f2\fs22 \cf0 1.
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> and <$Scr_Cs::1>
+\f2\fs22 \cf0 2.
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. A level counts through the whole list, so its numbers go on after an item of a higher level. A block between two items, such as a code block, starts the numbers at 1 again. Where a list goes on after the block with an inner item, that item counts once in each level above it. An empty line sets the list apart from the text next to it. The options of {\field{\*\fldinst{HYPERLINK "tasks.md#write-lists-and-tables-in-another-style"}}{\fldrslt Write lists and tables in another style}} give another mark and another indent. A line break inside a list item starts a new paragraph of the item, indented with a tab. In other text, it stays Unicode's line separator character. With Convert tables and lists to MultiMarkdown off, each item keeps the marker that the text shows. An item with no text that ends a list is in the style of the items before it.\
+{\listtext	\uc0\u8226 	}Tables - a table becomes a MultiMarkdown table. Cells merged across columns write <$Scr_Cs::1>
+\f2\fs22 \cf0 ||
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. The first row with no merged cells is the header. Where each row has some, the first row is the header. The cells of the header row set the side that each column lines up on. A cell that lines up on another side than the cell of the first row above it takes one more space after its text. Only the cells under the first two cells of the first row do, and an empty cell does not. A row that goes on with a cell from the row above goes on the line of that row. The alignment row of a table with one row goes above it. In a cell, a space joins two paragraphs, and a line break writes nothing. A table inside a cell gives each of its own cells as a paragraph there. A style in a cell writes its prefix and suffix, with no mark of a quote or a code block. The compile stops on a paragraph style that crosses the edge of the table and writes text there. With Convert tables and lists to MultiMarkdown off, each paragraph of a cell is a line of plain text, with no mark of a quote. A paragraph in the caption style next to a table becomes the table's caption. A caption between two tables belongs to the second table, and goes under it. Stitch together adjacent tables if possible and Insert blank row between stitched-together tables change nothing in Markdown.\
+{\listtext	\uc0\u8226 	}Links - a link to an address becomes <$Scr_Cs::1>
+\f2\fs22 \cf0 [text](address)
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. A link to another document goes to the heading that the compile wrote for it. In MultiMarkdown, a link whose text is that heading writes it once, such as <$Scr_Cs::1>
+\f2\fs22 \cf0 [Notes][]
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. In MultiMarkdown, a link goes to the first heading with its name. Each heading that repeats the name of an earlier one gets a label, such as <$Scr_Cs::1>
+\f2\fs22 \cf0 [ref1]
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, and links to it go by the label. The heading of a document is its title. The heading of a document that writes no title is the first one in its text. The compile warns of a link that leads to no heading of its own, and writes it. An example is a link to a title with no letter or number. A link to a document that the compile leaves out stays plain text. With "Update titles in document links", a link whose text is its document's title takes the title prefix and suffix too, on one line, with no marks of bold or italics. The format can leave the title suffix out of such a link, or write the title prefix alone. It can also put a separator of its own between the title prefix and the title, and markers around the title suffix. A link to a title that Markdown does not read as a heading stays plain text. With Insert links back to Scrivener in each section, a link that opens the document in Scrivener follows each title. With Insert unique document identifiers only, the ID of the document takes its place. Text that <$Scr_Cs::1>
+\f2\fs22 \cf0 <$include>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> brings in starts with its own document's link or ID.\
+{\listtext	\uc0\u8226 	}Images - an embedded image at its own size stands in its place, as <$Scr_Cs::1>
+\f2\fs22 \cf0 ![chart.png](chart.png)
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. Alone in its paragraph, it is a reference, such as <$Scr_Cs::1>
+\f2\fs22 \cf0 ![][chart]
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. So does the image of an <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$img:...>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> that gives no size. An embedded image at another size, an <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$img:...>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> with a size, and each linked image become references too. Their definitions go after the text, with the size in points. An image linked to a file or to an image in the binder has no size there when its link shows it at its own size. An embedded PDF is always a reference, with the size of its page. MultiMarkdown takes a size as <$Scr_Cs::1>
+\f2\fs22 \cf0 width=60px height=30px
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, and Pandoc takes it as <$Scr_Cs::1>
+\f2\fs22 \cf0 \{width=60 height=30\}
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. A linked image whose file is not there becomes <$Scr_Cs::1>
+\f2\fs22 \cf0 MISSING_IMAGE:
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> and its path, as Scrivener writes a broken link (L&L manual 15.6.4, Fixing Broken Links). An <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$img:...>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> that names no image stays as it is. The compile warns of each missing image.\
+{\listtext	\uc0\u8226 	}Image addresses - the address of an image's file has a code for each space, bracket and letter that an address can't hold. So <$Scr_Cs::1>
+\f2\fs22 \cf0 my chart.png
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> is <$Scr_Cs::1>
+\f2\fs22 \cf0 ![my chart.png](my%20chart.png)
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. The file keeps its name.\
+{\listtext	\uc0\u8226 	}Image names - an embedded image with no file name is <$Scr_Cs::1>
+\f2\fs22 \cf0 Image1
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, then <$Scr_Cs::1>
+\f2\fs22 \cf0 Image2
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, counted through the whole compile. A number that another image has in its name is left out. Each reference has a label and a definition of its own. The second reference to <$Scr_Cs::1>
+\f2\fs22 \cf0 chart
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> is <$Scr_Cs::1>
+\f2\fs22 \cf0 ![][chart-1]
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, and the third is <$Scr_Cs::1>
+\f2\fs22 \cf0 ![][chart-2]
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. The compile stops on two different images with one file name, also where the names differ only in case. It stops too on an embedded image that is no PNG and no JPEG.\
+{\listtext	\uc0\u8226 	}Image captions - a caption goes in the image's reference, such as <$Scr_Cs::1>
+\f2\fs22 \cf0 ![A chart][chart]
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. An image that stands in its place takes no caption, so its caption stays text. A caption is in straight quotes or square brackets after the image, on a line with no other text. It can also be on the line before or after the image, in square brackets or in the format's captions style. A line in square brackets that is code or a heading is no caption. The compile warns of one in another paragraph style or in a table cell, which stays text.\
+{\listtext	\uc0\u8226 	}Links to images - in typed Markdown such as <$Scr_Cs::1>
+\f2\fs22 \cf0 ![A chart](here)
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, a document link on <$Scr_Cs::1>
+\f2\fs22 \cf0 here
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> to an image in the binder becomes the address of the image's file. The compile exports the image.\
+{\listtext	\uc0\u8226 	}Footnotes and comments - each footnote becomes <$Scr_Cs::1>
+\f2\fs22 \cf0 [^cf1]
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, with the numbers counted through the whole compile. In a compile to many files, the numbers count from 1 in each file. The definitions come at the end. A footnote in the text of a character style takes that style. A footnote in text that a style deletes goes with it. The mark of Use footnote marker does not go in the text. A footnote that holds only <$Scr_Cs::1>
+\f2\fs22 \cf0 [Reference]
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> takes the text of the footnote that starts with it. Where two footnotes start with it, the compile warns, and writes each as a footnote of its own. A citation in Pandoc's form, such as <$Scr_Cs::1>
+\f2\fs22 \cf0 [@smith2020]
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, is such a reference too. A comment across paragraphs is one comment around all of its words, and a linked footnote across paragraphs goes after the last word. Across the items of a list, only the last item holds the comment. Across the cells of a table, only the last cell holds the footnote. Where the format turns paragraph spacing into empty lines, each cell holds it. The format says how the compile writes annotations and linked comments, and whether it deletes struck-through text. With Use format for comments off, a comment goes after the words that link to it, between the markers of annotations. An annotation across paragraphs keeps its paragraphs, with the markers at its two ends. With Convert annotations to HTML-style text on, an annotation is a <$Scr_Cs::1>
+\f2\fs22 \cf0 <span>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, or a <$Scr_Cs::1>
+\f2\fs22 \cf0 <div>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> where it is all that its paragraph holds. One across paragraphs beside other text joins them, with a <$Scr_Cs::1>
+\f2\fs22 \cf0 <br/>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> between each two. A comment takes the format for comments. With Use format for comments off, the compile then stops on a comment that it keeps. It deletes that text before it reads the rest of the markup. In the template for linked comments, <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$n>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> counts the comments alone, once for each comment, and <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$date>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> gives today's date in short format.\
+{\listtext	\uc0\u8226 	}Replacements - the project's replacements run first, then the format's, from top to bottom. Each one takes the text that the one before it wrote. A row with an empty Replace changes nothing. When its With has text, a warning gives its place in the list. In a replacement, <$Scr_Cs::1>
+\f2\fs22 \cf0 $@
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> stands for any text on the same line. A row with <$Scr_Cs::1>
+\f2\fs22 \cf0 $@
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> at the start or the end of its Replace, or in its Replace alone, changes nothing. The replacements also change titles, the prefixes and suffixes of layouts, and the values of the metadata. A plain replacement that ignores case writes its text in capitals where the match was all capitals. A replacement with Whole Word changes its text only where no letter, digit or underscore stands just before or after it. A combining accent is a part of the letter before it. The same holds for a regular expression, and for a replacement with <$Scr_Cs::1>
+\f2\fs22 \cf0 $@
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. In the replacement text of a regular expression, <$Scr_Cs::1>
+\f2\fs22 \cf0 $1
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> is the first group, and a backslash writes the next character as it is.\
+{\listtext	\uc0\u8226 	}Smart punctuation - with Convert "Smart" punctuation to "dumb" punctuation on, curly quotes become straight ones, and an ellipsis becomes three full stops. An em dash becomes <$Scr_Cs::1>
+\f2\fs22 \cf0 ---
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, and an en dash becomes <$Scr_Cs::1>
+\f2\fs22 \cf0 --
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. This comes after the replacements and the placeholders.\
+{\listtext	\uc0\u8226 	}Includes - a link whose whole text is <$Scr_Cs::1>
+\f2\fs22 \cf0 <$include>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> puts the linked document in its place. The text before the link joins the first paragraph of that document, and the text after it joins the last one. <$Scr_Cs::1>
+\f2\fs22 \cf0 <$include:Title>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> puts in the document with that title, and <$Scr_Cs::1>
+\f2\fs22 \cf0 <$include:notes/aside.txt>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> puts in the text of a file. The included text compiles as part of the document that includes it, but its placeholders describe the document that they are in. Its hierarchical number goes on from the last one at the level of that document. In a footnote, a new line and a tab join the included paragraphs. In a table cell or an annotation, <$Scr_Cs::1>
+\f2\fs22 \cf0 <$include:Title>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> stays as it is. There, the compile stops on a link to a document of more than one paragraph, or of a table. Where the included document starts with a table, the text before it joins the first cell. With Remove trailing whitespace from documents on, the text after a table at its end joins the last cell. The rest of the first row goes, and the compile warns with the names of both documents. In the prefix or suffix of a layout or a title, an include puts in the whole section of the document, with its heading and its footnotes.\
+{\listtext	\uc0\u8226 	}Placeholders - the compile fills placeholders in two passes, one before the replacements and one after them. Thus a replacement can write a placeholder. The placeholders in the prefixes and suffixes of a layout, and in the metadata of the format, wait for the second pass. Only their <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$title>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> does not. After a replacement that changes the text of a document, the compile fills the placeholders in the last paragraph of that text. So the replacements after it can change what a placeholder writes there. One backslash before most placeholders writes the placeholder as it is, without the backslash. Before the placeholder <$Scr_Cs::1>
+\f2\fs22 \cf0 linkID
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, the backslash stays. Two backslashes before a placeholder stay, and the compile fills it. A placeholder that the compile leaves as written still has the placeholders in its argument filled. A placeholder whose whole text is a link to a document describes the linked document. A placeholder that a replacement writes takes the link of the first character that it replaces. <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$custom:...>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> finds its field by the title as typed, and is empty when no field has that title. With no title in it, it stays as it is. A placeholder in capitals writes its value in capitals. See {\field{\*\fldinst{HYPERLINK "tasks.md#compile-a-project"}}{\fldrslt Compile a project}}.\
+{\listtext	\uc0\u8226 	}Numbers - the compile fills Scrivener's auto-numbering, such as <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$n>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$r>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> and <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$w>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. It fills named streams such as <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$n:figure>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, and hierarchical numbers such as <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$hn>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$rst>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> starts only the number right after it again. <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$n#figure>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> refers to a number of a stream. Each kind of number has a count of its own through the whole compile, and so has each named stream. <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$sn>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> counts from 1 again after each <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$n>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$t>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> writes a number as a word with a capital, such as <$Scr_Cs::1>
+\f2\fs22 \cf0 One
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$rst_figure>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> starts the stream <$Scr_Cs::1>
+\f2\fs22 \cf0 figure
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> again. <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$n:figure:cat>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> gives a number the name <$Scr_Cs::1>
+\f2\fs22 \cf0 cat
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, and <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$n#figure:cat>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> writes that number, also before it in the text. <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$hn_0>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> starts at 0, <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$hn_level2>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> counts from the third level down, and <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$ahn>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> writes a letter first, such as <$Scr_Cs::1>
+\f2\fs22 \cf0 a.1
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$aon>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> writes the number of its own level as an outline does. The first seven levels are <$Scr_Cs::1>
+\f2\fs22 \cf0 I
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, <$Scr_Cs::1>
+\f2\fs22 \cf0 A
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, <$Scr_Cs::1>
+\f2\fs22 \cf0 1
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, <$Scr_Cs::1>
+\f2\fs22 \cf0 a
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, <$Scr_Cs::1>
+\f2\fs22 \cf0 i
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, <$Scr_Cs::1>
+\f2\fs22 \cf0 1
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> and <$Scr_Cs::1>
+\f2\fs22 \cf0 a
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, and the compile stops below them.\
+{\listtext	\uc0\u8226 	}Names and places - <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$author>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> writes the first author. <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$initial>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> writes <$Scr_Cs::1>
+\f2\fs22 \cf0 ?
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> where there is no forename. <$Scr_Cs::1>
+\f2\fs22 \cf0 \\<$doccount>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> writes how many documents compile, and the placeholder <$Scr_Cs::1>
+\f2\fs22 \cf0 linkID
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> writes the place of the document among them.\
+{\listtext	\uc0\u8226 	}Text - the compile reads the RTF of each document itself, so it keeps each character and space, such as curly quotes and double spaces.\
+{\listtext	\uc0\u8226 	}Trimming - after the replacements and placeholders, the compile trims the start of each table cell, both ends of each footnote and the end of the metadata block, as Scrivener does. With Remove trailing whitespace from documents on, the empty lines and the spaces at the end of each document's text go too. They also go from a document that a text includes, so the text after the include follows its last word. An embedded picture that is then all of the last paragraph becomes a reference with a label. An ingest names each text that ends in such whitespace, since the file compiles without it.\
+{\listtext	\uc0\u8226 	}End of a file - in a compile to many files, the spacing of the last paragraph says how many line breaks end the file, where the format turns paragraph spacing into empty lines. A heading, a table, a quote, a code block, footnotes and the addresses of images have no place for that number. Neither has a style with spacing of its own in the format, as the list styles of GitHub have. Neither has a list with inner items and no empty line, in such a format, unless it has both numbers and bullets and none of its items has a style. A file that ends in one of these ends in one line break. Nothing follows the Document suffix.\
+{\listtext	\uc0\u8226 	}Document suffix - the format's Document suffix follows the last character of the compile, after the footnote definitions. The compile adds no line break of its own. The replacements and placeholders change it, as they change the prefix and suffix of a layout. A compile to many files ends each file with it, or only the last file. See {\field{\*\fldinst{HYPERLINK "tasks.md#write-one-file-for-each-value-of-a-custom-field"}}{\fldrslt Write one file for each value of a custom field}}.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::0>The compile is the same as Scrivener's compile, byte for byte, but for the differences below. See {\field{\*\fldinst{HYPERLINK "development.md#check-the-compiles"}}{\fldrslt Check the compiles}}.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::3>Coming from Scrivener: where the compiles differ\
+\pard\sa280\pardirnatural\partightenfactor0
+\cf0 <!$Scr_H::3><!$Scr_Ps::3>Each item gives what the compile of Scrivener 3.5.2 writes, what scriv-tools writes, and why.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::0>Inner items in a list style - Scrivener writes an inner item in the style Bullet List or Numbered List with no indent, and counts it in the outer list. scriv-tools does the same for a <$Scr_Cs::1>
+\f2\fs22 \cf0 .scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, and warns. With <$Scr_Cs::1>
+\f2\fs22 \cf0 --list-indent
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, and for each project with a <$Scr_Cs::1>
+\f2\fs22 \cf0 .grimspec
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, it keeps the indent and the count of the inner list. The file then shows the list that the editor shows. Two cases have no comparison with Scrivener. One is a list style with more than one level, where scriv-tools takes an inner item in as far as the levels of the style go. The other is a format other than GitHub, where scriv-tools follows the same rule as in GitHub.\
+{\listtext	\uc0\u8226 	}A table at the end of a section - where a single return goes between two sections, the compile of a <$Scr_Cs::1>
+\f2\fs22 \cf0 .scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> ends the last row with two spaces, as it ends any other text. The next section then stands right under the table. For each project with a <$Scr_Cs::1>
+\f2\fs22 \cf0 .grimspec
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, scriv-tools writes an empty line there, so that a reader does not take the next text as a row.\
+{\listtext	\uc0\u8226 	}Table of contents - Scrivener writes nothing for <$Scr_Cs::1>
+\f2\fs22 \cf0 <$toc>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> in Markdown. scriv-tools writes a list of links there, since a Markdown file has no other table of contents.\
+{\listtext	\uc0\u8226 	}Struck-through text - Scrivener writes it as plain words. scriv-tools writes it between two pairs of tildes in a format for GitHub's Markdown, because GitHub reads them. In each other format, it writes plain words too.\
+{\listtext	\uc0\u8226 	}Links to headings, with Use Pandoc syntax on - Scrivener writes <$Scr_Cs::1>
+\f2\fs22 \cf0 [text][]
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, and gives some headings that repeat a name a label, such as <$Scr_Cs::1>
+\f2\fs22 \cf0 \{#ref1\}
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. scriv-tools writes <$Scr_Cs::1>
+\f2\fs22 \cf0 [text](#anchor)
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, and no label, so that the links work on GitHub.\
+{\listtext	\uc0\u8226 	}Many files - Scrivener writes one file. scriv-tools writes one file for each value of a Text field titled TargetFile, where the project has that field. <$Scr_Cs::1>
+\f2\fs22 \cf0 --one-file
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> writes one file.\
+{\listtext	\uc0\u8226 	}Two images with one file name - Scrivener exports only the second image, with no message. scriv-tools stops and names the two, since one of them would be lost.\
+{\listtext	\uc0\u8226 	}Post-processing - Scrivener runs the script or tool of the format after the compile. scriv-tools skips it and warns, so that a compile runs no program that a project brings.\
+{\listtext	\uc0\u8226 	}Indents as spaces - Scrivener writes spaces for the indents of a paragraph with Convert to plain text set to "Paragraph spacing and indents" or to one of the two choices of "All whitespace". With "Add indent per outline level", it writes spaces for each level of the outline. scriv-tools stops on each of these settings, since it writes no spaces for indents.\
+{\listtext	\uc0\u8226 	}Other file types - Scrivener makes the LaTeX, web page, Word, OpenOffice, PDF or ePub file. scriv-tools writes the Markdown for that file, and another tool makes the file from it. It stops on Plain Text, since it writes Markdown only.\
+{\listtext	\uc0\u8226 	}Language of dates and number words - Scrivener takes the language and region of the Mac. scriv-tools takes those of <$Scr_Cs::1>
+\f2\fs22 \cf0 LANG
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> or <$Scr_Cs::1>
+\f2\fs22 \cf0 --language
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>, so that each computer can write the same file.\
+{\listtext	\uc0\u8226 	}Regular expressions - Scrivener runs each pattern of its replacements with ICU. scriv-tools stops on a part of a pattern that it cannot match as ICU does, and on a pattern that takes too long.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::0>A compile that stops writes no file, where Scrivener writes one. The error names the setting or the text that stopped it. The counts of some text, such as a numbered list, can differ from Scrivener's too. The compile warns of each one.}

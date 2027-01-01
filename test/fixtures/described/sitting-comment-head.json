@@ -1,0 +1,17 @@
+{
+  "looks": [
+    {"settings":{"rtf":1,"ansi":true,"ansicpg":1252,"cocoartf":2908,"cocoatextscaling":0,"cocoaplatform":0},"fonts":[{"name":"Helvetica","family":"swiss","charset":0}],"colors":[null,{"red":255,"green":255,"blue":255}],"lists":[],"listOverrides":[]},
+    {"tabs":[{"position":560},{"position":1120},{"position":1680},{"position":2240},{"position":2800},{"position":3360},{"position":3920},{"position":4480},{"position":5040},{"position":5600},{"position":6160},{"position":6720}],"naturalDirection":true,"tightenFactor":0},
+    {"kind":"document","format":{"font":{"name":"Helvetica","family":"swiss","charset":0},"size":24,"color":null}},
+    {"font":{"name":"Helvetica","family":"swiss","charset":0},"size":24,"color":null},
+    {"tightenFactor":0},
+    {"kind":"document","format":{"font":{"name":"Helvetica","family":"swiss","charset":0},"size":13,"color":null}},
+    {"font":{"name":"Helvetica","family":"swiss","charset":0},"size":13,"color":null},
+    {"font":{"name":"Helvetica","family":"swiss","charset":0},"size":13,"color":null,"field":"HYPERLINK \"scrivcmt://F214B879-27C8-4208-8F1B-3C98DFB86DF9\""}
+  ],
+  "files": {
+    "Files/Data/comment-head/content.comments": {"comments":[{"id":"F214B879-27C8-4208-8F1B-3C98DFB86DF9","author":"Ada Example","color":[0.948013,0.882592,0.999751],"text":{"$text":[0,[1,2,[["Ada Example 12/30/26, 4:52 AMSaid today",3]]]]}}]},
+    "Files/Data/comment-head/content.rtf": {"text":{"$text":[0,[4,5,[["A ",6],["word",7],[" to comment on.",6]]]]}},
+    "after.indexes": {"version":"1.0","documents":[{"id":"E67D6AA9-60F1-89D8-8EE1-3A46CEBFDF84","title":"New Comment","text":"A word to comment on.","comments":"Ada Example 12/30/26, 4:52 AMSaid today"}]}
+  }
+}

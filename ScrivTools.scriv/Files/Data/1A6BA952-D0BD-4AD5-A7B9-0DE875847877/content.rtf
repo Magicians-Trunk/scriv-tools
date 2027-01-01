@@ -1,0 +1,121 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::4>Make and use project templates
+\fs34 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::4>
+\f0\b0\fs26 A project template is a <$Scr_Cs::0>
+\f2\fs22 .scrivtemplate
+\f0\fs26 <!$Scr_Cs::0> file, as the Save As Template command of Scrivener writes it.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 List the templates in a folder
+\f1\b \cf0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>
+\f2\fs22 \cf0 <$Scr_Ps::3>scriv-tools template list ~/Templates
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>The command writes one line for each template: its title, category, file, icon and styles. The icon is a name that <$Scr_Cs::0>
+\f2\fs22 template save --icon
+\f0\fs26 <!$Scr_Cs::0> accepts, or <$Scr_Cs::0>
+\f2\fs22 custom image
+\f0\fs26 <!$Scr_Cs::0>. Styles is <$Scr_Cs::0>
+\f2\fs22 yes
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 no
+\f0\fs26 <!$Scr_Cs::0>, as <$Scr_Cs::0>
+\f2\fs22 --styles
+\f0\fs26 <!$Scr_Cs::0> accepts it. To get the list as JSON, add <$Scr_Cs::0>
+\f2\fs22 --json
+\f0\fs26 <!$Scr_Cs::0>. In JSON, <$Scr_Cs::0>
+\f2\fs22 styles
+\f0\fs26 <!$Scr_Cs::0> is <$Scr_Cs::0>
+\f2\fs22 true
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 false
+\f0\fs26 <!$Scr_Cs::0>.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 Save a project as a template
+\f1\b \cf0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>
+\f2\fs22 \cf0 <$Scr_Ps::3>scriv-tools template save Notes.scriv -o ~/Templates/Notes.scrivtemplate --title Notes --category NonFiction --icon-image notes.png<!$Scr_Ps::3>
+\f3 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\f0\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}
+\f2\fs22 \cf0 <$Scr_Ps::1><$Scr_Cs::0>--title
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 --category
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> are necessary. A category that is not one of the categories of Scrivener stays as you write it.\
+{\listtext	\uc0\u8226 	}Give one icon: an icon of Scrivener by name with <$Scr_Cs::0>
+\f2\fs22 \cf0 --icon
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, or an image file with <$Scr_Cs::0>
+\f2\fs22 \cf0 --icon-image
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. Do not give both. A template must have an icon.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --styles yes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> makes new projects use the styles of the template. The default is <$Scr_Cs::0>
+\f2\fs22 \cf0 no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}The command prints the path of the template file. It keeps a file that is already there. To replace it, add <$Scr_Cs::0>
+\f2\fs22 \cf0 --replace
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::1><$Scr_H::3><$Scr_Ps::2>
+\fs28 Make a project from a template
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 To make a project from a template, add <$Scr_Cs::0>
+\f2\fs22 --template
+\f0\fs26 <!$Scr_Cs::0> to <$Scr_Cs::0>
+\f2\fs22 project new
+\f0\fs26 <!$Scr_Cs::0>:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools project new Essay --template ~/Templates/Notes.scrivtemplate --author-first-name Ada --author-last-name Lovelace
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>The author options fill the placeholders of the template, such as <$Scr_Cs::0>
+\f2\fs22 \\<$template_firstName>
+\f0\fs26 <!$Scr_Cs::0>. Each placeholder has one option, such as <$Scr_Cs::0>
+\f2\fs22 --author-first-name
+\f0\fs26 <!$Scr_Cs::0>. You can also give all the details in a JSON file with <$Scr_Cs::0>
+\f2\fs22 --author-file
+\f0\fs26 <!$Scr_Cs::0>.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 \\<$template_projectName>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> gets the name of the new project.\
+{\listtext	\uc0\u8226 	}Without a full name, scriv-tools makes it from the first name and last name. Without an initial, it uses the first letter of the first name.\
+{\listtext	\uc0\u8226 	}An email address that you do not give, or give empty, becomes "Your e-mail address". Any other detail that you do not give, or give empty, leaves its placeholder as it is. <$Scr_Cs::0>
+\f2\fs22 \cf0 --keep-placeholders
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> leaves all the placeholders as they are.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>The new project keeps the binder IDs and the snapshots of the template, as Scrivener does. It does not get the backups of the binder. Its project file gets a new identifier.\
+A template saved with <$Scr_Cs::0>
+\f2\fs22 --styles no
+\f0\fs26 <!$Scr_Cs::0> gives the new project the styles of the Blank starter of Scrivener, with new IDs. The styles of the template stay in it, but no text uses them.\
+The new project names the computer that made it, as a project from Scrivener does. A project from <$Scr_Cs::0>
+\f2\fs22 project new
+\f0\fs26 <!$Scr_Cs::0> without a template does too. Scrivener makes the search index and window state again when they are not correct in the template.}

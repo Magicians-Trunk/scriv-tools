@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompileSettings>
+    <ProjectSettings>
+        <Content Scope="Included">
+            <Filter State="Off" Exclude="No" Type="Label">
+                <CollectionID>298F981F-47D6-48B7-9876-C85538BB7126</CollectionID>
+                <Label>-1</Label>
+                <Status>-1</Status>
+            </Filter>
+        </Content>
+        <Options>
+            <RemoveComments>Yes</RemoveComments>
+            <RemoveAnnotations>Yes</RemoveAnnotations>
+            <ResampleImages DPI="72">No</ResampleImages>
+            <ConvertTablesAndListToMMD>Yes</ConvertTablesAndListToMMD>
+            <ConvertLinksToMMD>Yes</ConvertLinksToMMD>
+            <PDF>
+                <Cover Bleed="9.0" BleedUnits="pt"/>
+                <Compression Enabled="No">
+                    <ImageResolutionCompressionType>Set</ImageResolutionCompressionType>
+                    <ImageResolution>150</ImageResolution>
+                    <CompressionQuality>0.5</CompressionQuality>
+                </Compression>
+            </PDF>
+            <Scriptwriting>
+                <IncludeTitles>Yes</IncludeTitles>
+                <IncludeSynopses>Yes</IncludeSynopses>
+                <CommentsAsScriptNotes>Yes</CommentsAsScriptNotes>
+            </Scriptwriting>
+            <Ebook>
+                <StartAfterFrontMatter>Yes</StartAfterFrontMatter>
+                <Cover>
+                    <ImageDocument Source="FrontMatter"/>
+                    <Title>Cover</Title>
+                    <SVG Width="600" Height="800"><![CDATA[]]></SVG>
+                </Cover>
+                <TOC PandocDepth="3">
+                    <HTML Generate="Yes">
+                        <Title>Contents</Title>
+                    </HTML>
+                </TOC>
+            </Ebook>
+        </Options>
+        <MetaData>
+            <ProjectTitle>API Reference</ProjectTitle>
+            <ProjectAbbreviatedTitle>API Reference</ProjectAbbreviatedTitle>
+            <EbookLanguage>en</EbookLanguage>
+            <FountainTitlePageMetaData>
+                <Value Key="Title"><![CDATA[<$projecttitle>]]></Value>
+                <Value Key="Author"><![CDATA[<$author>]]></Value>
+            </FountainTitlePageMetaData>
+        </MetaData>
+    </ProjectSettings>
+    <CurrentFileType>mmd</CurrentFileType>
+    <FormatSettings>
+        <Format ID="DEFAULT">
+            <SectionLayouts>
+                <Type ID="679047D5-4238-4780-B63E-129C781DAD2F">NEW-PAGE-HEADER-WITH-TEXT</Type>
+                <Type ID="57AB0FCF-B4CB-4C37-8C01-E6AE8149B320">TEXT-SECTION</Type>
+            </SectionLayouts>
+        </Format>
+        <Format ID="2F5D8913-8DC3-4C2F-B1AF-F5C1A372463F">
+            <SectionLayouts>
+                <Type ID="679047D5-4238-4780-B63E-129C781DAD2F">AA19C33B-140E-4792-BFC7-0CC3FA8193DC</Type>
+                <Type ID="374F8460-F202-486D-AB5B-635DA351C3F6">3626B2CD-2B17-4FB0-9AAF-2DCDA99CAD49</Type>
+                <Type ID="57AB0FCF-B4CB-4C37-8C01-E6AE8149B320">3626B2CD-2B17-4FB0-9AAF-2DCDA99CAD49</Type>
+            </SectionLayouts>
+        </Format>
+        <Format ID="B1BA6330-025C-4C5E-82C4-2BB0B7B553F4">
+            <SectionLayouts>
+                <Type ID="679047D5-4238-4780-B63E-129C781DAD2F">27B2C0F8-17CE-49AB-8A06-0877695CE67D</Type>
+                <Type ID="374F8460-F202-486D-AB5B-635DA351C3F6">27B2C0F8-17CE-49AB-8A06-0877695CE67D</Type>
+                <Type ID="57AB0FCF-B4CB-4C37-8C01-E6AE8149B320">2F8B9AE5-3CA1-4D6F-BA92-06824D5107EA</Type>
+                <Type ID="15FBAD0B-F322-44F2-A953-8A78D916E4F0">27B2C0F8-17CE-49AB-8A06-0877695CE67D</Type>
+                <Type ID="2E5FDB80-9E39-4660-977A-161845C87691">2F8B9AE5-3CA1-4D6F-BA92-06824D5107EA</Type>
+                <Type ID="AF94CBE4-4C2F-4557-B9CC-882D789EC979">A0442047-5290-4EB1-B979-45323BC8DB64</Type>
+            </SectionLayouts>
+        </Format>
+    </FormatSettings>
+    <LastUsedFormats>
+        <mmd>B1BA6330-025C-4C5E-82C4-2BB0B7B553F4</mmd>
+    </LastUsedFormats>
+</CompileSettings>

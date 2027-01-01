@@ -1,0 +1,445 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}{\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}{\list\listtemplateid4\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid301\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid4}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::4>Change a project
+\fs30 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::4>
+\f0\b0\fs26 A program changes the models, then saves them. See {\field{\*\fldinst{HYPERLINK "#save-a-project"}}{\fldrslt Save a project}}.\
+These functions change the binder in place: <$Scr_Cs::0>
+\f2\fs22 addBinderItem
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 moveItem
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 trashItem
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 deleteItem
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 emptyTrash
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 setItemDetails
+\f0\fs26 <!$Scr_Cs::0>. <$Scr_Cs::0>
+\f2\fs22 setItemDetails
+\f0\fs26 <!$Scr_Cs::0> is async, since new notes change the notes that the item has.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>import \{ addBinderItem, findOneItem, readForEditing, saveProject \} from 'scriv-tools';
+\f3 \
+
+\f2 const \{ project, documents \} = await readForEditing('Notes.scriv');
+\f3 \
+
+\f2 const draft = await findOneItem(project, documents.promises, \{ kind: 'path', path: 'Draft' \});
+\f3 \
+
+\f2 addBinderItem(project, draft, \{ type: 'Text', title: 'Chapter 2' \});
+\f3 \
+
+\f2 await saveProject(project);
+\f1\b\fs28 <!$Scr_Ps::3>
+\f3\b0\fs22 \
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 Make an item from a document template
+\fs26 <!$Scr_H::3><!$Scr_Ps::2>
+\f1\b\fs28 \cf0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\f0\b0\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}
+\f2\fs22 \cf0 <$Scr_Ps::1><$Scr_Cs::0>templatesFolder
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the Templates folder of the project, with its templates in binder order.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 defaultTemplateFor
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the template for a new text in a folder, or in a text with items under it: its own default, or the nearest default above it.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 newFromTemplate
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - makes a copy of a template, with the items under it, at a position, as New From Template does. It gives the documents of the copies, for the save, and the paths of the files that it wrote. It is async.\
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::1><$Scr_H::3><$Scr_Ps::2>
+\fs28 Change text
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 A program changes the text of a document with typed edits. Each edit is a <$Scr_Cs::0>
+\f2\fs22 DocumentEdit
+\f0\fs26 <!$Scr_Cs::0>: replace text, insert or remove paragraphs, or change styles, tables, notes and comments. <$Scr_Cs::0>
+\f2\fs22 applyEdits
+\f0\fs26 <!$Scr_Cs::0> is async. It reads the text of each item that it changes, then makes the edits. It reads the file of a new picture when an edit comes to it. An edit or a read that stops changes no document. It gives the changed documents for <$Scr_Cs::0>
+\f2\fs22 saveProject
+\f0\fs26 <!$Scr_Cs::0>. <$Scr_Cs::0>
+\f2\fs22 makeEdits
+\f0\fs26 <!$Scr_Cs::0> makes the edits of one document in the same way. <$Scr_Cs::0>
+\f2\fs22 documentEdits
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 mergeDocument
+\f0\fs26 <!$Scr_Cs::0> try edits on a copy of a document, so each is async too.\
+The export and import forms are edits too. <$Scr_Cs::0>
+\f2\fs22 exportItems
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 importItems
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 ingestMarkdown
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 ingestByRules
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 ingestNewFiles
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 classifyFolder
+\f0\fs26 <!$Scr_Cs::0> read files of the project, so each is async. <$Scr_Cs::0>
+\f2\fs22 importItems
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 ingestMarkdown
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 ingestByRules
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 ingestNewFiles
+\f0\fs26 <!$Scr_Cs::0> change the project only after their last read:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 exportItems
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives both forms, with their compiled text.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 importItems
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - turns a changed form into <$Scr_Cs::0>
+\f2\fs22 \cf0 ImportEdits
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>: the edits, the problems that stop them, and the items that it does not write.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 ingestMarkdown
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - does what <$Scr_Cs::0>
+\f2\fs22 \cf0 item ingest
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> does in a project with no Source step settings. Given the classification of the same files, it applies it too. See {\field{\*\fldinst{HYPERLINK "tasks.md#classify-a-folder-of-markdown-files"}}{\fldrslt Classify a folder of Markdown files}}.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 ingestByRules
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - does what <$Scr_Cs::0>
+\f2\fs22 \cf0 item ingest
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> does by the rules of the Source step, from the classification of the same files. It is async. It gives the edits, documents and formats for one save. It also gives the styles that it added to the format for raw markup and for HTML tags in a sentence. It pairs no moved file. To pair them as the command does, first give the items of each moved file its new path. <$Scr_Cs::0>
+\f2\fs22 \cf0 movedSinceCommit
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, from <$Scr_Cs::0>
+\f2\fs22 \cf0 scriv-tools/git
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, gives the files that moved. <$Scr_Cs::0>
+\f2\fs22 \cf0 heldPaths
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> gives the paths that the project holds, and <$Scr_Cs::0>
+\f2\fs22 \cf0 heldMoves
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> the moves of those paths. <$Scr_Cs::0>
+\f2\fs22 \cf0 followMove
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> gives the items of a file its new path, and <$Scr_Cs::0>
+\f2\fs22 \cf0 followFolders
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> those of a folder. Then give <$Scr_Cs::0>
+\f2\fs22 \cf0 ingestByRules
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> the moves as the <$Scr_Cs::0>
+\f2\fs22 \cf0 moved
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> of its source, so that a link with an old address is no change. Where the compile converts no links, the <$Scr_Cs::0>
+\f2\fs22 \cf0 takesLinkOut
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> of its source says whether a person takes out a link that a file lacks. Without it, the link stays, and <$Scr_Cs::0>
+\f2\fs22 \cf0 leftOut
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> names it. Its <$Scr_Cs::0>
+\f2\fs22 \cf0 placesLink
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> says which words a link goes to, where the file has them at more than one place. Without it, the link goes out, and <$Scr_Cs::0>
+\f2\fs22 \cf0 leftOut
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> names it with each place. <$Scr_Cs::0>
+\f2\fs22 \cf0 howToTakeOut
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> says how a person can take out a link that stays, and ends the line that names it. <$Scr_Cs::0>
+\f2\fs22 \cf0 linksOut
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> names each link that went out, and says which went by the answer of a person. It also gives each change that does not come in, in words, how many items it makes and changes, and each title that it changes. <$Scr_Cs::0>
+\f2\fs22 \cf0 standing
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> names what is no failure, such as a file that the folder lacks. The <$Scr_Cs::0>
+\f2\fs22 \cf0 settings
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> argument says what the ingest does with each kind of file, title and change, and <$Scr_Cs::0>
+\f2\fs22 \cf0 INGEST_SETTINGS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> is the default. <$Scr_Cs::0>
+\f2\fs22 \cf0 emptyLines
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> gives the empty lines that the compile writes otherwise in each file that items already hold. <$Scr_Cs::0>
+\f2\fs22 \cf0 withHeldEmptyLines
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> puts them in the classification, in place of what <$Scr_Cs::0>
+\f2\fs22 \cf0 classifyFolder
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> says of a new file. <$Scr_Cs::0>
+\f2\fs22 \cf0 withEdits
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> puts its edits and its documents together.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 unmatchedConstructs
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the text of a classification that no rule matches and the project has no place for. It is async.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 classifyFolder
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - splits each file of a folder of Markdown into its sections, and gives each section a section type and each piece of its text a style, by the format run in reverse and the rules of the Source step. <$Scr_Cs::0>
+\f2\fs22 \cf0 classifyRulesSchema
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> is the schema of the rules. See {\field{\*\fldinst{HYPERLINK "tasks.md#classify-a-folder-of-markdown-files"}}{\fldrslt Classify a folder of Markdown files}}.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 applyChangeSet
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - makes the change set of <$Scr_Cs::0>
+\f2\fs22 \cf0 uncompile
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> on the project now, as <$Scr_Cs::0>
+\f2\fs22 \cf0 project uncompile
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> does. It gives each item's documents to save. It writes the rows that the change set's <$Scr_Cs::0>
+\f2\fs22 \cf0 metadata
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> holds into the project's compile settings. An item with new text names a snapshot of its text, titled <$Scr_Cs::0>
+\f2\fs22 \cf0 UNCOMPILE_SNAPSHOT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. The save takes the snapshot only where it writes the new text over the item's text. A tie stays out, but where its fourth argument, <$Scr_Cs::0>
+\f2\fs22 \cf0 fixes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, names the fix that the person picked for it, by the tie's place in <$Scr_Cs::0>
+\f2\fs22 \cf0 ties
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. The <$Scr_Cs::0>
+\f2\fs22 \cf0 rename
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> fix renames the item, with its new text. The <$Scr_Cs::0>
+\f2\fs22 \cf0 replace
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> fix puts the new document after the item, moves the item's subdocuments into it, and moves the item to the Trash. Each new document beside or in the item goes beside or in the new document instead.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 withEdits
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - gives the documents of a change set with the documents of edits beside them, such as the edits of <$Scr_Cs::0>
+\f2\fs22 \cf0 ingestNewFiles
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, for one save. It is async.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 ingestNewFiles
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - takes the new Markdown files of the change set in, last in the Draft folder, as <$Scr_Cs::0>
+\f2\fs22 \cf0 project uncompile
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> does. A file with a link in its <$Scr_Cs::0>
+\f2\fs22 \cf0 unsureLinks
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> stays out, and the problems name the link.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>See {\field{\*\fldinst{HYPERLINK "tasks.md#edit-text"}}{\fldrslt Edit text}}.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 Copy a section
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>
+\f2\fs22 \cf0 <$Scr_Cs::0>copySection
+\f0\fs26 <!$Scr_Cs::0> copies an item, with the items under it, into another project. It puts the copy at a position, or in the place of an item, as <$Scr_Cs::0>
+\f2\fs22 item copy
+\f0\fs26 <!$Scr_Cs::0> does. It gives a <$Scr_Cs::0>
+\f2\fs22 CopiedSection
+\f0\fs26 <!$Scr_Cs::0>: the ID of the copy, what it added and left out, and the documents and formats for the save. The source does not change. The copy reads the compile formats of both projects, so it is async. <$Scr_Cs::0>
+\f2\fs22 newProjectFromSection
+\f0\fs26 <!$Scr_Cs::0> makes a new project from a section in memory, as <$Scr_Cs::0>
+\f2\fs22 item copy --new
+\f0\fs26 <!$Scr_Cs::0> does, and is async too. It writes the project through the file system that it gets, with the same safe write as a save. With none, the project stays in memory. <$Scr_Cs::0>
+\f2\fs22 newProjectLike
+\f0\fs26 <!$Scr_Cs::0> makes a new project in memory with an empty Draft folder. It has the styles, section types, custom fields and compile format of the project that it gets. The section types keep their IDs, so rules that name them work in both projects. It is async too. <$Scr_Cs::0>
+\f2\fs22 writeAnew
+\f0\fs26 <!$Scr_Cs::0> writes each file of a project in memory again from its model, so the project holds no file that a different program saved. It refuses a file that holds something the new file would lose, or that scriv-tools does not write, and names it. <$Scr_Cs::0>
+\f2\fs22 holdsTheSame
+\f0\fs26 <!$Scr_Cs::0> tells whether two texts hold the same, whichever program wrote them. <$Scr_Cs::0>
+\f2\fs22 sameProjectFile
+\f0\fs26 <!$Scr_Cs::0> does that for two <$Scr_Cs::0>
+\f2\fs22 .scrivx
+\f0\fs26 <!$Scr_Cs::0> files, but for the stamp of their save. See {\field{\*\fldinst{HYPERLINK "tasks.md#copy-a-section-to-another-project"}}{\fldrslt Copy a section to another project}}.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 Other changes
+\fs26 <!$Scr_H::3><!$Scr_Ps::2>
+\f1\b\fs28 \cf0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls3\ilvl0
+\f0\b0\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>Lists - <$Scr_Cs::0>
+\f2\fs22 \cf0 addListEntry
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 addCustomField
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 addStylesheetStyle
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and the functions next to them.\
+{\listtext	\uc0\u8226 	}Formats - <$Scr_Cs::0>
+\f2\fs22 \cf0 useFormat
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 copyFormat
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 changeFormat
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. <$Scr_Cs::0>
+\f2\fs22 \cf0 fixFormatIds
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> gives each format that shares an ID a new one, as <$Scr_Cs::0>
+\f2\fs22 \cf0 format fix-ids
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> does. <$Scr_Cs::0>
+\f2\fs22 \cf0 importFormat
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> takes in a <$Scr_Cs::0>
+\f2\fs22 \cf0 .scrformat
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file from the file system that it gets, a <$Scr_Cs::0>
+\f2\fs22 \cf0 FileCalls
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. For a file in memory, give <$Scr_Cs::0>
+\f2\fs22 \cf0 files.promises
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. Each of these is async.\
+{\listtext	\uc0\u8226 	}Compile choices - <$Scr_Cs::0>
+\f2\fs22 \cf0 setCompile
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0><$Scr_Cs::0>
+\f2\fs22 \cf0 Choices
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> changes the project's choices of the compile panel, and is async.\
+{\listtext	\uc0\u8226 	}One compile setting - <$Scr_Cs::0>
+\f2\fs22 \cf0 setFormatSetting
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 setCompileSetting
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> write one setting of the compile register, at the place where its entry says the files hold it. The setting can be one that the library reads, or one that it keeps unread. Each takes a <$Scr_Cs::0>
+\f2\fs22 \cf0 SettingLocation
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>: the setting's ID in the register, its path, and the name of each element on the path that repeats, such as a layout. A save writes the change. Neither is async.\
+{\listtext	\uc0\u8226 	}The placeholders - <$Scr_Cs::0>
+\f2\fs22 \cf0 SETTINGS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> holds an entry for each placeholder that Scrivener lists. Its <$Scr_Cs::0>
+\f2\fs22 \cf0 group
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> is one of <$Scr_Cs::0>
+\f2\fs22 \cf0 PLACEHOLDER_GROUPS
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, in Scrivener's order, and its <$Scr_Cs::0>
+\f2\fs22 \cf0 writes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> says what the placeholder writes.\
+{\listtext	\uc0\u8226 	}Templates - <$Scr_Cs::0>
+\f2\fs22 \cf0 writeTemplate
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 createFromTemplate
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. Both are async. Their last argument is the file system to write to, a <$Scr_Cs::0>
+\f2\fs22 \cf0 FileCalls
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, and the disk by default. Each file is written whole. <$Scr_Cs::0>
+\f2\fs22 \cf0 createProject
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> is async too.\
+{\listtext	\uc0\u8226 	}Favourites - <$Scr_Cs::0>
+\f2\fs22 \cf0 useFavourite
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> counts one more use of an item in the Move To menu or the Append Selection to Document menu. It is async. Its second argument is the file system that holds the project, a <$Scr_Cs::0>
+\f2\fs22 \cf0 FileCalls
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. It waits for a save of the project, and for a change of its snapshots, so neither writes over the other.\
+{\listtext	\uc0\u8226 	}Snapshots - <$Scr_Cs::0>
+\f2\fs22 \cf0 takeSnapshot
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 addSnapshot
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 deleteSnapshot
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. Each is async. Its last argument is the file system that holds the project, a <$Scr_Cs::0>
+\f2\fs22 \cf0 FileCalls
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, and the disk by default. For a project in memory, give <$Scr_Cs::0>
+\f2\fs22 \cf0 files.promises
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. Each waits for a save of the project, and for another change of its snapshots, so neither writes over the other. <$Scr_Cs::0>
+\f2\fs22 \cf0 heldSnapshotText
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> reads a snapshot's RTF and its entry in <$Scr_Cs::0>
+\f2\fs22 \cf0 snapshot.indexes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> as the files hold them, for a save to write back. <$Scr_Cs::0>
+\f2\fs22 \cf0 takenSnapshotFiles
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> gives the files of a new snapshot of an item's text, and writes none. Both are async, and take the file system too. An item's change to <$Scr_Cs::0>
+\f2\fs22 \cf0 saveProject
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> can name a snapshot title. The save then adds that snapshot with its other files, where it writes new text over the item's text.\
+{\listtext	\uc0\u8226 	}Search and replace - <$Scr_Cs::0>
+\f2\fs22 \cf0 searchProject
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> searches a project in the places that a <$Scr_Cs::0>
+\f2\fs22 \cf0 LookIn
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> names: the parts of each item, the custom fields and the snapshots. <$Scr_Cs::0>
+\f2\fs22 \cf0 lookInOf
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> reads a <$Scr_Cs::0>
+\f2\fs22 \cf0 LookIn
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> from a search's settings, and <$Scr_Cs::0>
+\f2\fs22 \cf0 lookInSettings
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> writes one back as Scrivener writes it. <$Scr_Cs::0>
+\f2\fs22 \cf0 planReplace
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> gives what a replace changes, and <$Scr_Cs::0>
+\f2\fs22 \cf0 makeReplace
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> makes it, in titles, text, notes, synopses, text custom fields and snapshots. <$Scr_Cs::0>
+\f2\fs22 \cf0 searchProject
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 planReplace
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 makeReplace
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> take the documents as promises, so each is async. A search reads only the parts that it looks in. Its <$Scr_Cs::0>
+\f2\fs22 \cf0 onWarning
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> hears of each Checkbox field that it looks in and that holds another value than Yes or No, once a field. The search reads that value as not ticked.\
+{\listtext	\uc0\u8226 	}Versions - <$Scr_Cs::0>
+\f2\fs22 \cf0 compareProjects
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 mergeProjects
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 mergeScrivxText
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 mergeChecksumsText
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 projectEdits
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 applyProjectEdits
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 rebaseDocument
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. Each is async, but for <$Scr_Cs::0>
+\f2\fs22 \cf0 mergeScrivxText
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 mergeChecksumsText
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, which take text. <$Scr_Cs::0>
+\f2\fs22 \cf0 compareProjects
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 mergeProjects
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 projectEdits
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> wait for each file as they come to it. <$Scr_Cs::0>
+\f2\fs22 \cf0 applyProjectEdits
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> reads only the documents that the edits change, and <$Scr_Cs::0>
+\f2\fs22 \cf0 rebaseDocument
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> only its one document. A read that fails stops the call, and leaves the project as it was. <$Scr_Cs::0>
+\f2\fs22 \cf0 mergeProjects
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> takes a <$Scr_Cs::0>
+\f2\fs22 \cf0 choose
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> function, which settles each conflict in the text of an item. It gives <$Scr_Cs::0>
+\f2\fs22 \cf0 ours
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 theirs
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 \cf0 both
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. With <$Scr_Cs::0>
+\f2\fs22 \cf0 both
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, each new paragraph of theirs goes in beside what ours has there. A paragraph that ours changed stays, as a conflict. <$Scr_Cs::0>
+\f2\fs22 \cf0 compa
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0><$Scr_Cs::0>
+\f2\fs22 \cf0 reSettings
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 readComparedFormats
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> read compile formats, so both are async. <$Scr_Cs::0>
+\f2\fs22 \cf0 compareSettings
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> compares only the settings of two versions. It gives each change with its value before and after. <$Scr_Cs::0>
+\f2\fs22 \cf0 readComparedFormats
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> reads the compile formats of two versions as two lists, the old version's first. <$Scr_Cs::0>
+\f2\fs22 \cf0 compareProjects
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 compareSettings
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> both take those lists as their last argument, and read the formats themselves when they get none. A program that runs both compares reads the formats once and gives the same lists to each.<!$Scr_Ps::1>\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 Errors
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 A function that cannot make a change throws an <$Scr_Cs::0>
+\f2\fs22 EditError
+\f0\fs26 <!$Scr_Cs::0>. These kinds of <$Scr_Cs::0>
+\f2\fs22 EditError
+\f0\fs26 <!$Scr_Cs::0> tell more:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls4\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 NotFoundError
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a part that the call names is not in the project, such as an item, a label, a style or a compile format. Its <$Scr_Cs::0>
+\f2\fs22 \cf0 what
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> names the kind of part. The command line exits with status 3 on it.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 ItemRefusedError
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - an item in the binder cannot change as the call asks, such as an item that is in the Trash already. Its <$Scr_Cs::0>
+\f2\fs22 \cf0 item
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> is the item that the message names. The message names an item with no title <$Scr_Cs::0>
+\f2\fs22 \cf0 Untitled Document
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 \cf0 Untitled Folder
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 AlreadyDifferentError
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a create by name, such as <$Scr_Cs::0>
+\f2\fs22 \cf0 addListEntry
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 addCustomFieldAt
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 \cf0 addStylesheetStyle
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, found the part with a difference from what the call asks. Its <$Scr_Cs::0>
+\f2\fs22 \cf0 differences
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> give each one. The command line exits with status 7 on it. A create of a part that is there as the call asks changes nothing, and throws nothing.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 AlreadyThereError
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a file or folder that the call makes is already there, such as the folder of a new project. The command line exits with status 7 on it.<!$Scr_Ps::1>}

@@ -1,0 +1,424 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 ArialMT;\f4\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}.}{\leveltext\leveltemplateid1\'02\'00.;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}{\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}{\list\listtemplateid4\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid301\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid4}{\list\listtemplateid5\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid401\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid5}{\list\listtemplateid6\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid501\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid6}{\list\listtemplateid7\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid601\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid7}{\list\listtemplateid8\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid701\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid8}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}{\listoverride\listid5\listoverridecount0\ls5}{\listoverride\listid6\listoverridecount0\ls6}{\listoverride\listid7\listoverridecount0\ls7}{\listoverride\listid8\listoverridecount0\ls8}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::5>Set up git to merge projects
+\fs30 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::5>
+\f0\b0\fs26 Git merges text files line by line. For the <$Scr_Cs::0>
+\f2\fs22 .scrivx
+\f0\fs26 <!$Scr_Cs::0> file, the <$Scr_Cs::0>
+\f2\fs22 docs.checksum
+\f0\fs26 <!$Scr_Cs::0> file, the list of styles and the files of each page of a project (its RTF, its style IDs and its comments), that merge can give wrong results. <$Scr_Cs::0>
+\f2\fs22 git setup
+\f0\fs26 <!$Scr_Cs::0> makes git merge these files with scriv-tools. It also makes <$Scr_Cs::0>
+\f2\fs22 git diff
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 git log -p
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 git show
+\f0\fs26 <!$Scr_Cs::0> print a change to a page or to the <$Scr_Cs::0>
+\f2\fs22 .scrivx
+\f0\fs26 <!$Scr_Cs::0> file as text (see {\field{\*\fldinst{HYPERLINK "#see-a-change-in-git"}}{\fldrslt See a change in git}}).\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\f3\fs29\fsmilli14700 {\listtext	1.	}<$Scr_Ps::1>Put <$Scr_Cs::0>
+\f2\fs22 scriv-tools
+\f3\fs29\fsmilli14700 <!$Scr_Cs::0> on your PATH. See {\field{\*\fldinst{HYPERLINK "getting-started.md#run-scriv-tools-by-name"}}{\fldrslt Run scriv-tools by name}}.\
+{\listtext	2.	}In the repository, run <$Scr_Cs::0>
+\f2\fs22 git setup
+\f3\fs29\fsmilli14700 <!$Scr_Cs::0>, read what it will write, and agree.\
+{\listtext	3.	}Commit <$Scr_Cs::0>
+\f2\fs22 .gitattributes
+\f3\fs29\fsmilli14700 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 .gitignore
+\f3\fs29\fsmilli14700 <!$Scr_Cs::0>.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <!$Scr_Ps::1><$Scr_Ps::4>scriv-tools git setup
+\f4 \
+
+\f2 git add .gitattributes .gitignore
+\f4 \
+
+\f2 git commit -m 'Merge Scrivener projects with scriv-tools'
+\f4 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f2 <!$Scr_Ps::4><$Scr_Cs::0>git setup
+\f0\fs26 <!$Scr_Cs::0> writes these lines in <$Scr_Cs::0>
+\f2\fs22 .gitattributes
+\f0\fs26 <!$Scr_Cs::0>:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::4>*.scrivx merge=scrivx
+\f4 \
+
+\f2 docs.checksum merge=scriv-checksums
+\f4 \
+
+\f2 **/*.scriv/**/*.rtf merge=scriv-page
+\f4 \
+
+\f2 **/*.scriv/Files/Data/*/*.styles merge=scriv-page\
+**/*.scriv/Files/Data/*/*.comments merge=scriv-page\
+**/*.scriv/Files/styles.xml merge=scriv-styles\
+**/*.scriv/Files/search.indexes merge=scriv-search-index
+\f4 \
+
+\f2 *.scrivx diff=scriv\
+**/*.scriv/**/*.rtf diff=scriv\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::4>It writes this line in <$Scr_Cs::0>
+\f2\fs22 .gitignore
+\f0\fs26 <!$Scr_Cs::0>. It keeps out of commits the temporary files that scriv-tools writes beside a <$Scr_Cs::0>
+\f2\fs22 .scriv
+\f0\fs26 <!$Scr_Cs::0> during a save.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::4>**/*.scriv.*.scriv-tools-writing\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::4>It also sets five merge drivers in the git config of the clone. All worktrees of the clone use them. You do not commit them.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::2><$Scr_Cs::0>
+\f2\fs22 \cf0 scrivx
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - runs <$Scr_Cs::0>
+\f2\fs22 \cf0 scriv-tools version merge-scrivx
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 scriv-checksums
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - runs <$Scr_Cs::0>
+\f2\fs22 \cf0 scriv-tools version merge-checksums
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. When both branches changed the checksum of a page, it writes the checksum of the merged page.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 scriv-page
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - runs <$Scr_Cs::0>
+\f2\fs22 \cf0 scriv-tools version merge-page
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. It merges the text or the notes of a page that both branches changed, by paragraph and by word. It merges the RTF file of the page, its <$Scr_Cs::0>
+\f2\fs22 \cf0 .styles
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> list of style IDs and its <$Scr_Cs::0>
+\f2\fs22 \cf0 .comments
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file as one page, so that each file fits the others. It reads the rest of the page from the commits that git merge joins.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 scriv-styles
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - runs <$Scr_Cs::0>
+\f2\fs22 \cf0 scriv-tools version merge-styles
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. It merges the <$Scr_Cs::0>
+\f2\fs22 \cf0 Files/styles.xml
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file of a project style by style. A style that one branch removed stays where a merged page uses it.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 scriv-search-index
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - runs <$Scr_Cs::0>
+\f2\fs22 \cf0 true
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. When both branches changed a search index, git keeps the index of the current branch. Scrivener makes the index again with File > Save and Rebuild Search Indexes.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::2>The four drivers that run scriv-tools need it on the PATH of the app that runs git. Where it is not there, git 2.42 and newer stop the merge, and leave the file as it was. An older git leaves a conflict with no marks, and the file holds the current side alone. Abort that merge, link scriv-tools, then merge again.\
+GitHub's merge button runs no merge driver, and merges a page that both sides changed as plain text. Merge on your computer, and push the result.\
+<$Scr_Cs::0>
+\f2\fs22 git setup
+\f0\fs26 <!$Scr_Cs::0> asks which rule git gives the files of each project that git tracks. So a line of a <$Scr_Cs::0>
+\f2\fs22 .gitattributes
+\f0\fs26 <!$Scr_Cs::0> in a deeper folder counts too. It refuses a repository whose top is a <$Scr_Cs::0>
+\f2\fs22 .scriv
+\f0\fs26 <!$Scr_Cs::0> folder, since the rules match no path there. It also refuses a <$Scr_Cs::0>
+\f2\fs22 .gitattributes
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 .gitignore
+\f0\fs26 <!$Scr_Cs::0> that is a link, since git follows none.\
+
+\f2\fs22 <$Scr_Cs::0>git setup
+\f0\fs26 <!$Scr_Cs::0> sets a diff driver there too, with two keys:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls8\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::2><$Scr_Cs::0>
+\f2\fs22 \cf0 diff.scriv.textconv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - runs <$Scr_Cs::0>
+\f2\fs22 \cf0 scriv-tools version textconv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> for each version of a file that git diffs.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 diff.scriv.xfuncname
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - finds the title above a change in a <$Scr_Cs::0>
+\f2\fs22 \cf0 .scrivx
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file. Git puts that title in the header of the change.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::2><$Scr_Cs::0>
+\f2\fs22 git setup
+\f0\fs26 <!$Scr_Cs::0> also sets two hooks in the git config of the clone. Git runs no merge driver for a list of styles that only one branch changed. Such a list can lack a style that a page of the other branch uses. In a merge that changes a <$Scr_Cs::0>
+\f2\fs22 .scriv
+\f0\fs26 <!$Scr_Cs::0> file, each hook runs <$Scr_Cs::0>
+\f2\fs22 scriv-tools git complete-styles
+\f0\fs26 <!$Scr_Cs::0>, which puts the style back in the list and stages it. It stages the list into the index that git commits, also for <$Scr_Cs::0>
+\f2\fs22 git commit -a
+\f0\fs26 <!$Scr_Cs::0>.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls7\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::2><$Scr_Cs::0>
+\f2\fs22 \cf0 scriv-styles
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - runs before git commits a merge. Git does not take the list into that commit, so the merge stops before it. To finish it, run <$Scr_Cs::0>
+\f2\fs22 \cf0 git commit
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 scriv-styles-commit
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - runs before each commit, such as the one that finishes a merge after a conflict. The commit takes the list in.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::2>The hooks run beside each hook that the repository has, and change none of them. Where scriv-tools is not on PATH, or lacks <$Scr_Cs::0>
+\f2\fs22 git complete-styles
+\f0\fs26 <!$Scr_Cs::0>, a hook says so in one line, with how to fix it, and the merge goes on with no check. Where another program still writes one of the projects after 10 seconds, the merge stops before its commit. Once that program is done, run <$Scr_Cs::0>
+\f2\fs22 git commit
+\f0\fs26 <!$Scr_Cs::0>. Where the command fails in another way, the hook gives what it said, then that line, and the merge goes on. The hooks need git 2.54 or newer. An older git does not run them. <$Scr_Cs::0>
+\f2\fs22 git setup
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 git status
+\f0\fs26 <!$Scr_Cs::0> warn of it, and neither fails for it, since no setup changes the version of git. With such a git, merge with <$Scr_Cs::0>
+\f2\fs22 scriv-tools git merge
+\f0\fs26 <!$Scr_Cs::0>. GitHub runs no hook and no merge driver, so a compile warns of a page that uses a style which the list lacks.\
+Git does not commit the git config, so run <$Scr_Cs::0>
+\f2\fs22 git setup
+\f0\fs26 <!$Scr_Cs::0> in each clone. In a clone without the drivers, <$Scr_Cs::0>
+\f2\fs22 .gitattributes
+\f0\fs26 <!$Scr_Cs::0> names merges that git does not know. Git then merges those files line by line, and says nothing. <$Scr_Cs::0>
+\f2\fs22 git status
+\f0\fs26 <!$Scr_Cs::0> shows the drivers as <$Scr_Cs::0>
+\f2\fs22 absent
+\f0\fs26 <!$Scr_Cs::0> there, and <$Scr_Cs::0>
+\f2\fs22 scriv-tools git merge
+\f0\fs26 <!$Scr_Cs::0> refuses to merge.\
+A driver can also name a <$Scr_Cs::0>
+\f2\fs22 scriv-tools
+\f0\fs26 <!$Scr_Cs::0> that is not on the computer. Then git says that it did not find the command, and leaves each file that both branches changed as a conflict. The file keeps the version of the current branch, with no conflict marks. <$Scr_Cs::0>
+\f2\fs22 git diff
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 git log -p
+\f0\fs26 <!$Scr_Cs::0> stop at the first page or <$Scr_Cs::0>
+\f2\fs22 .scrivx
+\f0\fs26 <!$Scr_Cs::0> file, with the same message.\
+The four merge drivers that run scriv-tools and the diff driver use the <$Scr_Cs::0>
+\f2\fs22 scriv-tools
+\f0\fs26 <!$Scr_Cs::0> on your PATH. <$Scr_Cs::0>
+\f2\fs22 git setup
+\f0\fs26 <!$Scr_Cs::0> runs each of them, as git does, to make sure that they work. It runs only the lines that it writes. It names a driver with another line, and does not run it.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls3\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::2>When a rule or key already has a different value, <$Scr_Cs::0>
+\f2\fs22 \cf0 git setup
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> does not change it. It lists it, and tells you how to correct it.\
+{\listtext	\uc0\u8226 	}To set each driver key that has a different value to the value of scriv-tools, add <$Scr_Cs::0>
+\f2\fs22 \cf0 --replace
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. It also changes each line of a <$Scr_Cs::0>
+\f2\fs22 \cf0 .gitattributes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file that gives a <$Scr_Cs::0>
+\f2\fs22 \cf0 .scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file a different merge or diff, such as the <$Scr_Cs::0>
+\f2\fs22 \cf0 merge=binary
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> of an older scriv-tools. Where that line has another pattern, it adds the rule after the line, so that the rule wins. The command shows the old and new value of each key and line first. A line in <$Scr_Cs::0>
+\f2\fs22 \cf0 .git/info/attributes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> stays: change it by hand.\
+{\listtext	\uc0\u8226 	}When there is no terminal, <$Scr_Cs::0>
+\f2\fs22 \cf0 git setup
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> writes only with <$Scr_Cs::0>
+\f2\fs22 \cf0 --yes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}To make sure that <$Scr_Cs::0>
+\f2\fs22 \cf0 git setup
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> never waits for an answer, add <$Scr_Cs::0>
+\f2\fs22 \cf0 --no-input
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. Then it writes only with <$Scr_Cs::0>
+\f2\fs22 \cf0 --yes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}When you run <$Scr_Cs::0>
+\f2\fs22 \cf0 git setup
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> again, it changes nothing.\
+{\listtext	\uc0\u8226 	}When <$Scr_Cs::0>
+\f2\fs22 \cf0 git status
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> shows a rule or driver key as absent or different, such as after you link a newer scriv-tools, run <$Scr_Cs::0>
+\f2\fs22 \cf0 git setup --replace
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. It writes what is absent, and replaces what differs.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::2>To see the setup without a change, use <$Scr_Cs::0>
+\f2\fs22 git status
+\f0\fs26 <!$Scr_Cs::0>. It shows each rule and key as <$Scr_Cs::0>
+\f2\fs22 ok
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 absent
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 differs
+\f0\fs26 <!$Scr_Cs::0>. It also shows whether each driver and the hooks run, and whether the git of the clone runs the hooks. It exits with status 6 when a part is absent or differs, or when a driver or the hooks do not run. To get the setup as JSON, add <$Scr_Cs::0>
+\f2\fs22 --json
+\f0\fs26 <!$Scr_Cs::0>.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::3>
+\fs28 What git keeps of a project
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>\cf0 A project is a folder of many files. Some files hold your work. Other files hold what Scrivener keeps for one person or for one sitting. This list gives each file, what it holds, whether git tracks it in the repository of scriv-tools, and what Scrivener does when the file is missing. That repository holds one project, <$Scr_Cs::0>
+\f2\fs22 ScrivTools.scriv
+\f0\fs26 <!$Scr_Cs::0>, with the pages of scriv-tools. Your own repository can keep the same files. "Unconfirmed" marks a fact that the Scrivener 3 User Manual and scriv-tools do not show.\
+The work in the project:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls4\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::2><$Scr_Cs::0>
+\f2\fs22 \cf0 <name>.scrivx
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the binder. It holds each item with its place, title and metadata, and the labels, statuses, keywords, collections and section types. Its first element names the device and the author of the last save. Git tracks it. Scrivener opens a project through this file (manual: The Basics of Using Projects). What Scrivener does when it is missing is unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Files/version.txt
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the version of the project format. Git tracks it. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Files/styles.xml
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the styles of the project. Git tracks it. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Files/Data/docs.checksum
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a checksum for the files of each item. Scrivener writes it again by itself. Git tracks it. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Files/Data/<ID>/content.rtf
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 content.styles
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the text of an item, and the IDs of its styles. Git tracks them. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Files/Data/<ID>/notes.rtf
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 notes.styles
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the notes of an item. <$Scr_Cs::0>
+\f2\fs22 \cf0 ScrivTools.scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> has none. No rule ignores them. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Files/Data/<ID>/synopsis.txt
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the synopsis of an item. <$Scr_Cs::0>
+\f2\fs22 \cf0 ScrivTools.scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> has none. No rule ignores it. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Files/Data/<ID>/content.comments
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the comments and footnotes of an item. <$Scr_Cs::0>
+\f2\fs22 \cf0 ScrivTools.scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> has none. No rule ignores it. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Files/Data/<ID>/content.<type>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - an image, a PDF or another file that an item holds. <$Scr_Cs::0>
+\f2\fs22 \cf0 ScrivTools.scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> has none. No rule ignores it. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Snapshots/<ID>.snapshots/<date>.rtf
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 index.xml
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the text of each snapshot of an item, and the title and date of each. <$Scr_Cs::0>
+\f2\fs22 \cf0 ScrivTools.scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> has none. No rule ignores them. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Settings/projectpreferences.xml
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the Project Settings of the project (manual: Adjusting a Project's Settings). Git tracks it. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Settings/compile.xml
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the choices of the compile panel. Git tracks it. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Settings/Compile Formats/<name>.scrformat
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - each compile format that the project holds. Git tracks them. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Settings/favorites.xml
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the items that the Move To and Append menus show first, and how often you used each. <$Scr_Cs::0>
+\f2\fs22 \cf0 ScrivTools.scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> has none. No rule ignores it. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Settings/templateinfo.xml
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 Settings/template_compile.plist
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the title, category and icon of a project made as a template, and the compile it starts with. <$Scr_Cs::0>
+\f2\fs22 \cf0 ScrivTools.scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> has none. No rule ignores them. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Settings/pagesetup.plist
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the page setup on the Mac. <$Scr_Cs::0>
+\f2\fs22 \cf0 ScrivTools.scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> has none. No rule ignores it. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Settings/mobile.settings
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 Settings/mobile-outline.states
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - what Scrivener for iOS keeps, and the items that it shows expanded. <$Scr_Cs::0>
+\f2\fs22 \cf0 ScrivTools.scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> has none. No rule ignores them. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Icons/
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the custom icons of the project. The manual says to put custom icons in the project, so that each person who opens it sees them (manual: Custom Icons, Removing icons). <$Scr_Cs::0>
+\f2\fs22 \cf0 ScrivTools.scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> has none. No rule ignores them. Missing: unconfirmed.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::2>What Scrivener keeps for one person or one sitting:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls5\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::2><$Scr_Cs::0>
+\f2\fs22 \cf0 Files/user.lock
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the lock that Scrivener holds while the project is open. scriv-tools warns when it finds the lock. Git ignores it. When it is missing, Scrivener cannot warn you that the project is open twice (manual: Scrivener Everywhere).\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Files/binder.autosave
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 Files/binder.backup
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - zip archives, each with a copy of the <$Scr_Cs::0>
+\f2\fs22 \cf0 .scrivx
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file. Git ignores them. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Files/search.indexes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the text of each item, for the search of the project. Git ignores it. When it is missing or wrong, Scrivener makes it again (manual: File Menu, Save and Rebuild Search Indexes).\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Snapshots/<ID>.snapshots/snapshot.indexes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the text of the snapshots, for search. Git ignores it. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Files/writing.history
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the words that you wrote each day (manual: Writing History). Git ignores it. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 QuickLook/Preview.html
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the outline of the Draft folder that Quick Look shows in the Finder (manual: Opening Existing Projects). Git ignores it. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Settings/recents.txt
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the items that you opened last, newest first. Git ignores it. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Settings/ui-common.xml
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - how Scrivener last showed the window of the project, on each platform: the binder, the editors and their splits, and the inspector. <$Scr_Cs::0>
+\f2\fs22 \cf0 item show
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> writes it. Git ignores it. Missing: unconfirmed. <$Scr_Cs::0>
+\f2\fs22 \cf0 item show
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> stops when the file is missing.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Settings/ui.plist
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the window state on the Mac, and the item that the bookmarks follow. <$Scr_Cs::0>
+\f2\fs22 \cf0 item show
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> writes it. Git ignores it. Missing: unconfirmed. <$Scr_Cs::0>
+\f2\fs22 \cf0 item show
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> stops when the file is missing.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Settings/ui.ini
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the window state on Windows. Git ignores it. Missing: unconfirmed.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 Settings/User/
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the settings of one person, such as <$Scr_Cs::0>
+\f2\fs22 \cf0 folder-sync.settings
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> for Sync with External Folder (manual: Synchronised Folders). Git ignores it. Missing: unconfirmed.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::2>A <$Scr_Cs::0>
+\f2\fs22 .scriv
+\f0\fs26 <!$Scr_Cs::0> holds only Scrivener's own files. What tools leave beside a project, in the folder that holds its <$Scr_Cs::0>
+\f2\fs22 .scriv
+\f0\fs26 <!$Scr_Cs::0>:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls6\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}
+\f2\fs22 \cf0 <$Scr_Ps::2><$Scr_Cs::0><project>.scriv.<ID>.scriv-tools-writing
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a file that a write of scriv-tools left when something cut the write short. <$Scr_Cs::0>
+\f2\fs22 \cf0 <ID>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> is the ID of the write. A save stops while one is there. See {\field{\*\fldinst{HYPERLINK "concepts.md#saves-and-scrivener"}}{\fldrslt Saves and Scrivener}}. Git ignores it.<!$Scr_Ps::2>}

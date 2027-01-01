@@ -1,0 +1,35 @@
+{
+  // The script reads tsconfig.build.json, whose outDir and rootDir map the published exports in
+  // dist back to their sources.
+
+  // The sources of the published exports and of the command line, which the public package.json
+  // names in dist. aislop's own knip run reads no outDir, so it can't map them back.
+  // Then the browser field's files, which knip does not follow, the node commands of the scripts and
+  // the tests, and the live checks, which no test runs, with the config that runs them.
+  "entry": [
+    "src/index.ts",
+    "src/cli.ts",
+    "src/cli/index.ts",
+    "src/git/index.ts",
+    "src/project/machine-lock.ts",
+    "src/compile/character-names-plugin.ts",
+    "src/document/number-words-plugin.ts",
+    "src/xml/zone-names-plugin.ts",
+    "src/**/*-browser.ts",
+    "scripts/*.ts",
+    "test/cli-no-disk-waits.ts",
+    "test/describe-files.ts",
+    "test/make-again.ts",
+    "test/make-fixture.ts",
+    "test/check-sitting.ts",
+    "test/make-sitting.ts",
+    "live/*.live.ts",
+    "vitest.live.config.ts",
+  ],
+  // The code finds the files of these two with createRequire().resolve(), which knip does not follow.
+  "ignoreDependencies": ["cldr-bcp47", "cldr-rbnf"],
+  "rules": {
+    // In The Trunk, the catalog is the root's. A copy out writes each version in its place.
+    "catalogReferences": "off",
+  },
+}

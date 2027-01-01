@@ -1,0 +1,189 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 ArialMT;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}{\list\listtemplateid3\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}.}{\leveltext\leveltemplateid201\'02\'00.;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listname ;}\listid3}{\list\listtemplateid4\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid301\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid4}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::6>Code blocks and their languages
+\plain \f0\fs26 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f1\b\fs29\fsmilli14700 \cf0 <!$Scr_H::2><!$Scr_Ps::6>
+\f0\b0\fs26 A code block is code on lines of its own, such as a command or a part of a program. This section tells how a code block goes from Markdown into a project, and from the project into the compiled text.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::0>
+\fs28 The Code Block style
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::0>\cf0 A project keeps a code block as paragraphs in the Code Block style, one paragraph for each line of code. It keeps no fence and no indent. If your project gives code blocks a style with another name, a mapping file names it. See {\field{\*\fldinst{HYPERLINK "tasks.md#use-the-style-names-of-your-project"}}{\fldrslt Use the style names of your project}}.\
+The compile format decides what the compiled text has around the code. It can mark the code in two ways:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>A fence - the Code Block style of the format has a prefix and a suffix. The prefix opens the fence, and the suffix closes it. A fence is a line of three backticks or more, or of three tildes or more.\
+{\listtext	\uc0\u8226 	}An indent - the code blocks setting of the format names the Code Block style. The compile then puts a tab before each line of code. <$Scr_Cs::2>
+\f2\fs22 \cf0 format set --code-block
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2> sets it.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>The GitHub and MultiMarkdown formats of a project that <$Scr_Cs::2>
+\f2\fs22 project new
+\f0\fs26 <!$Scr_Cs::2> makes use a fence. Use a fence or an indent, not both. The tab of the setting goes before the fence line too, and Markdown then reads the fence as code.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::0>
+\fs28 Language styles
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::0>\cf0 A fence can name the language of its code, such as <$Scr_Cs::2>
+\f2\fs22 ts
+\f0\fs26 <!$Scr_Cs::2> right after the fence at the start. A project keeps the language in a language style. Its name is the name of the Code Block style, a space and the language, such as <$Scr_Cs::2>
+\f2\fs22 Code Block ts
+\f0\fs26 <!$Scr_Cs::2>. An import makes a language style the first time that it finds the language. See {\field{\*\fldinst{HYPERLINK "tasks.md#put-code-in-a-language"}}{\fldrslt Put code in a language}}.\
+A compile format matches the styles of the project by name alone. So each format needs a <$Scr_Cs::2>
+\f2\fs22 Code Block ts
+\f0\fs26 <!$Scr_Cs::2> style of its own too. The language style of a format is a copy of its Code Block style, with the language right after the fence. It also copies the paragraph spacing of the Code Block style.\
+A language goes only after a fence on a line of its own. An indent has no fence for the language to follow. A fence with no line break after it puts the code on the fence line, so it has no place for the language either. A format with either of these takes no language style.\
+A fence can say more than a language, such as <$Scr_Cs::2>
+\f2\fs22 js [vite.config.js]
+\f0\fs26 <!$Scr_Cs::2>. All such code goes in one style, Code Block with Fence Line. The first line of the block holds what the fence says, in the character style Fence Line.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::0>
+\fs28 What each command gives a format
+\fs26 <!$Scr_H::3><!$Scr_Ps::0>
+\f1\b\fs28 \cf0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\f0\b0\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}
+\f2\fs22 \cf0 <$Scr_Ps::1><$Scr_Cs::2>item import
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2> and <$Scr_Cs::2>
+\f2\fs22 \cf0 item ingest
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2> - a fence with a language gives the project its language style. Each format that can take one gets it too. When the format that the compile uses can take no language, the command refuses the code block. The error says what to change in the format, or tells you to take the language off the fence. The command leaves each other format that can take none as it is, and a warning names it. A format with a damaged file gets the same treatment. <$Scr_Cs::2>
+\f2\fs22 \cf0 project uncompile
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2> follows the same rule.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::2>
+\f2\fs22 \cf0 format copy
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2> - a copy whose code blocks setting names a style with a fence gets that setting off. The command says so. The copy also gets a language style for each language style of the project. A copy that can take no language gets none, and the command says why.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::2>
+\f2\fs22 \cf0 format import
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2> - each format that the command imports gets the same as a copy.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::2>
+\f2\fs22 \cf0 format style
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2> - a change to the Code Block style gives the format the language styles of the project, or says why it cannot. A new fence, such as <$Scr_Cs::2>
+\f2\fs22 \cf0 ~~~
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2> in place of three backticks, goes to each language style of the format too. When the change gives a fence to the style that the code blocks setting names, the command turns the setting off and says so. A tab through <$Scr_Cs::2>
+\f2\fs22 \cf0 --line-prefix
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2>, with no fence, goes to each language style too, which then has no fence or language. The command lists those styles on stderr. A <$Scr_Cs::2>
+\f2\fs22 \cf0 --prefix
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2> or <$Scr_Cs::2>
+\f2\fs22 \cf0 --suffix
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2> that leaves the opening fence and the closing fence different stops the command with exit 2, and nothing changes. The error names the matching closing fence to give after the text. A prefix that only adds a language after the fence, such as <$Scr_Cs::2>
+\f2\fs22 \cf0 ts
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2>, still matches.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::2>
+\f2\fs22 \cf0 format set
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2> - <$Scr_Cs::2>
+\f2\fs22 \cf0 --code-block
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2> with a style that has a fence turns the setting off again, and says why. A new fence through <$Scr_Cs::2>
+\f2\fs22 \cf0 --design
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2> goes to each language style too. A <$Scr_Cs::2>
+\f2\fs22 \cf0 --design
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2> that leaves the opening fence and the closing fence of a style different stops the command, as for <$Scr_Cs::2>
+\f2\fs22 \cf0 format style
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::2>.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>The messages go to stderr.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::0>
+\fs28 When a compile turns the code blocks setting off
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::0>
+\f2\fs22 \cf0 <$Scr_Cs::2>project compile
+\f0\fs26 <!$Scr_Cs::2>, <$Scr_Cs::2>
+\f2\fs22 item read
+\f0\fs26 <!$Scr_Cs::2> and the compiled text of <$Scr_Cs::2>
+\f2\fs22 item export
+\f0\fs26 <!$Scr_Cs::2> all read the format in the same way. The code blocks setting can name a style whose prefix has a fence on a line of its own. The compile then turns the setting off for that run, and says so on stderr. It does not change the format, in the project or in a <$Scr_Cs::2>
+\f2\fs22 .scrformat
+\f0\fs26 <!$Scr_Cs::2> file that <$Scr_Cs::2>
+\f2\fs22 --format
+\f0\fs26 <!$Scr_Cs::2> names.\
+The compile keeps the tab when the style has no fence, or when the fence has no line break after it. In both cases no fence line comes before the code.\
+\pard\li720\sa280\pardirnatural\partightenfactor0
+<$Scr_Ps::5>
+\fs25\fsmilli12700 Coming from Scrivener - The code blocks setting of Scrivener puts the tab before the fence line too. scriv-tools' compile leaves the setting off for such a style, so the fence stays a fence.\
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::5><$Scr_H::3><$Scr_Ps::0>
+\fs28 Example
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::0>\cf0 This example puts code in TypeScript into a new project, and gives the GitHub format a fence of tildes.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls3\ilvl0
+\f3\fs29\fsmilli14700 {\listtext	1.	}<$Scr_Ps::3>Make a project, <$Scr_Cs::2>
+\f2\fs22 Notes.scriv
+\f3\fs29\fsmilli14700 <!$Scr_Cs::2>, in the current folder.\
+{\listtext	2.	}Write a file, <$Scr_Cs::2>
+\f2\fs22 setup.md
+\f3\fs29\fsmilli14700 <!$Scr_Cs::2>, with the text below.\
+{\listtext	3.	}Put the file into the Draft folder. The project gets a <$Scr_Cs::2>
+\f2\fs22 Code Block ts
+\f3\fs29\fsmilli14700 <!$Scr_Cs::2> style, and the GitHub and MultiMarkdown formats get one too.\
+{\listtext	4.	}Give the Code Block style of the GitHub format a fence of tildes. The <$Scr_Cs::2>
+\f2\fs22 Code Block ts
+\f3\fs29\fsmilli14700 <!$Scr_Cs::2> style of the format takes the new fence too.\
+{\listtext	5.	}Compile the project with the GitHub format.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>The text of <$Scr_Cs::2>
+\f2\fs22 setup.md
+\f0\fs26 <!$Scr_Cs::2>:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::4># Setup\
+\
+~~~ts\
+const answer = 42;\
+~~~\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::4>The commands for steps 1, 3, 4 and 5:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::4>scriv-tools project new Notes\
+scriv-tools item ingest Notes.scriv path:Draft setup.md\
+scriv-tools format style Notes.scriv 'Code Block' --format GitHub --prefix $'~~~\\n' --suffix $'\\n~~~\\n'\
+scriv-tools project compile Notes.scriv --format GitHub\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::4>The compile writes the code in its fence, with its language:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::4># Setup\
+\
+~~~ts\
+const answer = 42;\
+~~~
+\f1\b\fs28 <!$Scr_Ps::4>
+\f2\b0\fs22 \
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::0>
+\fs28 Limits
+\fs26 <!$Scr_H::3><!$Scr_Ps::0>
+\f1\b\fs28 \cf0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls4\ilvl0
+\f0\b0\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>With paragraph spacing on, a Code Block style with space after it puts empty lines between the lines of code in a fence.<!$Scr_Ps::1>}

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SearchIndexes Version="1.0">
+    <Documents>
+        <Document ID="E2081658-CB61-84CB-A798-AE44FD91B144">
+            <Title>Spacing by the Point</Title>
+            <Text>0 before, 6 after, size 12.
+0 before, 12 after, size 12.
+0 before, 18 after, size 12.
+0 before, 28 after, size 12.
+0 before, 30 after, size 12.
+12 before, 12 after, size 12.
+0 before, 28 after, size 24.
+End.</Text>
+        </Document>
+        <Document ID="90C81067-9028-8E6C-A845-B2601CD5BC8D">
+            <Title>Words to Count</Title>
+            <Synopsis>A synopsis to count.</Synopsis>
+            <Text>One two threeA footnote to include., four.</Text>
+            <Notes>Notes to count.</Notes>
+            <Comments>A comment to count.</Comments>
+        </Document>
+        <Document ID="5A1CE625-7A84-85EF-ACD3-ACD1B2A519B3">
+            <Title>Link Targets</Title>
+        </Document>
+        <Document ID="BD9C265E-D25C-8DA9-81FB-3EDC23FB3809">
+            <Title>Typed Front Matter</Title>
+            <Text>---
+title: Typed
+draft: true
+---
+The text.</Text>
+        </Document>
+        <Document ID="0DB3D91B-ED24-88EB-99D0-C5284C75002A">
+            <Title>Letter 23</Title>
+            <Text>&lt;$ahn&gt; &lt;$AHN&gt; and &lt;$hn&gt;.</Text>
+        </Document>
+        <Document ID="CB415FA0-3E08-8001-B161-27DBAB0B819C">
+            <Title>Replacements</Title>
+            <Text>variable one.
+whole word, wholesome.
+digit 42.
+tag &lt;&lt;x:value&gt;&gt;.
+Crystal and crystal.
+marble and marbles.
+first row.
+skipped row.
+[[wild card]].
+possessive word, nickname word, quoted a.b, quoted axb, blank space.
+the weekend, the moonlight, the lamp black.</Text>
+        </Document>
+    </Documents>
+</SearchIndexes>

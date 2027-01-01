@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompileSettings>
+    <ProjectSettings>
+        <Content Scope="Included">
+            <Filter State="Off" Exclude="No" Type="Label">
+                <Label>-1</Label>
+                <Status>-1</Status>
+            </Filter>
+        </Content>
+        <Options>
+            <RemoveComments>Yes</RemoveComments>
+            <RemoveAnnotations>Yes</RemoveAnnotations>
+            <ResampleImages DPI="72">No</ResampleImages>
+            <ConvertTablesAndListToMMD>Yes</ConvertTablesAndListToMMD>
+            <ConvertLinksToMMD>Yes</ConvertLinksToMMD>
+            <PDF>
+                <Cover Bleed="9.0" BleedUnits="pt"/>
+                <Compression Enabled="No">
+                    <ImageResolutionCompressionType>Set</ImageResolutionCompressionType>
+                    <ImageResolution>150</ImageResolution>
+                    <CompressionQuality>0.5</CompressionQuality>
+                </Compression>
+            </PDF>
+            <Scriptwriting>
+                <IncludeTitles>Yes</IncludeTitles>
+                <IncludeSynopses>Yes</IncludeSynopses>
+                <CommentsAsScriptNotes>Yes</CommentsAsScriptNotes>
+            </Scriptwriting>
+            <Ebook>
+                <StartAfterFrontMatter>Yes</StartAfterFrontMatter>
+                <Cover>
+                    <ImageDocument Source="FrontMatter"/>
+                    <Title>Cover</Title>
+                    <SVG Width="600" Height="800"><![CDATA[]]></SVG>
+                </Cover>
+                <TOC PandocDepth="3">
+                    <HTML Generate="Yes">
+                        <Title>Contents</Title>
+                    </HTML>
+                </TOC>
+            </Ebook>
+        </Options>
+        <MetaData>
+            <ProjectTitle>sitting-3</ProjectTitle>
+            <ProjectAbbreviatedTitle>sitting-3</ProjectAbbreviatedTitle>
+            <Authors>
+                <Author Role="aut"></Author>
+            </Authors>
+            <EbookLanguage>en</EbookLanguage>
+            <FountainTitlePageMetaData>
+                <Value Key="Title"><![CDATA[<$projecttitle>]]></Value>
+                <Value Key="Author"><![CDATA[<$author>]]></Value>
+            </FountainTitlePageMetaData>
+        </MetaData>
+    </ProjectSettings>
+    <CurrentFileType>mmd</CurrentFileType>
+    <FormatSettings>
+        <Format ID="DEFAULT">
+            <SectionLayouts>
+                <Type ID="589F7F6B-E059-890D-98FA-156B431C8B34">NEW-PAGE-HEADER-WITH-TEXT</Type>
+                <Type ID="4C2CD1D3-78DA-8FA5-830B-F57DAEC7CB1F">TEXT-SECTION</Type>
+            </SectionLayouts>
+        </Format>
+        <Format ID="75EC9951-B4E4-823A-8430-16813E6B924B">
+            <SectionLayouts>
+                <Type ID="589F7F6B-E059-890D-98FA-156B431C8B34">60971389-F392-878D-825E-9F489876F0E8</Type>
+                <Type ID="AB717838-A04C-8AA7-BFC4-6830A4F7406D">B20221F4-A07A-83EA-A865-E698B9CDC61E</Type>
+                <Type ID="4C2CD1D3-78DA-8FA5-830B-F57DAEC7CB1F">B20221F4-A07A-83EA-A865-E698B9CDC61E</Type>
+            </SectionLayouts>
+        </Format>
+        <Format ID="82B8FC60-BF57-80D3-982B-776D9A1A6ED0">
+            <SectionLayouts>
+                <Type ID="589F7F6B-E059-890D-98FA-156B431C8B34">60971389-F392-878D-825E-9F489876F0E8</Type>
+                <Type ID="AB717838-A04C-8AA7-BFC4-6830A4F7406D">B20221F4-A07A-83EA-A865-E698B9CDC61E</Type>
+                <Type ID="4C2CD1D3-78DA-8FA5-830B-F57DAEC7CB1F">B20221F4-A07A-83EA-A865-E698B9CDC61E</Type>
+                <Type ID="46FFB76B-8034-89C2-8AED-C88C63F3733A">9C68E314-1D97-81CD-ABCC-BD928C92E5AA</Type>
+                <Type ID="7C598769-450B-8141-AA8D-0F973474593F">65FE03CE-D37B-8612-9192-9918D62C5D1A</Type>
+                <Type ID="4419E499-F9E3-88D3-BF98-1842540DFC73">8412A622-5CA7-8D75-8CE0-D0D99104F651</Type>
+                <Type ID="76E1161D-E019-8C43-90E7-07C2B7B72EFE">2D999662-361E-86D2-A1D1-6BAA8045D2A7</Type>
+                <Type ID="A251467D-3C9D-8644-AD26-78E4FD376938">5E62ECAF-9642-8E30-BC04-28F9E08EAEE1</Type>
+                <Type ID="327D9B8E-F767-8B97-BAA3-D97A126273B7">8BB034F4-F489-81B4-9A54-A8C9F9C86EA1</Type>
+                <Type ID="FFE1CBCE-3976-8D60-971F-0F89D35A2353">95853B1A-4E03-80D6-9DD0-0A9053EDBD3E</Type>
+                <Type ID="4CE0F7D9-98D5-8B4B-8756-DB7EFC77ACB8">8498DD08-8019-8E1D-9CD4-23529B276C6E</Type>
+            </SectionLayouts>
+        </Format>
+    </FormatSettings>
+    <LastUsedFormats>
+        <mmd>82B8FC60-BF57-80D3-982B-776D9A1A6ED0</mmd>
+    </LastUsedFormats>
+</CompileSettings>

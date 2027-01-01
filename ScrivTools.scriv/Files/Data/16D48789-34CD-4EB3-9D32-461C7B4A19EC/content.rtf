@@ -1,0 +1,437 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}{\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}{\list\listtemplateid4\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid301\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid4}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::4>Find and edit text
+\fs30 \
+\pard
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::4>
+\plain \f0\b0\fs28 <$Scr_H::3><$Scr_Ps::2>scriv-tools item find
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Lists the items that a selector names.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item find PROJECT SELECTOR [--json]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 item find
+\f0\fs26 <!$Scr_Cs::0> prints one line for each item: its binder ID, binder path and title, with a tab between them. With a text form in the selector, it looks in the items and in all their subdocuments, and lists only the items whose text the text form names. A text form alone looks in the whole project.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls4\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the items as a JSON array. Each object has the fields <$Scr_Cs::0>
+\f2\fs22 \cf0 id
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 path
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 title
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+2 when the selector is not correct, and 3 when it names nothing.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item find Notes.scriv 'path:Draft/Chapter 1' heading:Setup
+\f3 \
+
+\f2 scriv-tools item find Notes.scriv path:Draft --json
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b See also
+\f0\b0 \
+{\field{\*\fldinst{HYPERLINK "concepts.md#selectors"}}{\fldrslt Selectors}}\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools item export
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Writes the text of items to a Markdown file and a JSON file.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item export PROJECT SELECTOR -o PATH [--replace] [--dry-run] [--json] [--quiet] [--mapping FILE] [--format FORMAT] [--file-type TYPE] [--author NAME] [--author-first-name NAME] [--author-last-name NAME] [--language CODE] [--contents headings|pages] [--contents-links yes|no] [--pages-nesting binder|headings] [--pages-depth N] [--refuse-outside-files]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 item export
+\f0\fs26 <!$Scr_Cs::0> writes the items that the selector names, with the items under them, to <$Scr_Cs::0>
+\f2\fs22 PATH.md
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 PATH.json
+\f0\fs26 <!$Scr_Cs::0>. The Markdown file is for text, headings, lists, quotes and code. The JSON file holds the paragraphs of each item as typed data, for all other changes.\
+After the text of each item, both files hold its compiled text, which is read-only. In Markdown, the compiled text is a fenced block between the comments <$Scr_Cs::0>
+\f2\fs22 <!-- compiled ID \'85 -->
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 <!-- end of compiled ID -->
+\f0\fs26 <!$Scr_Cs::0>. In JSON, it is the <$Scr_Cs::0>
+\f2\fs22 compiled
+\f0\fs26 <!$Scr_Cs::0> field. For an item that the compile leaves out, the file says so. Each item also has a seal. The compile turns the code blocks setting off for a style with a fence, as for <$Scr_Cs::0>
+\f2\fs22 project compile
+\f0\fs26 <!$Scr_Cs::0>. The compile warns of each missing image in the project, as <$Scr_Cs::0>
+\f2\fs22 project compile
+\f0\fs26 <!$Scr_Cs::0> does.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 -o PATH
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --output PATH
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the path of the two files, with or without <$Scr_Cs::0>
+\f2\fs22 \cf0 .md
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 \cf0 .json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> at its end. A path that ends in <$Scr_Cs::0>
+\f2\fs22 \cf0 /
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> is a folder, for files with the name of the project.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --replace
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - replace the two files, also where one holds text that is not in the project. That text goes.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --dry-run
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - write nothing, and print the path of each file that the command would write.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the result as JSON.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 -q
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --quiet
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print no paths of files.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --mapping FILE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a JSON file that names the styles for a quote, a code block, a code span, bold and italic, such as <$Scr_Cs::0>
+\f2\fs22 \cf0 \{"quote":"Aside"\}
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. The keys are <$Scr_Cs::0>
+\f2\fs22 \cf0 quote
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 code
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 codeSpan
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 strong
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 emphasis
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --format FORMAT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the compile format for the compiled text.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --file-type TYPE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the file type of the compiled text, as for <$Scr_Cs::0>
+\f2\fs22 \cf0 project compile
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --author
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --author-first-name
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --author-last-name
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --language
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --contents
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --contents-links
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --pages-nesting
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --pages-depth
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --refuse-outside-files
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - as for <$Scr_Cs::0>
+\f2\fs22 \cf0 project compile
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+1 when a file at <$Scr_Cs::0>
+\f2\fs22 PATH
+\f0\fs26 <!$Scr_Cs::0> holds text that is not in the project, and there is no <$Scr_Cs::0>
+\f2\fs22 --replace
+\f0\fs26 <!$Scr_Cs::0>. The command then writes nothing.\
+2 when the selector is not correct, and 3 when it names nothing.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item export Notes.scriv 'path:Draft/Chapter 1' -o chapter-1
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b See also
+\f0\b0 \
+{\field{\*\fldinst{HYPERLINK "tasks.md#edit-text"}}{\fldrslt Edit text}}, {\field{\*\fldinst{HYPERLINK "concepts.md#export-files-and-the-compiled-text"}}{\fldrslt Export files and the compiled text}}\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools item import
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Writes a changed export file back into the items, and saves.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item import PROJECT SELECTOR FILE [--mapping FILE] [--refuse-outside-files] [--force] [--dry-run] [--json] [--quiet] [--remove-leftovers]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 item import
+\f0\fs26 <!$Scr_Cs::0> reads the items again, then makes the changes in the file. It uses only the text of each item. It does not write an item whose compiled text changed. Without <$Scr_Cs::0>
+\f2\fs22 --force
+\f0\fs26 <!$Scr_Cs::0>, it does not write an item that changed in the project after the export, or an item with no seal. It saves the other items. When one change cannot go into the project, it writes nothing. A new picture comes in from the path of its file. See {\field{\*\fldinst{HYPERLINK "tasks.md#add-a-picture"}}{\fldrslt Add a picture}}.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 FILE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the changed <$Scr_Cs::0>
+\f2\fs22 \cf0 .md
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 \cf0 .json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file, or <$Scr_Cs::0>
+\f2\fs22 \cf0 -
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> to read the Markdown form from stdin. It comes last, after the text form of the selector.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --mapping FILE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - as for <$Scr_Cs::0>
+\f2\fs22 \cf0 item export
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --refuse-outside-files
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - stop on a new picture outside the project, and on a file of the project that is a link out of it. Without it, the command takes the picture, and names it on stderr.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --force
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - write an item that has no seal, or that changed in the project after the export. The text in the file replaces that change. An item whose compiled text changed is still not written.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+1 when <$Scr_Cs::0>
+\f2\fs22 item import
+\f0\fs26 <!$Scr_Cs::0> did not write an item, or when it wrote nothing. For each item that it did not write, stderr gives the cause.\
+3 when the selector names nothing, or the file is not there.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item import Notes.scriv 'path:Draft/Chapter 1' chapter-1.md
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b See also
+\f0\b0 \
+{\field{\*\fldinst{HYPERLINK "tasks.md#edit-text"}}{\fldrslt Edit text}}\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools item ingest
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Puts a Markdown or MDX file, or a folder of them, under an item, and saves.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item ingest PROJECT SELECTOR PATH [--format FORMAT] [--file-type TYPE] [--mapping FILE] [--field FIELD_ID] [--list-mark -|*|+] [--number-mark .|)] [--list-indent marker|2|3|4] [--table-dashes COUNT|heading|columns] [--left-colons yes|no] [--dash-spaces yes|no] [--looks-around-code yes|no] [--reading ID=READING,...] [--side ID=SIDE,...] [--refuse-outside-files] [--dry-run] [--json] [--no-input] [--quiet] [--remove-leftovers]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+A file or folder finds its item by the binder ID in brackets at the end of its name, as in <$Scr_Cs::0>
+\f2\fs22 Chapter [ID].md
+\f0\fs26 <!$Scr_Cs::0>, wherever the item is in the binder. A file changes only what is different in its item, and its name gives the item its title. A file with no ID becomes a new item under the selected item, and a folder with no ID becomes a folder. By the rules of a Source step, a folder whose files all go to items already makes no folder. After the save, <$Scr_Cs::0>
+\f2\fs22 item ingest
+\f0\fs26 <!$Scr_Cs::0> renames each new file and folder to carry the ID of its item, and prints its new path. With <$Scr_Cs::0>
+\f2\fs22 --dry-run
+\f0\fs26 <!$Scr_Cs::0>, it renames nothing. When one change cannot go into the project, <$Scr_Cs::0>
+\f2\fs22 item ingest
+\f0\fs26 <!$Scr_Cs::0> saves nothing and renames nothing.\
+With the rules of a Source step, a file that moved since the last git commit goes to the items that keep its old path. The item of a folder whose files all moved to one folder takes the new path too. The command asks about a file that also has other text, and about files with the same bytes as another. See {\field{\*\fldinst{HYPERLINK "tasks.md#move-a-file-and-put-it-in-again"}}{\fldrslt Move a file and put it in again}}.\
+With those rules, <$Scr_Cs::0>
+\f2\fs22 --dry-run
+\f0\fs26 <!$Scr_Cs::0> first prints each file with its section type and what gave it. That is a rule, by its ID and what it matches, or the layout. Where only the layout gives one and the project holds the item already, the line says that the item keeps its section type. A file whose sections differ takes a line for each section. Then it says whether the compile writes lists and tables as most of the files do, and gives the options that do. Then it lists the text that no rule matches, and the files that more than one section type fits. It lists each kind of change that the compile makes, with its count of files and an example. It says what the compile writes otherwise than the files. Last come the styles that the ingest adds to the format, and the files that the <$Scr_Cs::0>
+\f2\fs22 ignore
+\f0\fs26 <!$Scr_Cs::0> setting leaves out. With <$Scr_Cs::0>
+\f2\fs22 --json
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 classification
+\f0\fs26 <!$Scr_Cs::0> holds the same, with <$Scr_Cs::0>
+\f2\fs22 keepsItsOwn
+\f0\fs26 <!$Scr_Cs::0> for a section whose item keeps its section type. <$Scr_Cs::0>
+\f2\fs22 markdownStyle
+\f0\fs26 <!$Scr_Cs::0> holds the style of lists and tables of most <$Scr_Cs::0>
+\f2\fs22 files
+\f0\fs26 <!$Scr_Cs::0>, and that of the <$Scr_Cs::0>
+\f2\fs22 compile
+\f0\fs26 <!$Scr_Cs::0>. <$Scr_Cs::0>
+\f2\fs22 changedKinds
+\f0\fs26 <!$Scr_Cs::0> holds each kind of change. <$Scr_Cs::0>
+\f2\fs22 rawStyle
+\f0\fs26 <!$Scr_Cs::0> holds the style that the ingest adds for raw markup. <$Scr_Cs::0>
+\f2\fs22 tagStyle
+\f0\fs26 <!$Scr_Cs::0> holds the one for HTML tags in a sentence. <$Scr_Cs::0>
+\f2\fs22 moved
+\f0\fs26 <!$Scr_Cs::0> holds each file and folder that moved, with its old path and its items. <$Scr_Cs::0>
+\f2\fs22 leftOut
+\f0\fs26 <!$Scr_Cs::0> holds each file and each change that does not come in, and <$Scr_Cs::0>
+\f2\fs22 standing
+\f0\fs26 <!$Scr_Cs::0> holds what the command names that is no failure. <$Scr_Cs::0>
+\f2\fs22 newItems
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 changedItems
+\f0\fs26 <!$Scr_Cs::0> hold the counts, and <$Scr_Cs::0>
+\f2\fs22 titles
+\f0\fs26 <!$Scr_Cs::0> holds each title that changes. When a file cannot come in, <$Scr_Cs::0>
+\f2\fs22 --dry-run
+\f0\fs26 <!$Scr_Cs::0> still prints the classes, then why, and fails.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls3\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 PATH
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the Markdown or MDX file, or the folder of them. It comes last.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --format FORMAT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a compile format, as its name, file name or path. The default is the format of the last compile. The format classifies files only by the rules of a Source step, which only the <$Scr_Cs::0>
+\f2\fs22 \cf0 order
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> of a model gives, so it changes nothing here.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --file-type TYPE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the file type that the compile writes for, as for <$Scr_Cs::0>
+\f2\fs22 \cf0 project compile
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. It counts only where <$Scr_Cs::0>
+\f2\fs22 \cf0 --format
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> does.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --mapping FILE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - as for <$Scr_Cs::0>
+\f2\fs22 \cf0 item export
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --field FIELD_ID
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the ID of a custom field that holds the path of each file and folder. <$Scr_Cs::0>
+\f2\fs22 \cf0 item ingest
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> finds the item of a file or folder with no ID in its name by this field. It records the path on a new item, and renames nothing.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --list-mark
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --number-mark
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --list-indent
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --table-dashes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --left-colons
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --dash-spaces
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --looks-around-code
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - as for <$Scr_Cs::0>
+\f2\fs22 \cf0 project compile
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. The ingest compares the files with a compile in this style.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --reading ID=READING,...
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - how each place that reads in two ways reads, with a comma between two of them. Give the option more than once for more of them. The command gives the ID of each such place. The readings are <$Scr_Cs::0>
+\f2\fs22 \cf0 item
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 text
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 list
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 style
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. An ID that no place has stops the command, and so does one ID with two readings, or one in a file that the project compiles already.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --side ID=SIDE,...
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - whose text each place takes that the project and a file both changed, with a comma between two of them. Give the option more than once for more of them. The sides are <$Scr_Cs::0>
+\f2\fs22 \cf0 project
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 file
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 both
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, which puts the text of the file after that of the project. <$Scr_Cs::0>
+\f2\fs22 \cf0 all=SIDE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> answers each place with no answer of its own. The command gives the ID of each such place where a record says what the file held before, as <$Scr_Cs::0>
+\f2\fs22 \cf0 grim-tools item ingest
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> does. With no record, no place has an ID. An ID that no place has stops the command, and so does one ID with two sides.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --refuse-outside-files
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - stop on a new picture outside the project, and on a file of the project that is a link out of it. Without it, the command takes the picture, and names it on stderr.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --no-input
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - ask nothing, also in a terminal. Each file that the command asks about stays out of the project, and the command exits with 1. Such a file can be a file that moved, with other text or with the same bytes as another. It can also be a file with a place that reads in two ways. Where the compile converts no links, two kinds of link of the project keep no other edit out, and the command names each. One that a file has as plain words beside a link of its own stays in the project. One whose words can be at more than one place goes out of it.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+1 when a file or a change to one does not come in, or when the folder has no Markdown file for the rules to classify. The command names each such file and change. 1 also when Ctrl+C stops the command at a question, and then it makes no change. The text of an item that the compile leaves out, and a file that the folder lacks, give 0 where no change stays out. 2 when git ignores the folder that the rules classify. 3 when the file or folder is not there.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools item ingest Notes.scriv path:Draft chapters/
+\f3 \
+
+\f2 scriv-tools item ingest Notes.scriv path:Draft chapters/ --dry-run<!$Scr_Ps::3>}

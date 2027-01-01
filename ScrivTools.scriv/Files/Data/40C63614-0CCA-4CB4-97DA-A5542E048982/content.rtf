@@ -1,0 +1,453 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}{\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}{\list\listtemplateid4\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid301\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid4}{\list\listtemplateid5\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid401\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid5}{\list\listtemplateid6\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid501\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid6}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}{\listoverride\listid5\listoverridecount0\ls5}{\listoverride\listid6\listoverridecount0\ls6}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::4>Git setup and this install
+\fs30 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::4>
+\f0\b0\fs26 The <$Scr_Cs::0>
+\f2\fs22 git
+\f0\fs26 <!$Scr_Cs::0> commands work on the git repository of the current folder. They take no project.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools git setup
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Sets up the git repository to merge and diff Scrivener projects with scriv-tools.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools git setup [--yes] [--replace] [--no-input] [--dry-run] [--json] [--quiet]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 git setup
+\f0\fs26 <!$Scr_Cs::0> adds the <$Scr_Cs::0>
+\f2\fs22 .scriv
+\f0\fs26 <!$Scr_Cs::0> merge and diff rules to <$Scr_Cs::0>
+\f2\fs22 .gitattributes
+\f0\fs26 <!$Scr_Cs::0>. It adds to <$Scr_Cs::0>
+\f2\fs22 .gitignore
+\f0\fs26 <!$Scr_Cs::0> the temporary files that scriv-tools writes beside a <$Scr_Cs::0>
+\f2\fs22 .scriv
+\f0\fs26 <!$Scr_Cs::0> folder. It sets five merge drivers in the git config of the clone (<$Scr_Cs::0>
+\f2\fs22 git config --local
+\f0\fs26 <!$Scr_Cs::0>). Four drivers run <$Scr_Cs::0>
+\f2\fs22 scriv-tools
+\f0\fs26 <!$Scr_Cs::0> from the PATH: for the <$Scr_Cs::0>
+\f2\fs22 .scrivx
+\f0\fs26 <!$Scr_Cs::0> file, the <$Scr_Cs::0>
+\f2\fs22 docs.checksum
+\f0\fs26 <!$Scr_Cs::0> file, the list of styles, and the RTF, style IDs and comments of each page. The fifth keeps the search index of the current branch, which Scrivener makes again. Where scriv-tools does not run, git 2.42 and newer stop the merge before it changes a file.\
+The command sets a diff driver there too, which runs <$Scr_Cs::0>
+\f2\fs22 scriv-tools version textconv
+\f0\fs26 <!$Scr_Cs::0> from the PATH. With it, <$Scr_Cs::0>
+\f2\fs22 git diff
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 git log -p
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 git show
+\f0\fs26 <!$Scr_Cs::0> print a change to a page or to the <$Scr_Cs::0>
+\f2\fs22 .scrivx
+\f0\fs26 <!$Scr_Cs::0> file as text.\
+The command also sets two hooks there, which run <$Scr_Cs::0>
+\f2\fs22 scriv-tools git complete-styles
+\f0\fs26 <!$Scr_Cs::0> in a merge that changes a <$Scr_Cs::0>
+\f2\fs22 .scriv
+\f0\fs26 <!$Scr_Cs::0> file: one before git commits a merge, and one before each commit. They run beside each hook that the repository has. Where they cannot run the command, they say so, and the merge goes on. They need git 2.54 or newer. The command checks that the hooks run. It warns when the git of the clone runs no hook from the git config, and does not fail for it.\
+The command shows what it will write, and asks first. The question goes to stderr. Then it runs each scriv-tools driver, to make sure that it works. A rule or key that already has a different value stays as it is. The command lists it, and tells how to correct it. When it runs again, it changes nothing.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 --yes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - write without a question. Use it in a script or an agent.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --replace
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - also set each driver key that has a different value, such as a driver that runs a different scriv-tools. Also change each <$Scr_Cs::0>
+\f2\fs22 \cf0 .gitattributes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> line that gives a <$Scr_Cs::0>
+\f2\fs22 \cf0 .scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file a different merge or diff, such as the <$Scr_Cs::0>
+\f2\fs22 \cf0 merge=binary
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> of an older scriv-tools. The command shows the old and new value of each key and line first.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --no-input
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - ask no question, also in a terminal. Without <$Scr_Cs::0>
+\f2\fs22 \cf0 --yes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, the command then writes nothing.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --dry-run
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - write nothing, and print the path of each file that the command would write.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the files that the command wrote, and its warnings, as JSON.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+1 in these conditions:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>The current folder is not in a git repository.\
+{\listtext	\uc0\u8226 	}The top of the repository is a <$Scr_Cs::0>
+\f2\fs22 \cf0 .scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> folder, where the rules match no path.\
+{\listtext	\uc0\u8226 	}A <$Scr_Cs::0>
+\f2\fs22 \cf0 .gitattributes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 \cf0 .gitignore
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> that the command would write is a link, which git does not follow.\
+{\listtext	\uc0\u8226 	}The answer is no, or the command cannot ask and has no <$Scr_Cs::0>
+\f2\fs22 \cf0 --yes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. It cannot ask with no terminal, or with <$Scr_Cs::0>
+\f2\fs22 \cf0 --no-input
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}A rule or key has a different value.\
+{\listtext	\uc0\u8226 	}A driver does not run.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b See also
+\f0\b0 \
+{\field{\*\fldinst{HYPERLINK "tasks.md#set-up-git-to-merge-projects"}}{\fldrslt Set up git to merge projects}}\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools git status
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Shows the parts of the setup that the repository has.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools git status [--json]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 git status
+\f0\fs26 <!$Scr_Cs::0> shows each <$Scr_Cs::0>
+\f2\fs22 .gitattributes
+\f0\fs26 <!$Scr_Cs::0> rule, <$Scr_Cs::0>
+\f2\fs22 .gitignore
+\f0\fs26 <!$Scr_Cs::0> rule and local driver key. For each, it prints <$Scr_Cs::0>
+\f2\fs22 ok
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 absent
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 differs
+\f0\fs26 <!$Scr_Cs::0>. It also shows whether each scriv-tools driver runs, as git would run it. It runs only the lines that <$Scr_Cs::0>
+\f2\fs22 git setup
+\f0\fs26 <!$Scr_Cs::0> writes, and names a driver with another line. It shows whether the hooks can run <$Scr_Cs::0>
+\f2\fs22 scriv-tools git complete-styles
+\f0\fs26 <!$Scr_Cs::0>, and it warns when the git of the clone runs no hook from the git config. It writes nothing.\
+With <$Scr_Cs::0>
+\f2\fs22 --json
+\f0\fs26 <!$Scr_Cs::0>, it prints the setup as JSON, with the fields <$Scr_Cs::0>
+\f2\fs22 top
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 rules
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 ignores
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 keys
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 drivers
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 ready
+\f0\fs26 <!$Scr_Cs::0>. In JSON, the state of a rule or key is <$Scr_Cs::0>
+\f2\fs22 present
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 missing
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 different
+\f0\fs26 <!$Scr_Cs::0>. The state of a driver is <$Scr_Cs::0>
+\f2\fs22 ready
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 not set
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 unknown
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 unreadable
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 fails
+\f0\fs26 <!$Scr_Cs::0>. <$Scr_Cs::0>
+\f2\fs22 unknown
+\f0\fs26 <!$Scr_Cs::0> means that the driver names a command that this scriv-tools does not have. <$Scr_Cs::0>
+\f2\fs22 unreadable
+\f0\fs26 <!$Scr_Cs::0> means that its line is more than a command and its arguments, so the check does not run it. <$Scr_Cs::0>
+\f2\fs22 ready
+\f0\fs26 <!$Scr_Cs::0> is <$Scr_Cs::0>
+\f2\fs22 true
+\f0\fs26 <!$Scr_Cs::0> when no part is absent or different, and each driver runs.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls5\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the setup as JSON.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+6 when a part is absent or has a different value, or when a driver or the hooks do not run.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools git status --json
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools git merge
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Merges a branch or commit into the current branch with the scriv-tools version merge drivers.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools git merge REF [--dry-run] [--json] [--quiet]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 git merge
+\f0\fs26 <!$Scr_Cs::0> never rebases. When the <$Scr_Cs::0>
+\f2\fs22 .gitattributes
+\f0\fs26 <!$Scr_Cs::0> of the current branch does not have the <$Scr_Cs::0>
+\f2\fs22 .scriv
+\f0\fs26 <!$Scr_Cs::0> rules, it uses the rules of the ref. It makes the merge commit itself, with the message that git gives it, so no git hook runs on that commit. A style that one branch removed stays in the list of styles of a project where a merged page uses it. Two styles that then have one name are a conflict. On a conflict, it lists the files in three groups: <$Scr_Cs::0>
+\f2\fs22 .scriv
+\f0\fs26 <!$Scr_Cs::0> pages, files that a driver merged, and other files. It then leaves the merge in progress. It never fetches, pushes or aborts.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls3\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 REF
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the branch or commit to merge in, such as <$Scr_Cs::0>
+\f2\fs22 \cf0 origin/main
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --dry-run
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - merge nothing. Say what stops the merge, or print the commits that it would bring. It does not tell of conflicts.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the result as JSON: the outcome, the ref, and what the outcome has, such as the commits or the files in conflict.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 -q
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --quiet
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print nothing of a merge with no conflicts.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+5 when the merge has a conflict. The merge then stays in progress.\
+1 when the command does not merge. It does not merge in these conditions:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls4\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>The ref names no commit.\
+{\listtext	\uc0\u8226 	}HEAD is detached.\
+{\listtext	\uc0\u8226 	}The ref is the current branch.\
+{\listtext	\uc0\u8226 	}A merge is in progress.\
+{\listtext	\uc0\u8226 	}The working tree has changes that are not committed.\
+{\listtext	\uc0\u8226 	}The drivers are not set, or do not run.\
+{\listtext	\uc0\u8226 	}Neither branch has the <$Scr_Cs::0>
+\f2\fs22 \cf0 .scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> rules in <$Scr_Cs::0>
+\f2\fs22 \cf0 .gitattributes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>1 also when the merge commit fails, such as when git has no name and email to commit with, or when the command cannot read the list of styles of a project. The merge then stays in progress. Fix what failed, then finish the merge with <$Scr_Cs::0>
+\f2\fs22 git commit
+\f0\fs26 <!$Scr_Cs::0>, or take it back with <$Scr_Cs::0>
+\f2\fs22 git merge --abort
+\f0\fs26 <!$Scr_Cs::0>.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools git merge origin/main
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b See also
+\f0\b0 \
+{\field{\*\fldinst{HYPERLINK "tasks.md#merge-a-git-branch"}}{\fldrslt Merge a git branch}}\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools git complete-styles
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Puts back in the list of styles of each project the styles that one side of a merge removed and a merged page uses.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools git complete-styles\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 git setup
+\f0\fs26 <!$Scr_Cs::0> sets this command as two hooks: one that git runs before it commits a merge, and one that it runs before each commit. It can also run by hand, while a merge is in progress. When no merge is in progress, it does nothing. It reads the commits that the merge joins, and the pages in the working tree. Where a list lacks a style that a page uses, it writes the list with the style, and stages it. A list in conflict stays as it is. When no list lacks a style, it writes nothing.\
+Git does not take what the hook before the merge commit stages into that commit. So when the command changes a list there, git stops before the commit. To finish the merge, run <$Scr_Cs::0>
+\f2\fs22 git commit
+\f0\fs26 <!$Scr_Cs::0>. A commit takes in what the hook before it stages, so a commit that finishes a merge goes on. This holds for <$Scr_Cs::0>
+\f2\fs22 git commit
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 git commit -a
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 git merge --continue
+\f0\fs26 <!$Scr_Cs::0>: the command stages the list into the index that git names. Two styles that share a name in a merged list are a conflict, whether or not the command wrote the list. It stops each commit until each style has a name of its own.\
+
+\f1\b Exit status
+\f0\b0 \
+6 when the command changed a list before git wrote the record of the merge, when two styles share a name in a merged list, or when another program still writes one of the projects after 10 seconds.\
+1 when the current folder is not in a git repository.\
+
+\f1\b See also
+\f0\b0 \
+{\field{\*\fldinst{HYPERLINK "tasks.md#set-up-git-to-merge-projects"}}{\fldrslt Set up git to merge projects}}\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools link
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Puts a link to this scriv-tools in a bin folder, so that a shell runs it by name.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools link [--dir FOLDER] [--remove] [--yes] [--replace] [--dry-run] [--json] [--quiet] [--no-input]
+\f0\fs26 \
+\pard\sa280\pardirnatural\partightenfactor0
+<!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 link
+\f0\fs26 <!$Scr_Cs::0> links the file that runs, from a release or an installed package. It shows the link and its target, and asks first. The question goes to stderr. When there is no terminal, or with <$Scr_Cs::0>
+\f2\fs22 --no-input
+\f0\fs26 <!$Scr_Cs::0>, it changes nothing without <$Scr_Cs::0>
+\f2\fs22 --yes
+\f0\fs26 <!$Scr_Cs::0>. When the folder is not on the PATH, it says so, and gives the line to add for the shell. It never replaces a folder.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls6\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 --dir FOLDER
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the bin folder. The default is <$Scr_Cs::0>
+\f2\fs22 \cf0 ~/.local/bin
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --remove
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - remove the link, when it points at this scriv-tools.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --yes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - go ahead without a question.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --replace
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - replace, or with <$Scr_Cs::0>
+\f2\fs22 \cf0 --remove
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> remove, a different file or link at that place.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --dry-run
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - change nothing, ask nothing, and print what the command would do.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the result as JSON: the target of the link, the links that the command writes and removes, and its warnings.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 -q
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --quiet
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print nothing of what the command does. Warnings and errors still go to stderr.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --no-input
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - ask no question, also in a terminal. Without <$Scr_Cs::0>
+\f2\fs22 \cf0 --yes
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, the command then changes nothing.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+1 when the answer is no, or when the command cannot ask and has no <$Scr_Cs::0>
+\f2\fs22 --yes
+\f0\fs26 <!$Scr_Cs::0>. The command then changes nothing.\
+2 when <$Scr_Cs::0>
+\f2\fs22 --dir
+\f0\fs26 <!$Scr_Cs::0> is empty, since it then names no folder. The command then changes nothing.\
+7 when the place holds a folder, or holds a different file or link without <$Scr_Cs::0>
+\f2\fs22 --replace
+\f0\fs26 <!$Scr_Cs::0>.\
+With <$Scr_Cs::0>
+\f2\fs22 --remove
+\f0\fs26 <!$Scr_Cs::0>, 1 when the place holds a different file or link without <$Scr_Cs::0>
+\f2\fs22 --replace
+\f0\fs26 <!$Scr_Cs::0>.\
+When the link is already there, the command changes nothing, and exits with status 0.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools link --dir ~/bin --yes
+\f0\fs26 \
+\pard\sa280\pardirnatural\partightenfactor0
+<!$Scr_Ps::3>
+\f1\b See also
+\f0\b0 \
+{\field{\*\fldinst{HYPERLINK "getting-started.md#run-scriv-tools-by-name"}}{\fldrslt Run scriv-tools by name}}}

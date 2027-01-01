@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SearchIndexes Version="1.0">
+    <Documents>
+        <Document ID="9247AB3A-3BF7-8312-8AAC-063ACEAB2B39">
+            <Title>Tables</Title>
+        </Document>
+        <Document ID="6AF55BFA-D005-86A9-B682-B28BCF2CBB69">
+            <Title>Simple Table</Title>
+            <Text>Before the table
+Name
+Value
+Notes
+alpha
+x = 1
+
+beta
+2
+two  spaces
+After the table</Text>
+        </Document>
+        <Document ID="7ED59AE4-255A-4726-9051-B4BE5995D5A2">
+            <Title>Merged Table</Title>
+            <Text>Intro
+Merged header
+left
+right
+Table caption
+Closing line</Text>
+        </Document>
+    </Documents>
+</SearchIndexes>

@@ -1,0 +1,68 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::2>Export files and the compiled text
+\fs30 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::2>
+\f2\b0\fs22 <$Scr_Cs::0>item export
+\f0\fs26 <!$Scr_Cs::0> writes the items that a selector names, with the items under them, to two files. The two files hold the same text in two forms:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 <name>.md
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - Markdown. Use it to change text, headings, lists, quotes and code.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 <name>.json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the paragraphs of each item as typed data. Use it for all other changes. What Markdown cannot show stays as it was.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>After the text of each item, the export adds its compiled text. The compiled text is the output of <$Scr_Cs::0>
+\f2\fs22 project compile
+\f0\fs26 <!$Scr_Cs::0> for that item, with its replacements, prefixes, suffixes and titles. In a project with a TargetFile custom field, it comes from the file of that compile that holds the item, and an item that no file holds has none (see: Write one file for each value of a custom field). <$Scr_Cs::0>
+\f2\fs22 item export
+\f0\fs26 <!$Scr_Cs::0> takes the options of a table of contents that <$Scr_Cs::0>
+\f2\fs22 project compile
+\f0\fs26 <!$Scr_Cs::0> takes. It is read-only. In the Markdown file, it is a fenced block between two comments. In the JSON file, it is the <$Scr_Cs::0>
+\f2\fs22 compiled
+\f0\fs26 <!$Scr_Cs::0> field of the item.\
+Each item in an export file has a seal. The seal records the text of the item at the time of the export. <$Scr_Cs::0>
+\f2\fs22 item import
+\f0\fs26 <!$Scr_Cs::0> uses the seal to find a change made in the project after the export.\
+<$Scr_Cs::0>
+\f2\fs22 item import
+\f0\fs26 <!$Scr_Cs::0> reads the items in the project again before it writes. It uses only the text of each item. It never puts the compiled text into an item.\
+<$Scr_Cs::0>
+\f2\fs22 item import
+\f0\fs26 <!$Scr_Cs::0> does not write an item in these conditions:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>You changed the compiled text of the item.\
+{\listtext	\uc0\u8226 	}The item changed in the project after the export. Your file would remove that change.\
+{\listtext	\uc0\u8226 	}The item has no seal.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 --force
+\f0\fs26 <!$Scr_Cs::0> writes an item that changed in the project after the export. It replaces that change with the text in your file. <$Scr_Cs::0>
+\f2\fs22 --force
+\f0\fs26 <!$Scr_Cs::0> also writes an item that has no seal. It never writes an item whose compiled text you changed.\
+<$Scr_Cs::0>
+\f2\fs22 item export
+\f0\fs26 <!$Scr_Cs::0> replaces the two files where they are there already. It does not replace a file that holds text that is not in the project, such as an edit that you did not import. It then writes nothing, and exits with status 1. The seals of the file tell it so. In the JSON file, each item has a seal for all that it holds, also its title. The Markdown file ends with one for all its text. To replace the file and lose its text, add <$Scr_Cs::0>
+\f2\fs22 --replace
+\f0\fs26 <!$Scr_Cs::0> to <$Scr_Cs::0>
+\f2\fs22 item export
+\f0\fs26 <!$Scr_Cs::0>.\
+When <$Scr_Cs::0>
+\f2\fs22 item import
+\f0\fs26 <!$Scr_Cs::0> does not write an item, it saves the other items. Then it exits with status 1. When one change in the file cannot go into the project, <$Scr_Cs::0>
+\f2\fs22 item import
+\f0\fs26 <!$Scr_Cs::0> writes nothing.}

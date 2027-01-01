@@ -1,0 +1,125 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}{\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::4>Change the lists and styles
+\fs34 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::4>
+\f0\b0\fs26 To see the section types, labels, statuses, custom fields and styles of a project as JSON, use <$Scr_Cs::0>
+\f2\fs22 project lists
+\f0\fs26 <!$Scr_Cs::0>:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools project lists Notes.scriv
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>The output also tells how many items use each label, status, field and list choice.\
+Five commands change these lists, as the Project Settings and the Styles panel of Scrivener do. Each saves the project.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 section-type
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the section types, and the section type that the binder gives each level.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 label
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the label list, its title, and the colour of each label.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 status
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the status list and its title.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 field
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the custom fields, and the choices of a List field.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 style
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the stylesheet.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>Each of these commands has the subcommands <$Scr_Cs::0>
+\f2\fs22 add
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 set
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 remove
+\f0\fs26 <!$Scr_Cs::0>. Some have more subcommands. See {\field{\*\fldinst{HYPERLINK "command-reference.md#the-projects-lists"}}{\fldrslt The project's lists}}.\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools label add Notes.scriv Revised
+\f3 \
+
+\f2 scriv-tools label set Notes.scriv Revised --color 1,0.5,0
+\f3 \
+
+\f2 scriv-tools status set Notes.scriv 'First Draft' --default
+\f3 \
+
+\f2 scriv-tools field add Notes.scriv Source --type List
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f2 <!$Scr_Ps::3><$Scr_Cs::0>field add
+\f0\fs26 <!$Scr_Cs::0> prints the ID of the new field. Use that ID with <$Scr_Cs::0>
+\f2\fs22 field set
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 field choice
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 field remove
+\f0\fs26 <!$Scr_Cs::0>.\
+A new title of a field does not change your text. A <$Scr_Cs::0>
+\f2\fs22 \\<$custom:...>
+\f0\fs26 <!$Scr_Cs::0> placeholder that names the old title prints nothing. Change it to the new title, in each document and compile format.\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 Give each level of the binder a section type
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 To give a level of the binder a section type, use <$Scr_Cs::0>
+\f2\fs22 section-type level
+\f0\fs26 <!$Scr_Cs::0>. Give the kind of item, the level, and the section type:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools section-type level Notes.scriv folders 0 Heading<!$Scr_Ps::3>
+\f3 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\f0\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>The kinds are <$Scr_Cs::0>
+\f2\fs22 \cf0 folders
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 groups
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 files
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. A group is a text with items under it.\
+{\listtext	\uc0\u8226 	}Level 0 is the first row. The last row applies to each deeper level.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --add
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> adds a level under this level. It gets the type of this level, unless you give a type.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --remove
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> removes this level. The levels under it move up.<!$Scr_Ps::1>\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 What a removal does
+\fs26 <!$Scr_H::3><!$Scr_Ps::2>
+\f1\b\fs28 \cf0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls3\ilvl0
+\f0\b0\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>Remove a label or status - the items that had it have no label or status. A compile filter on it stays, and then matches no document. Choose another filter, or turn the filter off.\
+{\listtext	\uc0\u8226 	}Remove a section type - the items that had it by hand get their type from the binder structure again. The levels and layouts that used it lose it.\
+{\listtext	\uc0\u8226 	}Remove a custom field, or give it a new type - its value goes from each item.\
+{\listtext	\uc0\u8226 	}Remove a list choice - the items that had the choice have no choice. A choice that you rename keeps its items.\
+{\listtext	\uc0\u8226 	}Remove a style - the text in the style keeps its formatting. Each document that lists the style, but does not use it, then lists only the styles that it uses. You cannot remove the next style of another style: change that style first. A document can list a style ID that the stylesheet does not have. To take that ID out of each document that lists it, but does not use it, give <$Scr_Cs::0>
+\f2\fs22 \cf0 id:
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and the ID in place of the name.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>A new style has no formatting until Scrivener gives it a look.}

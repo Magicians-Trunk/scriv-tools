@@ -1,0 +1,128 @@
+import { describe, expect, it } from 'vite-plus/test';
+import { fileTree } from './file-tree.ts';
+
+/** Each top-level block that a file of the name reads as: its kind, with its text where it is code. */
+const blocksIn = (text: string, file = 'a.mdx') =>
+  fileTree(file, text).children.map((node) => (node.type === 'html' ? node.value : node.type));
+
+const IMPORTS = "import {A} from './_c/a.js'\nimport {B} from './_c/b.js'";
+
+describe('the code of an MDX file', () => {
+  it.each([
+    ['imports', IMPORTS],
+    ['an export of more lines', 'export const a = {\n  b: 1\n}'],
+    ['an export with an empty line in its brackets', 'export const a = {\n  b: 1,\n\n  c: [2]\n}'],
+    ['a comment', '{/*\n  * a\n  * b\n*/}'],
+    ['a comment with an empty line', '{/*\n  # a\n\n  b\n*/}'],
+    ['an expression', '{a.map((b) => {\n  return b\n})}'],
+  ])('is one block with its lines as they are: %s', (_, code) => {
+    expect(blocksIn(`${code}\n\n# T\n\nText.\n`)).toEqual([code, 'heading', 'paragraph']);
+    expect(blocksIn(code)).toEqual([code]);
+  });
+
+  it.each([
+    ['a string', "export const s = ':('"],
+    ['a string in double quotes', 'export const s = "a \\" {"'],
+    ['a regular expression', 'export const s = /[/(]\\(/g'],
+    ['a line comment', 'export const s = 1 // {'],
+    ['a comment', 'export const s = 1 /* { */'],
+    ['a template string', 'export const s = `(${a ? `[${b}` : "{"} {`'],
+  ])('counts no bracket in %s', (_, code) => {
+    expect(blocksIn(`${code}\n\n# T\n\nText ${')]}'.repeat(3)}\n`)).toEqual([
+      code,
+      'heading',
+      'paragraph',
+    ]);
+  });
+
+  it.each([
+    ['a comment', '{/* a } b\n  * c\n*/}'],
+    ['a string', "{f('}', {\n  a: 1\n})}"],
+    ['the text of an element', '{<a href="https://a.b">http://a.b</a>}'],
+    ['the end of an element', '{a ? <b /> : <i>/</i>}'],
+  ])('ends braces past %s', (_, code) => {
+    expect(blocksIn(`${code}\n\nText.\n`)).toEqual([code, 'paragraph']);
+  });
+
+  it.each([
+    ['a comment', 'export const a = 1 /*\n\n# b\n\n*/'],
+    ['a template string', 'export const a = `\n\n# b\n\n`'],
+  ])('holds an empty line in %s', (_, code) => {
+    expect(blocksIn(`${code}\n\n# T\n`)).toEqual([code, 'heading']);
+  });
+
+  it('ends at the first empty line where its brackets never close', () => {
+    expect(blocksIn('export const a = {\n\n# T\n\nText.\n')).toEqual([
+      'export const a = {',
+      'heading',
+      'paragraph',
+    ]);
+  });
+
+  it('is read in braces right under text, and in no import there', () => {
+    expect(blocksIn('Text.\n{/*\n  * a\n*/}\n')).toEqual(['paragraph', '{/*\n  * a\n*/}']);
+    expect(blocksIn(`Text.\n${IMPORTS}\n`)).toEqual(['paragraph']);
+  });
+
+  it.each([
+    ['words after the braces', '{a} and more'],
+    ['braces that never close', '{a and more'],
+    ['a word that starts as an import does', 'important words'],
+    ['an import after spaces', "  import a from 'a'"],
+  ])('leaves text as text: %s', (_, text) => {
+    expect(blocksIn(`${text}\n`)).toEqual(['paragraph']);
+  });
+
+  it('is not read in a fence', () => {
+    expect(blocksIn(`\`\`\`js\n${IMPORTS}\n\`\`\`\n`)).toEqual(['code']);
+  });
+
+  it('ends where the quote around it does', () => {
+    const [quote, text] = fileTree('a.mdx', '> {/*\n> a\n\nb */}\n').children;
+    expect(quote).toMatchObject({ type: 'blockquote', children: [{ type: 'html' }] });
+    expect(text).toMatchObject({ type: 'paragraph' });
+  });
+
+  it('goes over an empty line of a quote', () => {
+    const [quote] = fileTree('a.mdx', '> {/*\n>\n> a */}\n').children;
+    expect(quote).toMatchObject({ children: [{ type: 'html', value: '{/*\n\na */}' }] });
+  });
+
+  it('has four spaces before it, and so has an element, with no code by its indent', () => {
+    const text = '<table>\n\n    <tbody>\n    </tbody>\n\n    {/* a */}\n\n</table>\n';
+    expect(blocksIn(text)).toEqual([
+      '<table>',
+      '    <tbody>\n    </tbody>',
+      '{/* a */}',
+      '</table>',
+    ]);
+    expect(blocksIn(text, 'a.md')).toEqual(['<table>', 'code', '</table>']);
+  });
+
+  it.each([
+    ['goes on after its fence', '<div>\n    ```js\n    a\n\n    b\n    ```\n</div>', []],
+    ['ends the file', '<div>\n```js\na\n\nb\n```', []],
+    ['has text after it', '<div>\n~~~\na ```\n\n~~~\n</div>\n\nText.', ['paragraph']],
+  ])('is an element with an empty line in its fence, which %s', (_, text, after) => {
+    const [element = ''] = text.split('\n\nText');
+    expect(blocksIn(`${text}\n`)).toEqual([element, ...after]);
+  });
+
+  it('is an element with an empty line in its fence at the end of a file with no line end', () => {
+    const text = '<div>\n```js\na\n\nb\n```';
+    expect(blocksIn(text)).toEqual([text]);
+  });
+
+  it.each([
+    ['a fence that never closes', '<div>\n```js\na\n\nb', ['<div>\n```js\na', 'paragraph']],
+    ['no empty line in a fence', '<div>\n```\na\n```\n\nb', ['<div>\n```\na\n```', 'paragraph']],
+    ['text beside the tag', '<b>x</b> y\n```\na\n\nb\n```', ['paragraph', 'code']],
+  ])('is an element up to its first empty line, with %s', (_, text, blocks) => {
+    expect(blocksIn(`${text}\n`)).toEqual(blocks);
+  });
+
+  it('is text in a Markdown file', () => {
+    expect(blocksIn(`${IMPORTS}\n`, 'a.md')).toEqual(['paragraph']);
+    expect(blocksIn('{/*\n  * a\n*/}\n', 'a.md')).toEqual(['paragraph', 'list']);
+  });
+});

@@ -1,0 +1,54 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;}
+{\colortbl;}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::1>Saves and Scrivener
+\fs34 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::1>
+\f0\b0\fs26 A command that changes a project saves it. A save writes only the files that changed. It keeps the settings and files that scriv-tools does not read, as Scrivener wrote them. A save keeps the device that the project file names. To make the file name no machine, use <$Scr_Cs::0>
+\f2\fs22 project mac-device
+\f0\fs26 <!$Scr_Cs::0>.\
+A save makes all the files before it writes one. If scriv-tools cannot make a file, the save stops and writes nothing. scriv-tools writes each file to a temporary file beside the project's <$Scr_Cs::0>
+\f2\fs22 .scriv
+\f0\fs26 <!$Scr_Cs::0>, on the same volume, since nothing of scriv-tools' goes inside a <$Scr_Cs::0>
+\f2\fs22 .scriv
+\f0\fs26 <!$Scr_Cs::0>. Then the temporary file replaces the old file. Thus a crash or a full disk does not damage a file.\
+A crash can leave such a temporary file. Its name starts with the name of the <$Scr_Cs::0>
+\f2\fs22 .scriv
+\f0\fs26 <!$Scr_Cs::0> and ends in <$Scr_Cs::0>
+\f2\fs22 .scriv-tools-writing
+\f0\fs26 <!$Scr_Cs::0>. A save that finds one stops, and names it. It changes nothing. To remove these files and then save, run the command again with <$Scr_Cs::0>
+\f2\fs22 --remove-leftovers
+\f0\fs26 <!$Scr_Cs::0>. Each command that saves takes this option.\
+A save changes the lines of <$Scr_Cs::0>
+\f2\fs22 Files/Data/docs.checksum
+\f0\fs26 <!$Scr_Cs::0> for the files that it writes or removes. The lines of each item that it deletes for good go. <$Scr_Cs::0>
+\f2\fs22 version merge
+\f0\fs26 <!$Scr_Cs::0> also corrects each line that does not match its file. A line for an item that the binder does not have stays, because Scrivener can have that item.\
+A save that stops before its end can leave some items new and some items old. The binder then stays as it was before the save.\
+Some project files can contain bytes that are not UTF-8. scriv-tools reads these files, but it does not write over them. It tells you so. A compile that puts in a synopsis with such bytes stops, and names its file. <$Scr_Cs::0>
+\f2\fs22 item read
+\f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 item export
+\f0\fs26 <!$Scr_Cs::0> warn of the synopsis.\
+A file can also hold a value that scriv-tools does not know, such as a Yes or No setting that holds neither <$Scr_Cs::0>
+\f2\fs22 Yes
+\f0\fs26 <!$Scr_Cs::0> nor <$Scr_Cs::0>
+\f2\fs22 No
+\f0\fs26 <!$Scr_Cs::0>. scriv-tools reads the file, reads that setting as No, and names the value. A save that would write the file stops, and the file stays as it was.\
+Scrivener keeps an open project in memory. It can save over the changes of another tool. While Scrivener has a project open, the project has a lock file, <$Scr_Cs::0>
+\f2\fs22 Files/user.lock
+\f0\fs26 <!$Scr_Cs::0>. Each command that saves gives a warning when it finds the lock, and then saves.\
+Close the project in Scrivener before you change it with scriv-tools.\
+Two programs of yours can change one project at the same time, such as two commands, or a command and GrimSpec. A program locks the project from its last look at the files through its last write. It never holds the lock while it waits for your answer. A command that finds the project locked waits 10 seconds. Then it stops, writes nothing more, and names the project. Where it wrote something before, it says what. On macOS and Linux, it also names the process that has the project.\
+After the wait, a save looks again at each file that it changes. Where another program changed one since the command read it, the command writes nothing, and names the file. Run the command again.\
+The lock covers one computer and one user. It does not cover two computers on a shared drive, or two users of one computer. Scrivener does not use it. The lock adds no file to the project, and it goes when its program ends. It is a local socket in the folder <$Scr_Cs::0>
+\f2\fs22 /tmp/scriv-tools-UID
+\f0\fs26 <!$Scr_Cs::0>, where <$Scr_Cs::0>
+\f2\fs22 UID
+\f0\fs26 <!$Scr_Cs::0> is the number of your user. On Windows, it is a named pipe.\
+A merge driver that git runs waits for no lock, since git gives it temporary files outside the project.}

@@ -1,0 +1,164 @@
+{
+  "name": "scriv-tools",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Magicians-Trunk/scriv-tools.git"
+  },
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@11.13.1",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "scriv-tools": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "docs/*.md",
+    "LICENSE",
+    "LICENSE-UNICODE",
+    "NOTICE"
+  ],
+  "description": "Reads Scrivener 3 projects into TypeScript structures, and compiles them to MultiMarkdown as Scrivener does.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./character-names-plugin": {
+      "types": "./dist/compile/character-names-plugin.d.ts",
+      "default": "./dist/compile/character-names-plugin.js"
+    },
+    "./cli": {
+      "types": "./dist/cli/index.d.ts",
+      "default": "./dist/cli/index.js"
+    },
+    "./git": {
+      "types": "./dist/git/index.d.ts",
+      "default": "./dist/git/index.js"
+    },
+    "./machine-lock": {
+      "types": "./dist/project/machine-lock.d.ts",
+      "default": "./dist/project/machine-lock.js"
+    },
+    "./number-words-plugin": {
+      "types": "./dist/document/number-words-plugin.d.ts",
+      "default": "./dist/document/number-words-plugin.js"
+    },
+    "./zone-names-plugin": {
+      "types": "./dist/xml/zone-names-plugin.d.ts",
+      "default": "./dist/xml/zone-names-plugin.js"
+    },
+    "./LICENSE-UNICODE": "./LICENSE-UNICODE"
+  },
+  "browser": {
+    "./dist/project/local-files.js": "./dist/project/local-files-browser.js",
+    "./dist/project/project-lock.js": "./dist/project/project-lock-browser.js",
+    "./dist/compile/character-names-table.js": "./dist/compile/character-names-table-browser.js",
+    "./dist/document/number-word-rules.js": "./dist/document/number-word-rules-browser.js",
+    "./dist/xml/zone-short-names.js": "./dist/xml/zone-short-names-browser.js"
+  },
+  "publishConfig": {
+    "bin": {
+      "scriv-tools": "./dist/cli.js"
+    },
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./character-names-plugin": {
+        "types": "./dist/compile/character-names-plugin.d.ts",
+        "default": "./dist/compile/character-names-plugin.js"
+      },
+      "./cli": {
+        "types": "./dist/cli/index.d.ts",
+        "default": "./dist/cli/index.js"
+      },
+      "./git": {
+        "types": "./dist/git/index.d.ts",
+        "default": "./dist/git/index.js"
+      },
+      "./machine-lock": {
+        "types": "./dist/project/machine-lock.d.ts",
+        "default": "./dist/project/machine-lock.js"
+      },
+      "./number-words-plugin": {
+        "types": "./dist/document/number-words-plugin.d.ts",
+        "default": "./dist/document/number-words-plugin.js"
+      },
+      "./zone-names-plugin": {
+        "types": "./dist/xml/zone-names-plugin.d.ts",
+        "default": "./dist/xml/zone-names-plugin.js"
+      },
+      "./LICENSE-UNICODE": "./LICENSE-UNICODE"
+    },
+    "browser": {
+      "./dist/project/local-files.js": "./dist/project/local-files-browser.js",
+      "./dist/project/project-lock.js": "./dist/project/project-lock-browser.js",
+      "./dist/compile/character-names-table.js": "./dist/compile/character-names-table-browser.js",
+      "./dist/document/number-word-rules.js": "./dist/document/number-word-rules-browser.js",
+      "./dist/xml/zone-short-names.js": "./dist/xml/zone-short-names-browser.js"
+    }
+  },
+  "scripts": {
+    "format": "vp fmt",
+    "docs:sync": "node src/cli.ts project compile ScrivTools.scriv -o . --group draft --contents pages",
+    "docs:check": "node src/cli.ts project compile ScrivTools.scriv -o . --group draft --contents pages --check",
+    "docs:reference": "typedoc && node scripts/cli-reference.ts",
+    "prepare": "vp run build",
+    "prepack": "vp run build",
+    "release": "node scripts/release.ts",
+    "slop:check": "aislop ci",
+    "knip": "knip --tsConfig tsconfig.build.json",
+    "live:check": "vp test run --config vitest.live.config.ts"
+  },
+  "dependencies": {
+    "@magicians/command-line": "^0.2.0",
+    "@magicians/filesystem": "^0.3.0",
+    "@magicians/git-repository": "^0.2.0",
+    "@noble/hashes": "^2.5.0",
+    "@types/mdast": "^4.0.4",
+    "@unicode/unicode-17.0.0": "^2.1.0",
+    "citty": "^0.2.2",
+    "cldr-bcp47": "^49.0.0",
+    "cldr-rbnf": "^49.0.0",
+    "fast-xml-parser": "^5.12.1",
+    "fflate": "^0.8.3",
+    "ignore": "^7.0.14",
+    "image-size": "^2.3.0",
+    "isomorphic-git": "^1.44.19",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-gfm-footnote": "^2.1.0",
+    "mdast-util-gfm-strikethrough": "^2.0.1",
+    "mdast-util-gfm-table": "^2.0.0",
+    "mdast-util-to-markdown": "^2.2.1",
+    "micromark-extension-gfm-footnote": "^2.1.0",
+    "micromark-extension-gfm-strikethrough": "^2.1.0",
+    "micromark-extension-gfm-table": "^2.1.2",
+    "micromark-util-normalize-identifier": "^2.0.1",
+    "pathe": "^2.0.3",
+    "picomatch": "^4.0.7",
+    "string-width": "^8.3.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@magicians/config": "0.3.0",
+    "@magicians/test-utils": "0.2.0",
+    "@types/node": "24.19.1",
+    "@types/picomatch": "4.0.3",
+    "@vitest/coverage-v8": "5.1.2",
+    "aislop": "0.24.0",
+    "knip": "6.53.0",
+    "typedoc": "0.28.20",
+    "typedoc-plugin-markdown": "4.14.1",
+    "typescript": "6.0.3",
+    "vite-plus": "1.12.0",
+    "vitest": "5.1.2"
+  }
+}

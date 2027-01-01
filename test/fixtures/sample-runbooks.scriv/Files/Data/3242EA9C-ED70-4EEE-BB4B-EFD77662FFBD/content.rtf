@@ -1,0 +1,29 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}.}{\leveltext\leveltemplateid1\'02\'00.;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listname ;}\listid1}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}}
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 <$ScrKeepWithNext>
+\f1\b\fs30 <$Scr_H::3><$Scr_Ps::0>Steps
+\plain \f0\fs26 \cf0 <!$Scr_H::3><!$Scr_Ps::0>
+\f1\b\fs30 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\plain \f0\fs26 \cf0 {\listtext	1.	}<$Scr_Ps::1>Find the release that was running before.\
+{\listtext	2.	}Roll back to it.\
+{\listtext	3.	}Watch the rollout finish.\
+\pard\sa280\pardirnatural\partightenfactor0
+<!$Scr_Ps::1>One command for each step:\
+\pard\li360\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::2>kubectl rollout history -n production deploy/api\
+kubectl rollout undo -n production deploy/api\
+kubectl rollout status -n production deploy/api\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <$ScrKeepWithNext>
+\f1\b\fs30 <!$Scr_Ps::2><$Scr_H::3><$Scr_Ps::0>After\
+
+\plain \f0\fs26 \cf0 <!$Scr_H::3><!$Scr_Ps::0>Open an issue for what went wrong before anyone deploys again.}

@@ -1,0 +1,53 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::2>Take and delete snapshots
+\fs34 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::2>
+\f0\b0\fs26 A snapshot is a saved copy of the text of an item. To list the snapshots of an item, use <$Scr_Cs::0>
+\f2\fs22 snapshot list
+\f0\fs26 <!$Scr_Cs::0>:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::1>scriv-tools snapshot list Notes.scriv 'path:Draft/Chapter 1'
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Ps::1>Each line gives the date and the title of one snapshot. To get the list as JSON, add <$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+To take a snapshot, give its title after the selector. The command prints the date of the new snapshot:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 \cf0 <$Scr_Ps::1>scriv-tools snapshot take Notes.scriv 'path:Draft/Chapter 1' 'Before the edit'
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Ps::1>To print the RTF of one snapshot, give its date, as the list shows it:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 \cf0 <$Scr_Ps::1>scriv-tools snapshot read Notes.scriv 'path:Draft/Chapter 1' '2026-11-12 09:30:00 -0500'
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::1>To delete a snapshot, give its date after the selector:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::1>scriv-tools snapshot delete Notes.scriv 'path:Draft/Chapter 1' '2026-11-12 09:30:00 -0500'
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::1>The command deletes the RTF file of the snapshot, and its entries in the snapshot indexes of Scrivener. You cannot undo it, so <$Scr_Cs::0>
+\f2\fs22 snapshot delete
+\f0\fs26 <!$Scr_Cs::0> asks first. To agree without a question, add <$Scr_Cs::0>
+\f2\fs22 --yes
+\f0\fs26 <!$Scr_Cs::0>.\
+To see the other files of a project as JSON, such as the window state, preferences and favourites, use <$Scr_Cs::0>
+\f2\fs22 project files
+\f0\fs26 <!$Scr_Cs::0>.}

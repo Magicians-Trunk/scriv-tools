@@ -1,0 +1,475 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;\f3\fswiss\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}{\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}{\list\listtemplateid4\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid301\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid4}{\list\listtemplateid5\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid401\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid5}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}{\listoverride\listid5\listoverridecount0\ls5}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::4>Make projects and templates
+\fs30 \
+\pard
+
+\fs29\fsmilli14700 <!$Scr_H::2><!$Scr_Ps::4>
+\plain \f0\b0\fs28 <$Scr_H::3><$Scr_Ps::2>scriv-tools project new
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Makes a new project, blank or from a template.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools project new NAME [--folder FOLDER] [--template FILE] [--author-file FILE] [--keep-placeholders] [--author-first-name TEXT] [--author-last-name TEXT] [--author-full-name TEXT] [--author-initial TEXT] [--author-street TEXT] [--author-city TEXT] [--author-zip TEXT] [--author-state TEXT] [--author-country TEXT] [--author-phone-number TEXT] [--author-email TEXT] [--dry-run] [--json] [--quiet]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+Without <$Scr_Cs::0>
+\f2\fs22 --template
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 project new
+\f0\fs26 <!$Scr_Cs::0> makes a blank project. The blank project has one empty item in its Draft folder. It also has styles of its own, among them Tip, Important, Warning and Caution for alerts. It holds three compile formats: Default, GitHub and MultiMarkdown. The project compiles with GitHub, which writes Markdown for a repository, with Pandoc syntax and code in fences. A new project has no metadata, so its compile starts with the text. Its compile does not convert links, so a link becomes its words alone. To write links as Markdown, set <$Scr_Cs::0>
+\f2\fs22 convertLinks
+\f0\fs26 <!$Scr_Cs::0> to <$Scr_Cs::0>
+\f2\fs22 true
+\f0\fs26 <!$Scr_Cs::0> in the compile choices. See {\field{\*\fldinst{HYPERLINK "tasks.md#change-the-choices-of-the-compile-panel"}}{\fldrslt Change the choices of the compile panel}}.\
+With <$Scr_Cs::0>
+\f2\fs22 --template
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 project new
+\f0\fs26 <!$Scr_Cs::0> makes the project from a project template. The author options fill the placeholders of the template. The command prints the path of the new project.\
+The project file of the new project names this machine as its device, by the name that Scrivener gives it. On a Mac, that is the local hostname.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 NAME
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the name of the project, with or without <$Scr_Cs::0>
+\f2\fs22 \cf0 .scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> at its end. The folder is <$Scr_Cs::0>
+\f2\fs22 \cf0 NAME.scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --folder FOLDER
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the folder for the project. The default is the current folder.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --template FILE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a project template, a <$Scr_Cs::0>
+\f2\fs22 \cf0 .scrivtemplate
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --author-file FILE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a JSON file with all the author details. The keys are <$Scr_Cs::0>
+\f2\fs22 \cf0 firstName
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 lastName
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 fullName
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 initial
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 street
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 city
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 ZIP
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 state
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 country
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 phoneNumber
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 email
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --keep-placeholders
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - fill no placeholder of the template.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --dry-run
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - make nothing, and print the folder of the project that the command would make.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the folder of the new project, and the warnings, as JSON.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --author-first-name TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - fills <$Scr_Cs::0>
+\f2\fs22 \cf0 \\<$template_firstName>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --author-last-name TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - fills <$Scr_Cs::0>
+\f2\fs22 \cf0 \\<$template_lastName>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --author-full-name TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - fills <$Scr_Cs::0>
+\f2\fs22 \cf0 \\<$template_fullName>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. The default is the first name and the last name.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --author-initial TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - fills <$Scr_Cs::0>
+\f2\fs22 \cf0 \\<$template_initial>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. The default is the first letter of the first name.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --author-street TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --author-city TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --author-zip TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --author-state TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --author-country TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --author-phone-number TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --author-email TEXT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - fill <$Scr_Cs::0>
+\f2\fs22 \cf0 \\<$template_street>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 \\<$template_city>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 \\<$template_ZIP>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 \\<$template_state>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 \\<$template_country>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 \\<$template_phoneNumber>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 \\<$template_email>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. Without <$Scr_Cs::0>
+\f2\fs22 \cf0 --author-email
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 \\<$template_email>
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> becomes "Your e-mail address".\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+1 when the command cannot make the project. For example, the template has no icon.\
+2 when the file of <$Scr_Cs::0>
+\f2\fs22 --author-file
+\f0\fs26 <!$Scr_Cs::0> does not hold valid JSON, or holds JSON that is not an object, such as <$Scr_Cs::0>
+\f2\fs22 ["Ada"]
+\f0\fs26 <!$Scr_Cs::0>. Also 2 when the file holds a key that is not an author field, or a value that is not text. Also 2 when <$Scr_Cs::0>
+\f2\fs22 --author-file
+\f0\fs26 <!$Scr_Cs::0> comes with an <$Scr_Cs::0>
+\f2\fs22 --author
+\f0\fs26 <!$Scr_Cs::0> option. Also 2 when <$Scr_Cs::0>
+\f2\fs22 --author-file
+\f0\fs26 <!$Scr_Cs::0>, an <$Scr_Cs::0>
+\f2\fs22 --author
+\f0\fs26 <!$Scr_Cs::0> option or <$Scr_Cs::0>
+\f2\fs22 --keep-placeholders
+\f0\fs26 <!$Scr_Cs::0> comes without <$Scr_Cs::0>
+\f2\fs22 --template
+\f0\fs26 <!$Scr_Cs::0>. The error names each such key, value and option, and the command makes nothing.\
+7 when the folder already has a project of that name.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools project new Notes --folder ~/Writing
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b See also
+\f0\b0 \
+{\field{\*\fldinst{HYPERLINK "getting-started.md#make-a-project-and-compile-it"}}{\fldrslt Make a project and compile it}}, {\field{\*\fldinst{HYPERLINK "tasks.md#make-and-use-project-templates"}}{\fldrslt Make and use project templates}}\
+\pard
+
+\plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools project scrub
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Copies a project for a test fixture.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools project scrub PROJECT DESTINATION [--words FILE] [--dry-run] [--json] [--quiet]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 project scrub
+\f0\fs26 <!$Scr_Cs::0> writes a copy of a project, and does not change the source. The project file of the copy says Mac, and names no author. The copy leaves out the files that Scrivener keeps for one person or one session. These are the window state, recent items, Quick Look, the lock and autosave. They are also the search indexes, writing history, backups, snapshot indexes and <$Scr_Cs::0>
+\f2\fs22 .DS_Store
+\f0\fs26 <!$Scr_Cs::0> files. The command prints the path of the copy.\
+With <$Scr_Cs::0>
+\f2\fs22 --words
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 project scrub
+\f0\fs26 <!$Scr_Cs::0> also changes each word of the text, notes, synopses and snapshots to the word in a map. It also changes the words of titles, collections, saved searches, keywords, section types, labels and statuses. It changes custom metadata, bookmarks and auto-complete words too. In the compile settings, it changes the titles, the names of the authors, and the metadata of the title page. The RTF around each word stays as it was. The default names of Scrivener, such as Draft, Heading, Red and No Status, stay, unless the map has them.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 PROJECT
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the project to copy.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 DESTINATION
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the <$Scr_Cs::0>
+\f2\fs22 \cf0 .scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> folder for the copy. It must not exist.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --words FILE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - a JSON word map. Each key is a lower case word, and its value is letters of the same length.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --dry-run
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - make nothing, and print the folder of the copy that the command would make.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the folder of the copy, and the warnings, as JSON.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+1 when a word in the text of a saved search is not in the map. The message names the search.\
+2 when the file of <$Scr_Cs::0>
+\f2\fs22 --words
+\f0\fs26 <!$Scr_Cs::0> does not hold valid JSON, or holds JSON that is not an object. Also 2 when the file holds a value that is not text, or an entry that is not a lower case word and letters of its length. The error names each such entry, and the command makes nothing.\
+7 when the destination exists.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools project scrub Notes.scriv fixtures/Notes.scriv --words words.json
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools project mac-device
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Makes each project file say that a Mac saved it, with no computer name.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools project mac-device PROJECT... [--dry-run] [--json] [--quiet]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 project mac-device
+\f0\fs26 <!$Scr_Cs::0> changes only the device in each project file. It writes nothing for a file that already says Mac. It lists each file that it wrote. Use it before you publish a project, such as in a pre-commit step. A save keeps the device that the project file names.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls3\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 PROJECT...
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - one or more projects.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exit status
+\f0\b0 \
+1 when the command cannot read or write a project.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools project mac-device Notes.scriv Book.scriv
+\f3 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools template list
+\f1\b \cf0 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 Lists the project templates in a folder.\
+
+\f1\b Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools template list FOLDER [--json]
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+The command writes one line for each template: title, category, file, icon and styles. The icon is a name that <$Scr_Cs::0>
+\f2\fs22 template save --icon
+\f0\fs26 <!$Scr_Cs::0> accepts, or <$Scr_Cs::0>
+\f2\fs22 cus
+\f0\fs26 <!$Scr_Cs::0><$Scr_Cs::0>
+\f2\fs22 tom image
+\f0\fs26 <!$Scr_Cs::0> for an image of the template. Styles is <$Scr_Cs::0>
+\f2\fs22 yes
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 no
+\f0\fs26 <!$Scr_Cs::0>, as <$Scr_Cs::0>
+\f2\fs22 --styles
+\f0\fs26 <!$Scr_Cs::0> accepts it.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls4\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the templates as a JSON array. Each object has the fields <$Scr_Cs::0>
+\f2\fs22 \cf0 title
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 category
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 file
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 icon
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f2\fs22 \cf0 styles
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. In JSON, <$Scr_Cs::0>
+\f2\fs22 \cf0 styles
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> is <$Scr_Cs::0>
+\f2\fs22 \cf0 true
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 \cf0 false
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>
+\f1\b Exa
+\fs29\fsmilli14700 \cf1 mples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 \cf0 <$Scr_Ps::3>scriv-tools template list ~/Templates --json
+\f0\fs29\fsmilli14700 \cf1 \
+\pard
+
+\plain \f0\b0\fs26 <!$Scr_Ps::3><$Scr_H::3><$Scr_Ps::2>
+\fs28 scriv-tools template save
+\fs29\fsmilli14700 \cf1 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::2>\cf0 S
+\fs29\fsmilli14700 \cf1 aves a project as a project template, a <$Scr_Cs::0>
+\f2\fs22 \cf0 .scrivtemplate
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> file.\
+
+\f1\b\fs26 \cf0 Synopsis
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools template save PROJECT -o FILE --title TITLE --category CATEGORY (--icon NAME | --icon-image FILE) [--styles yes|no] [--replace] [--dry-run] [--json] [--quiet]
+\f0\fs26 \
+\pard\sa280\pardirnatural\partightenfactor0
+<!$Scr_Ps::3>
+\f1\b Description
+\f0\b0 \
+<$Scr_Cs::0>
+\f2\fs22 template save
+\f0\fs26 <!$Scr_Cs::0> writes the project as a template file, and prints the path of that file. It makes the folder of the file where there is none. It keeps a file that is already there, unless you add <$Scr_Cs::0>
+\f2\fs22 --replace
+\f0\fs26 <!$Scr_Cs::0>.\
+
+\f1\b Options
+\f0\b0 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls5\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1><$Scr_Cs::0>
+\f2\fs22 \cf0 -o FILE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --output FILE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the template file to write. Necessary.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --title TITLE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - the title of the template. Necessary.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --category CATEGORY
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - <$Scr_Cs::0>
+\f2\fs22 \cf0 Fiction
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 NonFiction
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 Scriptwriting
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 Miscellaneous
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, or a category of your own. Necessary.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --icon NAME
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - an icon of Scrivener, by name.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --icon-image FILE
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - an image file for the icon.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --styles yes|no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - whether a project made from the template gets the styles of the template. The default is <$Scr_Cs::0>
+\f2\fs22 \cf0 no
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --replace
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - replace the file where it is already there. What it holds goes.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --dry-run
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - write nothing, and print the path of each file that the command would write.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 --json
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print the result as JSON.\
+{\listtext	\uc0\u8226 	}<$Scr_Cs::0>
+\f2\fs22 \cf0 -q
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f2\fs22 \cf0 --quiet
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - print no paths of files.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>Give <$Scr_Cs::0>
+\f2\fs22 --icon
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f2\fs22 --icon-image
+\f0\fs26 <!$Scr_Cs::0>, not both.\
+
+\f1\b Exit status
+\f0\b0 \
+2 when the template has no icon, or has both icon options.\
+7 when the file is already there, and there is no <$Scr_Cs::0>
+\f2\fs22 --replace
+\f0\fs26 <!$Scr_Cs::0>. The command then writes nothing.\
+
+\f1\b Examples
+\f0\b0 \
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::3>scriv-tools template save Notes.scriv -o ~/Templates/Notes.scrivtemplate --title Notes --category NonFiction --icon-image notes.png
+\f3 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::3>
+\f1\b See also
+\f0\b0 \
+{\field{\*\fldinst{HYPERLINK "tasks.md#make-and-use-project-templates"}}{\fldrslt Make and use project templates}}, <$Scr_Cs::0>
+\f2\fs22 scriv-tools project new
+\f0\fs26 <!$Scr_Cs::0>}

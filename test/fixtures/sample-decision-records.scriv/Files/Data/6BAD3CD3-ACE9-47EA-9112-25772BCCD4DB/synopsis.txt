@@ -1,0 +1,1 @@
+Keep a short record of each decision that shapes the system.

@@ -1,0 +1,46 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs36 <$Scr_H::1><$Scr_Ps::2>Concepts
+\fs34 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs36 <!$Scr_H::1><!$Scr_Ps::2>
+\f0\b0\fs26 These pages tell how scriv-tools works. The tasks and the command reference use these terms:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::0>Project - a Scrivener project: the <$Scr_Cs::1>
+\f2\fs22 \cf0 .scriv
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> folder, or the <$Scr_Cs::1>
+\f2\fs22 \cf0 .scrivx
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1> file in it.\
+{\listtext	\uc0\u8226 	}Binder - the tree of items in a project.\
+{\listtext	\uc0\u8226 	}Item - one text or folder in the binder.\
+{\listtext	\uc0\u8226 	}Section - an item with all the items under it.\
+{\listtext	\uc0\u8226 	}Selector - an argument that names items. See {\field{\*\fldinst{HYPERLINK "#selectors"}}{\fldrslt Selectors}}.\
+{\listtext	\uc0\u8226 	}Compile - make text from the Draft folder with a compile format.\
+{\listtext	\uc0\u8226 	}Compile format - the settings that tell the compile what to write.\
+{\listtext	\uc0\u8226 	}Step - one part of the compile, such as the styles or the punctuation. The steps run in Scrivener's order. See {\field{\*\fldinst{HYPERLINK "library.md#the-compile-rules"}}{\fldrslt The compile rules}}.\
+{\listtext	\uc0\u8226 	}Source step - the first step, which reads the project. Its settings say how Markdown files classify, which files stay out, and how moved files pair. They also say which field keeps the path of each file, which style each kind of Markdown text takes, and where new documents go.\
+{\listtext	\uc0\u8226 	}Output artifact - the JSON document that says what a step of the compile made: the files that it wrote and removed, and its warnings. See {\field{\*\fldinst{HYPERLINK "library.md#the-compile-rules"}}{\fldrslt The compile rules}}.\
+{\listtext	\uc0\u8226 	}Step input and output - the JSON documents that a step of the compile takes and gives: the state of the compile before the step and after it. Write gives its output artifact in place of the state. See {\field{\*\fldinst{HYPERLINK "library.md#the-compile-rules"}}{\fldrslt The compile rules}}.\
+{\listtext	\uc0\u8226 	}Language style - a paragraph style for code in one language, such as <$Scr_Cs::1>
+\f2\fs22 \cf0 Code Block ts
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::1>. See {\field{\*\fldinst{HYPERLINK "#code-blocks-and-their-languages"}}{\fldrslt Code blocks and their languages}}.\
+{\listtext	\uc0\u8226 	}Export - write the text of items to a Markdown file and a JSON file.\
+{\listtext	\uc0\u8226 	}Import - write a changed export file back into the items.\
+{\listtext	\uc0\u8226 	}Compiled text - the read-only part of an export file. It shows what the compile makes of an item.\
+{\listtext	\uc0\u8226 	}Seal - a mark in an export file. It records the text of an item at the time of the export.\
+{\listtext	\uc0\u8226 	}Save - write the changed files of a project to the disk.\
+{\listtext	\uc0\u8226 	}Exit status - the number from 0 to 7 that a command gives when it stops. See {\field{\*\fldinst{HYPERLINK "#arguments-output-and-exit-status"}}{\fldrslt Arguments, output and exit status}}.\
+{\listtext	\uc0\u8226 	}Version - one copy of a project, such as the project in one git checkout.\
+{\listtext	\uc0\u8226 	}Base - in a merge, the version that both versions came from.\
+{\listtext	\uc0\u8226 	}Ours - in a merge, the version to merge into.\
+{\listtext	\uc0\u8226 	}Theirs - in a merge, the version to merge in.\
+{\listtext	\uc0\u8226 	}Target - the project that a copy goes into.<!$Scr_Ps::0>}

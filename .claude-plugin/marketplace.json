@@ -1,0 +1,15 @@
+{
+  "name": "magicians-trunk-scriv-tools",
+  "owner": {
+    "name": "Magicians Trunk"
+  },
+  "description": "The scriv-tools plugin, with its skills for agents.",
+  "plugins": [
+    {
+      "name": "scriv-tools",
+      "version": "0.1.0",
+      "description": "A skill to read, edit and compile Scrivener 3 projects with the scriv-tools command line.",
+      "source": "./skills-plugin"
+    }
+  ]
+}

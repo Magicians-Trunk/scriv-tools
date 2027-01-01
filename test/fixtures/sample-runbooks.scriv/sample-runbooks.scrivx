@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ScrivenerProject Identifier="7DED1079-8243-4A5A-9993-4C2B1332C6F1" Version="2.0" Creator="SCRMAC-3.5.2-17487" Device="Mac" Author="" Modified="2026-11-11 19:19:26 -0500" ModID="5EA3DFD5-100E-4169-A8E4-D22088020DAC">
+    <Binder>
+        <BinderItem UUID="7E7CD6F0-3E1C-440B-8013-C4AC83102FBA" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+            <Title>About This Template</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <TextSettings>
+                <TextSelection>0,0</TextSelection>
+            </TextSettings>
+        </BinderItem>
+        <BinderItem UUID="D2F63BBC-8EA3-4B34-9E50-ABF7D06A0B3E" Type="DraftFolder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+            <Title>Runbooks</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <Children>
+                <BinderItem UUID="41ABCCB9-6E71-4F56-A54E-38AEF08F8EB8" Type="Folder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>Incidents</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                    <Children>
+                        <BinderItem UUID="4F7A0541-764E-46C0-8B5A-211D47276192" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Service Is Down</Title>
+                            <MetaData>
+                                <LabelID>0</LabelID>
+                                <StatusID>1</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>service</FieldID>
+                                        <Value>API</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>owner</FieldID>
+                                        <Value>Platform team</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>lasttested</FieldID>
+                                        <Value>2026-03-10</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="08090C6C-01CD-484F-88EB-ED6A072F4A91" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Disk Is Full</Title>
+                            <MetaData>
+                                <LabelID>0</LabelID>
+                                <StatusID>0</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>service</FieldID>
+                                        <Value>Worker hosts</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>owner</FieldID>
+                                        <Value>Platform team</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>lasttested</FieldID>
+                                        <Value>Never</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+                <BinderItem UUID="96B0C852-998B-4D73-9B9C-5EAC77F8EDE5" Type="Folder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>Maintenance</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                    <Children>
+                        <BinderItem UUID="A280DDE3-DD57-492F-B4C3-1C50CB59133A" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Rotate Credentials</Title>
+                            <MetaData>
+                                <LabelID>1</LabelID>
+                                <StatusID>2</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>service</FieldID>
+                                        <Value>All services</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>owner</FieldID>
+                                        <Value>Security team</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>lasttested</FieldID>
+                                        <Value>2026-04-02</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="3242EA9C-ED70-4EEE-BB4B-EFD77662FFBD" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Roll Back a Deploy</Title>
+                            <MetaData>
+                                <LabelID>3</LabelID>
+                                <StatusID>2</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>service</FieldID>
+                                        <Value>API</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>owner</FieldID>
+                                        <Value>Platform team</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>lasttested</FieldID>
+                                        <Value>2026-04-02</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+                <BinderItem UUID="ED0E47DC-D710-405C-8AE4-63E64509102F" Type="Folder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>Recovery</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                    <Children>
+                        <BinderItem UUID="9D90FE7E-FF1E-4398-AB04-ED3717B53672" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Database Failover</Title>
+                            <MetaData>
+                                <LabelID>2</LabelID>
+                                <StatusID>2</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>service</FieldID>
+                                        <Value>Database</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>owner</FieldID>
+                                        <Value>Data team</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>lasttested</FieldID>
+                                        <Value>2026-02-18</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                        <BinderItem UUID="E113BD69-998B-4828-92C1-CA306267AD71" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                            <Title>Restore From Backup</Title>
+                            <MetaData>
+                                <LabelID>2</LabelID>
+                                <StatusID>3</StatusID>
+                                <IncludeInCompile>Yes</IncludeInCompile>
+                                <CustomMetaData>
+                                    <MetaDataItem>
+                                        <FieldID>service</FieldID>
+                                        <Value>Database</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>owner</FieldID>
+                                        <Value>Data team</Value>
+                                    </MetaDataItem>
+                                    <MetaDataItem>
+                                        <FieldID>lasttested</FieldID>
+                                        <Value>2025-11-20</Value>
+                                    </MetaDataItem>
+                                </CustomMetaData>
+                            </MetaData>
+                            <TextSettings>
+                                <TextSelection>0,0</TextSelection>
+                            </TextSettings>
+                        </BinderItem>
+                    </Children>
+                </BinderItem>
+            </Children>
+        </BinderItem>
+        <BinderItem UUID="09B1CCA6-FD27-4D2B-9D79-0E8DA9EAE966" Type="ResearchFolder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+            <Title>Reference</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <Children>
+                <BinderItem UUID="B501BC82-96FB-42D8-AE8F-5DD3E2CA204B" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>Contacts</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+                <BinderItem UUID="870F725D-736E-4CC4-832E-10EA6104D2F6" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>Dashboards</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+            </Children>
+        </BinderItem>
+        <BinderItem UUID="8FEEE7C8-362A-46BC-AF89-E11E843B0CAB" Type="TrashFolder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+            <Title>Trash</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+        </BinderItem>
+    </Binder>
+    <Collections>
+        <Collection Type="Binder" ID="B5CBC008-0184-4721-BF3C-A84DD9E4BF69" Color="0.091141 0.091141 0.091141">
+            <Title>Binder</Title>
+        </Collection>
+        <Collection Type="RecentSearch" ID="01C99F17-5949-4156-BF02-5BD04E28D75A" Color="0.190666 0.172706 0.216531">
+            <Title>Search Results</Title>
+        </Collection>
+    </Collections>
+    <SectionTypes>
+        <TypeDefinitions>
+            <Type ID="EF29097D-C19F-4774-A733-327A31B3B2E2">Heading</Type>
+            <Type ID="7E768C09-96C1-4402-8F1F-2198271E9C19">Sub-Heading</Type>
+            <Type ID="2BE1A72C-BDAC-44DF-9C4B-D5AE48AAD695">Section</Type>
+            <Type ID="DCDA430B-96C3-430C-987F-E628B8144CD0">Runbook</Type>
+        </TypeDefinitions>
+        <LevelTypes>
+            <Folders>
+                <Type>EF29097D-C19F-4774-A733-327A31B3B2E2</Type>
+            </Folders>
+            <Containers>
+                <Type>DCDA430B-96C3-430C-987F-E628B8144CD0</Type>
+            </Containers>
+            <Files>
+                <Type>DCDA430B-96C3-430C-987F-E628B8144CD0</Type>
+            </Files>
+        </LevelTypes>
+    </SectionTypes>
+    <LabelSettings>
+        <Title>Label</Title>
+        <DefaultLabelID>-1</DefaultLabelID>
+        <Labels>
+            <Label ID="-1">No Label</Label>
+            <Label ID="0" Color="0.7 0.89 0.97">Incident</Label>
+            <Label ID="1" Color="0.72 0.95 0.7">Maintenance</Label>
+            <Label ID="2" Color="1.0 0.89 0.65">Recovery</Label>
+            <Label ID="3" Color="0.99 0.79 0.65">Deployment</Label>
+        </Labels>
+    </LabelSettings>
+    <StatusSettings>
+        <Title>Status</Title>
+        <DefaultStatusID>-1</DefaultStatusID>
+        <StatusItems>
+            <Status ID="-1">No Status</Status>
+            <Status ID="0">Draft</Status>
+            <Status ID="1">Reviewed</Status>
+            <Status ID="2">Tested</Status>
+            <Status ID="3">Stale</Status>
+        </StatusItems>
+    </StatusSettings>
+    <CustomMetaDataSettings>
+        <MetaDataField ID="service" Type="Text" Wraps="No" Align="Left">
+            <Title>Service</Title>
+        </MetaDataField>
+        <MetaDataField ID="owner" Type="Text" Wraps="No" Align="Left">
+            <Title>Owner</Title>
+        </MetaDataField>
+        <MetaDataField ID="lasttested" Type="Text" Wraps="No" Align="Left">
+            <Title>Last Tested</Title>
+        </MetaDataField>
+    </CustomMetaDataSettings>
+    <ProjectTargets Notify="No">
+        <DraftTarget Type="Words" CountIncludedOnly="Yes" CurrentCompileGroupOnly="No" Deadline="2026-11-11 05:36:17 -0500" IgnoreDeadline="Yes">0</DraftTarget>
+        <SessionTarget Type="Words" CountDraftOnly="Yes" AllowNegatives="Yes" NextResetDate="2026-11-12 00:00:00 -0500" ResetType="Time" ResetTime="00:00" DeterminedFromDeadline="No" WritingDays="" CanWriteOnDeadlineDate="No">0</SessionTarget>
+        <PreviousSession Words="0" Characters="0" Date="2026-11-11 19:19:15 -0500"/>
+    </ProjectTargets>
+    <RecentWritingHistory Date="2026-11-11 05:36:17 -0500">
+        <DraftWordCount>0</DraftWordCount>
+        <DraftCharCount>0</DraftCharCount>
+        <OtherWordCount>0</OtherWordCount>
+        <OtherCharCount>0</OtherCharCount>
+    </RecentWritingHistory>
+    <PrintSettings PaperSize="612.0,792.0" LeftMargin="72.0" RightMargin="72.0" TopMargin="90.0" BottomMargin="90.0" PaperType="na-letter" Orientation="Portrait" HorizontalPagination="Clip" VerticalPagination="Auto" ScaleFactor="1.0" HorizontallyCentered="Yes" VerticallyCentered="Yes" Collates="Yes" PagesAcross="1" PagesDown="1"/>
+</ScrivenerProject>

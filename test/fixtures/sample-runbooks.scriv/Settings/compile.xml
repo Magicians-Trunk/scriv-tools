@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompileSettings>
+    <ProjectSettings>
+        <Content Scope="Included">
+            <Filter State="Off" Exclude="No" Type="Label">
+                <CollectionID>01C99F17-5949-4156-BF02-5BD04E28D75A</CollectionID>
+                <Label>-1</Label>
+                <Status>-1</Status>
+            </Filter>
+        </Content>
+        <Options>
+            <RemoveComments>Yes</RemoveComments>
+            <RemoveAnnotations>Yes</RemoveAnnotations>
+            <ResampleImages DPI="72">No</ResampleImages>
+            <ConvertTablesAndListToMMD>Yes</ConvertTablesAndListToMMD>
+            <ConvertLinksToMMD>Yes</ConvertLinksToMMD>
+            <PDF>
+                <Cover Bleed="9.0" BleedUnits="pt"/>
+                <Compression Enabled="No">
+                    <ImageResolutionCompressionType>Set</ImageResolutionCompressionType>
+                    <ImageResolution>150</ImageResolution>
+                    <CompressionQuality>0.5</CompressionQuality>
+                </Compression>
+            </PDF>
+            <Scriptwriting>
+                <IncludeTitles>Yes</IncludeTitles>
+                <IncludeSynopses>Yes</IncludeSynopses>
+                <CommentsAsScriptNotes>Yes</CommentsAsScriptNotes>
+            </Scriptwriting>
+            <Ebook>
+                <StartAfterFrontMatter>Yes</StartAfterFrontMatter>
+                <Cover>
+                    <ImageDocument Source="FrontMatter"/>
+                    <Title>Cover</Title>
+                    <SVG Width="600" Height="800"><![CDATA[]]></SVG>
+                </Cover>
+                <TOC PandocDepth="3">
+                    <HTML Generate="Yes">
+                        <Title>Contents</Title>
+                    </HTML>
+                </TOC>
+            </Ebook>
+        </Options>
+        <MetaData>
+            <ProjectTitle>Runbooks</ProjectTitle>
+            <ProjectAbbreviatedTitle>Runbooks</ProjectAbbreviatedTitle>
+            <EbookLanguage>en</EbookLanguage>
+            <FountainTitlePageMetaData>
+                <Value Key="Title"><![CDATA[<$projecttitle>]]></Value>
+                <Value Key="Author"><![CDATA[<$author>]]></Value>
+            </FountainTitlePageMetaData>
+        </MetaData>
+    </ProjectSettings>
+    <CurrentFileType>mmd</CurrentFileType>
+    <FormatSettings>
+        <Format ID="DEFAULT">
+            <SectionLayouts>
+                <Type ID="EF29097D-C19F-4774-A733-327A31B3B2E2">NEW-PAGE-HEADER-WITH-TEXT</Type>
+                <Type ID="2BE1A72C-BDAC-44DF-9C4B-D5AE48AAD695">TEXT-SECTION</Type>
+            </SectionLayouts>
+        </Format>
+        <Format ID="DADD0F30-D3B6-4206-96F7-7602D8B52E9D">
+            <SectionLayouts>
+                <Type ID="EF29097D-C19F-4774-A733-327A31B3B2E2">DBB1B860-8402-4F63-872F-E047557AD810</Type>
+                <Type ID="7E768C09-96C1-4402-8F1F-2198271E9C19">EC39ABB7-6DFC-4D54-8D97-13C1D4FA568F</Type>
+                <Type ID="2BE1A72C-BDAC-44DF-9C4B-D5AE48AAD695">EC39ABB7-6DFC-4D54-8D97-13C1D4FA568F</Type>
+            </SectionLayouts>
+        </Format>
+        <Format ID="A051FA16-39D0-45B7-9421-2F52E78458AC">
+            <SectionLayouts>
+                <Type ID="EF29097D-C19F-4774-A733-327A31B3B2E2">DBB1B860-8402-4F63-872F-E047557AD810</Type>
+                <Type ID="2BE1A72C-BDAC-44DF-9C4B-D5AE48AAD695">8BC47959-2BE0-478F-9C9C-2B6D3A649313</Type>
+                <Type ID="DCDA430B-96C3-430C-987F-E628B8144CD0">8BC47959-2BE0-478F-9C9C-2B6D3A649313</Type>
+            </SectionLayouts>
+        </Format>
+    </FormatSettings>
+    <LastUsedFormats>
+        <mmd>A051FA16-39D0-45B7-9421-2F52E78458AC</mmd>
+    </LastUsedFormats>
+</CompileSettings>

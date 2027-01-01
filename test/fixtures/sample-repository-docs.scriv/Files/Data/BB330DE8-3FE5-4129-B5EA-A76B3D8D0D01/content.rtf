@@ -1,0 +1,45 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;}
+{\colortbl;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}.}{\leveltext\leveltemplateid101\'02\'00.;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listname ;}\listid2}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}}
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf0 <$ScrKeepWithNext>
+\f1\b\fs40 <$Scr_H::1><$Scr_Ps::0>Architecture\
+
+\plain \f0\fs26 \cf0 <!$Scr_H::1><!$Scr_Ps::0>A short map of the system, for someone reading the code for the first time.\
+<$ScrKeepWithNext>
+\f1\b\fs34 <$Scr_H::2><$Scr_Ps::1>The parts
+\plain \f0\fs26 \cf0 <!$Scr_H::2><!$Scr_Ps::1>
+\f1\b\fs34 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0
+\plain \f0\fs26 \cf0 {\listtext	\'95	}<$Scr_Ps::2><$Scr_Cs::3>
+\f1 API
+\f0 <!$Scr_Cs::3> - takes requests, checks them and answers\
+{\listtext	\'95	}<$Scr_Cs::3>
+\f1 Worker
+\f0 <!$Scr_Cs::3> - runs what takes longer than a request should\
+{\listtext	\'95	}<$Scr_Cs::3>
+\f1 Database
+\f0 <!$Scr_Cs::3> - holds everything that must survive a restart\
+{\listtext	\'95	}<$Scr_Cs::3>
+\f1 Queue
+\f0 <!$Scr_Cs::3> - carries jobs from the API to the worker\
+\pard\sa280\pardirnatural\partightenfactor0
+<$ScrKeepWithNext>
+\f1\b\fs34 <!$Scr_Ps::2><$Scr_H::2><$Scr_Ps::1>How a request flows
+\plain \f0\fs26 \cf0 <!$Scr_H::2><!$Scr_Ps::1>
+\f1\b\fs34 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls2\ilvl0
+\plain \f0\fs26 \cf0 {\listtext	1.	}<$Scr_Ps::4>The API authenticates the caller and validates the request.\
+{\listtext	2.	}It writes to the database inside one transaction.\
+{\listtext	3.	}Anything slow goes on the queue, and the API answers at once.\
+{\listtext	4.	}The worker picks the job up and records the result.\
+\pard\sa280\pardirnatural\partightenfactor0
+<$ScrKeepWithNext>
+\f1\b\fs34 <!$Scr_Ps::4><$Scr_H::2><$Scr_Ps::1>Decisions\
+
+\plain \f0\fs26 \cf0 <!$Scr_H::2><!$Scr_Ps::1>Say why the system is shaped this way, and link to the decision records.}

@@ -1,0 +1,111 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\fnil\fcharset0 Menlo-Regular;}
+{\colortbl;\red0\green0\blue0;}
+{\*\expandedcolortbl;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}{\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}{\list\listtemplateid4\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid301\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid4}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sa280\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <$ScrKeepWithNext>
+\f1\b\fs36 <$Scr_H::1><$Scr_Ps::3>scriv-tools
+\fs40 \
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs36 <!$Scr_H::1><!$Scr_Ps::3>
+\f0\b0\fs26 scriv-tools reads, edits and compiles Scrivener 3 projects. It is a command line tool and a TypeScript library. It builds on top of Scrivener, and works in Scrivener's own format.\
+\pard\tx720\tx1080\tx1440\li720\sb240\sa240\pardirnatural\partightenfactor0
+
+\fs25\fsmilli12700 <$Scr_Ps::2><$Scr_Cs::0>
+\f2\fs22 scriv-tools
+\f0\fs25\fsmilli12700 <!$Scr_Cs::0> is maintained by The Magicians Trunk. <$Scr_Cs::0>
+\f2\fs22 scriv-tools
+\f0\fs25\fsmilli12700 <!$Scr_Cs::0> is an independent tool and is not affiliated with, endorsed by, sponsored by, or officially connected to Literature & Latte Ltd. Scrivener is a trademark/product of Literature & Latte Ltd.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 <!$Scr_Ps::2>Use scriv-tools for these tasks:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls3\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>Compile - make Markdown from a project, with the same text as the MultiMarkdown compile of Scrivener.\
+{\listtext	\uc0\u8226 	}Edit - write the text of items to Markdown, change it, and put it back in the project.\
+{\listtext	\uc0\u8226 	}Change the binder - add, move, copy, trash and delete items.\
+{\listtext	\uc0\u8226 	}Change the settings - change the lists, styles, templates and compile formats of a project.\
+{\listtext	\uc0\u8226 	}Merge - compare and merge two versions of a project, also as a git merge driver.\
+{\listtext	\uc0\u8226 	}Program - do the same work from TypeScript.\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\fs26 \cf0 <!$Scr_Ps::1>scriv-tools runs in continuous integration. GrimSpec, an editor for the documentation of a repository, uses its library.\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\fs24 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::4>Install\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\b0\fs26 <!$Scr_H::2><!$Scr_Ps::4>scriv-tools needs Node.js 22 or newer. Install it from npm:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::5>npm install scriv-tools\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <!$Scr_Ps::5><$Scr_H::2><$Scr_Ps::4>Compile your first project\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\b0\fs26 <!$Scr_H::2><!$Scr_Ps::4>These commands make a blank project, put a page of Markdown in its Draft folder, and compile the project:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::5>npx scriv-tools project new Notes\
+echo 'These are my first words.' > first.md\
+npx scriv-tools item ingest Notes.scriv path:Draft first.md\
+npx scriv-tools project compile Notes.scriv -o Notes.md\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\fs26 <!$Scr_Ps::5><$Scr_Cs::0>
+\f2\fs22 Notes.md
+\f0\fs26 <!$Scr_Cs::0> has the text of the page. The project is <$Scr_Cs::0>
+\f2\fs22 Notes.scriv
+\f0\fs26 <!$Scr_Cs::0>, in the current folder.\
+To see the list of commands, run <$Scr_Cs::0>
+\f2\fs22 npx scriv-tools --help
+\f0\fs26 <!$Scr_Cs::0>. To see the options and examples of one command, run <$Scr_Cs::0>
+\f2\fs22 npx scriv-tools <command> --help
+\f0\fs26 <!$Scr_Cs::0>.\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\fs24 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::4>Use the library\
+\pard\sa280\pardirnatural\partightenfactor0
+
+\f0\b0\fs26 <!$Scr_H::2><!$Scr_Ps::4>This program compiles the same project, and prints its text. Save it as <$Scr_Cs::0>
+\f2\fs22 compile.mjs
+\f0\fs26 <!$Scr_Cs::0> beside <$Scr_Cs::0>
+\f2\fs22 Notes.scriv
+\f0\fs26 <!$Scr_Cs::0>, and run <$Scr_Cs::0>
+\f2\fs22 node compile.mjs
+\f0\fs26 <!$Scr_Cs::0>:\
+\pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
+
+\f2\fs22 <$Scr_Ps::5>import \{ compileModel, readModel \} from 'scriv-tools';\
+\
+console.log(await compileModel(await readModel('Notes.scriv')));\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\f0\fs24 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <!$Scr_Ps::5><$Scr_H::2><$Scr_Ps::4>Limits\
+\pard\sa280\pardirnatural\partightenfactor0
+<!$Scr_H::2><!$Scr_Ps::4>
+\f0\b0\fs26 scriv-tools does not make the other output formats of Scrivener, such as PDF or ePub. But it keeps the settings for them, and all formatting that Markdown does not use. Thus one project can hold a printed manual and the README files of a repository.\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sb294\pardirnatural\partightenfactor0
+
+\fs24 <$ScrKeepWithNext>
+\f1\b\fs29\fsmilli14700 <$Scr_H::2><$Scr_Ps::4>Documentation<!$Scr_H::2><!$Scr_Ps::4>
+\f0\b0\fs26 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\pardirnatural\partightenfactor0
+\ls4\ilvl0
+\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>{\field{\*\fldinst{HYPERLINK "docs/getting-started.md"}}{\fldrslt Get started}} - install scriv-tools, make a project, and edit its text.\
+{\listtext	\uc0\u8226 	}{\field{\*\fldinst{HYPERLINK "docs/concepts.md"}}{\fldrslt Concepts}} - selectors, arguments, export files and saves.\
+{\listtext	\uc0\u8226 	}{\field{\*\fldinst{HYPERLINK "docs/tasks.md"}}{\fldrslt Tasks}} - the steps for each task.\
+{\listtext	\uc0\u8226 	}{\field{\*\fldinst{HYPERLINK "docs/command-reference.md"}}{\fldrslt Command reference}} - each command, with its options and exit status.\
+{\listtext	\uc0\u8226 	}{\field{\*\fldinst{HYPERLINK "docs/library.md"}}{\fldrslt The library}} - the same work from TypeScript.\
+{\listtext	\uc0\u8226 	}{\field{\*\fldinst{HYPERLINK "docs/development.md"}}{\fldrslt Develop scriv-tools}} - make a release.
+\fs26 \cf0 <!$Scr_Ps::1>
+\fs29\fsmilli14700 \cf1 }

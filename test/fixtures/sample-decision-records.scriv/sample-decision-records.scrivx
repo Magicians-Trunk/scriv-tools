@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ScrivenerProject Identifier="D83E35D4-A59A-4DFD-B292-A17CF04B2792" Version="2.0" Creator="SCRMAC-3.5.2-17487" Device="Mac" Author="" Modified="2026-11-11 19:19:06 -0500" ModID="23FE7D58-887D-46B2-8B4C-19003A4EFDBB">
+    <Binder>
+        <BinderItem UUID="2A497BA7-A569-44B1-8505-F0A2A449CBD5" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+            <Title>About This Template</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <TextSettings>
+                <TextSelection>0,0</TextSelection>
+            </TextSettings>
+        </BinderItem>
+        <BinderItem UUID="A2AF0D7B-8C1B-44D9-96AC-2849C08C29F6" Type="DraftFolder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+            <Title>Decisions</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <Children>
+                <BinderItem UUID="6BAD3CD3-ACE9-47EA-9112-25772BCCD4DB" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>Record architecture decisions</Title>
+                    <MetaData>
+                        <LabelID>3</LabelID>
+                        <StatusID>1</StatusID>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                        <CustomMetaData>
+                            <MetaDataItem>
+                                <FieldID>decided</FieldID>
+                                <Value>2026-01-12</Value>
+                            </MetaDataItem>
+                            <MetaDataItem>
+                                <FieldID>deciders</FieldID>
+                                <Value>The whole team</Value>
+                            </MetaDataItem>
+                        </CustomMetaData>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+                <BinderItem UUID="A186EEBB-4886-4819-BA10-DEC6B4306711" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>Use PostgreSQL for the primary store</Title>
+                    <MetaData>
+                        <LabelID>1</LabelID>
+                        <StatusID>1</StatusID>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                        <CustomMetaData>
+                            <MetaDataItem>
+                                <FieldID>decided</FieldID>
+                                <Value>2026-02-03</Value>
+                            </MetaDataItem>
+                            <MetaDataItem>
+                                <FieldID>deciders</FieldID>
+                                <Value>Platform team</Value>
+                            </MetaDataItem>
+                        </CustomMetaData>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+                <BinderItem UUID="DA8800FE-A564-4056-A605-4317708BEDAE" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>Adopt trunk-based development</Title>
+                    <MetaData>
+                        <LabelID>3</LabelID>
+                        <StatusID>0</StatusID>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                        <CustomMetaData>
+                            <MetaDataItem>
+                                <FieldID>deciders</FieldID>
+                                <Value>Engineering leads</Value>
+                            </MetaDataItem>
+                        </CustomMetaData>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+            </Children>
+        </BinderItem>
+        <BinderItem UUID="771C0BCE-8480-49C2-BF77-0D3C4A190E9B" Type="ResearchFolder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+            <Title>Templates</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+            <Children>
+                <BinderItem UUID="C1AFFEE5-B878-435C-9862-DF92D2C67B1C" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>Record Template</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+                <BinderItem UUID="52A20F4D-D501-4134-BD75-B97906656579" Type="Text" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+                    <Title>When to Write a Record</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+            </Children>
+        </BinderItem>
+        <BinderItem UUID="46442826-7C16-4B9D-91A6-431FC768A25A" Type="TrashFolder" Created="2026-11-11 05:36:17 -0500" Modified="2026-11-11 05:36:17 -0500">
+            <Title>Trash</Title>
+            <MetaData>
+                <IncludeInCompile>Yes</IncludeInCompile>
+            </MetaData>
+        </BinderItem>
+    </Binder>
+    <Collections>
+        <Collection Type="Binder" ID="BCD59CB6-D95A-4C52-93FA-12B64C10A294" Color="0.091141 0.091141 0.091141">
+            <Title>Binder</Title>
+        </Collection>
+        <Collection Type="RecentSearch" ID="96C2E878-3E1C-47B2-8E63-A23354C3F46E" Color="0.190666 0.172706 0.216531">
+            <Title>Search Results</Title>
+        </Collection>
+    </Collections>
+    <SectionTypes>
+        <TypeDefinitions>
+            <Type ID="9E2EA0DE-4B92-466A-9137-41FEB2683F31">Heading</Type>
+            <Type ID="67DBA1FB-9772-4264-8EBE-EE19D4EF813B">Sub-Heading</Type>
+            <Type ID="BFDE866E-3384-4306-8349-7E5B8CEAB20B">Section</Type>
+            <Type ID="7D744FF7-AF7D-469A-A5DA-456AEE96321E">Record</Type>
+        </TypeDefinitions>
+        <LevelTypes>
+            <Folders>
+                <Type>9E2EA0DE-4B92-466A-9137-41FEB2683F31</Type>
+            </Folders>
+            <Containers>
+                <Type>7D744FF7-AF7D-469A-A5DA-456AEE96321E</Type>
+            </Containers>
+            <Files>
+                <Type>7D744FF7-AF7D-469A-A5DA-456AEE96321E</Type>
+            </Files>
+        </LevelTypes>
+    </SectionTypes>
+    <LabelSettings>
+        <Title>Label</Title>
+        <DefaultLabelID>-1</DefaultLabelID>
+        <Labels>
+            <Label ID="-1">No Label</Label>
+            <Label ID="0" Color="0.7 0.89 0.97">Architecture</Label>
+            <Label ID="1" Color="0.72 0.95 0.7">Data</Label>
+            <Label ID="2" Color="1.0 0.89 0.65">Security</Label>
+            <Label ID="3" Color="0.99 0.79 0.65">Process</Label>
+            <Label ID="4" Color="0.99 0.7 0.73">Tooling</Label>
+        </Labels>
+    </LabelSettings>
+    <StatusSettings>
+        <Title>Status</Title>
+        <DefaultStatusID>-1</DefaultStatusID>
+        <StatusItems>
+            <Status ID="-1">No Status</Status>
+            <Status ID="0">Proposed</Status>
+            <Status ID="1">Accepted</Status>
+            <Status ID="2">Rejected</Status>
+            <Status ID="3">Deprecated</Status>
+            <Status ID="4">Superseded</Status>
+        </StatusItems>
+    </StatusSettings>
+    <CustomMetaDataSettings>
+        <MetaDataField ID="decided" Type="Text" Wraps="No" Align="Left">
+            <Title>Decided</Title>
+        </MetaDataField>
+        <MetaDataField ID="deciders" Type="Text" Wraps="No" Align="Left">
+            <Title>Deciders</Title>
+        </MetaDataField>
+    </CustomMetaDataSettings>
+    <ProjectTargets Notify="No">
+        <DraftTarget Type="Words" CountIncludedOnly="Yes" CurrentCompileGroupOnly="No" Deadline="2026-11-11 05:36:17 -0500" IgnoreDeadline="Yes">0</DraftTarget>
+        <SessionTarget Type="Words" CountDraftOnly="Yes" AllowNegatives="Yes" NextResetDate="2026-11-12 00:00:00 -0500" ResetType="Time" ResetTime="00:00" DeterminedFromDeadline="No" WritingDays="" CanWriteOnDeadlineDate="No">0</SessionTarget>
+        <PreviousSession Words="0" Characters="0" Date="2026-11-11 19:19:00 -0500"/>
+    </ProjectTargets>
+    <RecentWritingHistory Date="2026-11-11 05:36:17 -0500">
+        <DraftWordCount>0</DraftWordCount>
+        <DraftCharCount>0</DraftCharCount>
+        <OtherWordCount>0</OtherWordCount>
+        <OtherCharCount>0</OtherCharCount>
+    </RecentWritingHistory>
+    <PrintSettings PaperSize="612.0,792.0" LeftMargin="72.0" RightMargin="72.0" TopMargin="90.0" BottomMargin="90.0" PaperType="na-letter" Orientation="Portrait" HorizontalPagination="Clip" VerticalPagination="Auto" ScaleFactor="1.0" HorizontallyCentered="Yes" VerticallyCentered="Yes" Collates="Yes" PagesAcross="1" PagesDown="1"/>
+</ScrivenerProject>
