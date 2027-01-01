@@ -199,10 +199,13 @@ Each item in an export file has a seal. The seal records the text of the item at
 * You changed the compiled text of the item.
 * The item changed in the project after the export. Your file would remove that change.
 * The item has no seal.
-* The item is in the file more than one time. Keep one copy of it, with your changes, and import the file again.
+* The item is in the file more than one time, and one of the copies has an edit. Keep one copy of it, with your changes, and import the file again.
+* The selector has a text form, and the text that it names in the item is not as it was at the export. The place of your text is then not known. Export the item by its ID, and make the edit there.
 * The file has text for an item whose text the text form of the selector does not match. Export the item by its ID, and make the edit there.
 
-`--force` writes an item that changed in the project after the export. It replaces that change with the text in your file. `--force` also writes an item that has no seal. It never writes an item whose compiled text you changed, or an item in one of the last two conditions.
+`--force` writes an item that changed in the project after the export. It replaces that change with the text in your file. `--force` also writes an item that has no seal. It never writes an item whose compiled text you changed, or an item in one of the last three conditions. With a text form in the selector, it also does not write an item that has no seal.
+
+`item import` passes over an item that has nothing to write, and does not tell you. This is so in three conditions: the file holds the item more than one time with no edit, the project already has the text in the file, or the export showed no text of the item.
 
 `item export` replaces the two files where they are there already. It does not replace a file that holds text that is not in the project, such as an edit that you did not import. It then writes nothing, and exits with status 1. The seals of the file tell it so. In the JSON file, each item has a seal for all that it holds, also its title. The Markdown file ends with one for all its text. To replace the file and lose its text, add `--replace` to `item export`.
 

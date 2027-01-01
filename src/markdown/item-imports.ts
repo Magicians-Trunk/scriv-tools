@@ -22,7 +22,7 @@ import {
   writableFormats,
 } from './fence-languages.ts';
 import type { IsUsed } from './fence-languages.ts';
-import { readItemsMarkdown } from './items-markdown.ts';
+import { isSealedMarkdown, readItemsMarkdown } from './items-markdown.ts';
 import type { CompileWriting } from './compile-writing.ts';
 import { markdownParagraphs } from './markdown-form.ts';
 import type { GivesSpace } from './markdown-form.ts';
@@ -52,7 +52,7 @@ import type {
   Refusal,
 } from './item-forms.ts';
 import { levelOf, orRefuse, unwritten } from './import-check.ts';
-import { refusals, taken } from './import-refusals.ts';
+import { sortedForms, taken } from './import-refusals.ts';
 import { alertsParted } from './parted-alerts.ts';
 import { inTheirStyles } from './styled-form.ts';
 import type { ImportOptions } from './import-refusals.ts';
@@ -337,8 +337,57 @@ export async function blockEdits(
 }
 
 /**
+ * The stretches of an item that can hold the words of a form: the one that the form shows now, and, for
+ * a part, each longer one around it with as many paragraphs of text as the form has. An edit of the
+ * form that is in the project can leave the selector with fewer of its paragraphs.
+ */
+function stretchesFor(now: ReadItem, size: number): ReadItem[] {
+  const stretches = [now];
+  if (!now.placeCount) {
+    return stretches;
+  }
+  for (let first = now.first; first >= 0; first -= 1) {
+    let end = first;
+    for (let left = size; left > 0 && end < now.read.length; end += 1) {
+      left -= now.read[end]!.text.length > 0 ? 1 : 0;
+    }
+    if (end < now.first + now.count) {
+      break;
+    }
+    stretches.push({ ...now, first, count: end - first });
+  }
+  return stretches;
+}
+
+/**
+ * Whether the project has what a form holds for an item, so that its edits are none. It makes them in
+ * a copy of the styles, which an edit can add to.
+ *
+ * @param now - The item as it is now.
+ * @param size - How many paragraphs of text the form has.
+ * @param editsOf - Gives the edits of the form over a stretch of the item.
+ */
+async function isInPlace(
+  model: ItemsModel,
+  roles: StyleRoles,
+  now: ReadItem,
+  size: number,
+  editsOf: (trial: ItemsModel, over: ReadItem[], trialRoles: StyleRoles) => Promise<ImportEdits>,
+): Promise<boolean> {
+  for (const stretch of stretchesFor(now, size)) {
+    const project = { ...model.project, styles: [...model.project.styles] };
+    const { edits, refused } = await editsOf({ ...model, project }, [stretch], { ...roles });
+    if (edits.length + refused.length === 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
  * The edits a structured form exported with compiled text comes to, item by item. It refuses any
- * item whose compiled text changed or, unless `options` force it, that changed after the export.
+ * item whose compiled text changed or, unless `options` force it, that changed after the export. See
+ * `sortedForms` for the rest.
  */
 export async function structuredEdits(
   model: ItemsModel,
@@ -347,8 +396,19 @@ export async function structuredEdits(
   roles: StyleRoles,
   options: ImportOptions = {},
 ): Promise<ImportEdits> {
-  const refused = refusals(structured, items, (each) => shownOf(each, roles), options);
-  const made = await itemEdits(model, items, taken(structured, refused), roles);
+  const { toTake, refused } = await sortedForms(structured, {
+    ...options,
+    items,
+    shown: (each) => shownOf(each, roles),
+    isAsExported: false,
+    isHeld: (form, now) => {
+      const size = form.paragraphs.filter(({ text }) => text.length > 0).length;
+      return isInPlace(model, roles, now, size, (trial, over, trialRoles) =>
+        itemEdits(trial, over, [form], trialRoles),
+      );
+    },
+  });
+  const made = await itemEdits(model, items, toTake, roles);
   return {
     ...made,
     edits: await typedByPerson(model.documents.promises, made.edits),
@@ -358,7 +418,8 @@ export async function structuredEdits(
 
 /**
  * The edits a Markdown form exported with compiled text comes to, item by item. It refuses any
- * item whose compiled block changed or, unless `options` force it, that changed after the export.
+ * item whose compiled block changed or, unless `options` force it, that changed after the export. See
+ * `sortedForms` for the rest.
  */
 export async function markdownEdits(
   model: ItemsModel,
@@ -378,11 +439,20 @@ export async function markdownEdits(
   if (problems.length > 0) {
     return { edits: [], problems, refused: [] };
   }
-  const refused = refusals(read, items, (each) => blocksOf(each, roles), options);
-  const groups = taken(read, refused);
-  const { left: _left, ...made } = await blockEdits(model, items, groups, roles, {
-    keepsLineEnds: true,
+  const reading = { keepsLineEnds: true };
+  const { toTake: groups, refused } = await sortedForms(read, {
+    ...options,
+    items,
+    shown: (each) => blocksOf(each, roles),
+    isAsExported: isSealedMarkdown(markdown),
+    isHeld: (form, now) => {
+      const size = form.blocks.filter(({ atoms }) => atoms.length > 0).length;
+      return isInPlace(model, roles, now, size, (trial, over, trialRoles) =>
+        blockEdits(trial, over, [form], trialRoles, reading),
+      );
+    },
   });
+  const { left: _left, ...made } = await blockEdits(model, items, groups, roles, reading);
   const changed = new Set(made.edits.map(({ item }) => item));
   const renumbered = groups
     .filter(({ item }) => changed.has(item))

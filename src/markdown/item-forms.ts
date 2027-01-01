@@ -69,8 +69,8 @@ export interface ReadItem {
   first: number;
   /** How many paragraphs the form shows. */
   count: number;
-  /** Whether the form has places, and none of them is in this item. */
-  isPassedOver?: boolean;
+  /** How many of the form's places are in it, where the form has places. */
+  placeCount?: number;
 }
 
 /** The edits a changed form comes to, and what stops it. With any problem, it makes none. */
@@ -123,11 +123,11 @@ function stretchOf(read: ReadParagraph[], item: string, places: TextPlace[] | un
     );
   const tables = new Set(read.filter(held).flatMap(({ cell }) => (cell ? [cell.table] : [])));
   const shown = (each: ReadParagraph) => held(each) || (each.cell && tables.has(each.cell.table));
-  const isPassedOver = own.length === 0;
+  const placeCount = own.length;
   const first = read.findIndex(shown);
   return first === -1
-    ? { first: 0, count: 0, isPassedOver }
-    : { first, count: read.findLastIndex(shown) + 1 - first, isPassedOver };
+    ? { first: 0, count: 0, placeCount }
+    : { first, count: read.findLastIndex(shown) + 1 - first, placeCount };
 }
 
 /**
@@ -220,7 +220,7 @@ export async function exportItems(
 ) {
   // The form shows the text itself, also where the compile stops and gives no compiled text.
   refuseLeavingLinks(model.project, options ?? {});
-  const read = (await readItems(model, items, places)).filter(({ isPassedOver }) => !isPassedOver);
+  const read = (await readItems(model, items, places)).filter(({ placeCount }) => placeCount !== 0);
   const ids = new Set(read.map(({ item }) => item));
   const compiles = await itemCompiles(model.project, { format, fileType }, options, ids, ordered);
   return {

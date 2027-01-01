@@ -117,14 +117,14 @@ scriv-tools item import PROJECT SELECTOR FILE [--mapping FILE] [--refuse-outside
 
 **Description**
 
-`item import` reads the items again, then makes the changes in the file. It uses only the text of each item. It does not write an item whose compiled text changed, or an item that the file holds more than one time. Without `--force`, it does not write an item that changed in the project after the export, or an item with no seal. It saves the other items. When one change cannot go into the project, it writes nothing. A new picture comes in from the path of its file. See [Add a picture](tasks.md#add-a-picture).
+`item import` reads the items again, then makes the changes in the file. It uses only the text of each item. It does not write an item whose compiled text changed, or an item that the file holds more than one time with an edit. Without `--force`, it does not write an item that changed in the project after the export, or an item with no seal. It saves the other items. When one change cannot go into the project, it writes nothing. A new picture comes in from the path of its file. See [Add a picture](tasks.md#add-a-picture).
 
 **Options**
 
 * `FILE` - the changed `.md` or `.json` file, or `-` to read the Markdown form from stdin. It comes last, after the text form of the selector.
 * `--mapping FILE` - as for `item export`.
 * `--refuse-outside-files` - stop on a new picture outside the project, and on a file of the project that is a link out of it. Without it, the command takes the picture, and names it on stderr.
-* `--force` - write an item that has no seal, or that changed in the project after the export. The text in the file replaces that change. An item whose compiled text changed, or that the file holds more than one time, is still not written.
+* `--force` - write an item that has no seal, or that changed in the project after the export. The text in the file replaces that change. An item whose compiled text changed, or that the file holds more than one time with an edit, is still not written. With a text form in the selector, an item whose text is not as it was at the export is also not written.
 
 **Exit status**
 

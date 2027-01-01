@@ -49,7 +49,8 @@ Each item in an export file has a seal. The seal records the text of the item at
 \fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>You changed the compiled text of the item.\
 {\listtext	\uc0\u8226 	}The item changed in the project after the export. Your file would remove that change.\
 {\listtext	\uc0\u8226 	}The item has no seal.\
-{\listtext	\uc0\u8226 	}The item is in the file more than one time. Keep one copy of it, with your changes, and import the file again.\
+{\listtext	\uc0\u8226 	}The item is in the file more than one time, and one of the copies has an edit. Keep one copy of it, with your changes, and import the file again.\
+{\listtext	\uc0\u8226 	}The selector has a text form, and the text that it names in the item is not as it was at the export. The place of your text is then not known. Export the item by its ID, and make the edit there.\
 {\listtext	\uc0\u8226 	}The file has text for an item whose text the text form of the selector does not match. Export the item by its ID, and make the edit there.\
 \pard\sa280\pardirnatural\partightenfactor0
 
@@ -57,7 +58,10 @@ Each item in an export file has a seal. The seal records the text of the item at
 \f2\fs22 --force
 \f0\fs26 <!$Scr_Cs::0> writes an item that changed in the project after the export. It replaces that change with the text in your file. <$Scr_Cs::0>
 \f2\fs22 --force
-\f0\fs26 <!$Scr_Cs::0> also writes an item that has no seal. It never writes an item whose compiled text you changed, or an item in one of the last two conditions.\
+\f0\fs26 <!$Scr_Cs::0> also writes an item that has no seal. It never writes an item whose compiled text you changed, or an item in one of the last three conditions. With a text form in the selector, it also does not write an item that has no seal.\
+<$Scr_Cs::0>
+\f2\fs22 item import
+\f0\fs26 <!$Scr_Cs::0> passes over an item that has nothing to write, and does not tell you. This is so in three conditions: the file holds the item more than one time with no edit, the project already has the text in the file, or the export showed no text of the item.\
 <$Scr_Cs::0>
 \f2\fs22 item export
 \f0\fs26 <!$Scr_Cs::0> replaces the two files where they are there already. It does not replace a file that holds text that is not in the project, such as an edit that you did not import. It then writes nothing, and exits with status 1. The seals of the file tell it so. In the JSON file, each item has a seal for all that it holds, also its title. The Markdown file ends with one for all its text. To replace the file and lose its text, add <$Scr_Cs::0>

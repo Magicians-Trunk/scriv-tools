@@ -125,7 +125,7 @@ const itemImportArgs = {
   force: {
     type: 'boolean',
     description:
-      'Take an item when its text has no seal from the export, or when the item changed in the project after the export. The edit writes over that change. The command still refuses an item whose compiled text changed.',
+      'Take a whole item when its text has no seal from the export, or when the item changed in the project after the export. The edit writes over that change. The command still refuses an item whose compiled text changed, and an item that the file holds more than once with an edit. With a text form in the selector, it also refuses an item whose selected text is not as at the export.',
   },
   ...saving,
 } satisfies ArgsDef;
@@ -234,7 +234,7 @@ export const textCommands = {
   import: defineInputCommand({
     name: 'scriv-tools item import',
     meta: {
-      description: `Put an edited .md or .json file back into the items that a selector names, and save the project. The command reads the items again first. If the command cannot make a change, it writes nothing. It takes only the text of each item, not the compiled text. It refuses an item if its compiled text changed, if the item changed in the project after the export, or if the file holds the item more than once. It saves the other items, and then fails. ${FORMS} A new picture comes in from the path of its file. A relative path starts from the folder that the project is in.`,
+      description: `Put an edited .md or .json file back into the items that a selector names, and save the project. The command reads the items again first. If the command cannot make a change, it writes nothing. It takes only the text of each item, not the compiled text. It refuses an item if its compiled text changed, if the item changed in the project after the export, or if the file holds the item more than once with an edit. It saves the other items, and then fails. ${FORMS} A new picture comes in from the path of its file. A relative path starts from the folder that the project is in.`,
     },
     args: itemImportArgs,
     input: itemImportInput,
