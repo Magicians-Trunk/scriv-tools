@@ -330,5 +330,6 @@ export async function findText(
   if (found.length === 0) {
     throw nothingMatches(selector);
   }
-  return placesOf(found);
+  // A section holds each section inside it, also one whose heading has the same text.
+  return placesOf([...new Set(found)]);
 }

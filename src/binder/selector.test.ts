@@ -117,6 +117,18 @@ describe('findText', () => {
     expect(last.map(({ item, first, count }) => [item.id, first, count])).toEqual([['B', 1, 2]]);
   });
 
+  it('gives a section once, where a section inside it has the same heading', async () => {
+    const { dir, files } = fixtureFiles({
+      items: [{ id: 'A', text: `${heading(1, 'Top')}first${PARA}${heading(2, 'Top')}second` }],
+    });
+    const project = await openInMemory(dir, files);
+    const documents = projectDocuments(dir, files).promises;
+    const items = await findItems(project, documents, { kind: 'id', id: 'A' });
+    expect(await findText(items, documents, { kind: 'heading', text: 'Top' })).toEqual([
+      { item: items[0], first: 0, count: 4 },
+    ]);
+  });
+
   it('reads a heading whose tags open and close across paragraphs', async () => {
     const { dir, files } = fixtureFiles({
       items: [{ id: 'A', title: 'A', text: `<$Scr_H::1>Title${PARA}<!$Scr_H::1>body${PARA}` }],

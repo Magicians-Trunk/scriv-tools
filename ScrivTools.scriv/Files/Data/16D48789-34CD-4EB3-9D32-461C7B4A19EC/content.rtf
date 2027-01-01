@@ -94,7 +94,9 @@
 \f2\fs22 PATH.md
 \f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
 \f2\fs22 PATH.json
-\f0\fs26 <!$Scr_Cs::0>. The Markdown file is for text, headings, lists, quotes and code. The JSON file holds the paragraphs of each item as typed data, for all other changes.\
+\f0\fs26 <!$Scr_Cs::0>. With a text form in the selector, it writes only the items whose text the text form names, as <$Scr_Cs::0>
+\f2\fs22 item find
+\f0\fs26 <!$Scr_Cs::0> lists them. The Markdown file is for text, headings, lists, quotes and code. The JSON file holds the paragraphs of each item as typed data, for all other changes.\
 After the text of each item, both files hold its compiled text, which is read-only. In Markdown, the compiled text is a fenced block between the comments <$Scr_Cs::0>
 \f2\fs22 <!-- compiled ID \'85 -->
 \f0\fs26 <!$Scr_Cs::0> and <$Scr_Cs::0>
@@ -226,7 +228,7 @@ After the text of each item, both files hold its compiled text, which is read-on
 \f0\b0 \
 <$Scr_Cs::0>
 \f2\fs22 item import
-\f0\fs26 <!$Scr_Cs::0> reads the items again, then makes the changes in the file. It uses only the text of each item. It does not write an item whose compiled text changed. Without <$Scr_Cs::0>
+\f0\fs26 <!$Scr_Cs::0> reads the items again, then makes the changes in the file. It uses only the text of each item. It does not write an item whose compiled text changed, or an item that the file holds more than one time. Without <$Scr_Cs::0>
 \f2\fs22 --force
 \f0\fs26 <!$Scr_Cs::0>, it does not write an item that changed in the project after the export, or an item with no seal. It saves the other items. When one change cannot go into the project, it writes nothing. A new picture comes in from the path of its file. See {\field{\*\fldinst{HYPERLINK "tasks.md#add-a-picture"}}{\fldrslt Add a picture}}.\
 
@@ -253,7 +255,7 @@ After the text of each item, both files hold its compiled text, which is read-on
 \f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - stop on a new picture outside the project, and on a file of the project that is a link out of it. Without it, the command takes the picture, and names it on stderr.\
 {\listtext	\uc0\u8226 	}<$Scr_Cs::0>
 \f2\fs22 \cf0 --force
-\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - write an item that has no seal, or that changed in the project after the export. The text in the file replaces that change. An item whose compiled text changed is still not written.\
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> - write an item that has no seal, or that changed in the project after the export. The text in the file replaces that change. An item whose compiled text changed, or that the file holds more than one time, is still not written.\
 \pard\sa280\pardirnatural\partightenfactor0
 
 \fs26 \cf0 <!$Scr_Ps::1>

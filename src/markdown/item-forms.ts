@@ -69,6 +69,8 @@ export interface ReadItem {
   first: number;
   /** How many paragraphs the form shows. */
   count: number;
+  /** Whether the form has places, and none of them is in this item. */
+  isPassedOver?: boolean;
 }
 
 /** The edits a changed form comes to, and what stops it. With any problem, it makes none. */
@@ -114,23 +116,23 @@ function stretchOf(read: ReadParagraph[], item: string, places: TextPlace[] | un
   if (!places) {
     return { first: 0, count: read.length };
   }
+  const own = places.filter((place) => place.item.id === item);
   const held = (each: ReadParagraph) =>
-    places.some(
-      (place) =>
-        place.item.id === item &&
-        place.first <= each.paragraph &&
-        each.paragraph < place.first + place.count,
+    own.some(
+      (place) => place.first <= each.paragraph && each.paragraph < place.first + place.count,
     );
   const tables = new Set(read.filter(held).flatMap(({ cell }) => (cell ? [cell.table] : [])));
   const shown = (each: ReadParagraph) => held(each) || (each.cell && tables.has(each.cell.table));
+  const isPassedOver = own.length === 0;
   const first = read.findIndex(shown);
   return first === -1
-    ? { first: 0, count: 0 }
-    : { first, count: read.findLastIndex(shown) + 1 - first };
+    ? { first: 0, count: 0, isPassedOver }
+    : { first, count: read.findLastIndex(shown) + 1 - first, isPassedOver };
 }
 
 /**
- * Reads items, with the items under them, to change, each paragraph with its direct look. Given
+ * Reads items, with the items under them, to change, each paragraph with its direct look. It reads
+ * an item once, also where one of the others holds it. Given
  * places, it reads only the stretch from the first paragraph they hold to the last, and all of any
  * table they reach into, so that what it does not read does not change. It reads one item after
  * another.
@@ -143,7 +145,7 @@ export async function readItems(
   const { promises } = documents;
   const looks = new PlainLooks(project, promises);
   const found: ReadItem[] = [];
-  for (const item of flatten(items)) {
+  for (const item of new Set(flatten(items))) {
     const document = await promises.text(item.id);
     const body = await bodyLook(looks, item.id);
     const paragraphs = readParagraphs(project, document, { placeholders: true });
@@ -205,8 +207,9 @@ export const markdownItems = (
   );
 
 /**
- * Items, with the items under them, in both forms to edit, each with its compiled text from the
- * format named or the one last used. `stopped` says why none has it, when the compile could not
+ * Items, with the items under them, in both forms to edit, each once, with its compiled text from
+ * the format named or the one last used. Given places, it leaves out each item that they are not in.
+ * `stopped` says why none has it, when the compile could not
  * run. `ordered` gives the model the order that its compile runs in, in place of Scrivener's.
  */
 export async function exportItems(
@@ -217,7 +220,7 @@ export async function exportItems(
 ) {
   // The form shows the text itself, also where the compile stops and gives no compiled text.
   refuseLeavingLinks(model.project, options ?? {});
-  const read = await readItems(model, items, places);
+  const read = (await readItems(model, items, places)).filter(({ isPassedOver }) => !isPassedOver);
   const ids = new Set(read.map(({ item }) => item));
   const compiles = await itemCompiles(model.project, { format, fileType }, options, ids, ordered);
   return {

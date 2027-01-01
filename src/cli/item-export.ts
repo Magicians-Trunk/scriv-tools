@@ -58,7 +58,7 @@ const COMPILED =
   'The item import command does not read it, and refuses an item whose compiled text changed.';
 
 /** What `item export` does, as its help says it. */
-export const ITEM_EXPORT = `Write the items that a selector names to two files, <output>.md and <output>.json, for you to edit. The command replaces the two files where they are there already. If a file holds text that is not in the project, the command writes nothing, and --replace replaces the file. ${FORMS} ${COMPILED}`;
+export const ITEM_EXPORT = `Write the items that a selector names to two files, <output>.md and <output>.json, for you to edit. An item form also brings the items under them. With a text form, the command writes only the items whose text it names, as item find lists them. The command replaces the two files where they are there already. If a file holds text that is not in the project, the command writes nothing, and --replace replaces the file. ${FORMS} ${COMPILED}`;
 
 /** The arguments of `item export`. */
 export const itemExportArgs = {
@@ -178,7 +178,8 @@ export async function runItemExport(
 ): Promise<void> {
   const { project: held, model, selector } = await selected(args);
   const { found, places } = await select(model, selector);
-  await warnOfSynopses(model.project, model.documents, flatten(found));
+  const exported = new Set(places ? places.map(({ item }) => item) : flatten(found));
+  await warnOfSynopses(model.project, model.documents, [...exported]);
   const roles = await formRolesOf(model, args.mapping);
   const form = {
     places,

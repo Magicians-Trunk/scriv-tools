@@ -34,24 +34,49 @@ export const importOptionsSchema = z.object({
 /** How an import takes a form back. See `importOptionsSchema`. */
 export type ImportOptions = z.infer<typeof importOptionsSchema>;
 
+const NO_PLACE =
+  'The selector names no text in it, so the import does not know where the words of the file go. Export the item by its ID and make the edit there.';
+
+/** An item as a form holds it, with its own words as paragraphs or as blocks. */
+type FormItem = { item: string; seal?: string; compiled?: CompiledText; broken?: string } & (
+  | { paragraphs: readonly unknown[] }
+  | { blocks: readonly unknown[] }
+);
+
 /**
- * Each item's refusal, when its compiled block or text is not as written or, unless forced, the
- * item has no seal or changed after the export.
+ * Each item's refusal, when its compiled block or text is not as written, when the form has words
+ * for an item that its places are not in or, unless forced, when the item has no seal or changed
+ * after the export. An item that the form holds more than once has one refusal, also where its
+ * copies are alike.
  */
-export const refusals = (
-  read: { item: string; seal?: string; compiled?: CompiledText; broken?: string }[],
+export function refusals(
+  read: readonly FormItem[],
   items: ReadItem[],
   shown: (each: ReadItem) => unknown,
   { force }: ImportOptions,
-) =>
-  read.flatMap(({ item, seal, compiled, broken }): Refusal[] => {
+): Refusal[] {
+  const copies = Map.groupBy(read, ({ item }) => item);
+  return [...copies].flatMap(([item, [first, ...others]]): Refusal[] => {
+    if (others.length > 0) {
+      const times = others.length + 1;
+      return [
+        {
+          item,
+          reason: `The file holds it ${times} times. Keep one copy of it, with your changes, and import the file again.`,
+        },
+      ];
+    }
+    const { seal, compiled, broken, ...own } = first!;
     const now = items.find((each) => each.item === item);
+    const words = 'blocks' in own ? own.blocks : own.paragraphs;
     const reason =
       broken ??
       compiledChange(compiled) ??
-      (force ? undefined : sinceExport(seal, now && sealOf(shown(now))));
+      (force ? undefined : sinceExport(seal, now && sealOf(shown(now)))) ??
+      (now?.isPassedOver && words.length > 0 ? NO_PLACE : undefined);
     return reason === undefined ? [] : [{ item, reason }];
   });
+}
 
 /** What a form holds for the items it does not refuse. */
 export function taken<T extends { item: string }>(read: T[], refused: Refusal[]): T[] {
