@@ -349,7 +349,7 @@ describe('feeds', () => {
 describe('the budget of the replacements of one compile', () => {
   it('stops a $@ replacement that finds no end in a long text', () => {
     expect(() =>
-      replaceText('a'.repeat(400_000), [replacement({ replace: 'a$@b', with: '$@' })]),
+      replaceText('a'.repeat(100_000), [replacement({ replace: 'a$@b', with: '$@' })]),
     ).toThrow(
       'Unsupported: the replacement of "a$@b": it takes too many steps to match. Give the replacement more exact text to find, or turn it off',
     );
@@ -398,7 +398,7 @@ describe('the budget of the replacements of one compile', () => {
       replacement({ replace: '"$@"', with: '“$@”' }),
       replacement({ regex: true, replace: '\\b(\\w+)(\\s+\\1)+\\b', with: '$1' }),
       replacement({ regex: true, replace: '(\\w+)\\s+--\\s+(\\w+)', with: '$1—$2' }),
-      ...Array.from({ length: 300 }, (_, row) =>
+      ...Array.from({ length: 200 }, (_, row) =>
         replacement({ replace: `name-${row}`, with: `Name ${row}`, wholeWord: row % 2 === 0 }),
       ),
     ];

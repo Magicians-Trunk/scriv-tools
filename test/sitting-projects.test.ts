@@ -421,25 +421,26 @@ describe('project 1 of the sitting', () => {
     expect(itemTitled(building, ENDS_IN_RAW).metadata!.sectionType?.id).toBe(type.id);
   });
 
+  let written: (readonly [title: string, text: string])[];
+  beforeAll(async () => {
+    written = [...compiledTexts(building), ...(await layoutTexts(building))];
+  });
+
   it.each([
     ['the project', () => readCompileChoices(building.project).replacements],
     ['the format', () => FORMAT_REPLACEMENTS],
-  ])(
-    'has no replacement of %s that changes a text outside the lines made for it',
-    async (_, read) => {
-      const rows = read();
-      expect(rows.length).toBeGreaterThan(0);
-      const written = [...compiledTexts(building), ...(await layoutTexts(building))];
-      const elsewhere = written.filter(([title]) => !REPLACED_ITEMS.includes(title));
-      const changed = rows.flatMap((row) => {
-        const run = newReplacer();
-        return elsewhere
-          .filter(([, text]) => run(BoundText.of(text), [{ ...row, ignore: false }]).text !== text)
-          .map(([title]) => [row.replace, title]);
-      });
-      expect(changed).toEqual([]);
-    },
-  );
+  ])('has no replacement of %s that changes a text outside the lines made for it', (_, read) => {
+    const rows = read();
+    expect(rows.length).toBeGreaterThan(0);
+    const elsewhere = written.filter(([title]) => !REPLACED_ITEMS.includes(title));
+    const changed = rows.flatMap((row) => {
+      const run = newReplacer();
+      return elsewhere
+        .filter(([, text]) => run(BoundText.of(text), [{ ...row, ignore: false }]).text !== text)
+        .map(([title]) => [row.replace, title]);
+    });
+    expect(changed).toEqual([]);
+  });
 
   it('gives the project replacements Whole Word, alone, with RegEx and with $@, and rows of marks to escape', () => {
     const replacements = readCompileChoices(building.project).replacements;

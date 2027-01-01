@@ -123,21 +123,38 @@ describe('bold in a list item, as Scrivener holds it', () => {
     });
   });
 
-  it('keeps an item’s bold when it leaves the list, and when it comes back into it', async () => {
-    const files = copied();
+  describe('an item that leaves the list', () => {
     const plain = EGETI.slice(2);
-    await importChanged(files, (markdown) => markdown.replace(EGETI, `\n${plain}\n`));
-    const left = await paragraphOf(files, 'Egeti');
-    expect(left).toMatchObject({
-      text: [{ text: 'Egeti', bold: true }, { text: ': Quiame eanu ultricesimp velitfaci-style' }],
+    let taken: MemoryFiles;
+    beforeAll(async () => {
+      taken = copied();
+      await importChanged(taken, (markdown) => markdown.replace(EGETI, `\n${plain}\n`));
     });
-    expect(left?.list).toBeUndefined();
-    await importChanged(files, (markdown) => markdown.replace(`\n${plain}`, EGETI));
-    expect(await paragraphOf(files, 'Egeti')).toMatchObject({
-      style: 'Bullet List',
-      text: [{ text: 'Egeti', bold: true }, { text: ': Quiame eanu ultricesimp velitfaci-style' }],
+
+    it('keeps its bold', async () => {
+      const left = await paragraphOf(taken, 'Egeti');
+      expect(left).toMatchObject({
+        text: [
+          { text: 'Egeti', bold: true },
+          { text: ': Quiame eanu ultricesimp velitfaci-style' },
+        ],
+      });
+      expect(left?.list).toBeUndefined();
     });
-    expect(await exported(files)).toContain(EGETI);
+
+    it('keeps its bold when it comes back into it', async () => {
+      const files = taken.copy();
+      imported.add(files);
+      await importChanged(files, (markdown) => markdown.replace(`\n${plain}`, EGETI));
+      expect(await paragraphOf(files, 'Egeti')).toMatchObject({
+        style: 'Bullet List',
+        text: [
+          { text: 'Egeti', bold: true },
+          { text: ': Quiame eanu ultricesimp velitfaci-style' },
+        ],
+      });
+      expect(await exported(files)).toContain(EGETI);
+    });
   });
 });
 

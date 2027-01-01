@@ -7,6 +7,9 @@ name: CI
 # the pull request stays ready. It also runs on each push to main, and on each change in main's merge
 # queue. The queue's run checks its own commit: the queue's base commit with the change on top. No
 # label or button starts the full run. Only the draft state decides.
+#
+# The tests run in parts, side by side, each on a share of the test files. The job `check` merges the
+# reports of the parts, and checks the coverage over all of them.
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
@@ -28,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stage: ${{ fromJSON(github.event.pull_request.draft && '["lint","typecheck"]' || '["lint","typecheck","test","build"]') }}
+        stage: ${{ fromJSON(github.event.pull_request.draft && '["lint","typecheck"]' || '["lint","typecheck","test 1/6","test 2/6","test 3/6","test 4/6","test 5/6","test 6/6","build"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -43,6 +46,26 @@ jobs:
         if: matrix.stage == 'lint'
         run: vp fmt --check
       - run: vp run ${{ matrix.stage }}
+        if: ${{ !startsWith(matrix.stage, 'test ') }}
+      # A part covers only some of the code, so it checks no threshold. The job `check` does.
+      - name: One part of the tests
+        if: startsWith(matrix.stage, 'test ')
+        env:
+          STAGE: ${{ matrix.stage }}
+        run: >-
+          vp test run --shard="${STAGE#test }" --reporter=default --reporter=blob
+          --coverage --coverage.reporter=text-summary
+          --coverage.thresholds.lines=0 --coverage.thresholds.branches=0
+          --coverage.thresholds.functions=0 --coverage.thresholds.statements=0
+      - name: Report of the part
+        if: startsWith(matrix.stage, 'test ')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tests-${{ strategy.job-index }}
+          path: .vitest/blob/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
       - name: Slop check
         if: matrix.stage == 'lint'
         run: vp run slop:check
@@ -72,7 +95,7 @@ jobs:
   check:
     name: Check
     needs: [checks, secrets]
-    if: ${{ !cancelled() }}
+    if: ${{ always() }}
     runs-on: ubuntu-latest
     steps:
       - name: Every check passed
@@ -81,3 +104,22 @@ jobs:
         run: |
           echo "Results: $RESULTS"
           for result in $RESULTS; do [ "$result" = success ] || exit 1; done
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: ${{ !github.event.pull_request.draft }}
+        with:
+          persist-credentials: false
+      - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
+        if: ${{ !github.event.pull_request.draft }}
+        with:
+          node-version-file: .node-version
+          cache: true
+      - name: Reports of the parts
+        if: ${{ !github.event.pull_request.draft }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: tests-*
+          path: .vitest/blob
+          merge-multiple: true
+      - name: Coverage over all the parts
+        if: ${{ !github.event.pull_request.draft }}
+        run: vp test run --merge-reports --coverage

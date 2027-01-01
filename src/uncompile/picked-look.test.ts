@@ -77,6 +77,17 @@ async function twoRows() {
   return made;
 }
 
+/** Two rows that each bring one change in, and the pick of the fix of the first. */
+async function firstPicked() {
+  const made = await twoRows();
+  const drift = await driftOf(made);
+  const [first, second] = drift.changed.flatMap(({ changes }) => changes);
+  const offered = await pickedLook(made.given, drift, { of: [first!.key] });
+  const choice = choicesIn(offered.files)[0]!;
+  const picks = [{ ...choice.fixes[0]!, file: choice.file }];
+  return { made, drift, first: first!, second: second!, choice, picks };
+}
+
 /** The changes of a renamed item's file with the fix of a kind picked. */
 async function withFix(kind: FixKind) {
   const made = await renamed();
@@ -515,19 +526,25 @@ describe('the fixes of a setting', () => {
     ]);
   });
 
-  it('bring the change in once picked, with no trial of any other setting', async () => {
-    const made = await twoRows();
-    const drift = await driftOf(made);
-    const [first, second] = drift.changed.flatMap(({ changes }) => changes);
-    const offered = await pickedLook(made.given, drift, { of: [first!.key] });
-    const [choice] = choicesIn(offered.files);
-    const picks = [{ ...choice!.fixes[0]!, file: choice!.file }];
-    const picked = await pickedLook(made.given, drift, { picks });
-    expect(picked.dropped).toEqual([]);
-    expect(mapsIn(picked.files)).toEqual({ [first!.key]: 'item', [second!.key]: 'none' });
-    expect(choicesIn(picked.files)).toEqual([{ ...choice, answer: picks[0]!.id }]);
-    const more = await pickedLook(made.given, drift, { picks, of: [second!.key] });
-    expect(choicesIn(more.files)).toMatchObject([{ id: choice!.id }, { keys: [second!.key] }]);
+  describe('once one is picked', () => {
+    let rows: Awaited<ReturnType<typeof firstPicked>>;
+    beforeAll(async () => {
+      rows = await firstPicked();
+    });
+
+    it('bring the change in, with no trial of any other setting', async () => {
+      const { made, drift, first, second, choice, picks } = rows;
+      const picked = await pickedLook(made.given, drift, { picks });
+      expect(picked.dropped).toEqual([]);
+      expect(mapsIn(picked.files)).toEqual({ [first.key]: 'item', [second.key]: 'none' });
+      expect(choicesIn(picked.files)).toEqual([{ ...choice, answer: picks[0]!.id }]);
+    });
+
+    it('are tried for another change that is asked of', async () => {
+      const { made, drift, second, choice, picks } = rows;
+      const more = await pickedLook(made.given, drift, { picks, of: [second.key] });
+      expect(choicesIn(more.files)).toMatchObject([{ id: choice.id }, { keys: [second.key] }]);
+    });
   });
 
   it('are tried for no pick of another kind', async () => {

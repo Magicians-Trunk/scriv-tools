@@ -187,9 +187,9 @@ const withSetting = ({ base = {}, ...on }: Trial): Setup => ({
   scrivx: both(base.scrivx, on.scrivx),
 });
 
-/** A setup's project in memory, with each value of its `set` in its place. */
-async function writtenSetup(setup: Setup, fileType: FileType = MULTIMARKDOWN) {
-  const { set = {}, text, item, files: added = {}, options: _options, ...rest } = setup;
+/** A setup's project in memory, with its two settings files as read, and no value of its `set`. */
+async function readSetup(setup: Setup) {
+  const { set: _set, text, item, files: _files, options: _options, ...rest } = setup;
   const alone = text !== undefined || item !== undefined;
   const { dir, files } = fixtureFiles({
     ...rest,
@@ -206,9 +206,20 @@ async function writtenSetup(setup: Setup, fileType: FileType = MULTIMARKDOWN) {
     await readXmlAsync(settingsFile, compileXml.name, files.promises),
     newUnread(),
   );
+  return { dir, files, formatFile, settingsFile, model, settings };
+}
+
+/** The project of a setup as read, with each value of its `set` in its place, and its own files. */
+async function writtenOver(
+  read: Awaited<ReturnType<typeof readSetup>>,
+  { set = {}, files: added = {} }: Setup,
+  fileType: FileType = MULTIMARKDOWN,
+) {
+  const { dir, formatFile } = read;
+  const files = read.files.copy();
   await files.writeAll([
-    [formatFile, bytes(setAll(scrformat.write(model), set, fileType))],
-    [settingsFile, bytes(setAll(compileXml.write(settings), set, fileType))],
+    [formatFile, bytes(setAll(scrformat.write(read.model), set, fileType))],
+    [read.settingsFile, bytes(setAll(compileXml.write(read.settings), set, fileType))],
     ...Object.entries(added).map(([at, held]): [string, Uint8Array] => [
       path.join(dir, at),
       bytes(held),
@@ -216,6 +227,13 @@ async function writtenSetup(setup: Setup, fileType: FileType = MULTIMARKDOWN) {
   ]);
   return { dir, files, formatFile };
 }
+
+/** A setup's project in memory, with each value of its `set` in its place. */
+const writtenSetup = async (setup: Setup, fileType?: FileType) =>
+  await writtenOver(await readSetup(setup), setup, fileType);
+
+/** The project that holds no setting of a trial, read once. */
+const plainSetup = readSetup({});
 
 /** All that a setup gives a compile: each file of its project, and what the compile takes besides. */
 async function givenBy(setup: Setup): Promise<string> {
@@ -236,7 +254,7 @@ export const isInProject = async (trial: Trial): Promise<boolean> =>
  * read names it. A Yes or No setting holds only `Yes` or `No`.
  */
 export async function oddYesOrNo(at: string, value: string): Promise<string[]> {
-  const { dir, files, formatFile } = await writtenSetup({ set: { [at]: value } });
+  const { dir, files, formatFile } = await writtenOver(await plainSetup, { set: { [at]: value } });
   const project = await openInMemory(dir, files);
   const { unsupported } = await readFormatFile(formatFile, files.promises);
   const unknown = [...project.unsupported.compileSettings.unknown, ...unsupported.unknown];

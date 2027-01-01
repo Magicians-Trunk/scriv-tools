@@ -5,7 +5,7 @@
  */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { describe, expect, it } from 'vite-plus/test';
+import { beforeAll, describe, expect, it } from 'vite-plus/test';
 import { heldFixture } from '../../test/held-fixture.ts';
 import type { HeldFolder } from '../../test/held-fixture.ts';
 import { readNotesAsync } from '../binder/binder-edit.ts';
@@ -32,35 +32,54 @@ async function held({ dir, held: copy }: HeldFolder) {
   return { project, files, documents: keptDocuments(dir, files) };
 }
 
+/** Reads each document of a project in every form, and names each form that gives an edit. */
+async function editsOfForms({ project, documents }: Awaited<ReturnType<typeof held>>) {
+  const roles = styleRoles(project);
+  const changed: string[] = [];
+  for (const { id } of flatten(project.binder)) {
+    const read = readParagraphs(project, await documents.promises.text(id), {
+      placeholders: true,
+    });
+    const shown = shownParagraphs(read, roles);
+    const markdown = markdownParagraphs(
+      readMarkdown(paragraphsMarkdown(shown, roles)),
+      shown,
+      roles,
+    );
+    const notes = readParagraphs(project, await documents.promises.text(id, 'notes'));
+    const lines = await readNotesAsync(project, documents.promises, id);
+    const retyped = retypedParagraphs(notes, lines === '' ? [] : lines.split('\n'));
+    if (paragraphEdits(id, read, shown, roles).length > 0) {
+      changed.push(`${id} as read`);
+    }
+    if (paragraphEdits(id, read, markdown, roles).length > 0) {
+      changed.push(`${id} as Markdown`);
+    }
+    if (paragraphEdits(id, notes, retyped).length > 0) {
+      changed.push(`${id} notes as lines`);
+    }
+  }
+  return changed;
+}
+
 describe.each(names)('%s read and rewritten', (name) => {
   const fixture = heldFixture(name);
-  it('gives no edit from any form of a document, and saves no file', async () => {
-    const { project, files, documents } = await held(fixture);
-    const roles = styleRoles(project);
-    const changed: string[] = [];
+  /** The project that every form was read from, so that the save sees a document that a read changed. */
+  let read: Awaited<ReturnType<typeof held>>;
+  let changed: string[];
+  beforeAll(async () => {
+    read = await held(fixture);
+    changed = await editsOfForms(read);
+  });
+
+  it('gives no edit from any form of a document', () => {
+    expect(changed).toEqual([]);
+  });
+
+  it('saves no file for the documents that were read', async () => {
+    const { project, files, documents } = read;
     const changes = new Map();
     for (const { id } of flatten(project.binder)) {
-      const read = readParagraphs(project, await documents.promises.text(id), {
-        placeholders: true,
-      });
-      const shown = shownParagraphs(read, roles);
-      const markdown = markdownParagraphs(
-        readMarkdown(paragraphsMarkdown(shown, roles)),
-        shown,
-        roles,
-      );
-      const notes = readParagraphs(project, await documents.promises.text(id, 'notes'));
-      const lines = await readNotesAsync(project, documents.promises, id);
-      const retyped = retypedParagraphs(notes, lines === '' ? [] : lines.split('\n'));
-      if (paragraphEdits(id, read, shown, roles).length > 0) {
-        changed.push(`${id} as read`);
-      }
-      if (paragraphEdits(id, read, markdown, roles).length > 0) {
-        changed.push(`${id} as Markdown`);
-      }
-      if (paragraphEdits(id, notes, retyped).length > 0) {
-        changed.push(`${id} notes as lines`);
-      }
       const has = (file: string) =>
         isThere(files.promises, path.join(project.dir, 'Files', 'Data', id, file));
       const change = {
@@ -72,7 +91,6 @@ describe.each(names)('%s read and rewritten', (name) => {
         changes.set(id, change);
       }
     }
-    expect(changed).toEqual([]);
     files.takeChanges();
     expect(await saveProject(project, { documents: changes })).toMatchObject({
       written: [],

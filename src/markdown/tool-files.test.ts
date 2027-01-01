@@ -1,5 +1,5 @@
 /** Files as AI tools write them: a README, rules for agents, a skill, a plan, a hand-off and a how-to. */
-import { describe, expect, it } from 'vite-plus/test';
+import { beforeAll, describe, expect, it } from 'vite-plus/test';
 import { again } from '../../test/ingest-again.ts';
 import {
   blank,
@@ -10,6 +10,7 @@ import {
   modelOf,
   ROOT,
 } from '../../test/ingested-folder.ts';
+import type { Blank } from '../../test/ingested-folder.ts';
 import { markdownMeaning } from './markdown-meaning.ts';
 import { TOOL_FILES } from '../../test/tool-files.ts';
 import { classifyFolder } from './classify-folder.ts';
@@ -47,10 +48,21 @@ describe('files as AI tools write them', () => {
     expect(meanings(back)).toEqual(meanings(TOOL_FILES));
   });
 
-  it('have a second ingest that changes nothing', async () => {
-    const project = await inOwnStyle(TOOL_FILES);
-    expect(await rawOf(project)).toEqual(LINE);
-    await ingested(project);
-    expect(await again(project)).toMatchObject({ leftOut: [], changedItems: 0 });
+  describe('in a project in their style, which took them in', () => {
+    let project: Blank;
+    let raw: Awaited<ReturnType<typeof rawOf>>;
+    beforeAll(async () => {
+      project = await inOwnStyle(TOOL_FILES);
+      raw = await rawOf(project);
+      await ingested(project);
+    });
+
+    it('have one raw block alone', () => {
+      expect(raw).toEqual(LINE);
+    });
+
+    it('have a second ingest that changes nothing', async () => {
+      expect(await again(project)).toMatchObject({ leftOut: [], changedItems: 0 });
+    });
   });
 });

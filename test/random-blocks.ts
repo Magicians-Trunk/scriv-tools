@@ -366,13 +366,28 @@ export async function emptyParagraphs(project: Blank): Promise<number> {
 /** The items of the project's lists whose number in Scrivener is not the one in the file. */
 const wrongNumbers = async (project: Blank) => listLines(misnumbered(await listItems(project)));
 
-/** A project that took a file in once, whose format and item set its blocks apart in this way. */
-export async function blocksTaken(text: string, spacing: Spacing): Promise<Blank> {
+/** Makes the project that `blocksTaken` gives a copy of. */
+async function takeBlocks(text: string, spacing: Spacing): Promise<Blank> {
   const project = await taken({ 'a.md': text }, (made) => setSpacing(made, spacing));
   if (spacing.typed) {
     await typeApart(project);
   }
   return project;
+}
+
+/** Each project that `blocksTaken` made, by what it made it from. */
+const madeProjects = new Map<string, Promise<Blank>>();
+
+/**
+ * A project that took a file in once, whose format and item set its blocks apart in this way. Each
+ * call gives a copy of its own, and only the first with the same file makes the project.
+ */
+export async function blocksTaken(text: string, spacing: Spacing): Promise<Blank> {
+  const from = JSON.stringify([text, spacing]);
+  const made = madeProjects.get(from) ?? takeBlocks(text, spacing);
+  madeProjects.set(from, made);
+  const project = await made;
+  return { ...project, files: project.files.copy() };
 }
 
 /** Takes one made-up file in, edits it once, and takes it in again. */

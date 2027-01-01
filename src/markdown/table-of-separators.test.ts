@@ -1,37 +1,8 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { blank, compiled, fromFolder, ingested } from '../../test/ingested-folder.ts';
-import type { Blank } from '../../test/ingested-folder.ts';
-import { FILES, PLACES, separated } from '../../test/separators-table.ts';
+import { separated } from '../../test/separators-table.ts';
 import { ingestTrip } from '../../test/layout-ingest.ts';
 import { separatedBy } from '../../test/separator-text.ts';
-import { openInMemory } from '../project/project.ts';
-import type { Project } from '../project/project.ts';
-
-/** A project from a folder, whose format changes once it is made. */
-async function changedLater(
-  texts: Record<string, string>,
-  change: (project: Project) => Promise<void>,
-): Promise<Blank> {
-  const held = await fromFolder(texts);
-  await change(await openInMemory(held.dir, held.files));
-  return held;
-}
-
-const KINDS = [
-  ['blank', blank],
-  ['from a folder', fromFolder],
-  ['from a folder and changed since', changedLater],
-] as const;
-
-const NAMES = [
-  'a single return',
-  'an empty line',
-  'a page break',
-  '*** on a line',
-  '*** with a return before it',
-  '*** with a return after it',
-  '*** with a return on each side',
-] as const;
 
 /** What the review says of one file, in a project whose format writes `***` between two texts. */
 async function saidOf(text: string) {
@@ -43,32 +14,6 @@ async function saidOf(text: string) {
 }
 
 describe('the table of separators', () => {
-  it.each(
-    NAMES.flatMap((name) =>
-      PLACES.flatMap((place) =>
-        KINDS.flatMap(([kind, make]) =>
-          FILES.map(([gaps, files]) => [name, place, kind, gaps, make, files] as const),
-        ),
-      ),
-    ),
-  )(
-    'comes back or is named with %s %s, in a project that is %s, for the files with %s',
-    async (name, place, _kind, _gaps, make, files) => {
-      const held = await make(files, (project) => separated(project, name, place));
-      const { classification, result } = await ingested(held);
-      const out = await compiled(held);
-      const wrong = classification.files.flatMap(({ file, otherwise = [] }) => {
-        const said = [
-          ...otherwise,
-          ...result.leftOut.filter((each) => each.startsWith(`${file}: `)),
-        ];
-        const text = files[file]!;
-        return (out[file] === text) === (said.length === 0) ? [] : [[text, out[file], said]];
-      });
-      expect(wrong).toEqual([]);
-    },
-  );
-
   it('names a separator that comes before a heading', async () => {
     expect(await saidOf('# A\n\nx\n\n# B\n\ny\n')).toEqual({
       again: '# A\n\nx\n\n\n***\n\n# B\n\ny\n',

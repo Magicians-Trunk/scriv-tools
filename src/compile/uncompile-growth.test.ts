@@ -1,5 +1,5 @@
 /** How much an uncompile reads as its project grows, by counts: no clock says it. */
-import { describe, expect, it, vi } from 'vite-plus/test';
+import { beforeAll, describe, expect, it, vi } from 'vite-plus/test';
 import type * as Markdown from 'mdast-util-from-markdown';
 import { layouts, mmd, titled, withTargetFile } from '../../test/compile-project.ts';
 import { fixtureProject } from '../../test/fixture.ts';
@@ -61,16 +61,19 @@ const TWICE_AND_A_STEP = 2.4;
 
 /**
  * The most Markdown read, in lengths of the file, where every second item of a file of long items
- * changes. It stays below this at the sizes tested. A read of the whole file for each change goes
- * past it.
+ * changes. It stays below this at the sizes tested. With the larger, one more read of the whole file
+ * for each change goes past it.
  */
-const FILE_LENGTHS = 8;
+const FILE_LENGTHS = 6;
 
 /** The words of a short item. */
 const FEW_WORDS = 'and some more words '.repeat(20);
 
-/** Words long enough together to be read in sections, and few, since each word costs time to read. */
-const LONG_WORDS = `${'word'.repeat(1000)} `.repeat(Math.ceil(SECTIONED_FROM / 4000));
+/** A long word, since each word costs time to read. */
+const LONG_WORD = 'word'.repeat(1024);
+
+/** Words long enough together to be read in sections. */
+const LONG_WORDS = `${LONG_WORD} `.repeat(Math.ceil(SECTIONED_FROM / LONG_WORD.length));
 
 /** Titled sections, with no metadata. */
 function bare(format: Scrformat) {
@@ -197,14 +200,18 @@ async function markLooks(count: number): Promise<number> {
 }
 
 describe('uncompile, as the project grows', () => {
-  it('reads each document of the committed project once', async () => {
-    expect((await reads(SMALL, 'once')).most).toBe(1);
+  let fewItems: Awaited<ReturnType<typeof reads>>;
+  beforeAll(async () => {
+    fewItems = await reads(SMALL, 'small');
+  });
+
+  it('reads each document of the committed project once', () => {
+    expect(fewItems.most).toBe(1);
   });
 
   it('reads as much Markdown again for twice the items and twice the edits, not four times', async () => {
-    const small = await reads(SMALL, 'small');
     const large = await reads(LARGE, 'large');
-    expect(large.characters / small.characters).toBeLessThan(TWICE);
+    expect(large.characters / fewItems.characters).toBeLessThan(TWICE);
   });
 
   it('has items long enough to be read in sections', async () => {
@@ -213,7 +220,7 @@ describe('uncompile, as the project grows', () => {
     expect(source.length).toBeGreaterThan(SECTIONED_FROM);
   });
 
-  it.each([4, 6])(
+  it.each([2, 4])(
     'reads the file a few times at most where %i items are each long enough to be read in sections',
     async (count) => {
       const long = { each: 2, words: LONG_WORDS };

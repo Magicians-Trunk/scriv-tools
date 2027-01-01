@@ -1,6 +1,7 @@
+/** The tests of the table of ends, for one kind of project. */
 import { describe, expect, it } from 'vite-plus/test';
-import { wrapped } from '../../test/ingest-again.ts';
-import { blank, compiled, fromFolder, ingested } from '../../test/ingested-folder.ts';
+import { wrapped } from './ingest-again.ts';
+import { blank, compiled, fromFolder, ingested } from './ingested-folder.ts';
 
 /** What can end an item's own text, by its kind. */
 const TAILS = {
@@ -85,13 +86,11 @@ function filesWith(suffix: string, end: string): Record<string, string> {
   return Object.fromEntries(texts.map((text, at) => [`${at}.md`, `${text}${end}`]));
 }
 
-/** A kind of project, and whether its compile takes the whitespace off the end of each document. */
-const KINDS = [
-  ['blank', blank, false],
-  ['blank', blank, true],
-  ['from a folder', fromFolder, false],
-  ['from a folder', fromFolder, true],
-] as const;
+/** How each kind of project comes to be. */
+const KINDS = { blank, 'from a folder': fromFolder };
+
+/** Whether the compile takes the whitespace off the end of each document. */
+const TRIMS = [false, true];
 
 /** What an ingest and its review say of each file. */
 function saidOf({ classification, result }: Awaited<ReturnType<typeof ingested>>) {
@@ -103,27 +102,32 @@ function saidOf({ classification, result }: Awaited<ReturnType<typeof ingested>>
   );
 }
 
-describe('the table of ends', () => {
-  it.each(
-    SUFFIXES.flatMap((suffix) =>
-      ENDS.flatMap((end) => KINDS.map((kind) => [suffix, end, ...kind] as const)),
-    ),
-  )(
-    'comes back or is named with the suffix %j and the end %j, in a project that is %s',
-    async (suffix, end, _kind, make, trims) => {
-      const files = filesWith(suffix, end);
-      const held = await make(files, async (project) => {
-        project.compileSettings!.projectSettings.options.removeTrailingWhitespace = trims;
-        if (suffix !== '') {
-          await wrapped(project, { prefix: '', suffix });
-        }
-      });
-      const said = saidOf(await ingested(held));
-      const out = await compiled(held);
-      const wrong = Object.entries(files).filter(
-        ([file, text]) => (out[file] === text) !== (said.get(file)!.length === 0),
-      );
-      expect(wrong.map(([file, text]) => [text, out[file], said.get(file)])).toEqual([]);
-    },
-  );
-});
+/** Tests each end of a file after each suffix of a layout, in a project of this kind. */
+export function testEnds(kind: keyof typeof KINDS): void {
+  describe('the table of ends', () => {
+    it.each(
+      SUFFIXES.flatMap((suffix) =>
+        ENDS.flatMap((end) =>
+          TRIMS.map((trims) => [suffix, end, kind, KINDS[kind], trims] as const),
+        ),
+      ),
+    )(
+      'comes back or is named with the suffix %j and the end %j, in a project that is %s',
+      async (suffix, end, _kind, make, trims) => {
+        const files = filesWith(suffix, end);
+        const held = await make(files, async (project) => {
+          project.compileSettings!.projectSettings.options.removeTrailingWhitespace = trims;
+          if (suffix !== '') {
+            await wrapped(project, { prefix: '', suffix });
+          }
+        });
+        const said = saidOf(await ingested(held));
+        const out = await compiled(held);
+        const wrong = Object.entries(files).filter(
+          ([file, text]) => (out[file] === text) !== (said.get(file)!.length === 0),
+        );
+        expect(wrong.map(([file, text]) => [text, out[file], said.get(file)])).toEqual([]);
+      },
+    );
+  });
+}

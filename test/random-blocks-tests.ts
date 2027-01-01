@@ -1,12 +1,13 @@
+/** The tests of made-up files of blocks, for one command. */
 import { describe, expect, it } from 'vite-plus/test';
-import { BLOCK_EDITS, randomBlocks, SPACING_NAMES } from '../../test/random-blocks.ts';
+import { BLOCK_EDITS, randomBlocks, SPACING_NAMES } from './random-blocks.ts';
 
 /** The seeds of the made-up files. */
 const SEEDS = [9, 10, 11, 12];
 
-describe.each(['item ingest', 'project uncompile'] as const)(
-  '%s: made-up files of blocks, set apart in each way',
-  (command) => {
+/** Tests each edit of each made-up file, with the command that takes the changed file in. */
+export function testRandomBlocks(command: 'item ingest' | 'project uncompile'): void {
+  describe(`${command}: made-up files of blocks, set apart in each way`, () => {
     const cases = SPACING_NAMES.flatMap((spacing) =>
       BLOCK_EDITS.flatMap((kind) => SEEDS.map((seed) => ({ spacing, kind, seed }))),
     );
@@ -32,5 +33,5 @@ describe.each(['item ingest', 'project uncompile'] as const)(
         expect(results.filter(({ came }) => came === 'named')).toEqual([]);
       },
     );
-  },
-);
+  });
+}
