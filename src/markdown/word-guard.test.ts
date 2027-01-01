@@ -103,4 +103,23 @@ describe('keepingWords', () => {
     const set = await guarded({ documents: [document] });
     expect(set).toEqual({ set: none, left: [LEFT('One')] });
   });
+
+  it('leaves each change with its new document, where that of another file stays out', async () => {
+    const { guarded, of, text } = await changing('One two. Four\n');
+    const made = { place: { under: 'DRAFT' as const }, collections: [], text: await text('c.md') };
+    const documents = [
+      { ...made, item: of('c.md'), file: FILE },
+      { ...made, item: of('b.md'), file: '/docs/b.md' },
+    ];
+    const part = { kind: 'text' as const, item: 'C' };
+    const files = documents.map(({ file }, document) => ({ file, changes: [{ part, document }] }));
+    const { set } = await guarded({ files, documents });
+    expect(set).toMatchObject({
+      files: [
+        { file: FILE, changes: [] },
+        { file: '/docs/b.md', changes: [{ document: 0 }] },
+      ],
+      documents: [documents[1]],
+    });
+  });
 });

@@ -84,6 +84,9 @@ export const withoutBoth = (made: Project): Promise<void> =>
 export const withoutAlerts = (made: Project): Promise<void> =>
   withoutStyles(made, (prefix) => prefix.startsWith('> [!'));
 
+/** What takes an item out of the compile, in the binder that holds it. */
+export type Leaves = (item: BinderItem, binder: BinderItem[]) => void;
+
 /** Takes an item out of the compile. */
 export function exclude(item: BinderItem): void {
   item.metadata!.includeInCompile = false;

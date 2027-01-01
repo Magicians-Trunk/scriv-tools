@@ -16,7 +16,7 @@ import { saveProject } from '../project/save.ts';
 
 describe.each(SECTION_GAPS)(
   'ingestByRules again: items that the compile leaves out, with $gap between sections',
-  ({ gap, make }) => {
+  ({ make }) => {
     it.each([
       ['excluded from the compile', exclude, undefined],
       ['in the Trash', trash, undefined],
@@ -34,11 +34,6 @@ describe.each(SECTION_GAPS)(
     });
 
     const OTHER = 'which stay out too: ';
-    // With no title, other words in the paragraph are text of the item before it. A single return joins them.
-    const BESIDE =
-      gap === 'a single return'
-        ? 'a project can\'t keep "Note: New words." apart'
-        : 'the text of "A"';
     it.each<[string, Partial<LayoutDesign>, string]>([
       [
         'a title before the text, in its paragraph',
@@ -50,7 +45,11 @@ describe.each(SECTION_GAPS)(
         { prefix: '::: note\n\n', suffix: '\n\n:::' },
         `${OTHER}"New words."`,
       ],
-      ['words before the text alone', { titles: false, prefix: 'Note: ' }, BESIDE],
+      [
+        'words before the text alone',
+        { titles: false, prefix: 'Note: ' },
+        `${OTHER}"Note: New words."`,
+      ],
     ])('adds no text again of such an item whose layout writes %s', async (_, around, named) => {
       const project = await taken({ 'a.md': SECTIONS }, titledTexts, make);
       await wrapped(await openInMemory(project.dir, project.files), around);

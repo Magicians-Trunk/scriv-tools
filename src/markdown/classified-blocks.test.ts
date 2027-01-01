@@ -286,7 +286,7 @@ async function changeOf(project: FixtureFiles, now: string) {
   const { reading } = await folderReading(model, styleRoles(model.project));
   const was = await compiledOne(project);
   const held = { reading, writing: compileWriting(model) };
-  return { was, text: heldChange(held, 'one.md', was, now, []).text };
+  return { was, text: heldChange(held, 'one.md', was, now).text };
 }
 
 /** A project with raw markup, whose character styles write the marks of bold, italics and both. */
