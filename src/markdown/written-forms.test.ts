@@ -206,13 +206,12 @@ describe('the blocks of a file that the compile writes in a form of its own', ()
     expect(await tripIn(format, text)).toEqual({ again: HEAD + text, otherwise: [] });
   });
 
-  it('are named for a list right before the footnotes, where its style ends in a break', async () => {
-    const held = await fromFolder({ 'a.md': `${HEAD}x[^cf1]\n\n* a\n\n[^cf1]: n\n` });
+  it('are none for a list right before the footnotes, where its style ends in a break', async () => {
+    const file = `${HEAD}x[^cf1]\n\n* a\n\n[^cf1]: n\n`;
+    const held = await fromFolder({ 'a.md': file });
     const { classification } = await ingested(held);
-    expect(await compiled(held)).toEqual({ 'a.md': `${HEAD}x[^cf1]\n\n* a\n\n\n[^cf1]: n\n` });
-    expect(classification.files[0]!.otherwise).toEqual([
-      'The compile writes empty lines more before 1 block, the first on line 7.',
-    ]);
+    expect(await compiled(held)).toEqual({ 'a.md': file });
+    expect(classification.files[0]!.otherwise).toBeUndefined();
   });
 
   it('count their first line from the start of the file, past its front matter', async () => {

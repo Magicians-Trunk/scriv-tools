@@ -155,6 +155,13 @@ const makesOtherList = (
   was?.style !== undefined &&
   was.style === listStyleOf({ ...shape, ordered: !shape.ordered }, roles);
 
+/** Whether an item in no style has a mark of the other kind now, bullets or numbers. */
+const changesPlainMark = (shape: BlockShape, was: WrittenParagraph | undefined): boolean =>
+  shape.kind === 'list' &&
+  was?.list !== undefined &&
+  was.style === undefined &&
+  was.list.ordered !== shape.ordered;
+
 /**
  * The style of a block as a paragraph. With `fits`, text that more than one style, or no style,
  * could make takes the style that the settings give it, as `fittedStyle` gives it.
@@ -177,6 +184,10 @@ export function paragraphStyle(
   const usual = style ?? styleOf(shape, was, roles, joins);
   if (fits === undefined || style !== undefined) {
     return usual;
+  }
+  if (fits.endsLists && changesPlainMark(shape, was)) {
+    // The list style writes a line break after its list, and the other items are in no style.
+    return undefined;
   }
   // A list's marker comes from the paragraph's list, not its style, so a list item with no style
   // compiles as one in its list style.
