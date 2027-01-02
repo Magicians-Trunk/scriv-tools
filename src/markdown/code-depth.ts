@@ -7,7 +7,7 @@ const MODULE_CODE = /(?:import|export) /y;
 const EMPTY_LINE = /\r?\n[ \t]*(?:\r?\n|$)|$/g;
 
 /** What is left of a line that holds nothing more. */
-const REST_OF_LINE = /[ \t]*(?:\r?\n|$)/y;
+export const REST_OF_LINE = /[ \t]*(?:\r?\n|$)/y;
 
 /**
  * What tells how deep code is: a comment, a string, a regular expression, the start of a template
