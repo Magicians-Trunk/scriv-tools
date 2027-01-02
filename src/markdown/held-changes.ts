@@ -375,7 +375,7 @@ export function heldChange(
   const lined = withLooksByLine(held, file, markdown);
   const places = endsOf(held, file, compiled, lined, ends);
   const parted = withEmptyLines(compiled, places).text;
-  const notes = alignedNotes(parted, asWritten, lined, (words) =>
+  const notes = alignedNotes(file, parted, asWritten, lined, (words) =>
     compiledWords(held.reading, words),
   );
   const { text } = notes;
@@ -387,7 +387,7 @@ export function heldChange(
   const now = lines && (scripts && spaces ? withQuotesJoined(lines, blocks) : lines);
   const frontNow = frontOf(text);
   const isFront = [compiled, asWritten].some((each) => frontOf(each) === frontNow);
-  const frontMarks = marksInFront(markdown, frontOf(asWritten));
+  const frontMarks = marksInFront(file, markdown, frontOf(asWritten));
   const front = {
     ...(isFront || frontMarks.length > 0 ? {} : { front: frontNow }),
     ...(frontMarks.length === 0 ? {} : { frontMarks }),
