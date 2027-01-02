@@ -7,7 +7,7 @@ import { sidesInOneFont } from './one-font.ts';
 import { documentFaces } from './paragraph-faces.ts';
 import type { ParagraphFace } from './paragraph-faces.ts';
 import { withSharedBreaks } from './shared-breaks.ts';
-import type { Run } from './shared-breaks.ts';
+import type { Run } from './break-regions.ts';
 import { editsFrom, editsOn, makeEdits } from '../edit/document-edits.ts';
 import type { DocumentText } from '../document/document.ts';
 import { EditError } from '../edit/edit-pieces.ts';
