@@ -2,6 +2,7 @@
  * Why a change to a compiled file cannot map back, in words, each with the fix to choose and the
  * section of Scrivener's manual that covers it.
  */
+import { maybeMarkText } from './changed-marks.ts';
 import { besideOf } from './document-places.ts';
 import type { LayoutLoss } from './lossy-layout.ts';
 import { withFix } from './manual-fix.ts';
@@ -86,7 +87,8 @@ export function reasonText(noMapBack: NoMapBack): string {
     case 'subtitles':
       return writtenText(noMapBack.reason);
     case 'items-left-out':
-      return `The Contents tab chooses the items that the compile takes. ${withFix('To compile an item, turn its Include in Compile on', 'contents')} ${withFix('Or change the filter of the Contents tab', 'filtering')}`;
+    case 'filtered-out':
+      return contentsText(noMapBack.reason);
     case 'not-in-project':
     case 'compiles-otherwise':
     case 'several-headings':
@@ -98,6 +100,7 @@ export function reasonText(noMapBack: NoMapBack): string {
       return noMapBack.why;
     case 'binder-move':
     case 'several-items':
+    case 'maybe-layout':
     case 'several-places':
     case 'several-styles':
     case 'unsure-link':
@@ -136,8 +139,6 @@ export function reasonText(noMapBack: NoMapBack): string {
     case 'tool-words':
     case 'tool-words-half':
       return toolText(noMapBack);
-    case 'filtered-out':
-      return `The filter of the Contents tab leaves out a new document for this heading. ${withFix('To compile the new document, change the filter', 'filtering')}`;
     case 'section-gone':
       return sectionGoneText(noMapBack);
     case 'shared-block':
@@ -167,12 +168,19 @@ function styleText(
   }
 }
 
+/** Why the choices of the Contents tab keep a change out. */
+const contentsText = (reason: 'items-left-out' | 'filtered-out'): string =>
+  reason === 'items-left-out'
+    ? `The Contents tab chooses the items that the compile takes. ${withFix('To compile an item, turn its Include in Compile on', 'contents')} ${withFix('Or change the filter of the Contents tab', 'filtering')}`
+    : `The filter of the Contents tab leaves out a new document for this heading. ${withFix('To compile the new document, change the filter', 'filtering')}`;
+
 /** Why a change that has more than one place or style, or needs a move, cannot map back. */
 // oxlint-disable-next-line typescript/consistent-return -- each reason has a case, so the type check fails on a new reason with none.
 function choiceText(
   noMapBack: Because<
     | 'binder-move'
     | 'several-items'
+    | 'maybe-layout'
     | 'several-places'
     | 'several-styles'
     | 'unsure-link'
@@ -184,6 +192,8 @@ function choiceText(
       return `It compiles as a new document only with these items under it: ${noMapBack.items.join(', ')}. Move them there to fix it.`;
     case 'several-items':
       return `The words can be of ${noMapBack.items.map((id) => `[${id}]`).join(' or of ')}, and nothing tells which. To take the change in, make it in the item in the project.`;
+    case 'maybe-layout':
+      return maybeMarkText(noMapBack);
     case 'several-places':
       return `It compiles the same at ${noMapBack.places.length} places, by the layouts ${quoted(noMapBack.layouts)}. Pick a place, after or in one of ${noMapBack.places.map(besideOf).join(', ')}.`;
     case 'several-styles':

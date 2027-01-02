@@ -316,6 +316,19 @@ export type NoMapBack =
     }
   | {
       /**
+       * A line that the format writes around an item went, and the words stand in its place. So they can be
+       * that line with other words, or text of the item.
+       */
+      reason: 'maybe-layout';
+      /** The lines that the format writes. */
+      was: string[];
+      /** The lines that the file has in their place. */
+      now: string[];
+      /** Whether the file has a line of the format at another place. */
+      isMoved: boolean;
+    }
+  | {
+      /**
        * `output-moved`: the one file of a compile to one file moved, which is a change to the
        * compile's output path. `output-gone`: that file went. `file-gone`: a file of a compile to
        * many files went where a new file in the output folder may be it, and the two did not pair.

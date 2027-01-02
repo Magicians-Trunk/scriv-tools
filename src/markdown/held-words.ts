@@ -1,5 +1,7 @@
 /** What a second ingest says of a file that the project compiles, where something of it stays out. */
 import type { BinderItem } from '../binder/binder-item.ts';
+import { maybeMarkText, wordsOfMark } from '../compile/changed-marks.ts';
+import type { ChangedMark } from '../compile/changed-marks.ts';
 import type { EmptyLines } from './held-lines.ts';
 import type { HeldChange } from './held-changes.ts';
 import type { LeftOutItem, LeftOutPart } from './left-out-parts.ts';
@@ -45,6 +47,10 @@ export const lossLine = (
   items: readonly string[],
 ): string =>
   `${file}: ${quoted(words)} went from the file, and ${items.join(' and ')} have those words side by side. Nothing tells which one lost them, so the project keeps them. To take them out, change the item in the project.`;
+
+/** Why words of a file stay out that can be a line of the format with other words, beside some items. */
+export const markLine = (file: string, mark: ChangedMark, items: readonly string[]) =>
+  `${file}: a change beside ${items.join(' and ')} stays out. ${maybeMarkText(wordsOfMark(mark))}`;
 
 /** What the report says of an item that the compile leaves out, whose text the file holds still. */
 export function leftOutLine(file: string, { item, other, gone }: LeftOutPart): string {

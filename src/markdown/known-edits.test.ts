@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { again } from '../../test/ingest-again.ts';
+import type { Blank } from '../../test/ingested-folder.ts';
 import { FILE, itemTexts, knownEdit } from '../../test/known-edits.ts';
 import type { KnownEdit } from '../../test/known-edits.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
@@ -64,5 +65,39 @@ describe('project uncompile: an edit of made-up items with a known result', () =
       isKept: KEPT.uncompile.has(seed),
     });
     expect(said.length > 0 || !KEPT.uncompile.has(seed)).toBe(true);
+  });
+});
+
+describe('an edit of made-up items, in a file with a line of the format changed too', () => {
+  const COMMANDS = [
+    {
+      command: 'item ingest',
+      take: async (project: Blank, file: string) => {
+        const { leftOut, standing, writtenOtherwise } = await again(project, { [FILE]: file });
+        return [...leftOut, ...standing, ...writtenOtherwise];
+      },
+      rightOf: ({ right }: KnownEdit) => right,
+    },
+    {
+      command: 'project uncompile',
+      take: async (project: Blank, file: string, committed: Blank) => {
+        const edited = { [FILE]: file };
+        const result = await uncompiled(project, edited, undefined, undefined, committed);
+        return [...result.leftOut, ...result.standing, ...result.otherwise];
+      },
+      rightOf: ({ all }: KnownEdit) => all,
+    },
+  ];
+
+  describe.each(COMMANDS)('$command', ({ take, rightOf }) => {
+    it.each(Array.from({ length: 40 }, (_, seed) => seed))(
+      'puts that line in no item, and names it: %i',
+      async (seed) => {
+        const known = await knownEdit(seed, true);
+        const said = await take(known.project, known.file, known.committed);
+        expect(misplaced(await itemTexts(known.project), known, rightOf(known), said)).toEqual([]);
+        expect(said.length > 0 || !known.isMarkChanged).toBe(true);
+      },
+    );
   });
 });

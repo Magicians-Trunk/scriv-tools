@@ -9,6 +9,7 @@ import type { ScrivenerModel } from '../project/model.ts';
 import type { BoundText } from '../rtf/bound-text.ts';
 import type { ChangeSet, ItemBack, UncompiledChange } from './change-set.ts';
 import type { MarkedFile } from './compile-files.ts';
+import { changedMarks, wordsOfMark } from './changed-marks.ts';
 import { compiledChanges, ofItem } from './compiled-changes.ts';
 import { TABLE_END, takesTableEnd } from './table-end.ts';
 import type { BlockPlace, CompiledChange } from './compiled-changes.ts';
@@ -243,6 +244,7 @@ function refusedBy(
     noMapBack.set(change, [{ reason: 'several-documents' }]);
   }
   refuseUnsure(noMapBack, changes, alignedFile(marked, markdown));
+  refuseMarks(noMapBack, changes, marked, markdown);
   refuseShared(noMapBack, changes);
   return noMapBack;
 }
@@ -306,6 +308,30 @@ function refuseUnsure(
     const arrival = was && arrivals.find((each) => isIn(each.was, was));
     if (part.kind === 'text' && now === undefined && arrival && !noMapBack.has(change)) {
       noMapBack.set(change, [{ reason: 'several-items', items: arrival.items }]);
+    }
+  }
+}
+
+/** Refuses each change to an item where the words can be a line of the format with other words. */
+function refuseMarks(
+  noMapBack: Map<CompiledChange, NoMapBack[]>,
+  changes: readonly CompiledChange[],
+  marked: BoundText,
+  markdown: string,
+): void {
+  const found = changedMarks(marked, markdown, alignedFile(marked, markdown));
+  for (const change of changes) {
+    const { part, was, now } = change;
+    const isText = part.kind !== 'layout' && part.kind !== 'metadata' && part.kind !== 'title';
+    const mark = isText
+      ? found.find((each) =>
+          now === undefined
+            ? isIn(each.was, was!) && !each.elsewhere.some((line) => isIn(line, was!))
+            : each.lines.some((line) => isIn(line, now)),
+        )
+      : undefined;
+    if (mark !== undefined) {
+      noMapBack.set(change, [{ reason: 'maybe-layout', ...wordsOfMark(mark) }]);
     }
   }
 }
