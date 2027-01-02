@@ -1,5 +1,8 @@
 import { expect, it } from 'vite-plus/test';
-import { tagAt } from './mdx-tags.ts';
+import { CodeReader } from './code-depth.ts';
+import { TagReader } from './mdx-tags.ts';
+
+const tagAt = (text: string, start: number) => new TagReader(new CodeReader(text)).tagAt(start);
 
 it.each([
   ['a string with a tag in it', '<A b="<c> /> {" d=\'"\'>', false],
@@ -32,6 +35,9 @@ it.each([
   ['a string that never closes', '<a b="c>'],
   ['braces that never close', '<a b={c>'],
   ['a tag that never ends', '<a b'],
+  ['an address with a mark of a tag after it', '<https://a.b>\n\nfoo > bar'],
+  ['a comment that never closes', '<a /* b>'],
+  ['a comment right after a name', '<a//b\n>'],
   ['words', 'a'],
 ])('is no tag: %s', (_, text) => {
   expect(tagAt(text, 0)).toBeUndefined();

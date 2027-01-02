@@ -25,6 +25,16 @@ const IN_WORDS = [
   'See *the <a\n  href="b">c</a> d*.',
 ];
 
+/** Other text over lines whose spaces are its own, also in a Markdown file. */
+const OTHERS = [
+  'See <!-- a\n    x\n  y --> end.',
+  'See <a\n  b="\n    x\n  y">c</a> end.',
+  'See <a\n  b="\n    x\n  y">c</a> end\n---',
+];
+
+/** A heading with a line under it, whose tag goes over lines as MDX reads it. */
+const HEADING = 'See <Foo\n  a={`\n    x\n  y`}\n/> end\n---';
+
 /** Elements in a quote. */
 const IN_QUOTES = [
   '> <Foo\n>   a={`\n>\n>     x`}\n> />',
@@ -62,6 +72,30 @@ describe('tags of an MDX file', () => {
     const edited = ALL.replaceAll(/^Line (\d+)\./gm, 'Line $1 is new.');
     const { files, leftOut } = await run(project, { 'a.mdx': edited });
     expect(files['a.mdx']).toBe(edited);
+    expect(leftOut).toEqual([]);
+  });
+
+  it.each([
+    ['a second ingest', again],
+    ['an uncompile', uncompiled],
+  ])('take a change to the indent of a string in %s', async (_, run) => {
+    const project = await blank({ 'a.mdx': ALL });
+    await ingested(project);
+    const edited = ALL.replaceAll('  x', '    x');
+    const { files, leftOut } = await run(project, { 'a.mdx': edited });
+    expect(files['a.mdx']).toBe(edited);
+    expect(leftOut).toEqual([]);
+  });
+
+  it.each([
+    ['a.mdx', [...OTHERS, HEADING]],
+    ['a.md', OTHERS],
+  ])('take a change to the indent in a comment or a heading of %s', async (file, forms) => {
+    const project = await blank({ [file]: textOf(forms) });
+    await ingested(project);
+    const edited = (await compiled(project))[file]!.replaceAll('  x', '    x');
+    const { files, leftOut } = await again(project, { [file]: edited });
+    expect(files[file]).toBe(edited);
     expect(leftOut).toEqual([]);
   });
 

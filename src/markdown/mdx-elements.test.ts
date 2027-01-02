@@ -34,6 +34,7 @@ describe('an element of an MDX file', () => {
     ['after a fence', '<Foo>\n```\n{\n\n```\n{`\n\n# b\n`}\n</Foo>'],
     ['after braces in code', '<Foo>\nUse `{` or \\{ here.\n{`\n\n# b\n`}\n</Foo>'],
     ['in an element', '<div>{`\n\n# b\n`}</div>'],
+    ['after words between two tags', '<div>a</div> b <br />\n{`\n\n# b\n`}'],
   ])('is an element with an empty line in braces %s', (_, text) => {
     expect(blocksIn(`${text}\n\n# T\n`)).toEqual([text, 'heading']);
     expect(blocksIn(text)).toEqual([text]);
@@ -55,6 +56,10 @@ describe('an element of an MDX file', () => {
   it('is a block right under text, where its tag holds an empty line', () => {
     const element = '<Foo\n  a={`\n\n# b`}\n/>';
     expect(blocksIn(`Text.\n${element}\n\n# T\n`)).toEqual(['paragraph', element, 'heading']);
+  });
+
+  it('is no address, whatever mark of a tag stands after it', () => {
+    expect(blocksIn('<https://a.b>\n\nfoo > bar\n')).toEqual(['paragraph', 'paragraph']);
   });
 
   it('takes no later mark for the end of a tag that never ends', () => {

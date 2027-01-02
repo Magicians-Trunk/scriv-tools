@@ -6,8 +6,9 @@
  * people have hold them, so the read takes each as one block too.
  */
 import type { gfmTable } from 'micromark-extension-gfm-table';
-import { bracesEnd, moduleEnd } from './code-depth.ts';
-import { hasWordsAfter, inlineTagEnd, markupEnd } from './mdx-elements.ts';
+import { CodeReader } from './code-depth.ts';
+import { ElementReader } from './mdx-elements.ts';
+import { QuotedText } from './quoted-text.ts';
 
 type Extension = ReturnType<typeof gfmTable>;
 type Constructs = NonNullable<Extension['flow']>[string];
@@ -63,11 +64,16 @@ export const isHtmlComment = (html: string): boolean => /^\s*<!--/.test(html);
  * Reads each tag in a sentence as HTML, as MDX reads it. Markdown alone reads no tag with braces that hold
  * a space or a quote mark, so it would read the code in them as text.
  */
-function inlineTags(text: string): Construct {
+function inlineTags(elements: QuotedText<ElementReader>): Construct {
+  /** The last sentence that ended in a tag: where that tag starts, and where the sentence ends. */
+  let cut = { from: 0, to: 0 };
   return {
     tokenize(effects, ok, nok) {
-      const end = inlineTagEnd(text, this.now().offset);
-      if (end === undefined) {
+      const start = this.now().offset;
+      const { from, reader } = elements.at(start);
+      const end = from + (reader.tagAt(start - from)?.end ?? NaN);
+      const isCut = cut.from <= start && start < cut.to && end > cut.to;
+      if (Number.isNaN(end) || isCut) {
         return nok;
       }
       const inTag: State = (code) => {
@@ -78,7 +84,11 @@ function inlineTags(text: string): Construct {
             effects.exit('htmlText');
             return ok(code);
           }
-          return code === null ? nok(code) : lineEnd(code);
+          if (code === null) {
+            cut = { from: start, to: this.now().offset };
+            return nok(code);
+          }
+          return lineEnd(code);
         }
         effects.consume(code);
         return inTag;
@@ -126,6 +136,21 @@ function inlineTags(text: string): Construct {
 export function mdxBlocks(text: string): Extension {
   /** The blocks that the parser reads none of while its HTML is off, and those before that. */
   let off: { now: string[]; before: string[] } | undefined;
+  const whole = new CodeReader(text);
+  const elements = new QuotedText(text, (stretch) => new ElementReader(stretch));
+  const ends = (offset: number, isModule: boolean, isUnderText: boolean): number | undefined => {
+    switch (text[offset]) {
+      case '{':
+        return whole.bracesEnd(offset);
+      case '<': {
+        const { from, reader } = elements.at(offset);
+        const end = reader.markupEnd(offset - from, isUnderText);
+        return end === undefined ? undefined : from + end;
+      }
+      default:
+        return isModule ? whole.moduleEnd(offset) : undefined;
+    }
+  };
   const construct: Construct = {
     concrete: true,
     resolveTo: withIndent,
@@ -134,16 +159,15 @@ export function mdxBlocks(text: string): Extension {
       const { disable } = this.parser.constructs;
       const on = disable.null!;
       const before = on === off?.now ? off.before : on;
-      const hasWords = hasWordsAfter(text, offset);
+      const { from, reader } = elements.at(offset);
+      const hasWords = reader.hasWordsAfter(offset - from);
       off = hasWords ? { now: [...before, 'htmlFlow'], before } : undefined;
       disable.null = off?.now ?? before;
       if (hasWords) {
         return nok;
       }
       const isModule = column === 1 && !this.interrupt;
-      const moduleOrNone = isModule ? moduleEnd(text, offset) : undefined;
-      const ends = { '{': bracesEnd, '<': markupEnd }[text[offset]!];
-      const end = ends ? ends(text, offset, this.interrupt === true) : moduleOrNone;
+      const end = ends(offset, isModule, this.interrupt === true);
       if (end === undefined) {
         return nok;
       }
@@ -184,7 +208,7 @@ export function mdxBlocks(text: string): Extension {
   };
   return {
     flow: Object.fromEntries(STARTS.map((code) => [code, construct])),
-    text: { [TAG_START]: inlineTags(text) },
+    text: { [TAG_START]: inlineTags(elements) },
     disable: { null: ['codeIndented'] },
   };
 }
