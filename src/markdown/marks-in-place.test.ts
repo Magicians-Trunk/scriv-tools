@@ -3,7 +3,7 @@ import { again, taken, trash, wrapped } from '../../test/ingest-again.ts';
 import type { LayoutDesign } from '../../test/ingest-again.ts';
 import { compiled, titledTexts } from '../../test/ingested-folder.ts';
 import type { Blank } from '../../test/ingested-folder.ts';
-import { itemTexts } from '../../test/known-edits.ts';
+import { itemLines, itemTexts } from '../../test/known-edits.ts';
 import { separated } from '../../test/separators-table.ts';
 import { typed, TYPED_GAPS, without } from '../../test/typed-sections.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
@@ -11,17 +11,44 @@ import { openInMemory } from '../project/project.ts';
 
 const FILE = 'a.md';
 
+/** How often a line stands among some lines. */
+const countIn = (lines: readonly string[], line: string) =>
+  lines.filter((each) => each === line).length;
+
+/**
+ * Takes a file in, and checks that no line stands in the project more often than it did, or than in the
+ * file, and that each new word is one of the file.
+ */
+async function checked(
+  project: Blank,
+  file: string,
+  take: () => Promise<{ leftOut: string[] }>,
+): Promise<string[]> {
+  const was = (await itemLines(project)).flat();
+  const { leftOut } = await take();
+  const now = (await itemLines(project)).flat();
+  // A person can wrap a line, so the line ends of the file don't count.
+  const inFile = file.replaceAll(/\s+/g, ' ');
+  const twice = now.filter(
+    (line) => countIn(now, line) > Math.max(countIn(was, line), inFile.split(line).length - 1),
+  );
+  const known = new Set([...was.join(' ').split(' '), ...file.split(/\s+/)]);
+  const foreign = now.flatMap((line) => line.split(' ')).filter((word) => !known.has(word));
+  expect({ twice, foreign }).toEqual({ twice: [], foreign: [] });
+  return leftOut;
+}
+
 /** What each command leaves out of a file, in words, and what else it says. */
 const COMMANDS = [
   {
     command: 'item ingest',
-    take: async (project: Blank, now: string): Promise<string[]> =>
-      (await again(project, { [FILE]: now })).leftOut,
+    take: (project: Blank, now: string): Promise<string[]> =>
+      checked(project, now, () => again(project, { [FILE]: now })),
   },
   {
     command: 'project uncompile',
-    take: async (project: Blank, now: string): Promise<string[]> =>
-      (await uncompiled(project, { [FILE]: now })).leftOut,
+    take: (project: Blank, now: string): Promise<string[]> =>
+      checked(project, now, () => uncompiled(project, { [FILE]: now })),
   },
 ];
 
@@ -257,6 +284,87 @@ describe.each(WAYS)(
       expect(await itemTexts(project)).toEqual(texts.map((text) => text.replaceAll('\n\n', ' ')));
     });
 
+    it.each([
+      ['a new paragraph', 'Zedtwo.', 'Zedtwo.\n\nNewpara.', 'Zed. Zedtwo. Newpara.'],
+      ['a paragraph that went', '\n\nZedtwo.', '', 'Zed.'],
+    ])(
+      'keeps %s in an item above, where the item between has new text first',
+      async (_, from, to, first) => {
+        const texts = ['Zed.\n\nZedtwo.', 'Alpha.', 'Beta stays.'];
+        const project = await typed(texts, { titles: false, prefix: 'Note: ' }, make);
+        const file = (await compiled(project))[FILE]!;
+        const edit = file
+          .replace(from, to)
+          .replace('Note: Alpha.', 'Note: Freshword stands.\n\nAlpha.')
+          .replace('Note: Beta', 'Remark: Beta');
+        expect(await take(project, edit)).not.toEqual([]);
+        expect(await itemTexts(project)).toEqual([first, 'Alpha.', 'Beta stays.']);
+      },
+    );
+
+    it.each([
+      ['below it', '::: note\n\nBeta stays.', '::: Zmark Beta stays.'],
+      ['above it', 'Beta stays.\n\n:::', 'Beta stays. ::: Zmark'],
+      ['below it, as it is', '::: note\n\nBeta stays.', '::: note Beta stays.'],
+    ])('stays out on one line with the text %s, and a line names it', async (_, from, to) => {
+      const project = await marked(KINDS[0]!, make);
+      const edit = (await compiled(project))[FILE]!.replace(from, to);
+      expect((await take(project, edit)).join()).toContain(`"${to}"`);
+      expect(await itemTexts(project)).toEqual(HELD);
+    });
+
+    it.each([
+      [
+        'right above its text',
+        'Note: Beta stays.',
+        'Remark: Fresh words.\n\nNew ones.\n\nBeta stays.',
+      ],
+      [
+        'where the text of the next item is below it too',
+        /Note: Beta stays\.(\s+)Note: Gamma begins\./,
+        'Remark: Beta stays. More.$1Note: Other.\n\nGamma begins.',
+      ],
+    ])('stays out with new text first: %s', async (_, from, to) => {
+      const project = await marked({ ...KINDS[4]! }, make);
+      const edit = (await compiled(project))[FILE]!.replace(from, to);
+      expect(await take(project, edit)).not.toEqual([]);
+      expect(await itemTexts(project)).toEqual(HELD);
+    });
+
+    it('stays out with new text first in the next item, which has one text twice', async () => {
+      const project = await typed(['Alpha.', 'Beta.', 'Gamma.\n\nGamma.'], KINDS[4]!.around, make);
+      const edit = (await compiled(project))[FILE]!.replace(
+        /Note: Beta\.(\s+)Note: Gamma\.\n\nGamma\./,
+        'Remark: Beta. More.$1Note: Other.\n\nGamma.',
+      );
+      expect(edit).toContain('Remark');
+      expect(await take(project, edit)).not.toEqual([]);
+      // The new text can be the first paragraph of the last item with other words.
+      const [alpha, beta, gamma] = await itemTexts(project);
+      expect([alpha, beta]).toEqual(['Alpha.', 'Beta.']);
+      expect(['Gamma. Gamma.', 'Other. Gamma.']).toContain(gamma);
+    });
+
+    it('stays out where it has moved, and new text stands in its old place', async () => {
+      const project = await marked(KINDS[0]!, make);
+      const file = (await compiled(project))[FILE]!;
+      const edit = file
+        .replace(/Alpha ends\.\n\n:::/, 'Alpha ends.\n\nFresh words.')
+        .replace('::: note\n\nBeta', '::: note\n\n:::\n\nBeta');
+      expect(await take(project, edit)).not.toEqual([]);
+      expect(await itemTexts(project)).toEqual(HELD);
+    });
+
+    it('names a paragraph that went from beside it, which stays in the item', async () => {
+      const project = await marked(KINDS[0]!, make);
+      const edit = (await compiled(project))[FILE]!.replace(
+        '::: note\n\nAlpha begins.',
+        '::: Zmark',
+      );
+      expect((await take(project, edit)).join()).toContain('The file lacks "Alpha begins."');
+      expect(await itemTexts(project)).toEqual(HELD);
+    });
+
     it('lets in new text right beside it, where the file has it as it was', async () => {
       const project = await marked(KINDS[0]!, make);
       const file = (await compiled(project))[FILE]!;
@@ -294,6 +402,25 @@ describe.each(TYPED_GAPS)(
     );
   },
 );
+
+describe.each([
+  ['excluded', undefined],
+  ['in the Trash', trash],
+])('a line of the format on one line with the text of an item that is %s', (_, leave) => {
+  it.each([
+    ['before it', '::: note\n\nGamma begins.', '::: Zmark Gamma begins.'],
+    ['after it', 'Gamma ends.\n\n:::', 'Gamma ends. ::: Zmark'],
+  ])('stays out of the item beside it: %s', async (_where, from, to) => {
+    for (const { make } of TYPED_GAPS) {
+      const project = await marked(KINDS[0]!, make);
+      const edit = (await compiled(project))[FILE]!.replace(from, to);
+      await without(project, [2], leave);
+      const { leftOut, standing } = await again(project, { [FILE]: edit });
+      expect([...leftOut, ...standing]).not.toEqual([]);
+      expect(await itemTexts(project)).toEqual(HELD);
+    }
+  });
+});
 
 it('lets in new text of an item that shares a word with one in the Trash, whose layout has its own text', async () => {
   const project = await marked(KINDS[0]!, TYPED_GAPS[1]!.make);
@@ -338,6 +465,16 @@ it.each([
   const edit = (await compiled(project))[FILE]!.replace(block, now);
   expect((await again(project, { [FILE]: edit })).leftOut).toEqual([]);
   expect((await compiled(project))[FILE]).toBe(edit);
+});
+
+it('lets in an edit at the other end of the text beside a line of the format that went', async () => {
+  const project = await marked(KINDS[0]!, TYPED_GAPS[1]!.make);
+  const edit = (await compiled(project))[FILE]!.replace(
+    '::: note\n\nBeta stays.',
+    'Beta stays here.',
+  );
+  expect((await again(project, { [FILE]: edit })).leftOut).toEqual([]);
+  expect(await itemTexts(project)).toEqual([HELD[0], 'Beta stays here.', HELD[2]]);
 });
 
 describe('what a command says of a line of the format with other words', () => {

@@ -8,6 +8,12 @@ const WORD = /[\p{L}\p{N}]+/gu;
 /** The words of a line, in small letters. */
 const wordsOf = (line: string): string[] => line.toLowerCase().match(WORD) ?? [];
 
+/** The first word of a line or its last one, without the marks around it. A mark alone is a word too. */
+export function edgeWord(line: string, isFirst: boolean): string {
+  const word = line.split(' ').at(isFirst ? 0 : -1)!;
+  return wordsOf(word).join('') || word;
+}
+
 /** How much of the words of two lines is the same, from 0 to 1. */
 export function likeness(one: string, other: string): number {
   const [words, others] = [wordsOf(one), wordsOf(other)];

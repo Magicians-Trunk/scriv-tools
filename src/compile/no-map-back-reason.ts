@@ -303,6 +303,8 @@ export type NoMapBack =
       was: string[];
       /** The lines that the file has in their place. */
       now: string[];
+      /** The text of the items beside it that went from there, and that the project keeps. */
+      kept: string[];
       /** Whether the file has a line of the format at another place. */
       isMoved: boolean;
     }

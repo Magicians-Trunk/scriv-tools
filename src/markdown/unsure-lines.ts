@@ -118,6 +118,16 @@ interface OtherLayout {
   border: readonly number[];
 }
 
+/** Whether a line has an end of an item's text in it, beside what can be the line of the layout there. */
+function isJoined({ words }: FileLine, own: readonly PlacedLine[]): boolean {
+  const texts = own.filter(({ isOwn }) => isOwn).map(ownText);
+  const [first, last] = [own[0]!, own.at(-1)!];
+  return (
+    (!first.isOwn && words.endsWith(` ${texts[0]}`)) ||
+    (!last.isOwn && words.startsWith(`${texts.at(-1)} `))
+  );
+}
+
 /** Whether a line is one of an item, or the first one with other text of the layout before its own. */
 function isLineOf({ words }: FileLine, own: readonly PlacedLine[]): boolean {
   const first = own[0]!;
@@ -166,7 +176,12 @@ function takeOtherLayout(
   { item, own }: LackedItem,
   { lines, border }: OtherLayout,
 ): void {
-  const isHeld = (line: number) => isLineOf(now[line]!, own) && !isMoved(line);
+  // A break that came beside a line says that a section starts or ends there.
+  const isAtBorder = (line: number) =>
+    border.includes(line) || [line - 1, line + 1].some((at) => now[at]?.isBreak);
+  const isHeld = (line: number) =>
+    !isMoved(line) &&
+    (isLineOf(now[line]!, own) || (isAtBorder(line) && isJoined(now[line]!, own)));
   const others = lines.filter((line) => !movedDown.has(line));
   const runs = runsOf(now, others);
   runs
