@@ -35,11 +35,16 @@ const itemsOf = (list: List, style: MarkdownStyle, to = 0): OwnItem[] =>
   });
 
 /**
- * A list's text with the marks and the columns of the compile. The text can have fewer lines than the
- * list in the file, since the lines that a paragraph wraps to are joined in it.
+ * The text of a list, or of the lists that Markdown reads as one, with the marks and the columns of the
+ * compile. The text can have fewer lines than the lists in the file, since the lines that a paragraph wraps to
+ * are joined in it.
  */
-export function listInMarks(list: List, text: string, style: MarkdownStyle = {}): string {
-  const items = itemsOf(list, style).filter(({ isAbove }) => !isAbove);
+export function listInMarks(
+  lists: readonly List[],
+  text: string,
+  style: MarkdownStyle = {},
+): string {
+  const items = lists.flatMap((list) => itemsOf(list, style)).filter(({ isAbove }) => !isAbove);
   // An item on the line of the one above it has no line of its own to move.
   if (items.some(({ line }, at) => line === items[at - 1]?.line)) {
     return text;
@@ -81,5 +86,5 @@ export function inOwnMarks(
     return rawInList(node, text, INDENT.exec(text)![0].length, style);
   }
   const isPart = node.type === 'list' && (goesOn(node) || (next && heldPlace(next)) !== undefined);
-  return isPart ? listInMarks(node, text, style) : text;
+  return isPart ? listInMarks([node], text, style) : text;
 }

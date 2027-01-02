@@ -9,6 +9,7 @@ import { heldPlace } from '../markdown/split-lists.ts';
 import type { BoundText } from '../rtf/bound-text.ts';
 import type { ScrivenerModel } from '../project/model.ts';
 import type { BlockPlace, CompiledChange } from './compiled-changes.ts';
+import { startsInFile, withListsParted } from './list-sections.ts';
 
 /** A form of a list that the compile doesn't write, in words, with what to do. */
 const LIST_FORMS = {
@@ -73,11 +74,20 @@ const NUMBER_FORMS: Partial<Record<RawReason, ListForm>> = {
   listNumbers: 'numbersInside',
 };
 
-/** The forms of a top-level block that the compile doesn't write, by the blocks beside it. */
-function blockForms(blocks: readonly RootContent[], at: number, style: MarkdownStyle): ListForm[] {
+/**
+ * The forms of a top-level block that the compile doesn't write, by the blocks beside it. `starts` are the
+ * places where a layout writes the number of a section, which is no list of a person.
+ */
+function blockForms(
+  blocks: readonly RootContent[],
+  at: number,
+  style: MarkdownStyle,
+  starts: ReadonlySet<number>,
+): ListForm[] {
   const block = blocks[at]!;
+  const isLayout = (each: RootContent) => starts.has(each.position!.start.offset!);
   // The read of a block in a list item says itself why it has no place.
-  if (heldPlace(block) !== undefined) {
+  if (heldPlace(block) !== undefined || isLayout(block)) {
     return [];
   }
   if (block.type === 'blockquote') {
@@ -88,7 +98,10 @@ function blockForms(blocks: readonly RootContent[], at: number, style: MarkdownS
   }
   const isBeside = [blocks[at - 1], blocks[at + 1]].some(
     (other) =>
-      other?.type === 'list' && other.ordered === block.ordered && heldPlace(other) === undefined,
+      other?.type === 'list' &&
+      other.ordered === block.ordered &&
+      heldPlace(other) === undefined &&
+      !isLayout(other),
   );
   const number = NUMBER_FORMS[listLoss(block, style) ?? 'html'];
   return [...(number === undefined ? [] : [number]), ...(isBeside ? (['beside'] as const) : [])];
@@ -132,9 +145,10 @@ export function listReasons(
   changes: readonly CompiledChange[],
   style: MarkdownStyle = {},
 ): ReturnType<typeof reasonOf>[] {
-  const blocks = markdownTree(markdown).children;
+  const starts = startsInFile(marked, markdown);
+  const blocks = withListsParted(markdownTree(markdown).children, markdown, starts);
   const forms = blocks.flatMap((block, at) =>
-    isChanged(block, changes) ? blockForms(blocks, at, style) : [],
+    isChanged(block, changes) ? blockForms(blocks, at, style, starts) : [],
   );
   if (forms.length === 0 && changes.some((change) => changesGaps(change, marked, markdown))) {
     return [SPACING_REASON];
