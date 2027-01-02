@@ -1,7 +1,7 @@
 /** The pieces of a compiled text that come back in ways of their own, such as the code of an MDX file. */
 import type { RootContent } from 'mdast';
 import { isAlertText } from '../markdown/alert-line.ts';
-import { isMdxCode } from '../markdown/mdx-blocks.ts';
+import { isHtmlComment } from '../markdown/mdx-blocks.ts';
 import type { TextBlock } from '../markdown/markdown-tree.ts';
 import { blocksIn } from './block-places.ts';
 import type { StylesBack } from './styles-back.ts';
@@ -40,14 +40,15 @@ function rawOf(
   { mdxCode, rawAlert }: Pick<StylesBack, 'mdxCode' | 'rawAlert'>,
 ): TextBlock[] | string | undefined {
   if (node.type === 'html') {
-    return isMdxCode(node.value) ? mdxCode?.(text, isParted) : undefined;
+    return isHtmlComment(node.value) ? undefined : mdxCode?.(text, isParted);
   }
   return isAlertText(text) ? rawAlert?.(text, isParted) : undefined;
 }
 
 /**
  * Each block of a text that comes back as raw markup, with the line breaks after it, by where its first
- * line starts: the code of an MDX file, and an alert that no style writes.
+ * line starts: the code and the elements of an MDX file, and an alert that no style writes. A comment in
+ * HTML is none, since it can be a comment of the project.
  */
 export function rawPieces(
   text: string,
