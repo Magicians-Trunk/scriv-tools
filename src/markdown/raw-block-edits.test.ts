@@ -137,13 +137,15 @@ describe('ingestByRules again: an edit of raw markup that a compiled page has as
   });
 });
 
+/** A text with its second quote right under the first one. */
+const joined = (text: string) => text.replace('\n\n> ', '\n> ');
+
 describe('project uncompile: the last line breaks of a file whose quotes join', () => {
   it.each([
     ['raw markup first', '> c [d](https://a.example "t")\n\n> a b'],
     ['raw markup last', '> a b\n\n> c [d](https://a.example "t")\n'],
     ['raw markup last, with an empty line below', '> a b\n\n> c ~~d~~\n\n'],
   ])('stay as they are, with %s', async (_, file) => {
-    const joined = (text: string) => text.replace('\n\n> ', '\n> ');
     const { was, now, page, said } = await edited(uncompiled, 'spaced', file, joined, inUse);
     expect(now).not.toBe(was);
     expect({ page, said }).toEqual({ page: now, said: [] });

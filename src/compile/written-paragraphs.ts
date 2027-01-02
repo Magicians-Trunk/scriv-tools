@@ -211,7 +211,7 @@ function withFileEnd(
   isRaw: (style?: string) => boolean,
   suffixEnds: (style?: string) => number,
   sizes: TextSizes,
-  quote: string | undefined,
+  quote: string,
 ): PutStretch[] {
   const [before, end] = [stretches.slice(0, -1), stretches.at(-1)];
   if (end?.fileEnd === undefined || !held.slice(end.last).every(empty)) {
@@ -221,11 +221,7 @@ function withFileEnd(
   const now = whole.findLast((each) => !empty(each));
   const at = held.findLastIndex((each) => !empty(each));
   const isNew = isNewEnd(now, held[at]) && !held.includes(now!);
-  const isQuote =
-    now?.style !== undefined &&
-    now.style === quote &&
-    suffixEnds(quote) > 0 &&
-    !held.includes(now);
+  const isQuote = now?.style === quote && suffixEnds(quote) > 0 && !held.includes(now);
   if (now === undefined || !(isNew || isQuote || isRaw(now.style) || isRaw(held[at]?.style))) {
     return [...stretches];
   }

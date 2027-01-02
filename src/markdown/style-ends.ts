@@ -23,7 +23,7 @@ export function styleEnds(format: CompileFormat | undefined, roles: StyleRoles):
   if (!format?.paragraphSpacing) {
     return { lists: false, quotes: false };
   }
-  const quote = format.styles.get(roles.quote ?? '');
+  const quote = format.styles.get(roles.quote);
   const isSpaced = linesOf(quote?.spacing).after > 0;
   return {
     lists: endsLists(format, roles),

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { formsOf, reread, save } from '../../test/editable-project.ts';
-import { blank, compiled, fromFolder, ingested, inUse, modelOf, put } from '../../test/ingested-folder.ts';
+import { compiled, fromFolder, ingested, inUse, modelOf, put } from '../../test/ingested-folder.ts';
 import type { Blank } from '../../test/ingested-folder.ts';
 import { FLAT, itemIn, NESTED, older, renamed, styleItems } from '../../test/older-list.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
