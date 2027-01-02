@@ -8,6 +8,7 @@ import type { WrittenParagraph } from '../edit/paragraph-edits.ts';
 import { readItems, shownOf } from '../markdown/item-forms.ts';
 import { bulletLines } from '../markdown/character-runs.ts';
 import type { ListLines } from '../markdown/character-runs.ts';
+import { levelWritten } from '../markdown/list-levels.ts';
 import { markdownParagraphs, readParagraphs } from '../markdown/markdown-form.ts';
 import type { IsHidden } from '../markdown/markdown-pieces.ts';
 import { OpenTexts } from '../markdown/style-fits.ts';
@@ -94,6 +95,7 @@ export function readBack(
   return markdownParagraphs(blocks, shown, back.roles, back.fits, leftOutBy(back), {
     sizes: back.sizes,
     hidesStarts: back.model.format.markdown?.listNumbers !== 'own',
+    levels: { written: levelWritten(back.model.project, back.model.format.markdown) },
   });
 }
 
