@@ -181,14 +181,18 @@ describe('item import of a numbered list', () => {
   });
 });
 
+const TABLE = '| h |\n| :----- |\n| t |';
+
 describe('item import of a quote, where the format gives the style of quotes a space', () => {
-  const SAID = 'The compile writes a line with ">" alone after a new quote in ';
+  const SAID = 'The compile writes a line with ">" alone after a quote in ';
 
   it.each([
     ['right above a list', 'Words.\n\n* One', 'Words.\n\n> Q\n\n* One', '> Q\n> \n\n* One'],
     ['above text', 'One\n\nTwo', 'One\n\n> Q\n\nTwo', '> Q\n> \nTwo'],
     ['in the place of text', 'One\n\nTwo', '> One\n\nTwo', '> One\n> \nTwo'],
     ['above other text that is new', 'One', 'One\n\n> Q\n\nTwo', '> Q\n> \nTwo'],
+    ['above a new table', 'One', `One\n\n> Q\n\n${TABLE}`, '> Q\n> \n'],
+    ['that was there, with new text after it', '> q', '> q\n\nTwo', '> q\n> \nTwo'],
   ])('names the line with the mark alone: %s', async (_, was, now, written) => {
     const made = await imported(was, now);
     expect(made.exit).toBe(EXIT.done);
@@ -198,6 +202,8 @@ describe('item import of a quote, where the format gives the style of quotes a s
 
   it.each([
     ['a quote with nothing after it', 'One', 'One\n\n> Q'],
+    ['a quote in the place of the last paragraphs', 'One\n\nTwo\n\nThree', 'One\n\n> Q'],
+    ['a quote of two paragraphs', 'One', 'One\n\n> Q\n>\n> R'],
     ['new words in a quote', '> One two\n\nTwo', '> One two three\n\nTwo'],
     ['other text', 'One', 'One\n\nTwo'],
   ])('says nothing of %s', async (_, was, now) => {

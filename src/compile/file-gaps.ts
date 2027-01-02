@@ -20,6 +20,8 @@ interface CameLines {
   after: number | undefined;
   /** Those that the last compile wrote at the place where the block came. */
   was: number | undefined;
+  /** Those that it wrote after the stretch, where the block ends its stretch. */
+  ended?: number | undefined;
 }
 
 /** A block that came, or raw markup that changed, among a stretch's paragraphs. */
@@ -39,9 +41,11 @@ export interface PutStretch extends Pick<Stretch, 'first' | 'last'> {
   isRaw?: boolean;
   /** The line breaks that end the file, where only they stand after the stretch. */
   fileEnd?: FileEnd | undefined;
+  /** The empty lines after the stretch, where its changes end it and other text stands after it. */
+  linesAfter?: FileEnd | undefined;
 }
 
-/** How many line breaks end a file. */
+/** How many line breaks end a file, or how many empty lines stand after a stretch. */
 export interface FileEnd {
   /** Those that the last compile wrote. */
   was: number;
@@ -71,6 +75,40 @@ function linesAround(text: string, start: number, end: number) {
   };
 }
 
+/** The empty lines at a place of a text. None where the text starts or ends there. */
+export function linesAt(text: string, at: number): number | undefined {
+  const { before, after, lead, tail } = linesAround(text, at, at);
+  return before === undefined || after === undefined ? undefined : linesIn(lead + tail);
+}
+
+/**
+ * The empty lines after a stretch whose last text came or changed. None where its last text went or
+ * stays, or where the text ends there.
+ *
+ * @param text - The compile at the last commit.
+ * @param markdown - The file now.
+ * @param stretch - Where the stretch ends in the compile, and its changes.
+ */
+export function linesAfterAt(
+  text: string,
+  markdown: string,
+  { end, changes }: Pick<Stretch, 'end' | 'changes'>,
+): FileEnd | undefined {
+  const last = changes.findLast(({ now }) => now !== undefined);
+  if (last === undefined) {
+    return undefined;
+  }
+  const from = last.was?.end ?? last.at!;
+  const gone = changes.flatMap(({ was: block, now: place }) =>
+    place === undefined && block!.start >= from ? [block!] : [],
+  );
+  const isWhole = [...gone, { start: end, end }].every(
+    ({ start }, at) => text.slice(gone[at - 1]?.end ?? from, start).trim() === '',
+  );
+  const [was, now] = [linesAt(text, end), linesAt(markdown, last.now!.end)];
+  return was === undefined || now === undefined || !isWhole ? undefined : { was, now };
+}
+
 /** Whether a block is a quote that no list item holds, which writes its mark on the lines of its space. */
 const isQuote = (text: string, { start }: BlockPlace): boolean => text[start] === '>';
 
@@ -83,6 +121,7 @@ const isQuote = (text: string, { start }: BlockPlace): boolean => text[start] ==
  * @param changes - The stretch's changes.
  * @param paragraphs - How many paragraphs the stretch holds now.
  * @param countOf - How many paragraphs a block of Markdown is.
+ * @param ended - How many empty lines the last compile wrote after the stretch.
  * @param textTo - The stretch's text now, up to a place in the compile, with these changes in it.
  */
 export function cameIn(
@@ -91,6 +130,7 @@ export function cameIn(
   changes: readonly CompiledChange[],
   paragraphs: number,
   countOf: (block: string) => number,
+  ended: number | undefined,
   textTo: (end: number | undefined, changes: readonly CompiledChange[]) => string,
 ): CameBlock[] {
   if (countOf(textTo(undefined, changes)) !== paragraphs) {
@@ -115,6 +155,7 @@ export function cameIn(
       before,
       after,
       was: isEnd ? undefined : linesIn(place.lead + place.tail),
+      ended,
     });
   }
   return came.filter(({ count }) => count > 0);
@@ -197,13 +238,13 @@ export function fileEndAt(text: string, markdown: string, end: number): FileEnd 
 export function gapsWanted(stretches: readonly PutStretch[]): Gaps {
   const gaps = new Map<WrittenParagraph, Partial<CameLines>>();
   for (const { paragraphs, came = [] } of stretches) {
-    for (const { first, count, before, after, was } of came) {
+    for (const { first, count, before, after, was, ended } of came) {
       const block = paragraphs.slice(first, first + count);
       const [start, end] = [block[0]!, block.at(-1)!];
       // Each line of a block came with it, so none is a paragraph that the item held.
       block.forEach((each) => gaps.set(each, { was }));
       gaps.set(start, { before, was });
-      gaps.set(end, { ...gaps.get(end), after, was });
+      gaps.set(end, { ...gaps.get(end), after, was, ended });
     }
   }
   return gaps;
@@ -259,16 +300,17 @@ export function wantedAt(
   }
   const came = gaps.get((one ?? next)!);
   const lines = one === undefined ? came?.before : came?.after;
-  if (came?.was === undefined || lines === undefined) {
+  const was = one === undefined ? came?.was : came?.ended;
+  if (was === undefined || lines === undefined) {
     return undefined;
   }
   if (next === undefined) {
-    return endedIn + weightOf(empties, spacedAt) + lines - came.was;
+    return Math.max(endedIn + weightOf(empties, spacedAt) + lines - was, 0);
   }
   const held = paragraphs.findIndex((each) => !isGap(each) && !gaps.has(each));
   return held === -1
     ? undefined
-    : spacedAt(held).before + weightOf(empties, spacedAt) + lines - came.was;
+    : spacedAt(held).before + weightOf(empties, spacedAt) + lines - was;
 }
 
 /** The line ends that end a style's suffix, and those that start a style's prefix. */
