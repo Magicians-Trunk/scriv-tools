@@ -32,6 +32,20 @@ function repeatedBy(edit: DocumentEdit, text: string): { start: number; end: num
   return end - start >= 2 * (edit.end - edit.start) ? { start, end } : undefined;
 }
 
+const typesWords = (edit: DocumentEdit): edit is Replace =>
+  edit.kind === 'replace' && edit.start === edit.end && wordsOf(edit.text).trim() !== '';
+
+/** Whether both sides type words at one place, where only space can stand between the two. */
+function areAtOnePlace(edit: Range, mate: Range, text: string): boolean {
+  const [from, to] = [Math.min(edit.start, mate.start), Math.max(edit.start, mate.start)];
+  return (
+    typesWords(edit) &&
+    typesWords(mate) &&
+    !sameEdit(edit, mate) &&
+    text.slice(from, to).trim() === ''
+  );
+}
+
 /** Whether one side takes one of some repeated words, and the other takes or changes one of them. */
 function isUnsure(edit: DocumentEdit, mate: DocumentEdit, text: string): boolean {
   if (
@@ -112,7 +126,8 @@ export function overWords(
   const mates = over.filter(isRange).filter((mate) => mate.paragraph === paragraph);
   for (const edit of edits) {
     const unsure =
-      mates.find((mate) => isUnsure(edit, mate, text)) ?? movedAcross(edit, edits, mates, text);
+      mates.find((mate) => areAtOnePlace(edit, mate, text) || isUnsure(edit, mate, text)) ??
+      movedAcross(edit, edits, mates, text);
     const { edits: moved, conflicts } = unsure
       ? { edits: [], conflicts: [{ reason: 'words' as const, edit, over: unsure }] }
       : rebaseEdits([edit], over, ties);

@@ -321,6 +321,12 @@ describe('a word typed in a paragraph that the other side splits or joins', () =
       'Go on. Go on. Go on and',
       'Go on.|Go on and on',
     ],
+    [
+      'a like word, gone before an end and typed after it, or an end that moved over it',
+      'old camp|camp camp the river',
+      'old|camp camp camp the river',
+      'old camp new|camp camp the',
+    ],
   ])('stays a conflict: %s', async (_what, base, ours, theirs) => {
     for (const texts of [[base, ours, theirs] as const, [base, theirs, ours] as const]) {
       const [, reasons] = await wordsOf(texts);
@@ -331,7 +337,9 @@ describe('a word typed in a paragraph that the other side splits or joins', () =
 
   it('is shared nowhere in a stretch with a join across a new paragraph', async () => {
     const texts = ['ab cd|ef gh', 'ab|cd|new words|ef gh', 'ab cd ef gh'] as const;
-    expect(await wordsOf(texts)).toEqual(['ab|cd|new words ef gh', []]);
+    const [text, reasons] = await wordsOf(texts);
+    expect(text).toBe(texts[1]);
+    expect(reasons).not.toEqual([]);
     expect(shared(texts)).toBeUndefined();
     expect(shared([texts[0], texts[2], texts[1]])).toBeUndefined();
   });
@@ -343,13 +351,6 @@ describe('a word typed in a paragraph that the other side splits or joins', () =
       'new map old the|old',
       'map old the one|the old',
       'new map old the one|old',
-    ],
-    [
-      'a like word, gone before an end and typed after it',
-      'old camp|camp camp the river',
-      'old|camp camp camp the river',
-      'old camp new|camp camp the',
-      'old new|camp camp camp the',
     ],
     [
       'a sentence',

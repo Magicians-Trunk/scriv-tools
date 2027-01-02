@@ -7,7 +7,9 @@ import { sharedStyles } from '../compare/project-compare.ts';
 import type { DocumentPart, DocumentText } from '../document/document.ts';
 import { flatten } from '../project/project.ts';
 import { documentFaces } from '../compare/paragraph-faces.ts';
+import type { Run } from '../compare/break-regions.ts';
 import { withSharedBreaks } from '../compare/shared-breaks.ts';
+import { withWordsKept } from '../compare/words-kept.ts';
 import { documentEdits, editsFrom, editsOn, makeEdits } from './document-edits.ts';
 import { NotFoundError } from './edit-pieces.ts';
 import type { Rebased, Ties } from './edit-rebase.ts';
@@ -61,16 +63,25 @@ export async function rebaseDocument(
   const edits = await editsFrom(styled, versions.base, versions.theirs, before, {
     isAlone: leftAlone(sides, over),
   });
-  const rebased = rebaseOverText(sides, edits, over, { ties, apart: breaks?.apart });
-  const placed = editsOn(shared, versions.base, versions.ours, rebased.edits);
+  const every = sharedStyles(ours.project, theirs.project);
+  const rebase = async (apart: readonly Run[]) => {
+    const rebased = rebaseOverText(sides, edits, over, { ties, apart });
+    const { conflicts, kept, partly } = rebased;
+    const placed = editsOn(shared, versions.base, versions.ours, rebased.edits);
+    const document = structuredClone(versions.ours);
+    await makeEdits(every, document, placed);
+    const theirsHeld = structuredClone(versions.base);
+    await makeEdits(every, theirsHeld, kept);
+    const held = { ours: sides.ours, theirs: documentFaces(styled, theirsHeld) };
+    return { document, edits: placed, conflicts, met: conflicts, held, partly };
+  };
+  const { merged } = await withWordsKept(sides, breaks?.apart ?? [], rebase);
   if (!breaks) {
-    return { ...rebased, edits: placed };
+    return { edits: merged.edits, conflicts: merged.conflicts };
   }
   // The edits are to ours with the splits and the joins, so those of theirs go in with them.
-  const every = sharedStyles(ours.project, theirs.project);
-  await makeEdits(every, versions.ours, placed);
   return {
-    edits: await documentEdits(every, mine, versions.ours),
-    conflicts: rebased.conflicts.map(breaks.inBase),
+    edits: await documentEdits(every, mine, merged.document),
+    conflicts: merged.conflicts.map(breaks.inBase),
   };
 }
