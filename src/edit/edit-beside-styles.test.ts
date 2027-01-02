@@ -182,7 +182,7 @@ describe('edits beside styled text', async () => {
 });
 
 /** Item A's compiled text, as a compile might give it. */
-const compiles = (text: string): ItemCompiles => ({ pieces: new Map([['A', [text]]]), files: [] });
+const compiles = (text: string): ItemCompiles => ({ pieces: new Map([['A', [text]]]) });
 
 /** The item forms on a project: export, edit, import, save, and read again. */
 async function throughForms(paragraphs: WrittenParagraph[]) {

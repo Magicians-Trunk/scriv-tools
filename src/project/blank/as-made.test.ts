@@ -13,6 +13,12 @@ async function made(change: (project: Project) => void, options: NewProjectOptio
   return await isAsMade(project, projectDocuments(project.dir, project.files).promises);
 }
 
+/** Gives a project a custom field, and a title for its compile. */
+function withFieldAndTitle({ customFields, compileSettings }: Project) {
+  customFields.push({ id: 'targetfile', type: 'Text', title: 'TargetFile' });
+  compileSettings!.projectSettings.metadata!.projectTitle = 'Mine';
+}
+
 describe('isAsMade', () => {
   it('holds for a new project, with its links as words or not', async () => {
     expect(await made(() => undefined)).toBe(true);
@@ -20,11 +26,7 @@ describe('isAsMade', () => {
   });
 
   it('holds with a custom field and with metadata for the compile', async () => {
-    const change = ({ customFields, compileSettings }: Project) => {
-      customFields.push({ id: 'targetfile', type: 'Text', title: 'TargetFile' });
-      compileSettings!.projectSettings.metadata!.projectTitle = 'Mine';
-    };
-    expect(await made(change)).toBe(true);
+    expect(await made(withFieldAndTitle)).toBe(true);
   });
 
   it('does not hold without compile settings, or with one more item', async () => {

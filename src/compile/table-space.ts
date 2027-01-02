@@ -1,11 +1,11 @@
 /** The section after a table, which a compile with a single return there writes right under the table. */
 import { readParagraphs } from '../edit/edit-pieces.ts';
+import { editedTexts } from '../edit/editable.ts';
 import type { EditingModel, ItemEdit } from '../edit/editable.ts';
 import { copyInMemory } from '../project/copy-in-memory.ts';
 import type { Project } from '../project/project.ts';
 import { saveProject } from '../project/save.ts';
-import { withEdits } from './apply-change-set.ts';
-import { itemCompiles } from './item-compile.ts';
+import { piecesOrStop } from './item-compile.ts';
 import { empty } from './paragraph-joins.ts';
 import { usualFormat } from './quote-space.ts';
 
@@ -14,7 +14,7 @@ const ONE_BREAK = /[^\n]\n$/;
 
 /** Those of some items that the compile writes the next section of their file right under. */
 async function besideNext(project: Project, items: ReadonlySet<string>): Promise<Set<string>> {
-  const compiles = await itemCompiles(project, undefined, {}, items);
+  const compiles = await piecesOrStop(project, undefined, {}, items);
   const files = 'files' in compiles ? compiles.files : [];
   return new Set(
     files.flatMap(({ text, starts }) =>
@@ -44,10 +44,10 @@ export async function tableSpaces(
   if (format === undefined) {
     return [];
   }
-  const documents = await withEdits(model, new Map(), [...edits]);
+  const documents = await editedTexts(project, model.documents.promises, [...edits]);
   const items = new Set(
     [...documents].flatMap(([item, { content }]) => {
-      const paragraphs = content ? readParagraphs(project, content) : [];
+      const paragraphs = readParagraphs(project, content);
       const last = paragraphs.findLast((each) => each.cell !== undefined || !empty(each));
       return last?.cell === undefined ? [] : [item];
     }),
