@@ -107,7 +107,8 @@ const isRawStyle = (
  * Gives new text the space that sets it apart, where a paragraph beside it held none for what stood
  * there before. It is the space between the nearest paragraphs in no style, or else one empty line. An
  * empty paragraph there holds no space, so its words can come and go. The paragraphs beside the new
- * text stay as they are.
+ * text stay as they are. An empty paragraph below the new text writes its empty line itself, so plain
+ * text right above it holds no space after it. One that only parts two blocks writes none there.
  *
  * An empty paragraph between two blocks of one style only parts them, as such a style writes the line
  * break after its text itself. So words there take no space before them. Raw markup writes none.
@@ -152,7 +153,8 @@ export function setTextApart(
   }
   const beside = styleAt(first - 1);
   // New paragraphs go in before the empty one, and words go in it.
-  const beyond = first + count + Number(below !== undefined && isEmptyParagraph(below));
+  const isOverGap = below !== undefined && isEmptyParagraph(below);
+  const beyond = first + count + Number(isOverGap);
   const isParted =
     beside !== undefined && beside === styleAt(beyond) && !isRawStyle(project, document, beside);
   const gap = plainGap(document, place, opens);
@@ -167,10 +169,13 @@ export function setTextApart(
     if (space === 0 || !isText(paragraph)) {
       continue;
     }
-    const isBare = styleAt(index) === undefined && spaceBefore === 0 && spaceAfter === 0;
+    const isPlain = styleAt(index) === undefined;
+    const isBare = isPlain && spaceBefore === 0 && spaceAfter === 0;
+    const isLast = index === first + count - 1;
+    const after = isPlain && isOverGap && !isParted && isLast ? 0 : space;
     paragraph.format = {
       ...paragraph.format,
-      ...(isBare && { spaceAfter: space }),
+      ...((isBare || after === 0) && { spaceAfter: after }),
       ...(isUnder && !isParted && index === first && { spaceBefore: Math.max(spaceBefore, space) }),
     };
   }

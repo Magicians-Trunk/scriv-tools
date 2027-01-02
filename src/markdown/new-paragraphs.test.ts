@@ -97,17 +97,14 @@ const PLACES: [place: string, file: string, above: string, now: string][] = [
   ],
 ];
 
-/** The compiled text with one empty line for each run of them. */
-const oneLine = (text: string | undefined) => text?.replaceAll(/\n{3,}/g, '\n\n');
-
 describe('a new paragraph', () => {
   it.each(PLACES)('stays its own by the structured import: %s', async (_, file, above, now) => {
-    expect(oneLine(await structured(await taken(file), after(above, NEW)))).toBe(now);
+    expect(await structured(await taken(file), after(above, NEW))).toBe(now);
   });
 
   it.each(PLACES)('stays its own by the Markdown import: %s', async (_, file, above, now) => {
     const text = await markdown(await taken(file), above, `${above}\n\nNew words.`);
-    expect(oneLine(text)).toBe(now);
+    expect(text).toBe(now);
   });
 
   it('stays its own at the end of a file of one import', async () => {
