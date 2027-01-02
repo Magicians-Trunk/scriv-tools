@@ -40,7 +40,7 @@ import type { IgnoredFiles } from './ignored-files.ts';
 import type { ClassifiedSource } from './classified-source.ts';
 import { heldEmptyLines } from './held-empty-lines.ts';
 import { heldFiles } from './held-files.ts';
-import { levelWritten, unknownLevelLine } from './hidden-depths.ts';
+import { levelWritten, unknownLevelLine } from './list-levels.ts';
 import { followedLinks } from './followed-links.ts';
 import { linkPlan } from './kept-links.ts';
 import type { KeptLink } from './kept-links.ts';

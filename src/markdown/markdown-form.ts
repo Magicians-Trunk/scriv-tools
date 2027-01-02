@@ -19,7 +19,8 @@ import type { TakenParagraph } from './item-spaces.ts';
 import type { Block, TextBlock } from './markdown-tree.ts';
 import type { WrittenParagraph } from '../edit/paragraph-edits.ts';
 import { withHiddenDepths } from './hidden-depths.ts';
-import type { FileLevels } from './hidden-depths.ts';
+import { withHiddenLevels } from './list-levels.ts';
+import type { FileLevels } from './list-levels.ts';
 import { joinedItem, listEndsMoved, unstyledMixes, withStart } from './list-blocks.ts';
 import { pairByNotes } from '../edit/paragraph-notes.ts';
 import type { TextSizes } from '../edit/text-sizes.ts';
@@ -252,12 +253,40 @@ function placedInLists(
   { before, fits, roles, file }: Form,
   pairs: ReadonlyMap<number, number>,
 ): TextBlock[] {
+  const levels = file?.levels;
+  const atLevels = (placed: TextBlock[]) =>
+    levels ? withHiddenLevels(placed, before, roles, levels) : placed;
   if (fits === undefined) {
     // The compile shows how deep each block stands, and the Markdown of an item alone can't.
-    const wasAt = (at: number) => before[pairs.get(at) ?? -1];
-    return withHiddenDepths(blocks, before, wasAt, roles, file?.levels);
+    const wasAt = (at: number) => {
+      const was = before[pairs.get(at) ?? -1];
+      const level = was?.list?.level;
+      // The rule for a file places a point that the compile writes with no indent.
+      const isFlat = level !== undefined && levels?.written(was?.style, level) !== level;
+      return levels && isFlat ? undefined : was;
+    };
+    return atLevels(withHiddenDepths(blocks, before, wasAt, roles));
   }
-  return fits.endsLists ? unstyledMixes(blocks, before, pairs) : blocks;
+  return atLevels(fits.endsLists ? unstyledMixes(blocks, before, pairs) : blocks);
+}
+
+/**
+ * A point of a compiled file at the level that the file shows, where it takes a style whose compile would
+ * write its own level. So the compile gives the file.
+ */
+function asFileShows(
+  paragraph: WrittenParagraph,
+  { shape }: TextBlock,
+  { fits, file }: Form,
+): WrittenParagraph {
+  const { style, list } = paragraph;
+  const isOther =
+    fits !== undefined &&
+    list !== undefined &&
+    shape.kind === 'list' &&
+    file?.levels !== undefined &&
+    file.levels.written(style, list.level) !== shape.level;
+  return isOther ? { ...paragraph, list: { ...list, level: shape.level } } : paragraph;
 }
 
 /**
@@ -297,7 +326,7 @@ export function formed(parts: readonly FormPart[], form: Form): Formed {
     // An uncompile gives an item that was there its style by the settings, and not by its list.
     const joins = was && form.fits ? undefined : joinedItem(blocks, wasAt, at);
     try {
-      const paragraph = paragraphOf(blocks[at]!, was, form, joins);
+      const paragraph = asFileShows(paragraphOf(blocks[at]!, was, form, joins), edged[at]!, form);
       return [form.file?.hidesStarts ? withStart(paragraph, at, blocks, before, pairs) : paragraph];
     } catch (error) {
       if (!(error instanceof EditError)) {

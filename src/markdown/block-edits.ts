@@ -2,7 +2,7 @@
 import type { CompileWriting } from './compile-writing.ts';
 import { markdownParagraphs } from './markdown-form.ts';
 import type { GivesSpace } from './markdown-form.ts';
-import type { LevelWritten, UnknownLevel } from './hidden-depths.ts';
+import type { LevelWritten, UnknownLevel } from './list-levels.ts';
 import { emptiesHeld, withFileSpaces } from './item-spaces.ts';
 import { pointsIn } from '../edit/paragraph-spacing.ts';
 import type { Block } from './markdown-tree.ts';

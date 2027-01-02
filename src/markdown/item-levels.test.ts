@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { formsOf, made, reread, save } from '../../test/editable-project.ts';
+import { again } from '../../test/ingest-again.ts';
 import { ingested } from '../../test/ingested-folder.ts';
 import type { Blank } from '../../test/ingested-folder.ts';
 import { FLAT, NESTED, older, renamed } from '../../test/older-list.ts';
+import { uncompiled } from '../../test/uncompiled-again.ts';
 import type { MarkdownStyle } from '../document/markdown-style.ts';
 import { draftFolder } from '../project/project.ts';
 import { ingestMarkdown } from './ingest.ts';
@@ -79,6 +81,15 @@ describe('the levels of a list, in a file that comes in by its item ID', () => {
     },
   );
 
+  it.each([
+    ['beside one that goes', '* inner\n* two', '* second', '0 second', 'second'],
+    ['that moves', '* inner\n* two', '* two\n* inner', '0 inner', 'inner'],
+  ])('names a changed point %s', async (_, was, now, point, named) => {
+    const { points, left } = await byId(FLAT.replace(was, now));
+    expect(points).toContain(point);
+    expect(left).toEqual([expect.stringContaining(`the level of the point "${named}" in`)]);
+  });
+
   it('names a point of an item with no title', async () => {
     const { left } = await byId(FLAT.replace('* two', '* two\n* new'), undefined, '');
     expect(left).toEqual([expect.stringContaining('the point "new" in the item ""')]);
@@ -138,3 +149,50 @@ describe('the levels of a list, in a file that comes in by its item ID', () => {
     expect(await pointsOf(project, id)).toEqual(['0 one', '1 inner', '0 two']);
   });
 });
+
+const COMMANDS = [
+  { command: 'item ingest', run: again, saidBy: 'standing' as const },
+  { command: 'project uncompile', run: uncompiled, saidBy: 'otherwise' as const },
+];
+
+describe.each(COMMANDS)(
+  'the levels of a list in a compiled file, by $command',
+  ({ run, saidBy }) => {
+    /** The points after an edit of the file, and what the command says of their levels. */
+    async function edited(was: string, now: string) {
+      const { project, item } = await older();
+      const text = FLAT.replace(was, now);
+      const result: Partial<Record<typeof saidBy, string[]>> & {
+        leftOut: string[];
+        files: object;
+      } = await run(project, { 'a.md': text });
+      expect(result).toMatchObject({ leftOut: [], files: { 'a.md': text } });
+      return { points: await pointsOf(project, item), said: result[saidBy] ?? [] };
+    }
+
+    it('stay where only the words of a point change', async () => {
+      expect(await edited('* inner', '* zzz')).toEqual({
+        points: ['0 one', '1 zzz', '0 two'],
+        said: [],
+      });
+    });
+
+    it.each([
+      ['a point beside one that goes', '* inner\n* two', '* second', 'second'],
+      ['a point that moves', '* inner\n* two', '* two\n* inner', 'inner'],
+      ['a new point', '* two', '* two\n* new', 'new'],
+    ])('are named where the file can not show them: %s', async (_, was, now, named) => {
+      const { points, said } = await edited(was, now);
+      expect(points).toContain(`0 ${named}`);
+      expect(said).toEqual([
+        expect.stringContaining(`the level of the point "${named}" in the item "a"`),
+      ]);
+    });
+
+    it('are named where an inner point gets a number', async () => {
+      const { points, said } = await edited('* inner', '1. inner');
+      expect(points).toEqual(['0 one', '0 two']);
+      expect(said).toContainEqual(expect.stringContaining('the level of the point "inner" in'));
+    });
+  },
+);
