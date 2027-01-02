@@ -27,7 +27,7 @@ import { rulesOf } from './classified-source.ts';
 import type { AppliedRules, ClassifiedSource } from './classified-source.ts';
 import type { Renamed } from './ingested.ts';
 import { cutEnds } from './cut-ends.ts';
-import type { ItemBlocks } from './item-imports.ts';
+import type { ItemBlocks } from './block-edits.ts';
 import { isMarkdownFile, readMarkdown } from './markdown-files.ts';
 import { isAsWritten } from './as-written.ts';
 import type { TextBlock } from './markdown-tree.ts';

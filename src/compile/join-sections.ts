@@ -3,6 +3,7 @@ import type { CompileFormat } from './compile-format.ts';
 import { chosenSeparator, filledFor, writes } from './section-separators.ts';
 import { settingStop } from './register/setting-stop.ts';
 import { BLANK_LINE, HARD_BREAK, pageBreakOf, SINGLE_RETURN } from './section-layout.ts';
+import { PARTED_BREAK } from './section-breaks.ts';
 import { BoundText } from '../rtf/bound-text.ts';
 import type { PreparedSection } from './section.ts';
 import { NO_FILE } from './file-paths.ts';
@@ -48,12 +49,21 @@ function lateSuffixBreaks(before: TextEnd, breaks: number) {
  * line a heading needs. Before anything else, it is a hard line break: two spaces that end the line
  * before. After an empty line, it is the one paragraph break that the pane names, since an empty
  * line has no text to end with spaces. After a table that the compile sets apart, it is an empty line.
+ * So it is where the compile keeps the sections apart.
  */
-function singleReturn(next: PreparedSection, before: BoundText): string {
+function singleReturn(
+  next: PreparedSection,
+  before: BoundText,
+  { sectionsApart }: Pick<CompileFormat, 'sectionsApart'>,
+): string {
   if (next.headed || before.endsWithTable()) {
     return BLANK_LINE;
   }
-  return before.text.endsWith('\n') ? SINGLE_RETURN : HARD_BREAK;
+  if (before.text.endsWith('\n')) {
+    return SINGLE_RETURN;
+  }
+  const isParted = sectionsApart === true && breakBeforeList(next, HARD_BREAK) === '';
+  return isParted ? PARTED_BREAK : HARD_BREAK;
 }
 
 /**
@@ -157,7 +167,7 @@ export function joinSections(
         parts.push('\n'.repeat(previous.droppedBreaks));
       }
       const before = BoundText.join(parts.slice(-1));
-      const separator = chosen === SINGLE_RETURN ? singleReturn(entry, before) : chosen;
+      const separator = chosen === SINGLE_RETURN ? singleReturn(entry, before, format) : chosen;
       const runOn = runsOn ? afterRunOn(chosen, entry, format.fileType) : {};
       if (runOn.lead !== undefined) {
         onRunOn?.(entry, chosen);

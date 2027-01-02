@@ -11,14 +11,14 @@ import { makeEdits } from '../src/edit/document-edits.ts';
 import { EditError, isBlank, readParagraphs } from '../src/edit/edit-pieces.ts';
 import type { WrittenParagraph } from '../src/edit/paragraph-edits.ts';
 import { readItems, shownOf } from '../src/markdown/item-forms.ts';
-import { itemEdits } from '../src/markdown/item-imports.ts';
+import { itemEdits } from '../src/markdown/item-edits.ts';
 import { styleRoles } from '../src/markdown/style-mapping.ts';
 import { openInMemory } from '../src/project/project.ts';
 import type { Project } from '../src/project/project.ts';
 import { readModel } from '../src/project/model.ts';
 import { saveProject } from '../src/project/save.ts';
 import { again, itemsOf, taken } from './ingest-again.ts';
-import { compiled, modelOf } from './ingested-folder.ts';
+import { blank, compiled, modelOf } from './ingested-folder.ts';
 import type { Blank } from './ingested-folder.ts';
 import { numbers } from './seeded-binders.ts';
 import { listItems, listLines, misnumbered } from './list-items.ts';
@@ -367,8 +367,8 @@ export async function emptyParagraphs(project: Blank): Promise<number> {
 const wrongNumbers = async (project: Blank) => listLines(misnumbered(await listItems(project)));
 
 /** Makes the project that `blocksTaken` gives a copy of. */
-async function takeBlocks(text: string, spacing: Spacing): Promise<Blank> {
-  const project = await taken({ 'a.md': text }, (made) => setSpacing(made, spacing));
+async function takeBlocks(text: string, spacing: Spacing, make: typeof blank): Promise<Blank> {
+  const project = await taken({ 'a.md': text }, (made) => setSpacing(made, spacing), make);
   if (spacing.typed) {
     await typeApart(project);
   }
@@ -380,11 +380,16 @@ const madeProjects = new Map<string, Promise<Blank>>();
 
 /**
  * A project that took a file in once, whose format and item set its blocks apart in this way. Each
- * call gives a copy of its own, and only the first with the same file makes the project.
+ * call gives a copy of its own, and only the first with the same file makes the project. `make` makes
+ * the project, a blank one by default.
  */
-export async function blocksTaken(text: string, spacing: Spacing): Promise<Blank> {
-  const from = JSON.stringify([text, spacing]);
-  const made = madeProjects.get(from) ?? takeBlocks(text, spacing);
+export async function blocksTaken(
+  text: string,
+  spacing: Spacing,
+  make: typeof blank = blank,
+): Promise<Blank> {
+  const from = JSON.stringify([text, spacing, make.name]);
+  const made = madeProjects.get(from) ?? takeBlocks(text, spacing, make);
   madeProjects.set(from, made);
   const project = await made;
   return { ...project, files: project.files.copy() };

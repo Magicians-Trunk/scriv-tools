@@ -5,19 +5,19 @@
  * one the page takes.
  */
 import * as path from 'pathe';
-import { comparedFiles } from '../compile/compared-files.ts';
 import type { CompiledFile } from '../compile/compile-files.ts';
 import type { FileMove } from '../git/file-likeness.ts';
 import { folderReading } from '../markdown/classify-folder.ts';
-import { naming } from '../markdown/file-naming.ts';
 import { writingOf } from '../markdown/compile-writing.ts';
 import { frontOf } from '../markdown/held-changes.ts';
-import { changeOf, FileCompiles, leftOutItems } from '../markdown/held-files.ts';
+import { changeOf } from '../markdown/held-files.ts';
+import { standingFiles } from '../markdown/standing-files.ts';
+import type { StandingFiles } from '../markdown/standing-files.ts';
 import { linkPlan } from '../markdown/kept-links.ts';
 import { readMarkdown } from '../markdown/markdown-files.ts';
 import { withHeldLinks } from '../markdown/moved-links.ts';
 import type { StyleRoles } from '../markdown/style-mapping.ts';
-import { wrapsTaken } from '../markdown/taken-wraps.ts';
+import type { HeldReading } from '../markdown/block-words.ts';
 import { textBytes, whyNotUtf8 } from '../project/files.ts';
 import type { MemoryFiles } from '../project/memory-files.ts';
 import type { ScrivenerModel } from '../project/model.ts';
@@ -130,20 +130,13 @@ function recordOf(
 /** What both versions of a file have, or none where the ingest finds no change in the file. */
 async function comparedPage(
   source: SidesSource,
-  reading: Parameters<typeof changeOf>[0],
-  compiles: FileCompiles,
+  held: HeldReading,
+  { compiles, files: standing }: StandingFiles,
   { name, text: compiled, ...rest }: CompiledFile,
 ): Promise<ComparedPage | undefined> {
-  const { files, root } = source;
   const record = recordOf(name, source);
-  const full = path.join(root, name);
-  if (whyNotUtf8(await files.promises.readFile(full)) !== undefined) {
-    return undefined;
-  }
-  const { held } = reading;
-  const text = await readMarkdown(files.promises, full);
-  const { spaced } = naming(name, () => wrapsTaken(held, name, text, compiled));
-  const change = await changeOf(reading, compiles, { name, text: compiled, ...rest }, spaced);
+  const { text } = standing.get(name)!;
+  const change = await changeOf(held, compiles, { name, text: compiled, ...rest }, text);
   if (change.text === compiled && change.front === undefined) {
     return undefined;
   }
@@ -175,15 +168,20 @@ export async function settledSides(source: SidesSource): Promise<SettledSides> {
   const reads = files.promises;
   const linked = await withHeldLinks(model, reads, root, names, moved);
   const plan = await linkPlan(linked, { reads, root, field, names: [...names] }, []);
-  const { files: written } = await comparedFiles(plan.model, field);
   const { reading } = await folderReading(plan.model, roles);
   const held = { reading, writing: await writingOf(plan.model) };
-  const by = { held, leftOut: await leftOutItems(model, field, written) };
-  const compiles = new FileCompiles(plan.model, field);
+  const read = new Map<string, string>();
+  for (const name of names) {
+    const full = path.join(root, name);
+    if (whyNotUtf8(await reads.readFile(full)) === undefined) {
+      read.set(name, await readMarkdown(reads, full));
+    }
+  }
+  const standing = await standingFiles(model, plan.model, field, held, read);
   const asker = new SidesAsker(source);
   const { texts, asRead, behind } = nothingSettled();
-  for (const file of written.filter(({ name }) => names.has(name))) {
-    const page = await comparedPage(source, by, compiles, file);
+  for (const file of standing.written.filter(({ name }) => read.has(name))) {
+    const page = await comparedPage(source, held, standing, file);
     const settled = page && (await takenPage(page, provenSteps(page, asker), asker));
     if (settled !== undefined) {
       const full = path.join(root, file.name);

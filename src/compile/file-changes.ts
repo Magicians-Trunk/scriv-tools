@@ -7,10 +7,13 @@ import { frontOf } from '../markdown/held-changes.ts';
 import type { ThereFile } from './there-files.ts';
 import type { ScrivenerModel } from '../project/model.ts';
 import type { BoundText } from '../rtf/bound-text.ts';
-import type { ChangeSet, UncompiledChange } from './change-set.ts';
+import type { ChangeSet, ItemBack, UncompiledChange } from './change-set.ts';
 import type { MarkedFile } from './compile-files.ts';
-import { compiledChanges } from './compiled-changes.ts';
-import type { CompiledChange } from './compiled-changes.ts';
+import { compiledChanges, ofItem } from './compiled-changes.ts';
+import { TABLE_END, takesTableEnd } from './table-end.ts';
+import type { BlockPlace, CompiledChange } from './compiled-changes.ts';
+import { alignedFile } from './file-sections.ts';
+import type { AlignedFile } from './file-sections.ts';
 import { withDocuments, withoutItems } from './document-places.ts';
 import { joinedNumbers, overlap } from './list-numbers.ts';
 import { goneSections } from './gone-sections.ts';
@@ -35,6 +38,7 @@ import { heldOut, sureDocuments } from './sure-documents.ts';
 import type { Fresh } from './title-text-back.ts';
 import type { LeftChange, OwnText } from './tool-words.ts';
 import { unsureIn, unsureInto } from './uncompile-links.ts';
+import { unsureArrivals, unsureBorders, unsureLosses } from './unsure-places.ts';
 
 /** Where a change is in the compiled text, to order changes: where its block was, or where one came. */
 const readingAt = ({ was, at }: CompiledChange) => was?.start ?? at!;
@@ -71,6 +75,26 @@ async function metadataInto(
     // Only a compile to one file writes the block.
     set.metadata = rows.metadata;
   }
+}
+
+/** The last change to each item whose table the changes put at its end, and what to say of it. */
+async function tablesSetApart(
+  { documents }: ScrivenerModel,
+  items: readonly ItemBack[],
+  changes: readonly CompiledChange[],
+): Promise<ReturnType<typeof joinedNumbers>> {
+  const found: ReturnType<typeof joinedNumbers> = [];
+  for (const { item, text } of items) {
+    const now = changes.findLast((change) => change.now !== undefined && ofItem(change, item))?.now;
+    if (
+      text !== undefined &&
+      now !== undefined &&
+      takesTableEnd(text.document, await documents.promises.text(item))
+    ) {
+      found.push({ ...now, lines: [TABLE_END] });
+    }
+  }
+  return found;
 }
 
 /** A change with why it cannot map back, or with the new document of the set that makes it. */
@@ -202,6 +226,8 @@ function refusedBy(
   fresh: Awaited<ReturnType<typeof newDocuments>>,
   changes: readonly CompiledChange[],
   inFront: readonly CompiledChange[],
+  marked: BoundText,
+  markdown: string,
 ): Map<CompiledChange, NoMapBack[]> {
   const noMapBack = new Map(fresh.noMapBack);
   for (const change of inFront) {
@@ -216,7 +242,96 @@ function refusedBy(
   for (const change of fresh.unsure) {
     noMapBack.set(change, [{ reason: 'several-documents' }]);
   }
+  refuseUnsure(noMapBack, changes, alignedFile(marked, markdown));
+  refuseShared(noMapBack, changes);
   return noMapBack;
+}
+
+/** The line ends between two lines with words. */
+const LINES = /\s*\n\s*/;
+
+/** What to say of new text that can be the end of one item or the start of the next. */
+function borderLines({ project }: ScrivenerModel, marked: BoundText, markdown: string) {
+  const { byId } = binderIndex(project.binder);
+  const named = (item: string) => `"${byId.get(item)?.title ?? ''}" [${item}]`;
+  return unsureBorders(alignedFile(marked, markdown)).map(({ now, items: [above, below] }) => {
+    const words = markdown.slice(now.start, now.end).split(LINES);
+    const it = words.length === 1 ? 'it is' : 'they are';
+    return {
+      // The line goes with the first change there alone.
+      start: now.start,
+      end: now.start + 1,
+      lines: [
+        `${words.map((line) => `"${line.trim()}"`).join(', ')} can be the end of ${named(above)} or the start of ${named(below)}, and nothing there tells which. If ${it} in the wrong one, move ${words.length === 1 ? 'it' : 'them'} in the project.`,
+      ],
+    };
+  });
+}
+
+/** Each place of a file that a line says more of, where its changes come in. */
+const placesToName = async (
+  model: ScrivenerModel,
+  items: readonly ItemBack[],
+  changes: readonly CompiledChange[],
+  marked: BoundText,
+  markdown: string,
+) => [
+  ...joinedNumbers(markdown),
+  ...(await tablesSetApart(model, items, changes)),
+  ...borderLines(model, marked, markdown),
+];
+
+/** Whether two places share a character. */
+const isIn = (one: BlockPlace, other: BlockPlace) => one.start < other.end && other.start < one.end;
+
+/** Refuses each change that takes out or adds lines that can be of more than one item. */
+function refuseUnsure(
+  noMapBack: Map<CompiledChange, NoMapBack[]>,
+  changes: readonly CompiledChange[],
+  aligned: AlignedFile,
+): void {
+  const [losses, arrivals] = [unsureLosses(aligned), unsureArrivals(aligned)];
+  for (const change of changes) {
+    const { part, was, now } = change;
+    const loss = now === undefined ? losses.find((each) => isIn(each.was, was!)) : undefined;
+    const arrival = now === undefined ? undefined : arrivals.find((each) => isIn(each.now, now));
+    const found = loss ?? arrival;
+    if (part.kind === 'text' && found !== undefined) {
+      noMapBack.set(change, [{ reason: 'several-items', items: found.items }]);
+    }
+  }
+  // Text that went goes only with what can be in its place.
+  for (const change of changes) {
+    const { part, was, now } = change;
+    const arrival = was && arrivals.find((each) => isIn(each.was, was));
+    if (part.kind === 'text' && now === undefined && arrival && !noMapBack.has(change)) {
+      noMapBack.set(change, [{ reason: 'several-items', items: arrival.items }]);
+    }
+  }
+}
+
+/**
+ * Refuses each change to an item's text where another one waits for a fix of the section beside it. The
+ * two sections share a list, and the one change puts text in the wrong place without the other.
+ */
+function refuseShared(
+  noMapBack: Map<CompiledChange, NoMapBack[]>,
+  changes: readonly CompiledChange[],
+): void {
+  const waits = new Map<string, NoMapBack[]>();
+  for (const [{ part }, reasons] of noMapBack) {
+    const isOthers = (each: NoMapBack) =>
+      each.reason === 'section-gone' && part.kind === 'text' && each.item !== part.item;
+    if (part.kind === 'text' && reasons.some(isOthers)) {
+      waits.set(part.item, reasons);
+    }
+  }
+  for (const change of changes) {
+    const reasons = change.part.kind === 'text' ? waits.get(change.part.item) : undefined;
+    if (reasons !== undefined && !noMapBack.has(change)) {
+      noMapBack.set(change, reasons);
+    }
+  }
 }
 
 /**
@@ -342,9 +457,8 @@ export async function fileChanges(
     gone,
   );
   const inFront = changesInFront(file.notes.inFront, markdown, changes);
-  const heldSection = apart.held.get(sectionKey(now));
-  const sectionOut = sectionsOut(sections, project, heldSection);
-  const noMapBack = refusedBy(sectionOut, fresh, changes, inFront);
+  const sectionOut = sectionsOut(sections, project, apart.held.get(sectionKey(now)));
+  const noMapBack = refusedBy(sectionOut, fresh, changes, inFront, file.marked, markdown);
   const kept = changes.filter(
     (change) => !fresh.made.has(change) && !noMapBack.has(change) && !gone.has(change),
   );
@@ -374,13 +488,13 @@ export async function fileChanges(
   const { documents } = fresh;
   const unsureHeadings = headingsToAsk(sure.unsureHeadings, fresh.unsureHeadings, changes);
   foundInto(set, { items, ties, unsureMoves: apart.unsure, unsureHeadings, documents });
-  const joined = joinedNumbers(markdown);
+  const otherwise = await placesToName(committed.model, items, changes, file.marked, markdown);
   leftInto(
     set,
     now,
     leftOut,
     changes.map((change) =>
-      outcome(change, noMapBack, first, fresh.made, joined, sectionOf.get(change)),
+      outcome(change, noMapBack, first, fresh.made, otherwise, sectionOf.get(change)),
     ),
     texts.script,
   );

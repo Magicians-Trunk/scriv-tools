@@ -254,6 +254,16 @@ describe('createProject', () => {
     );
   });
 
+  it('gives every kind of alert the same indent', async () => {
+    const { project } = await created();
+    const indents = ['Note', 'Tip', 'Important', 'Warning', 'Caution'].map(
+      (name) =>
+        project.styles.find((style) => style.name === name)!.format.paragraphs[0]!.format
+          .leftIndent,
+    );
+    expect(new Set(indents)).toEqual(new Set([720]));
+  });
+
   it('opens on its first document, and saving it changes nothing', async () => {
     const { files, project } = await created();
     const [item] = project.binder[0]!.children;

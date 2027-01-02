@@ -371,3 +371,73 @@ describe('an inner item in no style that goes out', () => {
     expect(paragraphs.map((each) => each.style)).toEqual([style, style, style]);
   });
 });
+
+/** What a text is once its Markdown changes. */
+function typedOver(before: WrittenParagraph[], change: (markdown: string) => string) {
+  const markdown = paragraphsMarkdown(before, roles);
+  return take(change(markdown), before, { shown: readMarkdownParts(markdown) }).paragraphs;
+}
+
+describe('the empty last lines of a text that a person types Markdown over', () => {
+  const EMPTY: WrittenParagraph = { text: [] };
+  const LINED = [line('a'), EMPTY];
+  const NOTED: WrittenParagraph = { text: [{ text: 'a' }, { text: 'said', note: 'footnote' }] };
+
+  it.each<[string, WrittenParagraph[], (markdown: string) => string, WrittenParagraph[]]>([
+    ['stay with no change', [line('a'), EMPTY, EMPTY], (text) => text, [line('a'), EMPTY, EMPTY]],
+    ['take words', LINED, (text) => `${text}b`, [line('a'), line('b')]],
+    ['take a point', [item('a', 0), EMPTY], (text) => `${text}* b`, [item('a', 0), item('b', 0)]],
+    [
+      'stand under words typed before them',
+      LINED,
+      (text) => text.replace('a', 'a\n\nb'),
+      [line('a'), line('b'), EMPTY],
+    ],
+    ['go by their line breaks', LINED, (text) => text.slice(0, -1), [line('a')]],
+    ['come by their line breaks', [line('a')], (text) => `${text}\n`, LINED],
+    [
+      'stay as the words before them go',
+      [line('a'), line('b'), EMPTY],
+      (text) => text.replace('b', ''),
+      [line('a'), EMPTY, EMPTY],
+    ],
+    [
+      'stay above words in the last one',
+      [line('a'), EMPTY, EMPTY],
+      (text) => `${text}b`,
+      [line('a'), EMPTY, line('b')],
+    ],
+    [
+      'give words their style',
+      [line('a'), { text: [], style: 'Body' }],
+      (text) => `${text}b`,
+      [line('a'), line('b', 'Body')],
+    ],
+    [
+      'give a point none',
+      [line('a'), { text: [], style: 'Body' }],
+      (text) => `${text}* b`,
+      [line('a'), { ...item('b', 0), spaceBefore: 0, spaceAfter: 0 }],
+    ],
+    ['stay above the words of a footnote', [NOTED, EMPTY], (text) => text, [NOTED, EMPTY]],
+    ['stay where all the words go', LINED, (text) => text.replace('a', ''), [EMPTY, EMPTY]],
+    [
+      'take words where there are no others',
+      [EMPTY, EMPTY],
+      (text) => `${text}a`,
+      [EMPTY, line('a')],
+    ],
+    ['stay where the Markdown is empty', [EMPTY], (text) => text, [EMPTY]],
+  ])('%s', (_, before, change, after) => {
+    expect(typedOver(before, change)).toEqual(after);
+  });
+
+  it('keep a part that the document does not take in its place', () => {
+    const markdown = paragraphsMarkdown([...LINED, EMPTY], roles);
+    const shown = readMarkdownParts(markdown);
+    const { paragraphs, refused } = take(`${markdown}***`, [...LINED, EMPTY], { shown });
+    expect(paragraphs).toEqual(LINED);
+    expect(refused.map(({ at }) => at)).toEqual([2]);
+    expect(markdownWithRefused(paragraphs, roles, refused)).toContain('***');
+  });
+});

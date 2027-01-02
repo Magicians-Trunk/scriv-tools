@@ -4,6 +4,7 @@
  * in the part that holds its place. It reads the paragraphs that both versions add beside each other.
  */
 import type { Choose } from '../compare/document-merge.ts';
+import type { Run } from '../compare/break-regions.ts';
 import type { ParagraphFace } from '../compare/paragraph-faces.ts';
 import { plainText } from '../compare/text-compare.ts';
 import { isHeld, overAdded, overRewritten, takenBy } from './added-paragraphs.ts';
@@ -228,11 +229,41 @@ function eachOfBoth(
   };
 }
 
+/** Whether an edit changes a paragraph of a run, or puts others in beside one. */
+const isIn = (edit: DocumentEdit, { from, to }: Run) =>
+  ('paragraph' in edit && from <= edit.paragraph && edit.paragraph < to) ||
+  ('first' in edit &&
+    (edit.count === 0
+      ? from <= edit.first && edit.first <= to
+      : edit.first < to && from < edit.first + edit.count));
+
+/** The conflicts of theirs' edits in paragraphs that stay apart, each over an edit of ours there. */
+const heldApart = (
+  edits: readonly DocumentEdit[],
+  over: readonly DocumentEdit[],
+  apart: readonly Run[],
+): EditConflict[] =>
+  edits.flatMap((edit) => {
+    const mates = apart
+      .filter((run) => isIn(edit, run))
+      .flatMap((run) => over.find((each) => isIn(each, run)) ?? []);
+    return mates.slice(0, 1).map((mate) => ({ reason: 'words' as const, edit, over: mate }));
+  });
+
+/** The paragraphs of the base that a side wrote anew. */
+const rewrittenIn = (lines: ReturnType<typeof linesOf>) =>
+  new Set(
+    lines.flatMap((line) =>
+      line.kind === 'changed' && isRewritten(line) ? [line.was.paragraph] : [],
+    ),
+  );
+
 /**
  * Moves edits that theirs made on to ours, as `rebaseEdits` does, with `over` the edits that ours
  * made. An edit to the words of a paragraph that ours split goes in the part that holds its place. A
  * paragraph that both add at one place is in ours already, and one that each adds with words of its
  * own is a conflict, unless `choose` settles it. Any other never goes between the parts of a split one.
+ * In the paragraphs that `apart` names, each edit is a conflict where ours has one there too.
  */
 export function rebaseOverText(
   sides: Sides,
@@ -241,13 +272,16 @@ export function rebaseOverText(
   {
     ties = DEFAULT_TIES,
     choose = () => undefined,
-  }: { ties?: Ties | undefined; choose?: Choose } = {},
+    apart = [],
+  }: { ties?: Ties | undefined; choose?: Choose; apart?: readonly Run[] | undefined } = {},
 ): Rebased {
   const lines = linesOf(sides.base, sides.ours, sides.theirs);
   const others = linesOf(sides.base, sides.theirs);
   const splits = splitsIn(lines, others);
-  const { came, edits, linked, pieces } = linkedParts(sides, { lines, others, splits }, given);
-  const result: Moved = { edits: [], conflicts: [] };
+  const held = heldApart(given, over, apart);
+  const free = given.filter((edit) => !held.some((conflict) => conflict.edit === edit));
+  const { came, edits, linked, pieces } = linkedParts(sides, { lines, others, splits }, free);
+  const result: Moved = { edits: [], conflicts: held };
   const take = (made: Moved) => {
     result.edits.push(...made.edits);
     result.conflicts.push(...made.conflicts);
@@ -255,20 +289,16 @@ export function rebaseOverText(
   const takeFrom = (from: DocumentEdit, made: Rebased) =>
     take({ ...made, edits: made.edits.map((to) => ({ from, to })) });
   // Where only ours split a paragraph, what it took is in another part, so no edit of ours says it.
-  const apart = splits.filter(({ parts }) => !hasParts(sides, parts));
+  const own = splits.filter(({ parts }) => !hasParts(sides, parts));
   const isSplit = (edit: DocumentEdit) =>
-    isRange(edit) && apart.some(({ was }) => was.paragraph === edit.paragraph);
+    isRange(edit) && own.some(({ was }) => was.paragraph === edit.paragraph);
   const isThere = (edit: DocumentEdit) =>
     isAdding(edit)
       ? isHeld(edit, came, pieces.get(edit))
       : !isSplit(edit) && over.some((other) => sameEdit(edit, other));
   const left = edits.filter((edit) => !isKeep(edit) && !isThere(edit));
   const ranges = Map.groupBy(left.filter(isRange), ({ paragraph }) => paragraph);
-  const rewritten = new Set(
-    others.flatMap((line) =>
-      line.kind === 'changed' && isRewritten(line) ? [line.was.paragraph] : [],
-    ),
-  );
+  const rewritten = rewrittenIn(others);
   const settled = new Set<number>();
   for (const [paragraph, words] of ranges) {
     const instead = rewritten.has(paragraph) && overRewritten(words, paragraph, over, came, choose);

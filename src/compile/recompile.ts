@@ -29,7 +29,7 @@ import { blockPlace, compiledChanges, titleText } from './compiled-changes.ts';
 import type { BlockPlace, CompiledChange, TitleReading, TitleText } from './compiled-changes.ts';
 import type { SectionLayout } from './section-layout.ts';
 import type { RunBack } from './item-back.ts';
-import { blockOf, bringsAlone, said, saysTheSame, wholeSays } from './block-says.ts';
+import { blockOf, bringsAlone, said, saysTheSame } from './block-says.ts';
 import type { FileLinks } from './page-links.ts';
 import type { FileHeadings } from './heading-rules.ts';
 import type { NoteNames } from './footnote-labels.ts';
@@ -310,6 +310,33 @@ export async function reproduced(
   return reproducedBy(committed, file, markdown, compiled, allowed);
 }
 
+/**
+ * Whether two changes add or take out the same block beside blocks that are the same, where either one
+ * gives the same text.
+ */
+function isSamePlace(
+  compiled: string,
+  one: { change: CompiledChange; text: string },
+  other: CompiledChange,
+): boolean {
+  const { change, text } = one;
+  if (changeKey(change) === changeKey(other)) {
+    return true;
+  }
+  const places = [change, other].map(({ was, at }) => was ?? { start: at!, end: at! });
+  const block = change.was === undefined ? change.now! : change.was;
+  const words = (change.was === undefined ? text : compiled).slice(block.start, block.end);
+  const start = Math.min(...places.map((place) => place.start));
+  const end = Math.max(...places.map((place) => place.end));
+  return (
+    (change.was === undefined) === (other.was === undefined) &&
+    (change.now === undefined) === (other.now === undefined) &&
+    (change.was === undefined || change.now === undefined) &&
+    JSON.stringify(change.part) === JSON.stringify(other.part) &&
+    compiled.slice(start, end).replaceAll(words, '').trim() === ''
+  );
+}
+
 /** The changes to a file that a compile of it makes, as `reproduced` gives them. */
 function reproducedBy(
   committed: Committed,
@@ -331,14 +358,13 @@ function reproducedBy(
   const found = new Set<CompiledChange>();
   const other: CompiledChange[] = [];
   const reading = { titleAt: file.reading.titleAt };
-  for (const change of compiledChanges(file.marked, text, reading, committed.styles)) {
-    const key = changeKey(change);
+  for (const change of compiledChanges(file.marked, text, reading, committed.styles, markdown)) {
     const says = blockOf(text, change, committed.styles, file.links);
     const match = allowed.find(
       (each) =>
         !isWords(change) &&
         !found.has(each) &&
-        changeKey(each) === key &&
+        isSamePlace(file.marked.text, { change, text }, each) &&
         !bringsAlone(file.marked.text, markdown, each) &&
         blockOf(markdown, each, committed.styles, file.links) === says,
     );
@@ -349,16 +375,6 @@ function reproducedBy(
       // the quote ends the text.
       other.push(change);
     }
-  }
-  // Blocks that change places can pair in another order. No block is lost where the whole text says the same.
-  if (
-    other.length > 0 &&
-    words.length === 0 &&
-    !allowed.some((change) => bringsAlone(file.marked.text, markdown, change)) &&
-    wholeSays(text, committed.styles, file.links) ===
-      wholeSays(markdown, committed.styles, file.links)
-  ) {
-    return { found: new Set(allowed), other: [] };
   }
   for (const change of allowed) {
     // The compile makes no change where only the address of a link differs, which goes to the item

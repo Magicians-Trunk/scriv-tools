@@ -4,6 +4,7 @@
  * shows. Text that more than one style, or no style, could make goes by the uncompile's settings.
  */
 import type { WrittenParagraph } from '../edit/paragraph-edits.ts';
+import { ALERT_LINE_START } from './alert-line.ts';
 import { languageStyle } from './fence-languages.ts';
 import { heldName, heldStyle } from './held-styles.ts';
 import { fenceLineStyle } from './fence-words.ts';
@@ -17,6 +18,27 @@ import type { BlockShape, StyleRoles } from './style-mapping.ts';
 /** The style that writes an alert of a kind, whatever the case of its letters, if the project has one. */
 export const alertStyle = (alert: string | undefined, { alerts = {} }: StyleRoles) =>
   Object.keys(alerts).find((style) => alerts[style]!.toUpperCase() === alert?.toUpperCase());
+
+/** The first line of an alert, and the style of the project that writes it. */
+export interface AlertLine {
+  /** The line, with its line break. */
+  line: string;
+  /** The name of the style. */
+  style: string;
+}
+
+/**
+ * The first line of an alert, in the text of its quote, if a style of the project writes alerts of that
+ * kind. The line is no text of the paragraph. A kind that no style writes stays text of the quote.
+ *
+ * @param text - The text of the quote, without its quote marks.
+ * @param roles - Which style means what.
+ */
+export function alertLineOf(text: string, roles: StyleRoles): AlertLine | undefined {
+  const found = ALERT_LINE_START.exec(text);
+  const style = alertStyle(found?.groups?.alert, roles);
+  return found && style !== undefined ? { line: found[0], style } : undefined;
+}
 
 /** The style of the list of a shape's kind, bullets or numbers, if the project has one. */
 const listStyleOf = (

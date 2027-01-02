@@ -14,8 +14,6 @@ export interface Pieces {
   now: readonly Form[];
   /** The places of each block that both have. */
   pairs: readonly [number, number][];
-  /** The blocks of the file that an item holds which the compile leaves out. */
-  dropped: ReadonlySet<Form>;
   /** Whether an empty line between two paragraphs is one of its own. */
   keepsReturns: boolean;
 }

@@ -124,7 +124,8 @@ function layoutText(
   { start, end }: BlockPlace,
 ): LayoutText {
   const section = sections.findIndex(({ place }) => place.start <= start && start < place.end);
-  const { text: own, title } = sections[section]!;
+  // A separator of the format stands in no section.
+  const { text: own, title } = sections[section] ?? {};
   if (own === undefined) {
     return {};
   }

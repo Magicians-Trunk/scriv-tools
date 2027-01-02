@@ -1588,6 +1588,17 @@ describe('the text between sections', () => {
     expect(trip.text).toEqual(['Uno']);
   });
 
+  it('brings text back below two separators in one block of HTML, as items with no layout', async () => {
+    const trip = await roundTrip({
+      a: { text: '<div>One</div>' },
+      more: [{ id: 'C', title: 'Gamma', text: 'Sea' }],
+      fixture: { format: separated('Custom', '§'), compile: asIs },
+      change: ['\nSea', '\nSee'],
+    });
+    expect(trip.again).toBe(trip.file);
+    expect(trip.reasons).toEqual([undefined]);
+  });
+
   it('brings back an ideographic indent that went above a separator', async () => {
     const trip = await roundTrip({
       a: { title: '', text: String.raw`\u12288 ?\u12288 ?\u30002 ?\u20057 ?` },

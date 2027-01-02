@@ -1081,6 +1081,8 @@ export { namedDefinition } from './markdown/link-references.ts';
 export { parsedTree as markdownTree } from './markdown/markdown-tree.ts';
 export { markdownParagraphs } from './markdown/markdown-form.ts';
 export type { FileForm, GivesSpace } from './markdown/markdown-form.ts';
+export { alertLineOf } from './markdown/block-style.ts';
+export type { AlertLine } from './markdown/block-style.ts';
 export { codeSides, shownPlaces } from './markdown/shown-places.ts';
 export { markdownWithRefused, sourceOf, takeMarkdown } from './markdown/markdown-taken.ts';
 export type { RefusedPart, TakenMarkdown, TakeOptions } from './markdown/markdown-taken.ts';
@@ -1106,7 +1108,8 @@ export {
 } from './markdown/fence-languages.ts';
 export type { IsUsed } from './markdown/fence-languages.ts';
 export { exportItems, itemsExportSchema, itemsFormSchema } from './markdown/item-forms.ts';
-export { importItems, languageFormats } from './markdown/item-imports.ts';
+export { importItems } from './markdown/item-imports.ts';
+export { languageFormats } from './markdown/language-imports.ts';
 export { importOptionsSchema } from './markdown/import-refusals.ts';
 export type { ImportOptions } from './markdown/import-refusals.ts';
 export type {

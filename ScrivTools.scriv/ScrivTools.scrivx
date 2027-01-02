@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ScrivenerProject Identifier="068C142A-950C-8821-99D7-7D9B08CC3713" Version="2.0" Creator="SCRMAC-3.5.2-17487" Device="Mac" Author="" Modified="2027-01-01 05:21:02 -0500" ModID="AA6B7798-020D-4E33-ACCB-89DBA323F2DA">
+<ScrivenerProject Identifier="068C142A-950C-8821-99D7-7D9B08CC3713" Version="2.0" Creator="SCRMAC-3.5.2-17487" Device="Mac" Author="" Modified="2027-01-01 16:21:18 -0500" ModID="E26E3D23-1188-42D7-9012-E7788F82D2CA">
     <Binder>
         <BinderItem UUID="8D21FA44-28D9-8ADC-A7BE-1CB9D5A61481" Type="DraftFolder" Created="2026-11-20 23:20:04 -0500" Modified="2026-11-20 23:20:04 -0500">
             <Title>Draft</Title>
@@ -73,7 +73,7 @@
                                 <TextSelection>0,0</TextSelection>
                             </TextSettings>
                             <Children>
-                                <BinderItem UUID="E3926216-5D89-448F-A2E4-4666E32E8997" Type="Text" Created="2026-11-11 22:28:00 -0500" Modified="2026-12-28 19:15:26 -0500">
+                                <BinderItem UUID="E3926216-5D89-448F-A2E4-4666E32E8997" Type="Text" Created="2026-11-11 22:28:00 -0500" Modified="2027-01-01 07:14:56 -0500">
                                     <Title>Selectors</Title>
                                     <MetaData>
                                         <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
@@ -105,7 +105,7 @@
                                         <TextSelection>0,0</TextSelection>
                                     </TextSettings>
                                 </BinderItem>
-                                <BinderItem UUID="93F74186-C190-4437-B1C5-F3B20B554ACB" Type="Text" Created="2026-11-21 01:57:20 -0500" Modified="2026-12-28 19:15:26 -0500">
+                                <BinderItem UUID="93F74186-C190-4437-B1C5-F3B20B554ACB" Type="Text" Created="2026-11-21 01:57:20 -0500" Modified="2027-01-01 09:17:40 -0500">
                                     <Title>Export files and the compiled text</Title>
                                     <MetaData>
                                         <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
@@ -137,7 +137,7 @@
                                         <TextSelection>0,0</TextSelection>
                                     </TextSettings>
                                 </BinderItem>
-                                <BinderItem UUID="DAE3E5DD-AA84-44B5-B5ED-DF7CD76C4209" Type="Text" Created="2026-11-30 13:52:47 -0500" Modified="2026-12-31 09:30:31 -0500">
+                                <BinderItem UUID="DAE3E5DD-AA84-44B5-B5ED-DF7CD76C4209" Type="Text" Created="2026-11-30 13:52:47 -0500" Modified="2027-01-01 16:21:18 -0500">
                                     <Title>What the compile writes</Title>
                                     <MetaData>
                                         <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
@@ -191,7 +191,7 @@
                                 <TextSelection>0,0</TextSelection>
                             </TextSettings>
                             <Children>
-                                <BinderItem UUID="74287E1E-B138-4124-92CE-76590624D7E1" Type="Text" Created="2026-11-11 22:28:00 -0500" Modified="2026-12-31 02:35:27 -0500">
+                                <BinderItem UUID="74287E1E-B138-4124-92CE-76590624D7E1" Type="Text" Created="2026-11-11 22:28:00 -0500" Modified="2027-01-01 16:21:17 -0500">
                                     <Title>Compile a project</Title>
                                     <MetaData>
                                         <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
@@ -207,7 +207,7 @@
                                         <TextSelection>0,0</TextSelection>
                                     </TextSettings>
                                 </BinderItem>
-                                <BinderItem UUID="874053F3-85BA-4676-8A46-5DB6DB0ECCF6" Type="Text" Created="2026-11-11 22:28:00 -0500" Modified="2027-01-01 05:21:01 -0500">
+                                <BinderItem UUID="874053F3-85BA-4676-8A46-5DB6DB0ECCF6" Type="Text" Created="2026-11-11 22:28:00 -0500" Modified="2027-01-01 16:21:16 -0500">
                                     <Title>Edit text</Title>
                                     <MetaData>
                                         <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
@@ -335,7 +335,7 @@
                                         <TextSelection>0,0</TextSelection>
                                     </TextSettings>
                                 </BinderItem>
-                                <BinderItem UUID="E3B25FA0-ADC7-4551-9D5D-7D8961D8694E" Type="Text" Created="2026-11-11 22:28:02 -0500" Modified="2026-12-28 19:15:26 -0500">
+                                <BinderItem UUID="E3B25FA0-ADC7-4551-9D5D-7D8961D8694E" Type="Text" Created="2026-11-11 22:28:02 -0500" Modified="2027-01-01 13:45:46 -0500">
                                     <Title>Compare and merge versions</Title>
                                     <MetaData>
                                         <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
@@ -373,7 +373,7 @@
                                 <TextSelection>0,0</TextSelection>
                             </TextSettings>
                             <Children>
-                                <BinderItem UUID="16D48789-34CD-4EB3-9D32-461C7B4A19EC" Type="Text" Created="2026-11-21 01:57:22 -0500" Modified="2026-12-31 02:05:05 -0500">
+                                <BinderItem UUID="16D48789-34CD-4EB3-9D32-461C7B4A19EC" Type="Text" Created="2026-11-21 01:57:22 -0500" Modified="2027-01-01 09:17:41 -0500">
                                     <Title>Find and edit text</Title>
                                     <MetaData>
                                         <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>
@@ -555,7 +555,7 @@
                                         <TextSelection>0,0</TextSelection>
                                     </TextSettings>
                                 </BinderItem>
-                                <BinderItem UUID="68C329A2-F3E8-4C82-A031-754902097781" Type="Text" Created="2026-11-11 22:28:03 -0500" Modified="2027-01-01 05:21:02 -0500">
+                                <BinderItem UUID="68C329A2-F3E8-4C82-A031-754902097781" Type="Text" Created="2026-11-11 22:28:03 -0500" Modified="2027-01-01 09:17:42 -0500">
                                     <Title>Change a project</Title>
                                     <MetaData>
                                         <SectionType>B91E00FF-7E1C-4A93-9598-C25516EE8A07</SectionType>

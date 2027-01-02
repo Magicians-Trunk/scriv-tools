@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { again, taken } from '../../test/ingest-again.ts';
-import { compiled, modelOf, titledTexts } from '../../test/ingested-folder.ts';
+import { compiled, fromFolder, modelOf, titledTexts } from '../../test/ingested-folder.ts';
 import type { Blank } from '../../test/ingested-folder.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
 import { readItems } from '../markdown/item-forms.ts';
@@ -151,6 +151,20 @@ describe.each(COMMANDS)('$command: a new list in an item that has none', ({ run 
     const now = '# A\n\nOne.\n\n* a\n* b\n\n# B\n\nTwo.\n';
     const { files, leftOut } = await run(project, { 'a.md': now });
     expect({ files, leftOut }).toEqual({ files: { 'a.md': now }, leftOut: [] });
+  });
+
+  it('comes in so after a single return with an empty line more, which a line names', async () => {
+    const text = '# A\n\nOne.\n\n# B\n\nTwo.\n';
+    const project = await taken({ 'a.md': text }, titledTexts, fromFolder);
+    const now = '# A\n\nOne.\n\n* a\n* b\n\n# B\n\nTwo.\n';
+    const { files, leftOut } = await run(project, { 'a.md': now });
+    const written = now.replace('\n\n# B', '\n\n\n# B');
+    expect({ files, leftOut }).toEqual({ files: { 'a.md': written }, leftOut: [] });
+    const same = await again(project);
+    expect(same).toMatchObject({ files, leftOut: [], changedItems: 0 });
+    expect(same.writtenOtherwise).toEqual([
+      'a.md: The compile writes empty lines more before 1 block, the first on line 8.',
+    ]);
   });
 
   it.each([

@@ -8,9 +8,17 @@ import type { ItemEdit } from '../edit/editable.ts';
 import { sealOf } from '../compile/item-compile.ts';
 import type { CompiledText } from '../compile/item-compile.ts';
 import type { WrittenParagraph } from '../edit/paragraph-edits.ts';
-import { markdownItems, readItems, shownParagraphs, structuredItems } from './item-forms.ts';
+import {
+  markdownItems,
+  readItems,
+  shownParagraphs,
+  structuredItems,
+  wholeOf,
+} from './item-forms.ts';
 import type { ReadItem } from './item-forms.ts';
-import { itemEdits, markdownEdits, structuredEdits } from './item-imports.ts';
+import { itemEdits } from './item-edits.ts';
+import { markdownEdits, structuredEdits } from './item-imports.ts';
+import { partComment, partOf } from './item-part.ts';
 import { findItems, findText, parseSelector } from '../binder/selector.ts';
 import { styleRoles } from './style-mapping.ts';
 import type { StyleRoles } from './style-mapping.ts';
@@ -167,7 +175,8 @@ describe('item forms', () => {
   it('shows and changes only the stretch a selector names, and leaves the rest', async () => {
     const { model, items, roles } = await opened(`one${PARA}two${PARA}three`, ['id:A', 'text:two']);
     const markdown = markdownItems(items, roles, COMPILES);
-    expect(markdown).toBe(`${commentOf(markdown)}\n\ntwo\n\n${BLOCK}\n`);
+    const mark = partComment('A', partOf(wholeOf(items[0]!, roles), { first: 1, count: 1 }));
+    expect(markdown).toBe(`${commentOf(markdown)}\n\ntwo\n\n${BLOCK}\n\n${mark}\n`);
     const { edits } = await markdownEdits(model, items, markdown.replace('two', 'second'), roles);
     expect(await madeText(model, edits)).toEqual(['one', 'second', 'three']);
   });

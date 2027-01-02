@@ -3,6 +3,7 @@
  * stays, and the import passes over it.
  */
 import { z } from 'zod';
+import { itemPartSchema } from './item-part.ts';
 
 /** What a link has to be, for a person who writes one by hand. */
 const LINK_FORM =
@@ -84,6 +85,7 @@ export const writtenItemsSchema = z.array(
     item: z.string(),
     seal: z.string().optional(),
     paragraphs: z.array(writtenParagraphSchema),
+    part: itemPartSchema.optional(),
     compiled: z.looseObject({ kind: z.string() }).optional(),
   }),
 );

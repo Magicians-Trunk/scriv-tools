@@ -26,13 +26,13 @@ import { checkingModel } from './checking-model.ts';
 import { classifyFile } from './classify-folder.ts';
 import type { ClassifiedFile } from './classify-folder.ts';
 import { frontMatter } from './front-matter.ts';
-import { withSet } from './given-back.ts';
+import { withSet } from '../compile/with-set.ts';
 import type { HeldFiles } from './held-files.ts';
 import { tagStyleOf } from './inline-tags.ts';
 import { INLINE } from './inline-constructs.ts';
 import { readItems } from './item-forms.ts';
-import { blockEdits } from './item-imports.ts';
-import type { ItemBlocks } from './item-imports.ts';
+import { blockEdits } from './block-edits.ts';
+import type { ItemBlocks } from './block-edits.ts';
 import { classifiedBlocks } from './kept-returns.ts';
 import { rawParagraphs } from './raw-lines.ts';
 import { writtenRoles } from './written-roles.ts';
@@ -219,7 +219,7 @@ async function itemsKept(
  */
 export async function rawAgain(source: RawAgainSource): Promise<RawAgain | undefined> {
   const { again, set, field } = source;
-  const { held } = again.reading;
+  const held = again.reading;
   const { rawStyle } = held.reading;
   if (rawStyle === undefined) {
     return undefined;

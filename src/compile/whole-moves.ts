@@ -54,6 +54,14 @@ function askEach(asked: UnsureComment[], unsure: readonly UnsureComment[]): void
   }
 }
 
+/** What holds more parts out of a change set whose moves are whole. */
+interface Holds {
+  /** The parts to hold out for a comment that has no sure place. */
+  comments: (found: ChangeSet) => Promise<HeldComments>;
+  /** The parts to hold out of an item that would have other words than the file. */
+  astray: (found: ChangeSet) => Promise<ReadonlyMap<string, NoMapBack[]>>;
+}
+
 /**
  * The change set of the files, where each move of words between two parts goes in whole or stays
  * out whole. Each run holds more parts than the one before it.
@@ -62,14 +70,14 @@ function askEach(asked: UnsureComment[], unsure: readonly UnsureComment[]): void
  * @param project - The project now.
  * @param texts - The files that the change set is made from.
  * @param run - Puts the changes of each file into a new change set, without the parts it is given.
- * @param comments - Gives the parts to hold out for a comment that has no sure place.
+ * @param holds - Give the parts to hold out of a change set that the moves are whole in.
  */
 export async function wholeMoves(
   set: ChangeSet,
   project: ScrivenerModel,
   texts: PartTexts,
   run: (found: ChangeSet, stay: HeldParts) => Promise<void>,
-  comments: (found: ChangeSet) => Promise<HeldComments>,
+  { comments, astray }: Holds,
 ): Promise<ChangeSet> {
   const stay = new Map<string, NoMapBack[]>();
   const pairs: UnsureMove[] = [];
@@ -82,7 +90,11 @@ export async function wholeMoves(
     const ofHalves = [...halves.held].filter(isNew);
     // A half that stays out can take a place away, so the comments come once the halves are whole.
     const placed = ofHalves.length === 0 ? await comments(found) : undefined;
-    const more = [...ofHalves, ...[...(placed?.held ?? [])].filter(isNew)];
+    const ofComments = [...(placed?.held ?? [])].filter(isNew);
+    // The project compiles again only for a change set that nothing else holds a part out of.
+    const isSettled = ofHalves.length === 0 && ofComments.length === 0;
+    const ofWords = isSettled ? [...(await astray(found))].filter(isNew) : [];
+    const more = [...ofHalves, ...ofComments, ...ofWords];
     askEach(asked, placed?.unsure ?? []);
     if (more.length === 0) {
       found.unsureComments.push(...asked);

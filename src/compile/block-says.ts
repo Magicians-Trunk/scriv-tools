@@ -4,7 +4,7 @@ import { evenTables } from '../markdown/even-tables.ts';
 import { markdownTree } from '../markdown/markdown-tree.ts';
 import type { CompiledChange } from './compiled-changes.ts';
 import type { FileLinks } from './page-links.ts';
-import { listStand, standsAlone, withoutNumber } from './list-stands.ts';
+import { standsAlone, withoutNumber } from './list-stands.ts';
 import type { ListStand } from './list-stands.ts';
 import type { ReadFile } from './recompile.ts';
 import type { StylesBack } from './styles-back.ts';
@@ -18,16 +18,6 @@ const treeSays = (tree: Root, links?: FileLinks): string =>
     }
     return key === 'position' || key === 'data' ? undefined : value;
   });
-
-/** What each block of a whole text says, with how a list holds it. */
-export function wholeSays(markdown: string, { asTyped }: StylesBack, links?: FileLinks): string {
-  const tree = markdownTree(markdown, asTyped);
-  const says = tree.children.map((node) => {
-    const stand = listStand(node);
-    return [stand?.level, treeSays(withoutNumber({ ...tree, children: [node] }, stand), links)];
-  });
-  return JSON.stringify(says);
-}
 
 /**
  * A Markdown text as its tree, with no places, to compare what two texts say. Read as typed, where

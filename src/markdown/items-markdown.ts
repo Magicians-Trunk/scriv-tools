@@ -15,6 +15,8 @@ import { isAlert } from './meaning-kept.ts';
 import { notesIn } from './notes-in.ts';
 import { numbersLost } from './plain-losses.ts';
 import { heldPlace } from './split-lists.ts';
+import { PART_START, partComment, readPartComment } from './item-part.ts';
+import type { ItemPart } from './item-part.ts';
 import type { StyleRoles } from './style-mapping.ts';
 import { treeMarkdown } from './tree-markdown.ts';
 import type { TextBlock } from './markdown-tree.ts';
@@ -29,6 +31,8 @@ export interface ItemMarkdown {
   blocks: TextBlock[];
   /** Each list whose items take other numbers in the compile of a `.scriv`, in words. */
   renumbered: string[];
+  /** The mark of a part, where the words are only a part of the item. */
+  part?: ItemPart;
   /** The compiled text its block holds, unless it has none. */
   compiled?: CompiledText;
   /** Why its compiled block is not as written, when it is not. */
@@ -55,8 +59,19 @@ const endComment = (item: string) => `<!-- end of compiled ${item} -->`;
 const START = 'The Markdown must start with the comment that names its item.';
 const NOT_AS_WRITTEN =
   "Its compiled block is not as export writes it. The compiled text is reference only: change the item's own words instead.";
+const NOT_A_PART =
+  'The comment that says which part of it the file shows is not as export writes it. Export it again and make the edit there.';
 const TEXT_AFTER =
   "Text follows its compiled block: an item's own words go before its compiled block.";
+
+/** What the Markdown of an export has for an item. */
+interface WrittenItem {
+  item: string;
+  seal: string;
+  blocks: TextBlock[];
+  part?: ItemPart;
+  compiled: CompiledText;
+}
 
 /** An item's compiled block as nodes: its comment, and with text, a fence for each piece. */
 function compiledNodes(item: string, compiled: CompiledText): RootContent[] {
@@ -81,15 +96,16 @@ export const sealedMarkdown = (markdown: string): string =>
 export const isSealedMarkdown = (text: string): boolean =>
   sealedMarkdown(text.slice(0, Math.max(text.lastIndexOf('\n<!-- exported '), 0))) === text;
 
-/** Items as Markdown, each its comment, its own words, and its compiled block. */
-export const writeItemsMarkdown = (
-  items: readonly { item: string; seal: string; blocks: TextBlock[]; compiled: CompiledText }[],
-): string =>
+/** Items as Markdown, each its comment, its own words, its compiled block, and the mark of a part. */
+export const writeItemsMarkdown = (items: readonly WrittenItem[]): string =>
   treeMarkdown(
     markdownRoot(
-      items.map(({ item, seal, blocks, compiled }) => ({
+      items.map(({ item, seal, blocks, part, compiled }) => ({
         blocks: [{ kind: 'item', item, seal }, ...blocks],
-        after: compiledNodes(item, compiled),
+        after: [
+          ...compiledNodes(item, compiled),
+          ...(part ? [{ type: 'html' as const, value: partComment(item, part) }] : []),
+        ],
       })),
     ),
   );
@@ -180,6 +196,15 @@ export function readItemsMarkdown(markdown: string, roles: StyleRoles): ItemMark
         throw new MarkdownError(START);
       }
       index = readCompiled(children, index, node.value, current);
+      continue;
+    }
+    if (node.type === 'html' && current && PART_START.test(node.value)) {
+      const part = readPartComment(current.item, node.value);
+      if (part && !current.part) {
+        current.part = part;
+      } else {
+        current.broken ??= NOT_A_PART;
+      }
       continue;
     }
     if (isLostAlert(node, markdown, roles)) {

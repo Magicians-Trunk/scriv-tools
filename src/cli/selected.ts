@@ -71,30 +71,29 @@ const itemsOf = async (
   items: ItemSelector | undefined,
 ) => (items ? await findItems(held, documents.promises, items) : flatten(held.binder));
 
-/** The items and paragraphs a selector names. */
-export async function select(model: SelectedFrom, { items, within }: Selector) {
-  const found = await itemsOf(model, items);
-  return { found, places: within && (await findText(found, model.documents.promises, within)) };
-}
-
 // oxlint-disable-next-line magicians/no-product-comparisons -- Scrivener's Search Binder Selection Only is the option that the search follows, to match L&L manual 11.1.2, Options
 /**
- * The items a search names. With a text form, it is each item whose text the form names. It looks
- * among the items the item form names and all their subdocuments, as Scrivener's Search Binder
- * Selection Only takes them. Without one, it is the items themselves.
+ * What a selector names. Without a text form, `found` is the items that the item form names. With
+ * one, `places` has the paragraphs that it names, and `found` has each item that it looked in: the
+ * items the item form names and all their subdocuments, as Scrivener's Search Binder Selection Only
+ * takes them.
  */
-export async function searched(
-  model: SelectedFrom,
-  { items, within }: Selector,
-): Promise<BinderItem[]> {
-  const found = await itemsOf(model, items);
+export async function select(model: SelectedFrom, { items, within }: Selector) {
+  const named = await itemsOf(model, items);
   if (!within) {
-    return found;
+    return { found: named };
   }
-  const scope = [...new Set(flatten(found))];
-  const places = await findText(scope, model.documents.promises, within);
-  const holding = new Set(places.map(({ item }) => item));
-  return scope.filter((item) => holding.has(item));
+  const found = [...new Set(flatten(named))];
+  return { found, places: await findText(found, model.documents.promises, within) };
+}
+
+/**
+ * The items a search names. With a text form, it is each item whose text the form names. Without
+ * one, it is the items that the item form names.
+ */
+export async function searched(model: SelectedFrom, selector: Selector): Promise<BinderItem[]> {
+  const { found, places } = await select(model, selector);
+  return places ? [...new Set(places.map(({ item }) => item))] : found;
 }
 
 /**

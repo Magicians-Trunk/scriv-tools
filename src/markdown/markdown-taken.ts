@@ -14,6 +14,7 @@ import { treeMarkdown } from './tree-markdown.ts';
 import type { Atom, TextBlock } from './markdown-tree.ts';
 import { markdownRoot } from './markdown-write.ts';
 import { shownBlocks } from './paragraph-blocks.ts';
+import { endApart, endRead, withEnds } from './text-end.ts';
 import type { StyleRoles } from './style-mapping.ts';
 
 /** A part of some Markdown that a document does not take. */
@@ -40,7 +41,8 @@ export interface TakenMarkdown {
 export interface TakeOptions {
   /**
    * The Markdown that the person changed, as read. A note or picture that it adds shows by its own
-   * words there, so the person can change it or take it out.
+   * words there, so the person can change it or take it out. The line breaks at the end of the new
+   * Markdown then say how many empty last lines the text has.
    */
   shown?: MarkdownRead | undefined;
   /** Why the document takes no part with a source, by that source, as its save found. */
@@ -112,6 +114,29 @@ export function takeMarkdown(
   before: WrittenParagraph[],
   roles: StyleRoles,
   { shown, known }: TakeOptions = {},
+): TakenMarkdown {
+  const ends = shown && endRead(read, shown);
+  // No Markdown at all says nothing of an empty line.
+  if (!ends || (read.parts.length === 0 && ends.after === 0)) {
+    return takenOver(read, before, roles, { shown, known });
+  }
+  const was = endApart(before, roles);
+  const { paragraphs, refused } = takenOver(read, was.body, roles, { shown, known });
+  const { body } = endApart(paragraphs, roles);
+  const moves = ends.isAfter ? Math.min(ends.before, was.ends.length) : 0;
+  const placed = (at: number) => (at >= was.body.length ? at + moves : at);
+  return {
+    paragraphs: withEnds(body, was, ends),
+    refused: refused.map((part) => ({ ...part, at: placed(part.at), over: part.over.map(placed) })),
+  };
+}
+
+/** What a document takes of some Markdown, over paragraphs whose empty last lines it does not show. */
+function takenOver(
+  read: MarkdownRead,
+  before: WrittenParagraph[],
+  roles: StyleRoles,
+  { shown, known }: TakeOptions,
 ): TakenMarkdown {
   const named = new Set(read.parts.flatMap((part) => part.read.names));
   const held = new Map<number, string>();

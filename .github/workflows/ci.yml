@@ -86,10 +86,13 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      # The digest is that of the image's index, which names an image for each platform. Docker reuses
+      # an image that it has, also one of another platform, so it pulls each time.
+      # A leak has an exit code of its own, since gitleaks ends with 1 on its own errors too.
       - name: gitleaks (full history)
         run: >-
-          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
-          git /repo --redact --verbose --exit-code 1
+          docker run --rm --pull always -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git /repo --redact --verbose --exit-code 10
 
   # The one status that main's merge queue waits on. It passes only when every job above passed.
   check:

@@ -10,7 +10,7 @@ import { MEMORY_FOLDER } from '../../test/fixture-folder.ts';
 import { PARA } from '../../test/rtf-builder.ts';
 import { ingestMarkdown } from '../markdown/ingest.ts';
 import { readItems } from '../markdown/item-forms.ts';
-import { blockEdits } from '../markdown/item-imports.ts';
+import { blockEdits } from '../markdown/block-edits.ts';
 import { markdownBlocks } from '../markdown/read-markdown.ts';
 import { styleRoles } from '../markdown/style-mapping.ts';
 import { textBytes } from '../project/files.ts';

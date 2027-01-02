@@ -4,7 +4,7 @@ import type { BinderItem } from './binder-item.ts';
 import { adaptiveTitleAsync, flatten, NONE_ID } from '../project/project.ts';
 import type { ProjectDocuments } from '../document/document.ts';
 import type { Project } from '../project/project.ts';
-import type { Scrivx } from '../project/scrivx.ts';
+import type { CustomField, Scrivx } from '../project/scrivx.ts';
 import { same } from '../rtf/rich-text.ts';
 import { valueChanges } from '../compare/value-compare.ts';
 
@@ -92,6 +92,13 @@ export interface FieldChange {
   was: unknown;
   /** Its value after. */
   now: unknown;
+  /** The custom field that it is, as each version defines it. None for a field of every item. */
+  customField?: {
+    /** The field before, if the project had it. */
+    was: CustomField | undefined;
+    /** The field after, if the project has it. */
+    now: CustomField | undefined;
+  };
 }
 
 /** A thing that the project lists, as an item names it. */
@@ -122,8 +129,8 @@ const titled = (things: readonly { id: string; title: string }[]): Listed[] =>
   things.map(({ id, title }) => ({ id, name: title }));
 
 /**
- * What an item's fields read as: IDs as the project names them, and the custom fields apart from
- * the item's own.
+ * What an item's fields read as: IDs as the project names them, the choice of a list field too, and
+ * the custom fields apart from the item's own.
  */
 export function namedFields(project: Scrivx, item: BinderItem) {
   const { title: _title, metadata, ...face } = itemFace(item);
@@ -140,9 +147,21 @@ export function namedFields(project: Scrivx, item: BinderItem) {
     subdocumentSectionType: typeIn(types, sectionType?.childDefault),
     keywords: item.keywords.map((id) => nameIn(keywords, id)),
     custom: Object.fromEntries(
-      Object.entries(custom).map(([id, value]) => [nameIn(fields, id), value]),
+      Object.entries(custom).map(([id, value]) => [
+        nameIn(fields, id),
+        nameIn(
+          project.customFields.find((field) => field.id === id)?.listOptions?.options ?? [],
+          value,
+        ),
+      ]),
     ),
   };
+}
+
+/** A project's custom field, by the name that a comparison gives it. */
+function customFieldNamed({ customFields }: Scrivx, name: string): CustomField | undefined {
+  const listed = titled(customFields);
+  return customFields.find(({ id }) => nameIn(listed, id) === name);
 }
 
 function fieldChanges(was: Project, a: BinderItem, now: Project, b: BinderItem): FieldChange[] {
@@ -152,11 +171,19 @@ function fieldChanges(was: Project, a: BinderItem, now: Project, b: BinderItem):
     return [];
   }
   const changes = valueChanges(namedFields(was, a), namedFields(now, b));
-  return changes.map(({ path, was: old, now: next }) => ({
-    field: path.join('.'),
-    was: old,
-    now: next,
-  }));
+  return changes.map(({ path, was: old, now: next }) => {
+    const [kind, name] = path;
+    const change: FieldChange = { field: path.join('.'), was: old, now: next };
+    return kind === 'custom'
+      ? {
+          ...change,
+          customField: {
+            was: customFieldNamed(was, String(name)),
+            now: customFieldNamed(now, String(name)),
+          },
+        }
+      : change;
+  });
 }
 
 /** What became of a binder item. */
