@@ -202,32 +202,40 @@ export function bothMade(
   return [...steps, { one: textsOf(base.slice(at)), other: [] }];
 }
 
+/** How many words of each text of a step a reading has passed. */
+type Passed = readonly [one: number, other: number];
+
+/** Each way to read one more word of a text as a word of a step, by what it has passed then. */
+function pastWord(
+  word: string | undefined,
+  ways: readonly Passed[],
+  { one, other }: Step,
+): Passed[] {
+  const next = new Map<string, Passed>();
+  for (const [mine, their] of ways) {
+    const isOne = mine < one.length && one[mine] === word;
+    const isOther = their < other.length && other[their] === word;
+    const found: Passed[] = [
+      ...(isOne ? [[mine + 1, their] as const] : []),
+      ...(isOther ? [[mine, their + 1] as const] : []),
+      ...(isOne && isOther ? [[mine + 1, their + 1] as const] : []),
+    ];
+    found.forEach((way) => next.set(way.join(' '), way));
+  }
+  return [...next.values()];
+}
+
 /** Each place of a text where a step can end that starts at one of some places. */
-export function endsOf(text: readonly string[], starts: readonly number[], { one, other }: Step) {
+export function endsOf(text: readonly string[], starts: readonly number[], step: Step): number[] {
   const ends = new Set<number>();
+  const isWhole = ([one, other]: Passed) => one === step.one.length && other === step.other.length;
   for (const start of starts) {
-    // How many words of each are there, for each way to read the text up to a place.
-    let ways = new Map<string, readonly [number, number]>([['', [0, 0]]]);
-    for (let at = start; ways.size > 0; at += 1) {
-      const next: typeof ways = new Map();
-      for (const [mine, their] of ways.values()) {
-        if (mine === one.length && their === other.length) {
-          ends.add(at);
-          continue;
-        }
-        const isOne = mine < one.length && one[mine] === text[at];
-        const isOther = their < other.length && other[their] === text[at];
-        for (const way of [
-          isOne && ([mine + 1, their] as const),
-          isOther && ([mine, their + 1] as const),
-          isOne && isOther && ([mine + 1, their + 1] as const),
-        ]) {
-          if (way) {
-            next.set(way.join(' '), way);
-          }
-        }
+    let ways: Passed[] = [[0, 0]];
+    for (let at = start; ways.length > 0; at += 1) {
+      if (ways.some(isWhole)) {
+        ends.add(at);
       }
-      ways = next;
+      ways = pastWord(text[at], ways, step);
     }
   }
   return [...ends];
