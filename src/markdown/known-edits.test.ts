@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { again } from '../../test/ingest-again.ts';
+import type { Blank } from '../../test/ingested-folder.ts';
 import { FILE, itemTexts, knownEdit } from '../../test/known-edits.ts';
 import type { KnownEdit } from '../../test/known-edits.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
@@ -16,21 +17,31 @@ const KEPT = {
   uncompile: new Set([5, 9, 10, 11, 16, 19, 24, 25, 26, 307, 490]),
 };
 
+/** Whether a text is some texts side by side, one of each list. */
+const isJoined = (text: string, [first, ...rest]: readonly (readonly string[])[]): boolean =>
+  first === undefined
+    ? text === ''
+    : first.some(
+        (each) => text.startsWith(each) && isJoined(text.slice(each.length).trimStart(), rest),
+      );
+
 /**
- * The items whose text is not what their own edits give, with each of them in or out. New text above the
- * first paragraph of an item can go to the item above it, where a line names both.
+ * The items whose text is not what their own edits give, with each of them in or out. So no text is there
+ * twice, and no word that the file does not hold there. New text above the first paragraph of an item can
+ * go to the item above it, where a line names both.
  */
-const misplaced = (
+function misplaced(
   got: readonly string[],
   { was, partly, isAbove }: Pick<KnownEdit, 'was' | 'partly' | 'isAbove'>,
   right: readonly string[],
   said: readonly string[],
-) =>
-  isAbove && said.some((line) => line.includes(' can be the end of '))
+): string[] {
+  const canHold = was.map((text, at) => (right[at] === text ? [text] : partly[at]!));
+  const isBeside = isAbove && said.some((line) => line.includes(' can be the end of '));
+  return isBeside && isJoined(got.filter((text) => text !== '').join(' '), canHold)
     ? []
-    : got.filter((text, at) =>
-        right[at] === was[at] ? text !== was[at] : !partly[at]!.includes(text),
-      );
+    : got.filter((text, at) => !canHold[at]!.includes(text));
+}
 
 describe('item ingest: an edit of made-up items with a known result', () => {
   it.each(seedsTo(70))('goes to its own item, or stays out with its name: %i', async (seed) => {
@@ -64,5 +75,40 @@ describe('project uncompile: an edit of made-up items with a known result', () =
       isKept: KEPT.uncompile.has(seed),
     });
     expect(said.length > 0 || !KEPT.uncompile.has(seed)).toBe(true);
+  });
+});
+
+describe('an edit of made-up items, in a file with a line of the format changed too', () => {
+  const COMMANDS = [
+    {
+      command: 'item ingest',
+      take: async (project: Blank, file: string) => {
+        const { leftOut, standing, writtenOtherwise } = await again(project, { [FILE]: file });
+        return [...leftOut, ...standing, ...writtenOtherwise];
+      },
+      rightOf: ({ right }: KnownEdit) => right,
+    },
+    {
+      command: 'project uncompile',
+      take: async (project: Blank, file: string, committed: Blank) => {
+        const edited = { [FILE]: file };
+        const result = await uncompiled(project, edited, undefined, undefined, committed);
+        return [...result.leftOut, ...result.standing, ...result.otherwise];
+      },
+      rightOf: ({ all }: KnownEdit) => all,
+    },
+  ];
+
+  describe.each(COMMANDS)('$command', ({ take, rightOf }) => {
+    it.each(
+      ([true, 'crowded'] as const).flatMap((mark) =>
+        Array.from({ length: 40 }, (_, seed) => ({ mark, seed })),
+      ),
+    )('puts that line in no item, and names it: $seed, $mark', async ({ mark, seed }) => {
+      const known = await knownEdit(seed, mark);
+      const said = await take(known.project, known.file, known.committed);
+      expect(misplaced(await itemTexts(known.project), known, rightOf(known), said)).toEqual([]);
+      expect(said.length > 0 || !known.isMarkChanged).toBe(true);
+    });
   });
 });

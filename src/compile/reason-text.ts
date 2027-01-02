@@ -2,6 +2,7 @@
  * Why a change to a compiled file cannot map back, in words, each with the fix to choose and the
  * section of Scrivener's manual that covers it.
  */
+import { maybeMarkText } from './changed-marks.ts';
 import { besideOf } from './document-places.ts';
 import type { LayoutLoss } from './lossy-layout.ts';
 import { withFix } from './manual-fix.ts';
@@ -38,7 +39,7 @@ export const LISTS: Record<ReplacementList, string> = {
   format: "the format's Replacements pane",
 };
 
-/** The reasons that have one text and no fix to choose. */
+/** The reasons that have one text. */
 const PLAIN_REASONS = {
   'not-in-project': 'The project no longer holds the item.',
   'compiles-otherwise': 'The item, with the change, compiles to other text.',
@@ -50,6 +51,8 @@ const PLAIN_REASONS = {
     "More than one new document writes the change, so which one makes it can't be told.",
   'joined-cell':
     "The compile writes the paragraphs of a table cell on one line, so where each starts can't be told. To change the words of the cell, change them in the project.",
+  'items-left-out': `The Contents tab chooses the items that the compile takes. ${withFix('To compile an item, turn its Include in Compile on', 'contents')} ${withFix('Or change the filter of the Contents tab', 'filtering')}`,
+  'filtered-out': `The filter of the Contents tab leaves out a new document for this heading. ${withFix('To compile the new document, change the filter', 'filtering')}`,
 };
 
 /**
@@ -85,14 +88,16 @@ export function reasonText(noMapBack: NoMapBack): string {
     case 'title-gone':
     case 'subtitles':
       return writtenText(noMapBack.reason);
-    case 'items-left-out':
-      return `The Contents tab chooses the items that the compile takes. ${withFix('To compile an item, turn its Include in Compile on', 'contents')} ${withFix('Or change the filter of the Contents tab', 'filtering')}`;
+    case 'maybe-layout':
+      return maybeMarkText(noMapBack);
     case 'not-in-project':
     case 'compiles-otherwise':
     case 'several-headings':
     case 'several-documents':
     case 'joined-cell':
     case 'renamed-or-new':
+    case 'items-left-out':
+    case 'filtered-out':
       return PLAIN_REASONS[noMapBack.reason];
     case 'refused':
       return noMapBack.why;
@@ -136,8 +141,6 @@ export function reasonText(noMapBack: NoMapBack): string {
     case 'tool-words':
     case 'tool-words-half':
       return toolText(noMapBack);
-    case 'filtered-out':
-      return `The filter of the Contents tab leaves out a new document for this heading. ${withFix('To compile the new document, change the filter', 'filtering')}`;
     case 'section-gone':
       return sectionGoneText(noMapBack);
     case 'shared-block':
