@@ -47,7 +47,7 @@ async function firstPass(items: ItemSpec[], edited: ItemSpec[]) {
   const committed = await committedOf(model, 'out.md', {});
   const { state } = committed;
   const [file] = await compiledFiles(model, 'out.md', undefined, {}, state);
-  const notes = noteNames(file!.marked, markdown);
+  const notes = noteNames(file!, markdown);
   const changes = compiledChanges(file!.marked, markdown, { first: true }, committed.styles);
   const places: Places = new Map();
   return await sureDocuments(

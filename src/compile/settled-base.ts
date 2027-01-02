@@ -49,11 +49,12 @@ interface Sides {
  */
 function changesTo(
   { styles }: Committed,
-  { marked }: MarkedFile,
+  file: MarkedFile,
   text: string,
   beside?: string,
 ): { changes: Map<string, CompiledChange>; named: string } {
-  const named = fileNames(marked, text).named(text);
+  const { marked } = file;
+  const named = fileNames(file, text).named(text);
   const changes = compiledChanges(marked, named, { first: true }, styles, beside);
   const keyOf = (change: CompiledChange) =>
     JSON.stringify([change.part, placeSaid(named, change, styles)]);

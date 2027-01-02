@@ -36,7 +36,7 @@ export function thereFile(
 ): ThereFile {
   const { marked } = file;
   let names: NoteNames | undefined;
-  const notes = () => (names ??= fileNames(marked, text));
+  const notes = () => (names ??= fileNames(file, text));
   // Each footnote of the compile at the last commit has its name there already.
   const named = (each: string) => (each === marked.text ? each : notes().named(each));
   return {
