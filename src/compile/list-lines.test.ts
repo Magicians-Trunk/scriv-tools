@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vite-plus/test';
 import { again, SECTION_GAPS, taken } from '../../test/ingest-again.ts';
 import { compiled, fromFolder, titledTexts } from '../../test/ingested-folder.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
+import type { WrittenParagraph } from '../edit/paragraph-edits.ts';
+import { styleRoles } from '../markdown/style-mapping.ts';
+import type { CompileFormat } from './compile-format.ts';
+import { withListLines } from './list-lines.ts';
 
 const COMMANDS = [
   { command: 'item ingest', run: again },
@@ -103,5 +107,64 @@ describe('a new file whose last list stands right above its footnotes', () => {
     const project = await taken({ 'a.md': `One[^cf1].\n\n${notes}` }, undefined, fromFolder);
     const now = { 'a.md': `One[^cf1].\n\n* a\n* b\n\n${notes}` };
     expect(await again(project, now)).toMatchObject({ files: now, leftOut: [] });
+  });
+});
+
+/** A tight item of a list, in a style or in none. */
+const item = (style: string | undefined, ordered = false): WrittenParagraph => ({
+  ...(style === undefined ? {} : { style }),
+  text: [{ text: 'a' }],
+  list: { ordered, level: 0 },
+  spaceAfter: 0,
+});
+
+describe('withListLines', () => {
+  const roles = {
+    ...styleRoles({ styles: [] }),
+    bullet: 'Bullet List',
+    numbered: 'Numbered List',
+  };
+  const styles: CompileFormat['styles'] = new Map(
+    ['Bullet List', 'Own List'].map((name) => [
+      name,
+      {
+        prefix: '',
+        suffix: '\n',
+        paraPrefix: '',
+        deleteText: false,
+        paragraphOnly: false,
+        rawMarkup: false,
+      },
+    ]),
+  );
+  const listed = (paragraphs: WrittenParagraph[]) =>
+    withListLines(
+      paragraphs,
+      new Map(),
+      roles,
+      () => ({ before: 0, after: 0 }),
+      styles,
+      () => 12,
+      0,
+    );
+
+  it('takes the style off a list whose style writes a line between two tight items', () => {
+    const plain = { ...item(undefined), spaceBefore: 0 };
+    expect(listed([item('Bullet List'), item(undefined)])).toEqual([plain, plain]);
+  });
+
+  it.each([
+    ['a list with an item in a style of its own', [item('Own List'), item(undefined)]],
+    [
+      'two lists of other kinds, which the file says nothing of',
+      [item('Bullet List'), item(undefined, true)],
+    ],
+    ['a list in one style', [item('Bullet List'), item('Bullet List')]],
+    [
+      'a cell of a table',
+      [{ ...item('Bullet List'), cell: { table: 0, row: 0, column: 0, part: 0 } }, item(undefined)],
+    ],
+  ])('leaves %s as it was', (_, paragraphs) => {
+    expect(listed(paragraphs)).toBe(paragraphs);
   });
 });
