@@ -7,12 +7,13 @@
  */
 import type { FootnoteReference, Nodes } from 'mdast';
 import { alignParagraphs, alignWords } from '../compare/align.ts';
+import { fileTree } from '../markdown/file-tree.ts';
 import { frontMatter } from '../markdown/front-matter.ts';
 import { frontOf } from '../markdown/held-changes.ts';
 import { marksInFront } from '../markdown/held-notes.ts';
-import { markdownTree } from '../markdown/markdown-tree.ts';
 import { ofKind } from '../rtf/bound-marks.ts';
 import type { BoundText } from '../rtf/bound-text.ts';
+import type { MarkedFile } from './compile-files.ts';
 import { isLinked } from './linked-notes.ts';
 import { NOTE_LABELS } from './output.ts';
 import { metadataPlace } from './metadata-place.ts';
@@ -112,14 +113,19 @@ function withoutRefs(body: string, node: Nodes, refs: readonly FootnoteReference
 const NO_BLOCK = -1;
 
 /**
- * Reads the footnotes of a text, whose blocks start at `first`. `isTyped` says which labels an
+ * Reads the footnotes of a file's text, whose blocks start at `first`. `isTyped` says which labels an
  * item's text holds as typed. The definition of one is words, which can hold markers of their own.
  */
-function readNotes(text: string, first: number, isTyped: (label: string) => boolean): NotesRead {
+function readNotes(
+  file: string,
+  text: string,
+  first: number,
+  isTyped: (label: string) => boolean,
+): NotesRead {
   const body = text.slice(first);
   const read: NotesRead = { blocks: [], markers: [], says: new Map(), labels: [] };
   const markers: Omit<Marker, 'says'>[] = [];
-  for (const node of markdownTree(body).children) {
+  for (const node of fileTree(file, body).children) {
     const refs = nodesIn(node).filter((each) => each.type === 'footnoteReference');
     for (const ref of refs) {
       const { start, end } = placeOf(ref);
@@ -339,22 +345,35 @@ const movedMarkers = (file: {
     }),
   );
 
-/**
- * What names the footnotes of a file, and of each compile that is checked against it.
- *
- * @param compiled - The compile at the last commit, with its marks.
- * @param markdown - The file now.
- * @returns What gives a text with each footnote's label as the compile at the last commit has it,
- *   or one that says that the footnote is new. Labels that the project's own text holds stay.
- */
-export function noteNames(compiled: BoundText, markdown: string): NoteNames {
+/** The footnotes of a file as the compile at the last commit wrote it, and the labels that an item's text holds as typed. */
+function committedNotes(
+  file: string,
+  compiled: BoundText,
+): { was: NotesRead; typed: ReadonlySet<string> } {
   const made = new Set(compiled.marks.filter(ofKind('definition')).map(({ marker }) => marker));
   const was = readNotes(
+    file,
     compiled.text,
     markdownFrom(compiled, compiled.text),
     (label) => !made.has(markerOf(label)),
   );
   const typed = new Set([...was.says.keys()].filter((label) => !made.has(markerOf(label))));
+  return { was, typed };
+}
+
+/**
+ * What names the footnotes of a file, and of each compile that is checked against it.
+ *
+ * @param file - The file as the compile at the last commit wrote it, with its marks.
+ * @param markdown - The file now.
+ * @returns What gives a text with each footnote's label as the compile at the last commit has it,
+ *   or one that says that the footnote is new. Labels that the project's own text holds stay.
+ */
+export function noteNames(
+  { name: path, marked: compiled }: MarkedFile,
+  markdown: string,
+): NoteNames {
+  const { was, typed } = committedNotes(path, compiled);
   const wasLinked = (label: string) => isLinked(compiled, markerOf(label));
   const { names, newName } = newNames([compiled.text, markdown]);
   /** The name of each label of a text, where `linked` says which of its new footnotes link. */
@@ -386,7 +405,7 @@ export function noteNames(compiled: BoundText, markdown: string): NoteNames {
     return same;
   };
   const read = (text: string) =>
-    readNotes(text, markdownFrom(compiled, text), (label) => typed.has(label));
+    readNotes(path, text, markdownFrom(compiled, text), (label) => typed.has(label));
   const alike = (old: string, next: string) =>
     !COMPILED.test(next) || wasLinked(old) === next.startsWith(NOTE_LABELS.linked);
   // Nothing but its label says that a linked footnote with other words at another place is one.
@@ -429,7 +448,7 @@ export function noteNames(compiled: BoundText, markdown: string): NoteNames {
       pairInBlocks({ was, now, alike: sameKind }, [...PLACED, ...CHANGED], same, new Map(came));
       return renamed(again.text, now, namesIn(now, same, linked));
     },
-    inFront: marksInFront(markdown, frontOf(compiled.text)),
+    inFront: marksInFront(path, markdown, frontOf(compiled.text)),
     holdsNew: (text) => [...names.values()].some((name) => text.includes(markerOf(name))),
     asWords: ({ text }) => [...names.values()].map(markerOf).filter((mark) => text.includes(mark)),
     moved: movedMarkers(file),

@@ -5,8 +5,8 @@
  */
 import type { Nodes } from 'mdast';
 import { edited } from '../compile/text-steps-back.ts';
+import { fileTree } from './file-tree.ts';
 import { frontMatter } from './front-matter.ts';
-import { markdownTree } from './markdown-tree.ts';
 import { noteUnwrapped } from './soft-wraps.ts';
 import { normalizeIdentifier } from 'micromark-util-normalize-identifier';
 
@@ -40,10 +40,10 @@ interface NotePlace {
 const markOf = (label: string) => `[^${label}]`;
 
 /**
- * Every footnote reference and definition of a text, in order. Front matter is no Markdown, so a
- * mark in it refers to no footnote.
+ * Every footnote reference and definition of a file's text, in order. Front matter is no Markdown, so
+ * a mark in it refers to no footnote.
  */
-function notePlaces(text: string): NotePlace[] {
+function notePlaces(file: string, text: string): NotePlace[] {
   const { end: first } = frontMatter(text);
   const body = text.slice(first);
   const found: NotePlace[] = [];
@@ -65,7 +65,7 @@ function notePlaces(text: string): NotePlace[] {
       node.children.forEach(look);
     }
   };
-  look(markdownTree(body));
+  look(fileTree(file, body));
   return found;
 }
 
@@ -74,8 +74,8 @@ const referredTo = (places: readonly NotePlace[]) =>
   places.filter(({ isDefinition }) => !isDefinition).map(({ label }) => label);
 
 /** The footnotes that a text defines, in the order of the first reference to each. */
-function notesOf(text: string): Note[] {
-  const places = notePlaces(text);
+function notesOf(file: string, text: string): Note[] {
+  const places = notePlaces(file, text);
   const order = referredTo(places);
   return places
     .filter(({ isDefinition, label }) => isDefinition && order.includes(label))
@@ -103,11 +103,11 @@ const marksIn = (text: string) =>
     ]),
   );
 
-/** The marks of the footnotes that a file defines, which its front matter holds and `was` does not. */
-export function marksInFront(text: string, was: string): string[] {
+/** The marks of the footnotes that a file's text defines, which its front matter holds and `was` does not. */
+export function marksInFront(file: string, text: string, was: string): string[] {
   const held = marksIn(was);
   const defined = new Set(
-    notePlaces(text).flatMap(({ isDefinition, label }) => (isDefinition ? [label] : [])),
+    notePlaces(file, text).flatMap(({ isDefinition, label }) => (isDefinition ? [label] : [])),
   );
   return [...marksIn(text.slice(0, frontMatter(text).end))].flatMap(([label, mark]) =>
     defined.has(label) && !held.has(label) ? [mark] : [],
@@ -174,9 +174,13 @@ function labelsFor(
  * A text with each footnote's label changed: each reference takes the next label of its footnote, and
  * the text gets a definition for each.
  */
-function relabelled(text: string, labels: ReadonlyMap<string, readonly string[]>): string {
+function relabelled(
+  file: string,
+  text: string,
+  labels: ReadonlyMap<string, readonly string[]>,
+): string {
   const seen = new Map<string, number>();
-  const edits = notePlaces(text).flatMap(({ isDefinition, label, start, own, end }) => {
+  const edits = notePlaces(file, text).flatMap(({ isDefinition, label, start, own, end }) => {
     const names = labels.get(label);
     if (names === undefined) {
       return [];
@@ -214,30 +218,35 @@ export interface AlignedNotes {
 /**
  * The footnotes of a file beside those of the compiled file.
  *
+ * @param file - The file's name or path, whose kind says how its Markdown reads.
  * @param compiled - The text that the project compiles to the file now.
  * @param asWritten - The same text, with its placeholders as the project has them.
  * @param markdown - The file's text.
  * @param changes - The compile's own changes to a text.
  */
 export function alignedNotes(
+  file: string,
   compiled: string,
   asWritten: string,
   markdown: string,
   changes: (words: string) => string,
 ): AlignedNotes {
-  const written = new Map(notesOf(asWritten).map(({ label, words }) => [label, words]));
-  const was = notesOf(compiled).map((note) => ({ ...note, written: written.get(note.label) }));
-  const own = notesOf(markdown).map((note) => ({ ...note, words: changes(note.words) }));
-  const labels = labelsFor(was, own, referredTo(notePlaces(markdown)));
-  const text = relabelled(markdown, labels);
+  const written = new Map(notesOf(file, asWritten).map(({ label, words }) => [label, words]));
+  const was = notesOf(file, compiled).map((note) => ({
+    ...note,
+    written: written.get(note.label),
+  }));
+  const own = notesOf(file, markdown).map((note) => ({ ...note, words: changes(note.words) }));
+  const labels = labelsFor(was, own, referredTo(notePlaces(file, markdown)));
+  const text = relabelled(file, markdown, labels);
   const held = new Set(was.map(({ label }) => label));
-  const references = notePlaces(text).filter(({ isDefinition }) => !isDefinition);
+  const references = notePlaces(file, text).filter(({ isDefinition }) => !isDefinition);
   const fresh = own.flatMap((note) => {
     const [label] = labels.get(note.label)!;
     const at = references.filter((each) => each.label === label).map(({ start }) => start);
     return held.has(label!) ? [] : [{ label: label!, at, markdown: note.markdown }];
   });
-  const now = new Map(notesOf(text).map((note) => [note.label, note]));
+  const now = new Map(notesOf(file, text).map((note) => [note.label, note]));
   const isKept = (each: Note) => {
     const note = now.get(each.label);
     return note !== undefined && says(each, changes(note.words));
@@ -245,7 +254,7 @@ export function alignedNotes(
   const withNotes = (given: string) => {
     const changed = new Set(was.filter((each) => !isKept(each)).map(({ label }) => label));
     // Each definition changes at its own place, never at the same words elsewhere, such as in code.
-    const edits = notePlaces(given)
+    const edits = notePlaces(file, given)
       .filter(({ isDefinition, label }) => isDefinition && changed.has(label))
       .map(({ label, start, end }) => ({ start, end, text: now.get(label)?.joined ?? '' }));
     return edited(given, edits);
