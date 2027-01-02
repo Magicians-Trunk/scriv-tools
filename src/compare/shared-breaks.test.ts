@@ -654,6 +654,35 @@ describe('a paragraph that one side changed beside a split in conflict', () => {
   });
 });
 
+describe('a paragraph that one side alone changed, next to paragraphs in conflict', () => {
+  const BASE = 'w0 w1 w2 w3|w4 w5 w6 w7|w8 w9 w10 w11|w12 w13 w14 w15';
+
+  it.each<[string, Texts, string]>([
+    [
+      'below a split where the other side took the last word',
+      [
+        BASE,
+        'w0 w1|w2 w3|w4 w5 w6 o1|w8 w9 w10 o2|w12 w13 w14 w15',
+        'w0 w1 t0|w2 w3|w4 w5 t1|w6 w7|w8 w9|w10 w11|w12 w13 w14 w15 only',
+      ],
+      'w0 w1|w2 w3|w4 w5 w6 o1|w8 w9 w10 o2|w12 w13 w14 w15 only',
+    ],
+    [
+      'above a split, and below a paragraph that both changed',
+      [
+        BASE,
+        'w0 w1 w2 w3|w4 w5 w6 o1|w8 w9 w10 w11|w12 o3|w13 w14 w15',
+        'w0 w1 w2 w3|w4 t1 w6 w7|w8 w9 w10 w11 only|w12|w13 w14 w15',
+      ],
+      'w0 w1 w2 w3|w4 t1 w6 o1|w8 w9 w10 w11 only|w12 o3|w13 w14 w15',
+    ],
+  ])('merges: %s', async (_what, texts, words) => {
+    const [merge, reasons] = await wordsOf(texts);
+    expect(merge).toBe(words);
+    expect(reasons).not.toEqual([]);
+  });
+});
+
 describe('a choice of both at a split where one side alone typed', () => {
   const BASE = 'aa bb cc|dd ee ff gg|hh';
 
