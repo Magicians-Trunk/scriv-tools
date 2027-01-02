@@ -194,7 +194,9 @@ describe('ingestNewFiles', () => {
     expect(taken.problems).toEqual([
       {
         file: path.join(DOCS, 'bad.md'),
-        problems: [expect.stringContaining('A replacement runs across the end')],
+        problems: [
+          'bad.md: A replacement runs across the end of "| ", which the style Marked writes, in "Qarked". So the ingest can\'t tell that text from the paragraph\'s own.',
+        ],
       },
     ]);
     expect(taken).not.toHaveProperty('formats');
@@ -223,9 +225,7 @@ describe('ingestNewFiles', () => {
         {
           file: path.join(DOCS, 'hard.md'),
           problems: [
-            expect.stringMatching(
-              /^hard\.md: .* has no raw markup style.*Import the format into the project/,
-            ),
+            'hard.md: The compile format "Fixture Format" has no raw markup style, which keeps text that has no place in a project as it stands. It is not one of the project\'s own formats, so no style can come into it. Import it into the project with `scriv-tools format import`, and give it a name that no other format has with `--name`. Where the project sets the layouts of its section types, set them for that name too, with `scriv-tools format assign`. Commit the project. Then run this command again, and give `--format` that name.',
           ],
         },
       ]);

@@ -53,6 +53,29 @@ const PAGES: [name: string, page: string][] = [
   ['a footnote that nothing refers to', '# A\n\nOne  \ntwo.\n\n[^1]: A note.\n'],
 ];
 
+it.each([
+  ['a file beside it', '![a](gone.png)', ['gone.png']],
+  [
+    'a picture in a sentence and one in a list',
+    'x ![a](a.png)\n\n* ![b](b.png)',
+    ['a.png', 'b.png'],
+  ],
+  ['a picture that two places name', '![a](a.png) ![b](a.png)', ['a.png']],
+  ['an address with a space and a query', '![a](my%20pic.png?raw=true)', ['my%20pic.png?raw=true']],
+  ['a path from the top of the site', '![a](/img/gone.png)', ['/img/gone.png']],
+  ['a path that decodes to nothing', '![a](%E0.png)', ['%E0.png']],
+  ['a file in the place of a folder', '![a](new.md/a.png)', ['new.md/a.png']],
+  [
+    'a picture on the web, in data and with a file',
+    '![a](https://a.example/b.png) ![b](data:x) ![c](in/there.png) ![d](/in/there.png)',
+    [],
+  ],
+])('names the pictures that no file is there for, with %s', async (_, markdown, missing) => {
+  const project = await blank({ 'in/there.png': 'x' });
+  const { pictures } = await takenIn(project, { 'new.md': `# A\n\n${markdown}\n` });
+  expect(pictures).toEqual(missing.map((address) => expect.stringContaining(`"${address}"`)));
+});
+
 describe.each([
   ['a blank project', blank],
   ['the project of a folder', fromFolder],

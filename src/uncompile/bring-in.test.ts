@@ -313,7 +313,11 @@ describe('the lines of a file', () => {
     const { files } = await looked(made);
     expect(files.flatMap(({ lines }) => lines)).toMatchObject([
       {
-        words: expect.stringMatching(`quay\\.md cannot come in: quay\\.md: ${WHY_STOPPED}`),
+        words: expect.stringMatching(
+          new RegExp(
+            `quay\\.md cannot come in: quay\\.md: ${WHY_STOPPED} .*the paragraph's own\\.$`,
+          ),
+        ),
         after: QARKED,
       },
     ]);

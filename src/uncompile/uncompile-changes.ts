@@ -13,7 +13,7 @@ import { pickedFixes } from '../compile/fix-picks.ts';
 import type { FixPicks } from '../compile/fix-picks.ts';
 import { languagesBack } from '../compile/languages-back.ts';
 import type { LanguagesBack } from '../compile/languages-back.ts';
-import { formatLines, ingestNewFiles } from '../compile/new-files-in.ts';
+import { newFileLines, ingestNewFiles } from '../compile/new-files-in.ts';
 import type { NewFilesIn } from '../compile/new-files-in.ts';
 import { withReplacedLinks } from '../compile/new-item-links.ts';
 import { settledSet, tieFixes } from '../compile/settled-fixes.ts';
@@ -401,5 +401,5 @@ export async function uncompileWarnings(
   const styles = [...model.project.styles, ...languages.styles];
   const styled = { ...model, project: { ...model.project, styles } };
   const tried = await triedFiles(styled, set, output);
-  return [...languages.passedOver, ...formatLines(tried)];
+  return [...languages.passedOver, ...newFileLines(tried)];
 }

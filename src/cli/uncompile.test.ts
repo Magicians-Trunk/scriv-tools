@@ -870,8 +870,58 @@ describe('project uncompile', () => {
     const ran = await scrivTools(...line);
     expect(ran.exit).toBe(EXIT.failed);
     expect(ran.stderr).toContain(`${path.join(output, 'c.md')} cannot come in: c.md:`);
-    expect(ran.stderr).toContain('Import the format into the project');
+    expect(ran.stderr).toContain('has no raw markup style');
     expect(await draftTitles(dir)).toEqual(['Alpha', 'Beta']);
+  });
+
+  it('takes the new file in after the steps that the line gives for a format outside the project', async () => {
+    const { dir, output } = await committed(FILED, { filed: true, fixture: { format: bare } });
+    const format = outsideFormat(dir);
+    const page = '# C\n\nGee  \nwords';
+    fs.writeFileSync(path.join(output, 'c.md'), page);
+    const line = ['project', 'uncompile', dir, '-o', output, '--format'];
+    const first = await scrivTools(...line, format);
+    expect(first.exit).toBe(EXIT.failed);
+    expect(first.stderr).toContain(
+      'Import it into the project with `scriv-tools format import`, and give it a name that no other format has with `--name`. Where the project sets the layouts of its section types, set them for that name too, with `scriv-tools format assign`. Commit the project. Then run this command again, and give `--format` that name.',
+    );
+    const imported = await scrivTools('format', 'import', dir, format, '--name', 'Mine');
+    expect(imported.exit).toBe(EXIT.done);
+    for (const pair of [
+      ['Heading', 'Heading'],
+      ['Section', 'Text Section'],
+    ]) {
+      const given = await scrivTools('format', 'assign', dir, ...pair, '--format', 'Mine');
+      expect(given.exit).toBe(EXIT.done);
+    }
+    const top = path.dirname(dir);
+    await stage(top, path.basename(dir));
+    await commitFiles(top, {}, 'The format');
+    const ran = await scrivTools(...line, 'Mine');
+    expect(ran.stdout).not.toContain('a.md: a change');
+    expect(ran).toMatchObject({
+      stderr: expect.stringContaining('adds the style "Raw Markup" to the compile format "Mine"'),
+      exit: EXIT.done,
+    });
+    const write = ['project', 'compile', dir, '-o', output, '--format', 'Mine'];
+    await scrivTools(...write, '--quiet-placeholders');
+    expect(fs.readFileSync(path.join(output, 'c.md'), 'utf8')).toBe(page);
+  });
+
+  it('names each picture of a new file that has no file, also in a dry run', async () => {
+    const { dir, output } = await committed(FILED, { filed: true, fixture: { format: bare } });
+    fs.writeFileSync(path.join(output, 'there.png'), 'x');
+    fs.writeFileSync(path.join(output, 'c.md'), '# C\n\n![a](none.png) ![b](there.png)\n');
+    const line = ['project', 'uncompile', dir, '-o', output];
+    const said =
+      'c.md: No file can be read at "none.png", which a picture names. The Markdown of the picture comes in as it is. Put the file there, or change the address in the item.';
+    for (const option of ['--dry-run', '--quiet']) {
+      const { stderr } = await scrivTools(...line, option);
+      expect(stderr).toContain(said);
+      expect(stderr).not.toContain('there.png');
+    }
+    await scrivTools('project', 'compile', dir, '-o', output, '--quiet-placeholders');
+    expect(fs.readFileSync(path.join(output, 'c.md'), 'utf8')).toContain('![a](none.png)');
   });
 
   it.each([

@@ -21,6 +21,7 @@ import { PlainLooks } from '../rtf/plain-look.ts';
 import type { NewFile } from './change-set.ts';
 import { withLinkedEdits } from './comment-lines.ts';
 import { joinedFormats } from './joined-formats.ts';
+import { missingPictures } from './missing-pictures.ts';
 import { reasonText } from './reason-text.ts';
 import { targetFileField } from './target-file.ts';
 
@@ -39,6 +40,8 @@ export interface NewFilesIn {
    * the one that the first files of a blank project change.
    */
   passedOver: string[];
+  /** Each picture of the files that came in whose own file can't be read, in words. */
+  pictures: string[];
   /** Each new file that could not come in, with why, in words. Its items are not in the binder. */
   problems: {
     /** The new file's path, as the change set lists it. */
@@ -57,11 +60,21 @@ const namedIn = (
     .filter(({ metadata }) => field !== undefined && metadata?.custom[field])
     .map(({ id }) => id);
 
-/** What to know of the compile formats that the new files change, or that can't take a style, in words. */
-export const formatLines = ({ passedOver, rawStyle }: NewFilesIn): string[] => [
+/** What to know of the new files that came in, and of the compile formats that they change, in words. */
+export const newFileLines = ({ passedOver, rawStyle, pictures }: NewFilesIn): string[] => [
   ...passedOver,
   ...(rawStyle ? [rawStyleLine(rawStyle)] : []),
+  ...pictures,
 ];
+
+/** What the ingest comes to before any file comes in. */
+const nothingIn = (): NewFilesIn => ({
+  edits: [],
+  made: new Map(),
+  passedOver: [],
+  pictures: [],
+  problems: [],
+});
 
 /** Why a new file stays out before any read of it, in words. */
 const outBefore = ({ unsureLinks = [], noMapBack = [] }: NewFile): string[] =>
@@ -115,7 +128,7 @@ export async function ingestNewFiles(
     ...added
   } = typeof styled === 'string' ? { model: trial, classification } : styled;
   const readable = new Map(read.files.map((each) => [each.file, each]));
-  const taken: NewFilesIn = { edits: [], made: new Map(), passedOver: [], problems: [] };
+  const taken = nothingIn();
   const formats: FoundFormat[] = [];
   let shared: SharedIntake | undefined;
   for (const each of files) {
@@ -153,6 +166,9 @@ export async function ingestNewFiles(
       named.filter((id) => !had.has(id)),
     );
     taken.edits.push(...withLinkedEdits(ingested.edits, each.comments ?? []));
+    taken.pictures.push(
+      ...(await missingPictures(project.files.promises, output, classified.file)),
+    );
     taken.passedOver.push(...(ingested.passedOver ?? []));
     formats.push(...(ingested.formats ?? []));
   }
