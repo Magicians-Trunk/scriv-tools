@@ -618,6 +618,110 @@ describe('a split or a join of styled text that the other side types in', () => 
   });
 });
 
+describe('a paragraph that one side changed beside a split in conflict', () => {
+  const BASE = 'aa bb cc|dd ee ff gg|hh';
+  const SPLIT = 'dd ee|ff gg';
+
+  it.each<[string, Texts, string]>([
+    [
+      'above it',
+      [BASE, `aa bb cc|dd ee mine|ff gg|hh`, `aa bb cc new|${SPLIT}|hh`],
+      'aa bb cc new|dd ee mine|ff gg|hh',
+    ],
+    [
+      'above it, with new paragraphs at the split',
+      [BASE, 'aa bb cc|dd ee mine|more mine|last|ff gg|hh', `aa bb cc new|${SPLIT}|hh`],
+      'aa bb cc new|dd ee mine|more mine|last|ff gg|hh',
+    ],
+    [
+      'below it, with new paragraphs at the split',
+      [
+        'aa bb cc dd|ee ff gg|hh',
+        'aa bb mine|more mine|last|cc dd|ee ff gg|hh',
+        'aa bb|cc dd|ee ff gg new|hh',
+      ],
+      'aa bb mine|more mine|last|cc dd|ee ff gg new|hh',
+    ],
+    [
+      'above it, with a new paragraph between the two',
+      [BASE, 'aa bb cc|own|dd ee mine|more|ff gg|hh', `aa bb cc new|${SPLIT}|hh`],
+      'aa bb cc new|own|dd ee mine|more|ff gg|hh',
+    ],
+  ])('merges: %s', async (_what, texts, words) => {
+    for (const choice of [undefined, 'ours', 'both'] as const) {
+      expect((await wordsOf(texts, choice))[0]).toBe(words);
+    }
+  });
+});
+
+describe('a paragraph that one side alone changed, next to paragraphs in conflict', () => {
+  const BASE = 'w0 w1 w2 w3|w4 w5 w6 w7|w8 w9 w10 w11|w12 w13 w14 w15';
+
+  it.each<[string, Texts, string]>([
+    [
+      'below a split where the other side took the last word',
+      [
+        BASE,
+        'w0 w1|w2 w3|w4 w5 w6 o1|w8 w9 w10 o2|w12 w13 w14 w15',
+        'w0 w1 t0|w2 w3|w4 w5 t1|w6 w7|w8 w9|w10 w11|w12 w13 w14 w15 only',
+      ],
+      'w0 w1|w2 w3|w4 w5 w6 o1|w8 w9 w10 o2|w12 w13 w14 w15 only',
+    ],
+    [
+      'above a split, and below a paragraph that both changed',
+      [
+        BASE,
+        'w0 w1 w2 w3|w4 w5 w6 o1|w8 w9 w10 w11|w12 o3|w13 w14 w15',
+        'w0 w1 w2 w3|w4 t1 w6 w7|w8 w9 w10 w11 only|w12|w13 w14 w15',
+      ],
+      'w0 w1 w2 w3|w4 t1 w6 o1|w8 w9 w10 w11 only|w12 o3|w13 w14 w15',
+    ],
+  ])('merges: %s', async (_what, texts, words) => {
+    const [merge, reasons] = await wordsOf(texts);
+    expect(merge).toBe(words);
+    expect(reasons).not.toEqual([]);
+  });
+});
+
+describe('a choice of both at a split where one side alone typed', () => {
+  const BASE = 'aa bb cc|dd ee ff gg|hh';
+
+  it.each<[string, Texts, string]>([
+    [
+      'with a new paragraph of the other side above it',
+      [BASE, 'aa bb cc|dd ee mine|ff gg|hh', 'aa bb cc|new|dd ee|ff gg|hh'],
+      'aa bb cc|new|dd ee mine|ff gg|hh',
+    ],
+    [
+      'with a new paragraph of the other side below it',
+      [BASE, 'aa bb cc|dd ee|mine ff gg|hh', 'aa bb cc|dd ee|ff gg|new|hh'],
+      'aa bb cc|dd ee|mine ff gg|new|hh',
+    ],
+    [
+      'with new paragraphs at the split',
+      [BASE, 'aa bb cc|dd ee mine|more mine|last|ff gg|hh', 'aa bb cc new|dd ee|ff gg|hh'],
+      'aa bb cc new|dd ee mine|more mine|last|ff gg|hh',
+    ],
+    [
+      'that the other side alone made, with a new paragraph below it',
+      [BASE, 'aa bb cc|dd ee mine ff gg|hh', 'aa bb cc|dd ee|ff gg|new|hh'],
+      'aa bb cc|dd ee mine|ff gg|new|hh',
+    ],
+  ])('has the text of both: %s', async (_what, texts, words) => {
+    expect(await wordsOf(texts, 'both')).toEqual([words, []]);
+    expect(await wordsOf(swapped(texts), 'both')).toEqual([words, []]);
+  });
+
+  it('stays a conflict with no choice', async () => {
+    const [, reasons] = await wordsOf([
+      BASE,
+      'aa bb cc|dd ee mine|ff gg|hh',
+      'aa bb cc|new|dd ee|ff gg|hh',
+    ]);
+    expect(reasons).not.toEqual([]);
+  });
+});
+
 describe('a conflict beside a split or a join', () => {
   const [one, other] = ['Bring the old map to camp.', 'Bring the old map to town.'];
 

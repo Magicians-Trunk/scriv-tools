@@ -118,9 +118,13 @@ function editInBase(
  * paragraphs too.
  *
  * @param versions - The three versions, each with its paragraphs, read already.
+ * @param isBoth - Whether the merge takes the text of both sides in a conflict.
  * @returns The versions with the same splits and joins. None where there is nothing to share.
  */
-export function withSharedBreaks(versions: Sides<Version>): SharedBreaks | undefined {
+export function withSharedBreaks(
+  versions: Sides<Version>,
+  isBoth = false,
+): SharedBreaks | undefined {
   const { base, ours, theirs } = versions;
   const across = [base, ours, theirs].flatMap(({ faces }) => wordsAcross(faces));
   const cuts = new Map(across.map((parts) => [parts.join(''), parts]));
@@ -134,7 +138,7 @@ export function withSharedBreaks(versions: Sides<Version>): SharedBreaks | undef
     theirs: changesIn(base, theirs, ours),
   };
   const found = regionsIn(versions, tokens, changes).map((region) =>
-    breaksIn(region, versions, tokens, changes),
+    breaksIn(region, versions, tokens, changes, isBoth),
   );
   const breaks = found.flatMap((each) => each.breaks);
   const apart = found.flatMap((each) => each.apart);

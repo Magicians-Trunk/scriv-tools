@@ -24,6 +24,8 @@ interface Stretch extends Run {
   breaks: Break[];
   /** The words of the base that a split or a join comes before. */
   places: number[];
+  /** The paragraphs of the base beside those splits and joins. */
+  broken: number[];
   /** Whether each split and each join in it has one place in all versions. */
   isWhole: boolean;
   /** Whether a split in it has more than one place for what the other side typed. */
@@ -35,6 +37,7 @@ const emptyStretch = (from: number): Stretch => ({
   to: from,
   breaks: [],
   places: [],
+  broken: [],
   isWhole: true,
   isApart: false,
 });
@@ -100,6 +103,7 @@ function stretchesIn(
   versions: Sides<Version>,
   tokens: Sides<readonly Token[]>,
   changes: Record<Side, Changes>,
+  isBoth: boolean,
 ): Stretch[] {
   const { base } = region.tokens;
   const stretches = [emptyStretch(region.run.from)];
@@ -117,13 +121,14 @@ function stretchesIn(
       theirs: [other, otherNext],
     };
     if (isMoved(gaps.base, gaps.ours) || isMoved(gaps.base, gaps.theirs)) {
-      const made = breakAt(versions, tokens, gaps);
+      const made = breakAt(versions, tokens, gaps, isBoth);
       const isAnew = CHANGED.some((side) =>
         gaps.base.some(({ paragraph }) => changes[side].rewritten.has(paragraph)),
       );
       stretch.isApart ||= made === 'conflict';
       stretch.isWhole &&= made !== undefined && !isAnew;
       stretch.places.push(place);
+      stretch.broken.push(...gaps.base.map(({ paragraph }) => paragraph));
       stretch.breaks.push(...(made && made !== 'conflict' ? [made] : []));
     } else if (endsBetween(...gaps.base) > 0) {
       stretch.to = next.paragraph;
@@ -141,21 +146,57 @@ function stretchesIn(
   return stretches;
 }
 
+/** Whether one of the sides left a paragraph as it was, so that no change there can conflict. */
+const isOneSided = (paragraph: number, changes: Record<Side, Changes>): boolean =>
+  CHANGED.some((side) => changes[side].same.has(paragraph));
+
+/**
+ * Whether new paragraphs of a side between two stretches can be of both. They are of the one that stays a
+ * conflict, where one side alone changed the paragraph beside them in the other one, and has it still.
+ */
+function isTied(above: Stretch, below: Stretch, changes: Record<Side, Changes>): boolean {
+  const { from } = below;
+  const isOfBoth =
+    (above.isApart || !isOneSided(from - 1, changes)) &&
+    (below.isApart || !isOneSided(from, changes));
+  return CHANGED.some((side) => {
+    const { added, gone } = changes[side];
+    return added.has(from) && (isOfBoth || gone.has(from - 1) || gone.has(from));
+  });
+}
+
+/**
+ * The paragraphs of a stretch that stay a conflict. A paragraph at its edge that one side alone changed,
+ * with no split or join, is none of them.
+ */
+function apartIn({ from, to, broken }: Stretch, changes: Record<Side, Changes>): Run {
+  const isFree = (paragraph: number) =>
+    isOneSided(paragraph, changes) &&
+    !broken.includes(paragraph) &&
+    CHANGED.every((side) => !changes[side].gone.has(paragraph));
+  const held = placesIn({ from, to }).filter((paragraph) => !isFree(paragraph));
+  return { from: held[0]!, to: held.at(-1)! + 1 };
+}
+
 /**
  * The stretches with those that stay a conflict grown over the ones beside them, where a side put new
- * paragraphs in between. Nothing says which of the two a new paragraph is of.
+ * paragraphs in between, and nothing says which of the two a new paragraph is of.
  */
 function grown(stretches: readonly Stretch[], changes: Record<Side, Changes>): Stretch[] {
   const made: Stretch[] = [];
   for (const each of stretches) {
     let next = each;
     for (let last = made.at(-1); last; last = made.at(-1)) {
-      const isTied = CHANGED.some((side) => changes[side].added.has(next.from));
-      if (!isTied || !(last.isApart || next.isApart)) {
+      if (!(last.isApart || next.isApart) || !isTied(last, next, changes)) {
         break;
       }
       made.pop();
-      next = { ...next, from: last.from, isApart: true };
+      next = {
+        ...next,
+        from: last.from,
+        broken: [...last.broken, ...next.broken],
+        isApart: true,
+      };
     }
     made.push(next);
   }
@@ -171,11 +212,14 @@ export function breaksIn(
   versions: Sides<Version>,
   tokens: Sides<readonly Token[]>,
   changes: Record<Side, Changes>,
+  isBoth: boolean,
 ): Found {
-  const stretches = grown(stretchesIn(region, versions, tokens, changes), changes);
+  const stretches = grown(stretchesIn(region, versions, tokens, changes, isBoth), changes);
   const isTouched = (run: Run) =>
     CHANGED.every((side) => placesIn(run).some((place) => changes[side].changed.has(place)));
-  const apart = stretches.filter((stretch) => stretch.isApart);
+  const apart = stretches
+    .filter((stretch) => stretch.isApart)
+    .map((stretch) => apartIn(stretch, changes));
   const whole = stretches.filter(
     (stretch) => stretch.isWhole && !stretch.isApart && stretch.breaks.length > 0,
   );
