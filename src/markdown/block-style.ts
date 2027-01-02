@@ -23,6 +23,7 @@ export const alertStyle = (alert: string | undefined, { alerts = {} }: StyleRole
 export interface AlertLine {
   /** The line, with its line break. */
   line: string;
+  /** The name of the style. */
   style: string;
 }
 

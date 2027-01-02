@@ -16,7 +16,8 @@ import {
   wholeOf,
 } from './item-forms.ts';
 import type { ReadItem } from './item-forms.ts';
-import { itemEdits, markdownEdits, structuredEdits } from './item-imports.ts';
+import { itemEdits } from './item-edits.ts';
+import { markdownEdits, structuredEdits } from './item-imports.ts';
 import { partComment, partOf } from './item-part.ts';
 import { findItems, findText, parseSelector } from '../binder/selector.ts';
 import { styleRoles } from './style-mapping.ts';

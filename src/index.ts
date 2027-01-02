@@ -1108,7 +1108,8 @@ export {
 } from './markdown/fence-languages.ts';
 export type { IsUsed } from './markdown/fence-languages.ts';
 export { exportItems, itemsExportSchema, itemsFormSchema } from './markdown/item-forms.ts';
-export { importItems, languageFormats } from './markdown/item-imports.ts';
+export { importItems } from './markdown/item-imports.ts';
+export { languageFormats } from './markdown/language-imports.ts';
 export { importOptionsSchema } from './markdown/import-refusals.ts';
 export type { ImportOptions } from './markdown/import-refusals.ts';
 export type {

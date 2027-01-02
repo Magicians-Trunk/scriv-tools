@@ -11,7 +11,7 @@ import { heldStyle } from '../markdown/held-styles.ts';
 import { isRawName } from '../markdown/raw-names.ts';
 import { usedStyles } from '../markdown/code-styles.ts';
 import { isFenceLine } from '../markdown/fence-words.ts';
-import { languageFormats } from '../markdown/item-imports.ts';
+import { languageFormats } from '../markdown/language-imports.ts';
 import type { ScrivenerModel } from '../project/model.ts';
 import type { Project } from '../project/project.ts';
 import type { ProjectStyle } from '../project/project-styles.ts';
