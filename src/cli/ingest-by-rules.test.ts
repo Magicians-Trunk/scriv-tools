@@ -987,6 +987,31 @@ describe('item ingest by the rules: a second ingest', () => {
     await ingest(scriv, docs);
     expect(await taken(scriv)).toEqual([['a', 'a.md', undefined]]);
   });
+
+  it.each([
+    ['the same words', 'Words.\n', EXIT.done],
+    ['more words', 'Words.\n\nMore.\n', EXIT.failed],
+  ])(
+    'takes in no file that has the text of an item in the Trash, and %s',
+    async (_, file, exit) => {
+      const trashed = { id: 'G', title: 'gone', custom: { targetfile: 'a.md' }, text: 'Words.' };
+      const { scriv, docs } = await opened(
+        { rules: {} },
+        { 'a.md': file },
+        {
+          fixture: {
+            topLevel: [{ type: 'TrashFolder', title: 'Trash', id: 'TRASH', children: [trashed] }],
+          },
+        },
+      );
+      const ran = await ingest(scriv, docs);
+      expect(ran.exit).toBe(exit);
+      expect(`${ran.stdout}${ran.stderr}`).toContain(
+        'a.md: it holds the text of "gone" [G], which is in the Trash.',
+      );
+      expect(await taken(scriv)).toEqual([]);
+    },
+  );
 });
 
 describe('item ingest by the rules, in a git repository', () => {
