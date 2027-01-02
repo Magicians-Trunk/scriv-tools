@@ -76,6 +76,27 @@ describe.each(TYPED_GAPS)(
         expect(file).toBe(was);
       });
 
+      it('name the item below where they start the file', async () => {
+        const held = await project(FENCE);
+        const was = await fileOf(held);
+        const { leftOut, texts, file } = await takenTwice(held, `::: note\n\n${was}`);
+        expect(leftOut).toEqual([expect.stringMatching(/^a\.md: a change beside "A" \[/)]);
+        expect(texts).toEqual(HELD);
+        expect(file).toBe(was);
+      });
+
+      it('stay out with one line where the last line of the layout has other words below them', async () => {
+        const held = await project(FENCE, ['Yes.\n\nAlpha.\n\nAlpha.', 'Beta stays.']);
+        const was = await fileOf(held);
+        const edit = was.replace('Alpha.\n\nAlpha.\n\n:::', '::: note\n\nAlpha.\n\nInfo.');
+        const { leftOut, texts, file } = await takenTwice(held, edit);
+        expect(leftOut).toEqual([
+          expect.stringMatching(/^a\.md: a change beside "A" \[.*"Info\."/),
+        ]);
+        expect(texts).toEqual(['Yes. Alpha. Alpha.', 'Beta stays.']);
+        expect(file).toBe(was);
+      });
+
       it('stay out of the text in an uncompile too', async () => {
         const held = await project(FENCE);
         const edit = (await fileOf(held)).replace(

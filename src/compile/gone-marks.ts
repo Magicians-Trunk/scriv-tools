@@ -19,8 +19,10 @@ export interface GoneMark {
   part: Extract<CompiledPart, { kind: 'layout' }>;
 }
 
-/** Whether a line is in the section of an item. */
-const isItem = ({ item }: PlacedLine): boolean => item !== undefined;
+/** A line in the section of an item. */
+type ItemLine = PlacedLine & { item: string };
+
+const isItem = (line: PlacedLine): line is ItemLine => line.item !== undefined;
 
 /** What the layout writes after an item's own text in a line, without the marks of a style there. */
 function layoutAfter(compiled: BoundText, { after, end }: PlacedLine): string {
@@ -86,7 +88,7 @@ export function goneMarks(compiled: BoundText, { was, steps }: AlignedFile): Gon
     ),
   );
   /** The sections that a line of the compile stands in or between, where the file has each of them. */
-  const besideOf = (at: number): PlacedLine[] => {
+  const besideOf = (at: number): ItemLine[] => {
     const line = was[at]!;
     const sections = isItem(line)
       ? [line]
@@ -99,7 +101,7 @@ export function goneMarks(compiled: BoundText, { was, steps }: AlignedFile): Gon
       return [];
     }
     const line = was[step.was]!;
-    const items = [...new Set(besideOf(step.was).flatMap(({ item }) => item ?? []))];
+    const items = [...new Set(besideOf(step.was).map(({ item }) => item))];
     const [written] = marksOf(compiled).of('format').touching(line);
     const by = line.item === undefined && written ? { from: written.from } : {};
     return items.length === 0

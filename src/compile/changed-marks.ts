@@ -70,6 +70,10 @@ function keptLines(aligned: AlignedFile, { from, to, came }: RunLines): PlacedLi
   });
 }
 
+/** The places in the compile of the lines of some steps. */
+const placed = (steps: readonly LineStep[]): number[] =>
+  steps.flatMap((step) => ('was' in step ? [step.was] : []));
+
 /**
  * What a run says of some marks of the format, where its lines can be those. Its stretch in each text
  * starts and ends at the nearest line of that text, since a line beside the run can be in one text alone.
@@ -87,8 +91,8 @@ function markOf(
   const own = steps
     .slice(run.from, run.to)
     .flatMap((step) => ('was' in step && was[step.was]!.isOwn ? [step.was] : []));
-  // A line that the file has once more says nothing of its place, so the line beside it does.
-  const beside = above.flatMap((step) => ('was' in step ? [step.was] : [])).slice(-1);
+  // A line that the file has once more says nothing of its place, so the line above it does, or the one below.
+  const beside = [...placed(above).slice(-1), ...placed(below)].slice(0, 1);
   const places = [...(isMore ? beside : marks), ...own].toSorted((a, b) => a - b);
   return {
     marks: marks.map((at) => was[at]!),
