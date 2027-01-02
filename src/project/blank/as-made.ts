@@ -16,13 +16,26 @@ const itemAsMade = ({ type, title, metadata, children }: BinderItem): unknown =>
   children: children.map(itemAsMade),
 });
 
+/** What a person can change in a project beside its formats, as `settingsOf` says. */
+function choicesOf({ binder, sectionTypes, styles, compileSettings }: Project): unknown[] {
+  const { metadata: _, ...choices } = compileSettings?.projectSettings ?? {};
+  const settings = { ...compileSettings, projectSettings: choices };
+  return [binder.map(itemAsMade), sectionTypes, styles, settings];
+}
+
+const isId = (value: unknown): value is string =>
+  typeof value === 'string' && PROJECT_ID.test(value);
+
+/** Settings with no ID in them. */
+const withoutIds = (settings: unknown): unknown =>
+  JSON.parse(JSON.stringify(settings, (_, value: unknown) => (isId(value) ? '' : value)));
+
 /**
  * What a new project holds that a person can change, without the custom fields that a file needs and
  * without the metadata of its compile. The number of each ID takes its place, in the order that the
  * project names them. The layouts of each format come first, by their names.
  */
 async function settingsOf(project: Project): Promise<unknown> {
-  const { binder, sectionTypes, styles, compileSettings } = project;
   const layouts = (await listFormats(project)).map(({ id, name, model }) => [
     id,
     name,
@@ -30,19 +43,24 @@ async function settingsOf(project: Project): Promise<unknown> {
   ]);
   const ids = new Map<string, number>();
   const numbered = (_: string, value: unknown) => {
-    if (typeof value !== 'string' || !PROJECT_ID.test(value)) {
+    if (!isId(value)) {
       return value;
     }
     const number = ids.get(value) ?? ids.size;
     ids.set(value, number);
     return number;
   };
-  const { metadata: _, ...choices } = compileSettings?.projectSettings ?? {};
-  const settings = { ...compileSettings, projectSettings: choices };
-  return JSON.parse(
-    JSON.stringify([layouts, binder.map(itemAsMade), sectionTypes, styles, settings], numbered),
-  );
+  return JSON.parse(JSON.stringify([layouts, choicesOf(project)], numbered));
 }
+
+/** What a new project holds, with its links as Markdown or as words. */
+async function readNew(convertLinks: boolean) {
+  const made = await createProject('/', 'Made', '', memoryFiles(), { convertLinks });
+  return { choices: withoutIds(choicesOf(made)), settings: await settingsOf(made) };
+}
+
+/** What `readNew` gave, by whether the links are Markdown. */
+const NEW = new Map<boolean, ReturnType<typeof readNew>>();
 
 /** Whether an item has no text, no notes and no synopsis. */
 async function isEmpty(documents: DocumentReads, { id }: BinderItem): Promise<boolean> {
@@ -68,10 +86,13 @@ export async function isAsMade(project: Project, documents: DocumentReads): Prom
     }
   }
   const { options } = project.compileSettings?.projectSettings ?? {};
-  const made = await createProject('/', 'Made', '', memoryFiles(), {
-    convertLinks: options?.convertLinksToMmd !== undefined,
-  });
+  const convertLinks = options?.convertLinksToMmd !== undefined;
+  const made = NEW.get(convertLinks) ?? readNew(convertLinks);
+  NEW.set(convertLinks, made);
+  const { choices, settings } = await made;
+  if (!same(withoutIds(choicesOf(project)), choices)) {
+    return false;
+  }
   // A project with a format that the library can't read is not as it was made.
-  const settings = await settingsOf(project).catch(() => undefined);
-  return same(settings, await settingsOf(made));
+  return same(await settingsOf(project).catch(() => undefined), settings);
 }
