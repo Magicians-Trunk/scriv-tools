@@ -13,7 +13,9 @@ import type { FileMove } from '../git/file-likeness.ts';
 import { classifyFolder } from '../markdown/classify-folder.ts';
 import type { FolderClassification } from '../markdown/classify-folder.ts';
 import type { LinkPlan } from '../markdown/kept-links.ts';
+import { isNoteWithNoPlace } from '../markdown/end-notes.ts';
 import { styleRoles } from '../markdown/style-mapping.ts';
+import type { StyleRoles } from '../markdown/style-mapping.ts';
 import { isFolderThere } from '../project/file-reads.ts';
 import { readOnce } from '../project/model.ts';
 import type { ScrivenerModel } from '../project/model.ts';
@@ -254,6 +256,28 @@ async function movedFile(
 }
 
 /**
+ * The classification of new files whose footnotes at the end are apart from their sections, with each
+ * file read again as it stands where a footnote in it can only come in as raw markup. Raw markup
+ * stands in the text of a section.
+ */
+async function withNotesInPlace(
+  apart: FolderClassification,
+  project: ScrivenerModel,
+  output: string,
+  roles: StyleRoles,
+  old: ReadonlySet<string>,
+): Promise<FolderClassification> {
+  const plain = apart.files.filter(({ constructs }) => !constructs.some(isNoteWithNoPlace));
+  if (plain.length === apart.files.length) {
+    return apart;
+  }
+  const known = new Set([...old, ...plain.map(({ file }) => path.join(output, file))]);
+  const again = await classifyFolder(project, output, roles, { addsStyles: false, known });
+  const inPlace = new Map(again.files.map((each) => [each.file, each]));
+  return { ...apart, files: apart.files.map((each) => inPlace.get(each.file) ?? each) };
+}
+
+/**
  * The Markdown files of the output folder that are none of the `known` ones, and that no tool makes
  * after Write.
  */
@@ -266,12 +290,13 @@ async function cameFiles(
   }
   const roles = styleRoles(project.project);
   const old = new Set([...known, ...made]);
-  const classified = await classifyFolder(project, output, roles, {
+  const apart = await classifyFolder(project, output, roles, {
     notesApart: true,
     addsStyles: false,
     known: old,
   });
-  refuseUnread(output, classified);
+  refuseUnread(output, apart);
+  const classified = await withNotesInPlace(apart, project, output, roles, old);
   const texts = await Promise.all(
     classified.files.map(async ({ file }) => (await read(path.join(output, file))) ?? ''),
   );

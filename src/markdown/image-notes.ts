@@ -16,7 +16,7 @@ const NEW_NOTES: Record<string, Atom['added']> = {
 };
 
 /** The file that an address of a picture names. One that decodes to nothing is a path as it stands. */
-function fileOf(address: string): string {
+export function fileOf(address: string): string {
   try {
     return decodeURIComponent(address);
   } catch {

@@ -30,6 +30,10 @@ export interface AddedRawStyle {
   format: string;
 }
 
+/** What an ingest says of the raw markup style that it adds. */
+export const rawStyleLine = ({ style, format }: AddedRawStyle) =>
+  `The ingest adds the style "${style}" to the compile format "${format}", which writes its text as it stands.`;
+
 /** Two lines side by side, as front matter has them. */
 export const TWO_LINES = 'a\nb';
 
@@ -104,7 +108,7 @@ export async function formatForRawStyle(
     rawStyle === undefined
       ? 'no raw markup style'
       : 'no raw markup style without space around its paragraphs';
-  return `The compile format "${name}" has ${lacks}, which keeps text that has no place in a project as it stands. It is not one of the project's own formats, so the ingest can't add one. Import the format into the project, or add a style to it that treats its text as raw markup.`;
+  return `The compile format "${name}" has ${lacks}, which keeps text that has no place in a project as it stands. It is not one of the project's own formats, so no style can come into it. Import it into the project with \`scriv-tools format import\`, and give it a name that no other format has with \`--name\`. Where the project sets the layouts of its section types, set them for that name too, with \`scriv-tools format assign\`. Commit the project. Then run this command again, and give \`--format\` that name.`;
 }
 
 /**

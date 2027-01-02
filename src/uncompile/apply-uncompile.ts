@@ -9,7 +9,7 @@ import type { FoundFormat } from '../compile/compile-format.ts';
 import { leavesOut } from '../compile/drift-report.ts';
 import type { DriftReport } from '../compile/drift-report.ts';
 import { joinedFormats } from '../compile/joined-formats.ts';
-import { ingestNewFiles } from '../compile/new-files-in.ts';
+import { newFileLines, ingestNewFiles } from '../compile/new-files-in.ts';
 import { updatedFiles } from '../compile/updated-files.ts';
 import type { UpdatedFile } from '../compile/updated-files.ts';
 import { inRun } from '../markdown/run-reads.ts';
@@ -228,7 +228,7 @@ async function prepared(
     changes: { documents, formats },
     warnings: [
       ...languages.passedOver,
-      ...taken.passedOver,
+      ...newFileLines(taken),
       ...refused.flatMap(({ lines }) => lines),
       ...check.lines,
     ],

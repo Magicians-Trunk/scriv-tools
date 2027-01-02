@@ -9,6 +9,7 @@ import type { ClassifyRules, FileRule } from '../markdown/classify-rules.ts';
 import type { IngestedByRules } from '../markdown/ingest-by-rules.ts';
 import type { ChangedKind } from '../markdown/changed-kinds.ts';
 import type { UnmatchedConstruct } from '../markdown/unmatched-constructs.ts';
+import { rawStyleLine } from '../markdown/raw-style.ts';
 import type { AddedRawStyle } from '../markdown/raw-style.ts';
 import type { MarkdownStyle } from '../document/markdown-style.ts';
 import { styleOptions } from './markdown-style-args.ts';
@@ -193,10 +194,6 @@ function fileLines({ file, sections, problems }: ClassReport['files'][number]): 
       : words.map((each, at) => `${file}, section ${at + 1}: ${each}`);
   return [...lines, ...problems.map((problem) => `${file}: ${problem}`)];
 }
-
-/** What an ingest says of the raw markup style that it adds. */
-export const rawStyleLine = ({ style, format }: AddedRawStyle) =>
-  `The ingest adds the style "${style}" to the compile format "${format}", which writes its text as it stands.`;
 
 /** What an ingest says of each style that it adds to the compile format. */
 export const addedStyleLines = ({

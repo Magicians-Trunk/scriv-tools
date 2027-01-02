@@ -127,7 +127,12 @@ describe('an uncompile that leaves a file out', () => {
     fs.writeFileSync(path.join(output, 'c.md'), '---\ntitle: C\n---\n\nGee words');
     const joined = path.join(output, 'd.md');
     fs.writeFileSync(joined, '> One\n\n> Two');
-    const ran = await scrivTools('project', 'uncompile', dir, '-o', output, '--quiet');
+    // A format outside the project can take no style for the front matter.
+    const format = path.join(path.dirname(dir), 'Outside.scrformat');
+    const own = path.join(dir, 'Settings', 'Compile Formats', 'Fixture-Format.scrformat');
+    fs.copyFileSync(own, format);
+    const line = ['project', 'uncompile', dir, '-o', output, '--format', format];
+    const ran = await scrivTools(...line, '--quiet');
     expect(ran.exit).toBe(EXIT.failed);
     expect(ran.stderr).toContain(`${path.join(output, 'c.md')} cannot come in: c.md:`);
     expect(ran.stderr).toContain(

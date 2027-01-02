@@ -55,12 +55,14 @@ async function projectWith(
 
 /**
  * What one intake under the Draft with the classification gives: by the TargetFile field, unless
- * `tied` is false.
+ * `tied` is false. With `notesApart`, the footnotes at the end of a file are in no section.
  */
-async function ingested(project: FixtureFiles, tied = true, source = ROOT) {
+async function ingested(project: FixtureFiles, tied = true, source = ROOT, notesApart = false) {
   const field = tied ? 'targetfile' : undefined;
   const model = await modelOf(project);
-  const classification = await classifyFolder(model, source, styleRoles(model.project));
+  const classification = await classifyFolder(model, source, styleRoles(model.project), {
+    notesApart,
+  });
   const editing = await readForEditing(await openInMemory(project.dir, project.files));
   const draft = findItem(indexBinder(editing.project.binder), 'DRAFT');
   const roles = styleRoles(editing.project);
@@ -303,6 +305,18 @@ describe('ingestMarkdown: front matter', () => {
     const draft = findItem(indexBinder((await modelOf(project)).project.binder), 'DRAFT');
     expect(draft.children).toHaveLength(2);
     expect(draft.children[0]!.metadata?.sectionType).toBeUndefined();
+  });
+
+  it.each([
+    ['nothing refers to', 'First.\n\n[^1]: A note.', '[^1]: A note.'],
+    ['holds bold text', 'First[^1].\n\n[^1]: A **bold** note.', '[^1]: A **bold** note.'],
+  ])('refuses a footnote that %s, apart from its section, with its text', async (_, text, note) => {
+    const project = await projectWith([], { [ONE]: `# Alpha\n\n${text}` });
+    const { result, before, after } = await ingested(project, true, ROOT, true);
+    expect(result.problems).toEqual([
+      expect.stringContaining(`one.md: The footnote "${note}" can't come in.`),
+    ]);
+    expect(after).toEqual(before);
   });
 
   it('refuses front matter where the format has no raw markup style', async () => {
