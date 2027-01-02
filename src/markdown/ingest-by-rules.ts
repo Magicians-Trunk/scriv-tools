@@ -2,7 +2,7 @@
  * The ingest of a folder of Markdown files by the rules of the compile's Source step: the files come in, each tied to its
  * item by its path, and each item takes the section type that the classification gives its file.
  */
-import { addedStyles, needingStyle } from './added-styles.ts';
+import { addedStyles, needingStyle, rawStyled } from './added-styles.ts';
 import { writingOf } from './compile-writing.ts';
 import type { BinderItem } from '../binder/binder-item.ts';
 import type { EditingModel } from '../edit/editable.ts';
@@ -27,7 +27,6 @@ import { pathsFrom } from './markdown-files.ts';
 import { INGEST_SETTINGS } from './ingest-settings.ts';
 import type { IngestSettings } from './ingest-settings.ts';
 import type { AddedRawStyle } from './raw-style.ts';
-import { formatForRawStyle, rawStyleFor, withStyleIn, withRawStyle } from './raw-style.ts';
 import { tagModel } from './inline-tags.ts';
 import type { TagModel } from './inline-tags.ts';
 import { withHeldLinks } from './moved-links.ts';
@@ -329,20 +328,18 @@ async function ingestedByRules(
   }
   const writing = await writingOf(reading);
   const needing = await needingStyle(classification, held, writing, { reads, root });
-  const rawStyle = needing.length > 0 ? rawStyleFor(reading) : undefined;
-  const format = rawStyle && (await formatForRawStyle(reading, classification.rawStyle));
-  if (typeof format === 'string') {
+  const styled = await rawStyled(reading, classification, needing);
+  if (typeof styled === 'string') {
     return stopped(
-      needing.map(({ file }) => `${file}: ${format}`),
+      needing.map(({ file }) => `${file}: ${styled}`),
       heldSections,
     );
   }
-  const styled = rawStyle ? withRawStyle(classification, rawStyle.style) : classification;
   const looks = new PlainLooks(model.project, model.documents.promises);
   const before = shownItems(model.project);
   const tiedSource = {
-    classification: styled,
-    model: format && rawStyle ? withStyleIn(reading, format, rawStyle.style) : reading,
+    classification: styled.classification,
+    model: styled.model,
     tied,
     folder: root,
     ...askedBy(classified),
@@ -384,6 +381,6 @@ async function ingestedByRules(
     newItems: [...after.keys()].filter((id) => !before.has(id)).length,
     changedItems: changedCount(before, after, documents),
     titles: CHANGED_TITLE[settings.changedTitle](before, after),
-    ...addedStyles(ingested, { rawStyle, format }, tags),
+    ...addedStyles(ingested, styled, tags),
   };
 }

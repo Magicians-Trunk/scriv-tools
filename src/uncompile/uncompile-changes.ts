@@ -13,7 +13,7 @@ import { pickedFixes } from '../compile/fix-picks.ts';
 import type { FixPicks } from '../compile/fix-picks.ts';
 import { languagesBack } from '../compile/languages-back.ts';
 import type { LanguagesBack } from '../compile/languages-back.ts';
-import { ingestNewFiles } from '../compile/new-files-in.ts';
+import { formatLines, ingestNewFiles } from '../compile/new-files-in.ts';
 import type { NewFilesIn } from '../compile/new-files-in.ts';
 import { withReplacedLinks } from '../compile/new-item-links.ts';
 import { settledSet, tieFixes } from '../compile/settled-fixes.ts';
@@ -391,7 +391,7 @@ export async function uncompileChanges(
 
 /**
  * What a person should know before the write, beside the report: each format that keeps what it has,
- * since it can't take a style for a code language, and what the ingest of the new files passes over.
+ * since it can't take a style for a code language, and each that the new files give a style to.
  */
 export async function uncompileWarnings(
   { given: { output } }: UncompileRead,
@@ -401,5 +401,5 @@ export async function uncompileWarnings(
   const styles = [...model.project.styles, ...languages.styles];
   const styled = { ...model, project: { ...model.project, styles } };
   const tried = await triedFiles(styled, set, output);
-  return [...languages.passedOver, ...tried.passedOver];
+  return [...languages.passedOver, ...formatLines(tried)];
 }

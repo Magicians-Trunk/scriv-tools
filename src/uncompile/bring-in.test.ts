@@ -97,6 +97,21 @@ async function pickedRename() {
   return { made, picks: [{ id, kind, file: choice!.file }] };
 }
 
+/** What stops the ingest of `QARKED`, in a project whose replacement hides where a style's text ends. */
+const WHY_STOPPED = 'A replacement runs across the end';
+
+/** A new file that such a project can't take in. */
+const QARKED = '# Quay\n\nQarked\n';
+
+/** The project of `filed`, with such a replacement. */
+const replacing = () =>
+  inMemory(FILED, {
+    filed: true,
+    format: bare,
+    compile: (settings) =>
+      void (settings.projectSettings.replacements = [{ replace: '| m', with: 'Q' }]),
+  });
+
 describe('the chosen changes', () => {
   it('come in, and the project then compiles to the files', async () => {
     const made = await filed();
@@ -293,13 +308,13 @@ describe('the lines of a file', () => {
   });
 
   it('say only why a new file stays out, and not where its items come in', async () => {
-    const made = await filed();
-    made.write(file(made, 'quay.md'), '# Quay\n\n![Boat](boat.png)\n');
+    const made = await replacing();
+    made.write(file(made, 'quay.md'), QARKED);
     const { files } = await looked(made);
     expect(files.flatMap(({ lines }) => lines)).toMatchObject([
       {
-        words: expect.stringMatching(/quay\.md cannot come in: .*There is no file at boat\.png\.$/),
-        after: '# Quay\n\n![Boat](boat.png)\n',
+        words: expect.stringMatching(`quay\\.md cannot come in: quay\\.md: ${WHY_STOPPED}`),
+        after: QARKED,
       },
     ]);
   });
@@ -557,11 +572,11 @@ describe('a whole file', () => {
   });
 
   it('that the project can not hold has no tick, and stays out with why as the rest comes in', async () => {
-    const made = await filed();
-    made.write(file(made, 'c.md'), '# Gamma\n\n<!-- item B -->\n\nGee words\n');
-    made.edit('One opens', 'One starts', file(made, 'a.md'));
+    const made = await replacing();
+    made.write(file(made, 'c.md'), QARKED);
+    made.edit('First', 'Third', file(made, 'a.md'));
     const { done, files } = await broughtIn(made);
-    const why = expect.stringContaining('"<!-- item B -->" has no place.');
+    const why = expect.stringContaining(WHY_STOPPED);
     expect(files.at(-1)!.whole).toMatchObject({ comesIn: false, why });
     expect(done).toMatchObject({
       lines: [expect.stringContaining('a.md: a change to the text')],

@@ -30,6 +30,10 @@ export interface AddedRawStyle {
   format: string;
 }
 
+/** What an ingest says of the raw markup style that it adds. */
+export const rawStyleLine = ({ style, format }: AddedRawStyle) =>
+  `The ingest adds the style "${style}" to the compile format "${format}", which writes its text as it stands.`;
+
 /** Two lines side by side, as front matter has them. */
 export const TWO_LINES = 'a\nb';
 

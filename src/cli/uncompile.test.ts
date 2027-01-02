@@ -124,6 +124,13 @@ async function committedBeside(
   return made;
 }
 
+/** A copy of the project's compile format outside it, which can take no style of a new file. */
+function outsideFormat(dir: string): string {
+  const copy = path.join(path.dirname(dir), 'Outside.scrformat');
+  fs.copyFileSync(path.join(dir, 'Settings', 'Compile Formats', 'Fixture-Format.scrformat'), copy);
+  return copy;
+}
+
 /** The binder IDs of Chapter One and Chapter Two in the fixture basic.scriv. */
 const CHAPTER_ONE = 'FB3F99B8-AC21-456B-8819-6D8DB0630B6C';
 const CHAPTER_TWO = '48447BAA-FC9B-46E9-AED9-A5930020DA70';
@@ -857,24 +864,33 @@ describe('project uncompile', () => {
 
   it('exits with a failure where a new file cannot come in, and changes nothing for it', async () => {
     const { dir, output } = await committed(FILED, { filed: true });
+    const format = outsideFormat(dir);
     fs.writeFileSync(path.join(output, 'c.md'), '---\ntitle: C\n---\n\nGee words');
-    const ran = await scrivTools('project', 'uncompile', dir, '-o', output, '--quiet');
+    const line = ['project', 'uncompile', dir, '-o', output, '--format', format, '--quiet'];
+    const ran = await scrivTools(...line);
     expect(ran.exit).toBe(EXIT.failed);
     expect(ran.stderr).toContain(`${path.join(output, 'c.md')} cannot come in: c.md:`);
+    expect(ran.stderr).toContain('Import the format into the project');
     expect(await draftTitles(dir)).toEqual(['Alpha', 'Beta']);
   });
 
-  it.each([['<!-- item B -->'], ['<!-- item B 0a1b -->']])(
-    'names the comment %s that a new file holds, where no style keeps it as it stands',
-    async (comment) => {
-      const { dir, output } = await committed(FILED, { filed: true, fixture: { format: bare } });
-      fs.writeFileSync(path.join(output, 'c.md'), `# C\n\n${comment}\n\nGee words\n`);
-      const ran = await scrivTools('project', 'uncompile', dir, '-o', output, '--quiet');
-      expect(ran.exit).toBe(EXIT.failed);
-      expect(ran.stderr).toContain(`c.md cannot come in: c.md: "${comment}" has no place.`);
-      expect(await draftTitles(dir)).toEqual(['Alpha', 'Beta']);
-    },
-  );
+  it.each([
+    ['front matter', '---\ntitle: C\n---\n\n# C\n\nGee words'],
+    ['a hard line break', '# C\n\nGee  \nwords'],
+    ['the comment of an item', '# C\n\n<!-- item B -->'],
+    ['the comment of an item with its seal', '# C\n\n<!-- item B 0a1b -->'],
+  ])('takes in a new file with %s, and names the style that the format gets', async (_, page) => {
+    const { dir, output } = await committed(FILED, { filed: true, fixture: { format: bare } });
+    fs.writeFileSync(path.join(output, 'c.md'), page);
+    const line = ['project', 'uncompile', dir, '-o', output];
+    const adds = 'The ingest adds the style "Raw Markup" to the compile format "Fixture Format"';
+    expect((await scrivTools(...line, '--dry-run')).stderr).toContain(adds);
+    const ran = await scrivTools(...line);
+    expect(ran.stderr).toContain(adds);
+    expect(ran.exit).toBe(EXIT.done);
+    await scrivTools('project', 'compile', dir, '-o', output, '--quiet-placeholders');
+    expect(fs.readFileSync(path.join(output, 'c.md'), 'utf8')).toBe(page);
+  });
 
   it.each([
     ['a line break in its words', '[one\\\ntwo](b.md "Tip")', 'one\ntwo'],
@@ -1289,9 +1305,11 @@ describe('project uncompile', () => {
     it('makes the fix of a tie beside a new file that cannot come in', async () => {
       const { dir, output } = await committed(FILED, { filed: true, fixture });
       edit(path.join(output, 'b.md'), '# Beta\n\nBee words', '# Bravo\n\nBravo words');
+      const format = outsideFormat(dir);
       fs.writeFileSync(path.join(output, 'c.md'), '---\ntitle: C\n---\n\nGee words');
       atTerminal(true, '1');
-      const ran = await scrivTools('project', 'uncompile', dir, '-o', output, '--quiet');
+      const line = ['project', 'uncompile', dir, '-o', output, '--format', format, '--quiet'];
+      const ran = await scrivTools(...line);
       expect(ran.stderr).toContain(`${path.join(output, 'c.md')} cannot come in: c.md:`);
       expect(await draftTitles(dir)).toEqual(['Alpha', 'Bravo']);
     });
@@ -1425,7 +1443,8 @@ describe('project uncompile', () => {
       edit(path.join(output, 'a.md'), `\n\n${words}`, '');
       const note = 'One word[^1]\n\n[^1]: A **bold** note.';
       fs.writeFileSync(path.join(output, 'new.md'), `# New\n\n${words}\n\n${note}\n`);
-      const ran = await scrivTools('project', 'uncompile', dir, '-o', output, option);
+      const line = ['project', 'uncompile', dir, '-o', output, '--format', outsideFormat(dir)];
+      const ran = await scrivTools(...line, option);
       expect(ran.stdout).toContain(
         `a.md: a change to the text of "Alpha" [A]. It cannot map back: ${reasonText({ reason: 'words-half' })}`,
       );
