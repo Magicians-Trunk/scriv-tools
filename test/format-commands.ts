@@ -46,6 +46,8 @@ export function newProjectEachTest(cli: () => Tool) {
     for (const other of ['Default', 'MultiMarkdown']) {
       await stdout('format', 'delete', project, other, '--yes');
     }
+    // A project in use keeps the empty line that its format has between sections.
+    await stdout('item', 'add', project, 'path:Research', '--title', 'A note');
     const [draft]: StructureItem[] = JSON.parse(await stdout('binder', 'show', project));
     await stdout('item', 'trash', project, `id:${draft!.children[0]!.id}`);
     const source = path.join(folder, 'source');

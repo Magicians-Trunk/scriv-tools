@@ -15,6 +15,7 @@ import type { CompileFormat, FoundFormat } from '../compile/compile-format.ts';
 import { MULTIMARKDOWN } from '../compile/file-type.ts';
 import type { FormatRequest } from '../compile/format-request.ts';
 import { compileFormat } from '../compile/compiled-format.ts';
+import { usualFormat } from '../compile/quote-space.ts';
 import { readFormatDesign } from '../compile/format-design.ts';
 import { formatChangesSince } from '../compare/format-since.ts';
 import type { EditingModel } from '../edit/editable.ts';
@@ -148,7 +149,7 @@ export async function takenAsFirst<Taken extends TakenIn>(
 /**
  * What `take` takes in of files that nothing classified, by the format that writes them, with that
  * format where they are the first of a blank project. `asked` names it, and by default it is the last
- * used. A project that has no such format keeps its formats.
+ * used. `take` gets no format where the project has none that the compile can read.
  */
 export async function takenPlain<Taken extends TakenIn>(
   model: EditingModel,
@@ -157,7 +158,9 @@ export async function takenPlain<Taken extends TakenIn>(
 ): Promise<Taken> {
   const named = await findFormatFile(model.project, asked).catch(() => undefined);
   const first = named && (await firstFormat(model, named.file));
-  const format = first ?? named;
-  const taken = await take(format && compileFormat(format, MULTIMARKDOWN));
+  const format = first
+    ? compileFormat(first, MULTIMARKDOWN)
+    : await usualFormat(model.project, asked);
+  const taken = await take(format);
   return withFirstFiles(model.project, taken, first);
 }

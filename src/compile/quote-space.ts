@@ -9,15 +9,21 @@ import { withEdits } from './apply-change-set.ts';
 import { findFormatFile } from './compile-format.ts';
 import type { CompileFormat } from './compile-format.ts';
 import { compileFormat } from './compiled-format.ts';
+import type { FormatRequest } from './format-request.ts';
 import { MULTIMARKDOWN } from './file-type.ts';
 import { itemCompiles } from './item-compile.ts';
 
-/** The format that a project compiles with. None where the project has none that the compile can read. */
-export const usualFormat = async (project: Project): Promise<CompileFormat | undefined> =>
-  await findFormatFile(project).then(
-    (found) => compileFormat(found, MULTIMARKDOWN),
-    () => undefined,
-  );
+/**
+ * The format that `asked` names, or else the one that a project compiles with. None where the project
+ * has no such format that the compile can read.
+ */
+export const usualFormat = async (
+  project: Project,
+  asked?: FormatRequest,
+): Promise<CompileFormat | undefined> =>
+  await findFormatFile(project, asked)
+    .then((found) => compileFormat(found, MULTIMARKDOWN))
+    .catch(() => undefined);
 
 /** A line with the mark of a quote alone. */
 const MARK_ALONE = /^>[ \t]*$/;
