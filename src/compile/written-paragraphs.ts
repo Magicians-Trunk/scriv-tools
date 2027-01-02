@@ -322,7 +322,8 @@ export async function withParagraphs(
     : past;
   const gaps = gapsWanted(placed);
   const end = held.findLastIndex((each) => !empty(each));
-  const endedIn = end === -1 ? 0 : heldSpace(end).after + suffixEnds(held[end]!.style);
+  const endedBy = (spacedAt: SpacedAt) =>
+    end === -1 ? 0 : spacedAt(end).after + suffixEnds(held[end]!.style);
   const rawLines = rawLinesIn(placed, isMarkup, back.styles.mdxCode !== undefined);
   // A stretch's paragraphs count its tables from 0, so each part of the text names its own.
   const shown = withStretches(held, placed);
@@ -338,11 +339,12 @@ export async function withParagraphs(
       before: 0,
       after: converts && !isMarkup(paragraphs[at]!.style) ? 1 : 0,
     });
-    const fitted = withFileGaps(shown, gaps, roles, apartIn(shown), styles, endedIn);
+    const fitted = withFileGaps(shown, gaps, roles, apartIn(shown), styles, endedBy(apartIn(held)));
     const beside = converts ? new Map() : gaps;
     const whole = separated(model, fitted, roles, apartIn(fitted), held, beside, rawLines);
     return await written(model, items, item, read!, whole, roles);
   }
+  const endedIn = endedBy(heldSpace);
   const first = await written(model, items, item, read!, shown, roles);
   const filled = withFileGaps(shown, gaps, roles, spacedIn(shown, first), styles, endedIn);
   const filledIn =

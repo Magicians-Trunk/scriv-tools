@@ -64,6 +64,11 @@ describe('reasonsHeld', () => {
     expect(await held({ text: 'word' }, ['new <$title>'])).toEqual(ALL);
   });
 
+  it('counts a footnote and struck text that a change brings', async () => {
+    expect(await held({ text: 'word' }, ['a[^cf1]'])).toEqual(['removeFootnotes']);
+    expect(await held({ text: 'word' }, ['~~a~~'])).toEqual(['deleteStruckThrough']);
+  });
+
   it('counts a placeholder that the layout writes with the title', async () => {
     expect(await held({ text: 'word' }, [], numbered)).toEqual(ALL);
     expect(await held({ text: 'word' }, [], numbered, false)).toEqual([]);

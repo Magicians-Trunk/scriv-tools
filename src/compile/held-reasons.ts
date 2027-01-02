@@ -22,6 +22,12 @@ const piecesOf = (project: ScrivenerModel['project'], document: DocumentText): I
     readParagraphs(project, each).flatMap(({ text }) => text),
   );
 
+/** The Markdown that brings text of a kind that an option leaves out. */
+const BROUGHT: Partial<Record<LeavesOut, RegExp>> = {
+  removeFootnotes: /\[\^[^\]]+\]/,
+  deleteStruckThrough: /~~/,
+};
+
 /** What each option leaves out, among the linked comments and the pieces of an item's documents. */
 const LEFT_OUT: Record<
   LeavesOut,
@@ -37,7 +43,7 @@ const LEFT_OUT: Record<
 };
 
 /**
- * The reasons that can apply to changes to an item, by what the item holds.
+ * The reasons that can apply to changes to an item, by what the item holds and what the changes bring.
  *
  * @param model - The project as committed.
  * @param item - The item.
@@ -70,7 +76,8 @@ export async function reasonsHeld(
     (each) =>
       isFilled ||
       (each.reason === 'left-out'
-        ? LEFT_OUT[each.option](documents, pieces)
+        ? LEFT_OUT[each.option](documents, pieces) ||
+          brought.some((text) => BROUGHT[each.option]?.test(text))
         : each.reason !== 'placeholders'),
   );
 }
