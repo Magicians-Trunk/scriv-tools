@@ -210,12 +210,49 @@ describe('comparing projects', () => {
     }
     const [change] = (await compareProjects(pair.was, pair.now)).items;
     const found = change?.kind === 'changed' ? change.fields : [];
+    const [type, one, two] = fields.map((field) => ({ was: field, now: field }));
     expect(found).toEqual([
       { field: 'label', was: undefined, now: 'Red (L2)' },
       { field: 'status', was: undefined, now: 'GONE' },
-      { field: 'custom.type', was: undefined, now: 'novel' },
-      { field: 'custom.Twin (Y)', was: undefined, now: 'one' },
-      { field: 'custom.Twin (Z)', was: undefined, now: 'two' },
+      { field: 'custom.type', was: undefined, now: 'novel', customField: type },
+      { field: 'custom.Twin (Y)', was: undefined, now: 'one', customField: one },
+      { field: 'custom.Twin (Z)', was: undefined, now: 'two', customField: two },
+    ]);
+  });
+
+  it('says the choice of a list field by its name, and one that is gone by its ID', async () => {
+    const pair = await versions((now) => {
+      const held = item(now, 'A');
+      held.metadata = { ...held.metadata!, custom: { X: '1', Y: '9' } };
+    });
+    const listOptions = { none: 'None', options: [{ id: '1', name: 'Calm' }] };
+    const fields = ['X', 'Y'].map((id) => ({ id, type: 'List' as const, title: id, listOptions }));
+    for (const { project } of [pair.was, pair.now]) {
+      project.customFields = fields;
+    }
+    const [change] = (await compareProjects(pair.was, pair.now)).items;
+    const [x, y] = fields.map((field) => ({ was: field, now: field }));
+    expect(change?.kind === 'changed' && change.fields).toEqual([
+      { field: 'custom.X', was: undefined, now: 'Calm', customField: x },
+      { field: 'custom.Y', was: undefined, now: '9', customField: y },
+    ]);
+  });
+
+  it('gives a custom field as each version defines it, and none for one that the version lacks', async () => {
+    const pair = await versions((now) => {
+      const held = item(now, 'A');
+      held.metadata = { ...held.metadata!, custom: { X: 'a' } };
+    });
+    const field = { id: 'X', type: 'Text' as const, title: 'Mood' };
+    pair.now.project.customFields = [field];
+    const [change] = (await compareProjects(pair.was, pair.now)).items;
+    expect(change?.kind === 'changed' && change.fields).toEqual([
+      {
+        field: 'custom.Mood',
+        was: undefined,
+        now: 'a',
+        customField: { was: undefined, now: field },
+      },
     ]);
   });
 
