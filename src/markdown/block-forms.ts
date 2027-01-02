@@ -36,6 +36,7 @@ import {
   EMPTY_AROUND,
   evenText,
   holdsLiteral,
+  holdsLongHtml,
   compiledAtoms,
   plainOf,
   alignmentsOf,
@@ -259,7 +260,9 @@ function formOf(
   const { type } = node;
   const changes = (words: string) => (isCompiled ? words : compiledWords(reading, words));
   const readWords = holdsLiteral(node) ? String : withoutReferences;
-  const even = (value: string) => readWords(evenText(type, value));
+  // Raw markup keeps the lines of a tag as they are, so a space in them means something.
+  const keepsLines = part.blocks[0]?.raw === true && holdsLongHtml(node);
+  const even = (value: string) => readWords(keepsLines ? value : evenText(type, value));
   const isApart = read.apart.has(from + spanOf(node).start);
   const start = from + part.start;
   const end = from + part.end;
@@ -296,7 +299,7 @@ function formOf(
   // A block that can't come in has no blocks, so it is the same only where its Markdown is.
   const form = own.length === 0 ? text.slice(start, end) : formOfParts(parts);
   // A heading with a line under it is the one with hashes that the compile writes.
-  const hashed = type === 'heading' ? withHashes(node, wrapping.body) : undefined;
+  const hashed = type === 'heading' && !keepsLines ? withHashes(node, wrapping.body) : undefined;
   const markdown = even(withoutEmpty(changes(hashed ?? text.slice(start, end)), type));
   const { own: inner, ...layout } = layoutText(read.sections, text, { start, end });
   const isRaw = part.blocks[0]?.raw === true;

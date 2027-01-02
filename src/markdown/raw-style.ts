@@ -16,7 +16,7 @@ import { freeId } from '../project/project-ids.ts';
 import type { ScrivenerModel } from '../project/model.ts';
 import type { FileReads } from '../project/file-reads.ts';
 import { isMdxFile, readMarkdown } from './markdown-files.ts';
-import { isMdxCode } from './mdx-blocks.ts';
+import { isMdxCode } from './mdx-code.ts';
 import { rawLinesIn } from './raw-lines.ts';
 import { RAW_STYLE } from './raw-names.ts';
 import type { ClassifiedFile, FolderClassification } from './classify-folder.ts';
