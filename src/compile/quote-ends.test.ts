@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { again, taken } from '../../test/ingest-again.ts';
+import { again, taken, withoutQuotes } from '../../test/ingest-again.ts';
 import { blank, fromFolder } from '../../test/ingested-folder.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
 
@@ -46,6 +46,13 @@ describe.each(RUNS)('$command in a project $kind: a quote whose end changes', ({
     const { files, leftOut } = await run(project, { 'a.md': now });
     expect({ files, leftOut }).toEqual({ files: { 'a.md': now }, leftOut: [] });
     expect(await again(project)).toMatchObject({ files, changedItems: 0, writtenOtherwise: [] });
+  });
+
+  it('leaves the text as the file has it, where the format has no style for quotes', async () => {
+    const project = await taken({ 'a.md': 'One.\n' }, withoutQuotes, make);
+    const now = { 'a.md': 'One.\n\nTwo.\n' };
+    const { files, leftOut } = await run(project, now);
+    expect({ files, leftOut }).toEqual({ files: now, leftOut: [] });
   });
 
   it('keeps a quote right after another out, and says why', async () => {
