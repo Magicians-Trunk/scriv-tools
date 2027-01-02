@@ -5,15 +5,18 @@
 import * as path from 'pathe';
 import { BINDER_FOLDERS } from '../binder/binder-item.ts';
 import {
+  findFormatFile,
   FORMAT_EXTENSION,
   formatFiles,
   PROJECT_FORMATS,
   readFormatFile,
 } from '../compile/compile-format.ts';
 import type { FoundFormat } from '../compile/compile-format.ts';
+import type { FormatRequest } from '../compile/format-request.ts';
 import { compileFormat } from '../compile/compiled-format.ts';
 import { readFormatDesign } from '../compile/format-design.ts';
 import { formatChangesSince } from '../compare/format-since.ts';
+import type { EditingModel } from '../edit/editable.ts';
 import { blankTemplate } from '../project/blank/blank-template.ts';
 import { keepLinesIn } from '../project/folder-lines.ts';
 import { memoryFiles } from '../project/memory-files.ts';
@@ -24,7 +27,7 @@ import type { ClassifiedSource } from './classified-source.ts';
 import type { Ingested } from './ingested.ts';
 
 /** Whether an item of the project has a title of its own, or text. */
-async function hasWords({ project, documents }: ScrivenerModel): Promise<boolean> {
+async function hasWords({ project, documents }: EditingModel): Promise<boolean> {
   for (const { id, type, title } of flatten(project.binder)) {
     if (title && !BINDER_FOLDERS.has(type)) {
       return true;
@@ -48,6 +51,24 @@ async function isAsNew(project: Project, format: FoundFormat): Promise<boolean> 
   return (await formatChangesSince(project, format, `/${name}`, promises)) === undefined;
 }
 
+/**
+ * A format with the settings of `keepFileLines`, for the first files of a blank project. None where
+ * the file is no format of the project, where an item has words, or where the format is not as a new
+ * project has it. It changes nothing in the project.
+ */
+async function firstFormat(model: EditingModel, file: string): Promise<FoundFormat | undefined> {
+  const { project } = model;
+  if (!(await formatFiles(project)).includes(file) || (await hasWords(model))) {
+    return undefined;
+  }
+  const found = await readFormatFile(file, project.files.promises);
+  if (!(await isAsNew(project, found))) {
+    return undefined;
+  }
+  keepLinesIn(project, found);
+  return found;
+}
+
 /** A model for the files of an intake, and the format to save with them where they change it. */
 interface FirstFiles {
   model: ScrivenerModel;
@@ -60,15 +81,11 @@ interface FirstFiles {
  * other model stays as it is. It changes nothing in the project.
  */
 export async function forFirstFiles(model: ScrivenerModel): Promise<FirstFiles> {
-  const { project, format } = model;
-  if (!(await formatFiles(project)).includes(format.file) || (await hasWords(model))) {
+  const { format } = model;
+  const found = await firstFormat(model, format.file);
+  if (found === undefined) {
     return { model };
   }
-  const found = await readFormatFile(format.file, project.files.promises);
-  if (!(await isAsNew(project, found))) {
-    return { model };
-  }
-  keepLinesIn(project, found);
   const { removeSmartPunctuation, styles, textSeparators } = compileFormat(found, format.fileType);
   return {
     model: { ...model, format: { ...format, removeSmartPunctuation, styles, textSeparators } },
@@ -108,4 +125,19 @@ export async function takenAsFirst<Taken extends TakenIn>(
 ): Promise<Taken> {
   const { model, format } = await forFirstFiles(classified.model);
   return withFirstFiles(project, await take({ ...classified, model }), format);
+}
+
+/**
+ * What `take` takes in of files that nothing classified, with the format that they give a blank
+ * project. `asked` names that format, which is the last used by default. A project that has no such
+ * format keeps its formats.
+ */
+export async function takenPlain<Taken extends TakenIn>(
+  model: EditingModel,
+  asked: FormatRequest | undefined,
+  take: () => Promise<Taken>,
+): Promise<Taken> {
+  const named = await findFormatFile(model.project, asked).catch(() => undefined);
+  const format = named && (await firstFormat(model, named.file));
+  return withFirstFiles(model.project, await take(), format);
 }

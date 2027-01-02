@@ -181,6 +181,15 @@ describe('item import of a numbered list', () => {
   });
 });
 
+describe('item import of a quote into a file that a new project took in', () => {
+  it.each([
+    ['right above a list', 'Words.\n\n* One\n* Two', 'Words.\n\n> A new quote.\n\n* One\n* Two'],
+    ['above text', 'One\n\nTwo', 'One\n\n> Q\n\nTwo'],
+  ])('writes it as typed, %s', async (_, was, now) => {
+    expect(await imported(was, now)).toEqual({ exit: EXIT.done, stderr: '', text: now });
+  });
+});
+
 describe('item ingest where no compile can run', () => {
   const FILE = '5. a\n6. b\n';
   const LOSS = 'starts at a number other than 1';

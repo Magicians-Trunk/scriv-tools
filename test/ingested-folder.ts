@@ -42,8 +42,8 @@ export interface Blank {
   style?: MarkdownStyle;
 }
 
-/** A project as `createProject` makes it, changed by `change`, whose folder holds `texts`. */
-export async function untouched(
+/** A blank project, changed by `change`, whose folder holds `texts`. */
+export async function blank(
   texts: Record<string, string>,
   change: (project: Project) => void | Promise<void> = () => undefined,
 ): Promise<Blank> {
@@ -58,14 +58,11 @@ export async function untouched(
 }
 
 /**
- * A blank project, changed by `change`, whose folder holds `texts`. A note in its Research folder
- * puts it in use, so the files that come in leave its compile format as it is.
+ * A project that holds a note in its Research folder, so that files which come in leave its compile
+ * format as it is: with an empty line between sections, and no line break after a list or a quote.
  */
-export const blank = (
-  texts: Record<string, string>,
-  change: (project: Project) => void | Promise<void> = () => undefined,
-): Promise<Blank> =>
-  untouched(texts, async (project) => {
+export const inUse: typeof blank = (texts, change = () => undefined) =>
+  blank(texts, async (project) => {
     const research = project.binder.find(({ type }) => type === 'ResearchFolder')!;
     research.children.push(newBinderItem('Text', 'A note'));
     await change(project);

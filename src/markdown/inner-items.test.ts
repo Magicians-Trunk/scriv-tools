@@ -6,6 +6,7 @@ import {
   compiled,
   fromFolder,
   ingested,
+  inUse,
   modelOf,
   put,
   ROOT,
@@ -251,7 +252,7 @@ describe('the end of a file whose list has numbers and bullets', () => {
 
 describe('an inner item of a list, in an uncompile', () => {
   it.each(EDITS)('comes back in %j as %j', async (was, now) => {
-    for (const make of [blank, fromFolder]) {
+    for (const make of [inUse, fromFolder]) {
       const project = await make({ 'a.md': was });
       await ingested(project);
       const { files, leftOut } = await uncompiled(project, { 'a.md': now });
@@ -263,7 +264,7 @@ describe('an inner item of a list, in an uncompile', () => {
 describe('a section after a list with an inner item at its end', () => {
   it('keeps the empty line before it', async () => {
     const texts = { 'a.md': '# A\n\n* a\n    * b\n\n# B\n\ny\n' };
-    for (const make of [blank, fromFolder]) {
+    for (const make of [inUse, fromFolder]) {
       const project = await make(texts);
       await ingested(project);
       expect(await compiled(project)).toEqual(texts);

@@ -10,8 +10,8 @@ import { flatten, openInMemory } from '../src/project/project.ts';
 import { saveProject } from '../src/project/save.ts';
 import { exclude, itemsOf, trash, wrapped } from './ingest-again.ts';
 import type { LayoutDesign } from './ingest-again.ts';
-import { blank, compiled, fromFolder, ingested, titledTexts } from './ingested-folder.ts';
-import type { Blank } from './ingested-folder.ts';
+import { compiled, fromFolder, ingested, inUse, titledTexts } from './ingested-folder.ts';
+import type { Blank, blank } from './ingested-folder.ts';
 import { numbers } from './seeded-binders.ts';
 
 /** The titles of the items, in order. */
@@ -200,7 +200,7 @@ export async function knownEdit(seed: number): Promise<KnownEdit> {
   const isOneIn = (many: number) => count(many) === 0;
   const how: KnownProject = {
     around: pick(AROUND),
-    make: pick([fromFolder, fromFolder, blank]),
+    make: pick([fromFolder, fromFolder, inUse]),
     isTyped: isOneIn(2),
     levels: [1, 1, 1, 1],
   };
