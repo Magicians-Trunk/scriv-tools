@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { formsOf, made, save } from '../../test/editable-project.ts';
 import { again, itemsOf } from '../../test/ingest-again.ts';
-import { compiled, ingested, inOwnStyle } from '../../test/ingested-folder.ts';
+import { blank, compiled, ingested, inOwnStyle } from '../../test/ingested-folder.ts';
 import type { Blank } from '../../test/ingested-folder.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
 import { plainText } from '../compare/text-compare.ts';
@@ -105,6 +105,31 @@ describe('a new paragraph', () => {
   it.each(PLACES)('stays its own by the Markdown import: %s', async (_, file, above, now) => {
     const text = await markdown(await taken(file), above, `${above}\n\nNew words.`);
     expect(text).toBe(now);
+  });
+
+  it.each([
+    ['one', [NEW], 'New words.'],
+    ['two', [NEW, { text: [{ text: 'More.' }] }], 'New words.\n\nMore.'],
+  ])('stays its own once the empty paragraph below it goes: %s', async (_, added, words) => {
+    const project = await taken(`${IMPORT}\n\nSome words.\n`);
+    await structured(project, after(IMPORT, ...added));
+    const text = await structured(project, (paragraphs) => {
+      const at = paragraphs.findIndex((each) => plainText(each.text) === '');
+      expect(at).toBe(added.length + 1);
+      paragraphs.splice(at, 1);
+    });
+    expect(text).toBe(`${IMPORT}\n\n${words}\n\nSome words.\n`);
+  });
+
+  it('stays its own between an import line and a heading, in a blank project', async () => {
+    const project = await blank({ [FILE]: `${IMPORT}\n\n# T\n\nWords.\n` });
+    await ingested(project);
+    expect(await structured(project, after(IMPORT, NEW))).toMatch(`${IMPORT}\n\nNew words.\n\n`);
+  });
+
+  it('has one empty line under it between two quotes', async () => {
+    const text = await structured(await taken('> one\n\n> two\n\nAfter.\n'), after('one', NEW));
+    expect(text).toBe('> one\n\nNew words.\n\n> two\n\nAfter.\n');
   });
 
   it('stays its own at the end of a file of one import', async () => {

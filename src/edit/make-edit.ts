@@ -13,7 +13,7 @@ import { replaceInlinesIn, replaceNoteTextIn, replaceRangeIn } from './edit-text
 import type { DocumentEdit } from './editable.ts';
 import { setKeepWithNext } from './keep-with-next.ts';
 import { resetLook } from './paragraph-look.ts';
-import { isEmptyParagraph, setTextApart, takeSpaceBack } from './own-space.ts';
+import { isEmptyParagraph, setApartAgain, setTextApart, takeSpaceBack } from './own-space.ts';
 import { setSpace } from './paragraph-spacing.ts';
 import { setBlockEdge } from './style-blocks.ts';
 
@@ -115,8 +115,15 @@ export async function makeEdit(
       );
     case 'insert':
       return await insertParagraphsIn(project, document, edit.at, edit.paragraphs, plain, opens);
-    case 'remove':
-      return removeParagraphs(document, edit.first, edit.count, opens);
+    case 'remove': {
+      const { first, count } = edit;
+      const areEmpty = document.paragraphs.slice(first, first + count).every(isEmptyParagraph);
+      removeParagraphs(document, first, count, opens);
+      if (areEmpty) {
+        setApartAgain(document, first, opens);
+      }
+      return;
+    }
     case 'table':
       return await shapeTableIn(
         project,
