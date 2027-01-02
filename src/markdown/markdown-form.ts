@@ -23,6 +23,8 @@ import { joinedItem, listEndsMoved, unstyledMixes, withStart } from './list-bloc
 import { pairByNotes } from '../edit/paragraph-notes.ts';
 import type { TextSizes } from '../edit/text-sizes.ts';
 import { same } from '../rtf/rich-text.ts';
+import { endedByStyles } from './style-ends.ts';
+import type { StyleEnds } from './style-ends.ts';
 import type { BlockShape, StyleRoles } from './style-mapping.ts';
 import { fenceRefusal, joinedFences } from './fence-languages.ts';
 import { keptBlock } from './paragraph-blocks.ts';
@@ -54,6 +56,8 @@ export interface FileForm {
   sizes?: TextSizes | undefined;
   /** An editor can have changed the spaces at a line's end, so the paragraphs keep their own. */
   keepsLineEnds?: boolean;
+  /** Which styles of the format end their text, where no compile reads the Markdown. */
+  ends?: StyleEnds | undefined;
   /** The compile numbers each list from 1, so the Markdown shows no other number that a list starts at. */
   hidesStarts?: boolean;
 }
@@ -246,12 +250,13 @@ function hiddenStops(
 /** The blocks as their lists hold them: each at its depth, and with no list style where one can't hold the list. */
 function placedInLists(
   blocks: TextBlock[],
-  { before, fits, roles }: Form,
+  { before, fits, roles, file }: Form,
   pairs: ReadonlyMap<number, number>,
 ): TextBlock[] {
   if (fits === undefined) {
     // The compile shows how deep each block stands, and the Markdown of an item alone can't.
-    return withHiddenDepths(blocks, before, (at) => before[pairs.get(at) ?? -1], roles);
+    const placed = withHiddenDepths(blocks, before, (at) => before[pairs.get(at) ?? -1], roles);
+    return file?.ends ? endedByStyles(placed, before, pairs, file.ends, roles) : placed;
   }
   return fits.endsLists ? unstyledMixes(blocks, before, pairs) : blocks;
 }

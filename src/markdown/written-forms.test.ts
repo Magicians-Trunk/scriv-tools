@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { blank, compiled, fromFolder, ingested } from '../../test/ingested-folder.ts';
+import { blank, compiled, fromFolder, ingested, inUse } from '../../test/ingested-folder.ts';
 import { ingestTrip } from '../../test/layout-ingest.ts';
 import { converting } from '../../test/layout-text.ts';
 import { bare, spaced } from '../../test/round-trip.ts';
@@ -13,7 +13,7 @@ const HEAD = '# A\n\n';
 async function tripIn(format: FormatName, text: string) {
   const file = HEAD + text;
   if (format === 'github') {
-    const held = await blank({ 'a.md': file });
+    const held = await inUse({ 'a.md': file });
     const { classification } = await ingested(held);
     const { otherwise = [] } = classification.files[0]!;
     return { again: (await compiled(held))['a.md'], otherwise };
@@ -206,13 +206,12 @@ describe('the blocks of a file that the compile writes in a form of its own', ()
     expect(await tripIn(format, text)).toEqual({ again: HEAD + text, otherwise: [] });
   });
 
-  it('are named for a list right before the footnotes, where its style ends in a break', async () => {
-    const held = await fromFolder({ 'a.md': `${HEAD}x[^cf1]\n\n* a\n\n[^cf1]: n\n` });
+  it('are none for a list right before the footnotes, where its style ends in a break', async () => {
+    const file = `${HEAD}x[^cf1]\n\n* a\n\n[^cf1]: n\n`;
+    const held = await fromFolder({ 'a.md': file });
     const { classification } = await ingested(held);
-    expect(await compiled(held)).toEqual({ 'a.md': `${HEAD}x[^cf1]\n\n* a\n\n\n[^cf1]: n\n` });
-    expect(classification.files[0]!.otherwise).toEqual([
-      'The compile writes empty lines more before 1 block, the first on line 7.',
-    ]);
+    expect(await compiled(held)).toEqual({ 'a.md': file });
+    expect(classification.files[0]!.otherwise).toBeUndefined();
   });
 
   it('count their first line from the start of the file, past its front matter', async () => {

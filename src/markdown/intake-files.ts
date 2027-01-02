@@ -6,6 +6,7 @@ import { lookingThrough } from '../project/looking-through.ts';
 import * as path from 'pathe';
 import { setCustomField, setItem } from '../binder/binder-edit.ts';
 import { newBinderItem } from '../binder/binder-item.ts';
+import type { StyleEnds } from './style-ends.ts';
 import type { MarkdownStyle } from '../document/markdown-style.ts';
 import type { BinderItem } from '../binder/binder-item.ts';
 import type { EditingModel } from '../edit/editable.ts';
@@ -62,6 +63,8 @@ export interface SharedIntake {
   asked?: FormatRequest | undefined;
   /** How the compile writes the lists of files with no classification. As Scrivener does by default. */
   markdownStyle?: MarkdownStyle | undefined;
+  /** Which styles of the format end their text, for files with no classification. */
+  ends?: StyleEnds | undefined;
   /**
    * The links of the file that go to items of the project. Without them, an intake with a
    * classification finds them itself.

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vite-plus/test';
 import { again } from '../../test/ingest-again.ts';
 import { blocksTaken, SPACING_NAMES, SPACINGS } from '../../test/random-blocks.ts';
 import { fileTables, projectTables } from '../../test/table-cells.ts';
-import { compiled, fromFolder } from '../../test/ingested-folder.ts';
+import { compiled, fromFolder, inUse } from '../../test/ingested-folder.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
 
 const COMMANDS = [
@@ -38,7 +38,7 @@ describe.each(COMMANDS)('$command: a table in the place of a block', ({ run }) =
       (spacing) => ['a heading', '### H', spacing] as const,
     ),
   ])('keeps its cells together in the place of %s: %s, %s', async (_, block, spacing) => {
-    const project = await blocksTaken(`One.\n\n${block}\n\nTwo.\n`, SPACINGS[spacing]);
+    const project = await blocksTaken(`One.\n\n${block}\n\nTwo.\n`, SPACINGS[spacing], inUse);
     const was = (await compiled(project))['a.md']!;
     expect(was).toContain(block);
     const now = `One.\n\n${TABLE}\n\n${was.slice(was.indexOf('Two.'))}`;

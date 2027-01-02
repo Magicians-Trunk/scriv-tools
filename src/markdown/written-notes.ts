@@ -6,7 +6,7 @@ import type { ClassifiedSection } from './classify-folder.ts';
 import { endsInLayout } from './layout-own-lines.ts';
 import { spanOf } from './typed-places.ts';
 import { breaksOfSuffix } from './written-ends.ts';
-import { linesOfSpace } from './written-gaps.ts';
+import { isLoose, linesOfSpace } from './written-gaps.ts';
 import { wrapLines } from './written-lines.ts';
 import type { FormReading } from './written-lines.ts';
 import type { FormLines } from './written-marks.ts';
@@ -53,7 +53,11 @@ export function noteLines(
   const isLayouts = before !== undefined && endsInLayout(file.read, sections, before);
   // The compile can cut the line breaks that raw markup holds at the end of its document.
   const isCut = one?.last.style.by === 'raw' && file.read.reading.writing.trims;
-  const ownSpace = isCut ? 0 : one && linesOfSpace(file.read, one, held);
+  // The space of a list's last item holds the lines there, where its style or its items write one more.
+  const { spaces, endsLists } = file.read.reading.writing;
+  const isHeldByItem = !isMoved && one?.isList === true && spaces && (endsLists || isLoose(one));
+  const bySpace = isHeldByItem ? held : one && linesOfSpace(file.read, one, held);
+  const ownSpace = isCut ? 0 : bySpace;
   const spaceOf = isLayouts ? breaksOfSuffix(file.read, inFile) : ownSpace;
   const lines = 1 + (spaceOf ?? 0);
   return {

@@ -8,6 +8,7 @@ import {
   FIELD,
   fromFolder,
   ingested,
+  inUse,
   modelOf,
   ROOT,
   titledTexts,
@@ -267,7 +268,7 @@ describe('ingestByRules: a folder in, and compiled again', () => {
   });
 
   it('keeps a quoted line apart from the link definition before it', async () => {
-    const project = await blank({ 'a.md': '[d]: x.md\n“Quoted line”\n' });
+    const project = await inUse({ 'a.md': '[d]: x.md\n“Quoted line”\n' });
     await ingested(project);
     expect(await compiled(project)).toEqual({ 'a.md': '[d]: x.md\n\n"Quoted line"\n' });
     const { result } = await ingested(project);

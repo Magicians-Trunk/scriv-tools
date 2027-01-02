@@ -183,6 +183,18 @@ export function readingsOf(back: RunBack, text: string, begun = false): string[]
 }
 
 /**
+ * How many paragraphs a piece of compiled text reads as, in the place of `shown`, as `readBack` reads
+ * it.
+ */
+export const paragraphCount = (
+  back: RunBack,
+  text: string,
+  shown: readonly WrittenParagraph[],
+): number =>
+  readParagraphs(styledBlocks(text, back.styles, listLines(text, shown, back)).blocks, back.roles)
+    .length;
+
+/**
  * The paragraphs with placeholders of the blocks that changes touched, each with whether its words
  * went from its place: the change took its block out, or put there no paragraph that reads like it.
  */

@@ -32,6 +32,8 @@ import type { TakenAgain } from './taken-again.ts';
 import { writtenRoles } from './written-roles.ts';
 import { changedFormats, documentsAgain, passedOverOf, withFormats } from './documents-again.ts';
 import { tagStyleOf } from './inline-tags.ts';
+import { styleEnds } from './style-ends.ts';
+import type { StyleEnds } from './style-ends.ts';
 import type { StyleRoles } from './style-mapping.ts';
 import { triedTexts, unread, withNewComments } from './new-file-comments.ts';
 import type { NewTexts } from './new-file-comments.ts';
@@ -173,12 +175,14 @@ export async function ingestMarkdown(
     items: heldItems(model.project, field),
     looks: new PlainLooks(model.project, model.documents.promises),
   };
-  const take = (given: ClassifiedSource | IgnoredFiles | undefined) =>
-    intakeOf(model, parent, source, roles, shared, field, given);
+  const take = (given: ClassifiedSource | IgnoredFiles | undefined, ends?: StyleEnds) =>
+    intakeOf(model, parent, source, roles, { ...shared, ends }, field, given);
   const classified = classifiedOf(classifiedOrIgnored);
   return classified
-    ? await takenAsFirst(model.project, classified, take)
-    : await takenPlain(model, asked, () => take(classifiedOrIgnored));
+    ? await takenAsFirst(model.project, classified, (given) => take(given))
+    : await takenPlain(model, asked, (format) =>
+        take(classifiedOrIgnored, styleEnds(format, roles)),
+      );
 }
 
 /** An intake that has taken nothing in yet. */
@@ -303,7 +307,11 @@ export async function intakeOf(
   // The CLI makes every change or none: an item that its edits would not give its file stops them
   // all.
   const checkingRoles = classified ? writtenRoles(classified.model, roles) : { ...roles };
-  const made = await blockEdits(checking, forms, groups, checkingRoles, { looks, writing });
+  const made = await blockEdits(checking, forms, groups, checkingRoles, {
+    looks,
+    writing,
+    ends: shared.ends,
+  });
   const edits = withNewComments(made.edits, taken?.comments, madeIn);
   const inFile = ({ item, reason }: Refusal) => `${fileOf.get(item)}: ${reason}`;
   const stopped = made.refused.map(inFile);

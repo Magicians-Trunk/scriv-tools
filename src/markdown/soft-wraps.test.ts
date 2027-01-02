@@ -5,7 +5,7 @@
 import * as path from 'pathe';
 import { describe, expect, it } from 'vite-plus/test';
 import { again, itemsOf, taken, wrapped } from '../../test/ingest-again.ts';
-import { blank, compiled, ingested, put } from '../../test/ingested-folder.ts';
+import { blank, compiled, ingested, inUse, put } from '../../test/ingested-folder.ts';
 import type { Blank } from '../../test/ingested-folder.ts';
 import { ingestTrip } from '../../test/layout-ingest.ts';
 import { blocksTaken, SPACINGS } from '../../test/random-blocks.ts';
@@ -37,7 +37,7 @@ async function rtfOf(project: Blank): Promise<string> {
 
 describe('a soft wrap in a file', () => {
   it('comes in as a space in each kind of paragraph', async () => {
-    const project = await taken({ 'a.md': FILE });
+    const project = await taken({ 'a.md': FILE }, undefined, inUse);
     const rtf = await rtfOf(project);
     expect(rtf).not.toContain('\\u10 ');
     const text = (await compiled(project))['a.md']!;
@@ -48,7 +48,7 @@ describe('a soft wrap in a file', () => {
   });
 
   it('is no change in a second ingest, nor where the file wraps at another word', async () => {
-    const project = await taken({ 'a.md': FILE });
+    const project = await taken({ 'a.md': FILE }, undefined, inUse);
     const nothing = { leftOut: [], newItems: 0, changedItems: 0 };
     expect(await again(project)).toMatchObject(nothing);
     const other = FILE.replace('item\n  goes on', 'item goes\n  on').replace(
@@ -149,7 +149,7 @@ describe('a soft wrap in a file', () => {
   });
 
   it('is named once for each file, with the count of its lines, by the dry run and the ingest', async () => {
-    const project = await blank({ 'a.md': FILE, 'b.md': '# B\n\nNo wrap.\n' });
+    const project = await inUse({ 'a.md': FILE, 'b.md': '# B\n\nNo wrap.\n' });
     const { classification, result } = await ingested(project);
     const said = 'The compile joins 4 wrapped lines to the line before, the first on line 4.';
     const [a, b] = classification.files;

@@ -20,6 +20,7 @@ import { withParagraphs } from './written-paragraphs.ts';
 import { sidesWithLinks } from './link-runs.ts';
 import type { FileLinks } from './page-links.ts';
 import { asItWas, readBack } from './read-back.ts';
+import { reasonsHeld } from './held-reasons.ts';
 import { styledText } from './tried-styles.ts';
 import type { RunBack } from './item-back.ts';
 import { foundNow, foundText, keptWords } from './text-steps-back.ts';
@@ -100,7 +101,12 @@ export async function notBack(
     return undefined;
   }
   const styles = await stylesTouched(committed, file.marked, own);
-  return textReasons(committed, file.marked, markdown, own, styles);
+  const reasons = textReasons(committed, file.marked, markdown, own, styles);
+  const held = binderIndex(committed.model.project.binder).byId.get(id)!;
+  const brought = own.flatMap(({ now }) =>
+    now === undefined ? [] : [markdown.slice(now.start, now.end)],
+  );
+  return reasonsHeld(committed.model, held, brought, reasons);
 }
 
 /** The synopsis that changes to an item's synopsis give, or why they cannot map back. */

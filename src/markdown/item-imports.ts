@@ -9,6 +9,8 @@ import { isSealedMarkdown, readItemsMarkdown } from './items-markdown.ts';
 import { writtenItemsSchema } from './written-paragraphs-schema.ts';
 import { orStop } from './markdown-tree.ts';
 import { EditError } from '../edit/edit-pieces.ts';
+import { usualFormat } from '../compile/quote-space.ts';
+import { styleEnds } from './style-ends.ts';
 import type { StyleRoles } from './style-mapping.ts';
 import { blocksOf, readItems, shownOf, wholeOf } from './item-forms.ts';
 import type { ImportEdits, ItemParagraphs, ItemsForm, ItemsModel, ReadItem } from './item-forms.ts';
@@ -83,7 +85,8 @@ export async function markdownEdits(
   if (problems.length > 0) {
     return { edits: [], problems, refused: [] };
   }
-  const reading = { keepsLineEnds: true };
+  const ends = styleEnds(await usualFormat(model.project), roles);
+  const reading = { keepsLineEnds: true, ends };
   const { toTake: groups, refused } = await sortedForms(read, {
     ...options,
     items,

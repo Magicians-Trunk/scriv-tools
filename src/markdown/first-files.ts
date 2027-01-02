@@ -11,7 +11,8 @@ import {
   PROJECT_FORMATS,
   readFormatFile,
 } from '../compile/compile-format.ts';
-import type { FoundFormat } from '../compile/compile-format.ts';
+import type { CompileFormat, FoundFormat } from '../compile/compile-format.ts';
+import { MULTIMARKDOWN } from '../compile/file-type.ts';
 import type { FormatRequest } from '../compile/format-request.ts';
 import { compileFormat } from '../compile/compiled-format.ts';
 import { readFormatDesign } from '../compile/format-design.ts';
@@ -23,6 +24,7 @@ import { memoryFiles } from '../project/memory-files.ts';
 import type { ScrivenerModel } from '../project/model.ts';
 import { flatten } from '../project/project.ts';
 import type { Project } from '../project/project.ts';
+import { same } from '../rtf/rich-text.ts';
 import type { ClassifiedSource } from './classified-source.ts';
 import type { Ingested } from './ingested.ts';
 
@@ -51,18 +53,34 @@ async function isAsNew(project: Project, format: FoundFormat): Promise<boolean> 
   return (await formatChangesSince(project, format, `/${name}`, promises)) === undefined;
 }
 
+/** The settings of a format that the first files of a project change. */
+const settingsOf = ({ removeSmartPunctuation, styles, textSeparators }: CompileFormat) => ({
+  removeSmartPunctuation,
+  styles: [...styles],
+  textSeparators,
+});
+
+/** Whether a model compiles with those settings as the file of the format has them. */
+const isAsFile = (format: CompileFormat, found: FoundFormat): boolean =>
+  same(settingsOf(format), settingsOf(compileFormat(found, format.fileType)));
+
 /**
  * A format with the settings of `keepFileLines`, for the first files of a blank project. None where
  * the file is no format of the project, where an item has words, or where the format is not as a new
- * project has it. It changes nothing in the project.
+ * project has it. Nor is there one where `held`, the format of a model, has other settings than its
+ * file. It changes nothing in the project.
  */
-async function firstFormat(model: EditingModel, file: string): Promise<FoundFormat | undefined> {
+async function firstFormat(
+  model: EditingModel,
+  file: string,
+  held?: CompileFormat,
+): Promise<FoundFormat | undefined> {
   const { project } = model;
   if (!(await formatFiles(project)).includes(file) || (await hasWords(model))) {
     return undefined;
   }
   const found = await readFormatFile(file, project.files.promises);
-  if (!(await isAsNew(project, found))) {
+  if ((held && !isAsFile(held, found)) || !(await isAsNew(project, found))) {
     return undefined;
   }
   keepLinesIn(project, found);
@@ -82,7 +100,7 @@ interface FirstFiles {
  */
 export async function forFirstFiles(model: ScrivenerModel): Promise<FirstFiles> {
   const { format } = model;
-  const found = await firstFormat(model, format.file);
+  const found = await firstFormat(model, format.file, format);
   if (found === undefined) {
     return { model };
   }
@@ -128,16 +146,18 @@ export async function takenAsFirst<Taken extends TakenIn>(
 }
 
 /**
- * What `take` takes in of files that nothing classified, with the format that they give a blank
- * project. `asked` names that format, which is the last used by default. A project that has no such
- * format keeps its formats.
+ * What `take` takes in of files that nothing classified, by the format that writes them, with that
+ * format where they are the first of a blank project. `asked` names it, and by default it is the last
+ * used. A project that has no such format keeps its formats.
  */
 export async function takenPlain<Taken extends TakenIn>(
   model: EditingModel,
   asked: FormatRequest | undefined,
-  take: () => Promise<Taken>,
+  take: (format: CompileFormat | undefined) => Promise<Taken>,
 ): Promise<Taken> {
   const named = await findFormatFile(model.project, asked).catch(() => undefined);
-  const format = named && (await firstFormat(model, named.file));
-  return withFirstFiles(model.project, await take(), format);
+  const first = named && (await firstFormat(model, named.file));
+  const format = first ?? named;
+  const taken = await take(format && compileFormat(format, MULTIMARKDOWN));
+  return withFirstFiles(model.project, taken, first);
 }

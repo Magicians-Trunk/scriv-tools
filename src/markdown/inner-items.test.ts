@@ -69,7 +69,7 @@ async function styleItems(project: Blank): Promise<void> {
 
 describe('an inner item of a list, in an ingest', () => {
   it('takes no list style, and each outer item takes its own', async () => {
-    const project = await blank(NESTED);
+    const project = await inUse(NESTED);
     await ingested(project);
     expect(await stylesIn(project)).toMatchObject({
       one: 'Bullet List',
@@ -89,8 +89,8 @@ describe('an inner item of a list, in an ingest', () => {
   });
 
   it.each([
-    ['a blank project that names the indent', blank, SCRIVENER_STYLE],
-    ['a blank project', blank, undefined],
+    ['a project in use that names the indent', inUse, SCRIVENER_STYLE],
+    ['a project in use', inUse, undefined],
     ['a project from a folder that names the indent', fromFolder, SCRIVENER_STYLE],
     ['a project from a folder', fromFolder, undefined],
   ])('keeps the list style that it had, in %s', async (_, make, style) => {
@@ -105,7 +105,7 @@ describe('an inner item of a list, in an ingest', () => {
   });
 
   it('takes no style from the outer items beside it, and gives them none', async () => {
-    const project = await blank(NESTED);
+    const project = await inUse(NESTED);
     await ingested(project);
     const more = { 'a.md': NESTED['a.md'].replace('* two', '    * new\n* two\n* three') };
     await put(project, more);

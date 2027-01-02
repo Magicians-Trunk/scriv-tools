@@ -49,7 +49,7 @@ export const linesSpace = (lines: number, size: number): ParagraphSpace => ({
 });
 
 /** The places of the list items in each stretch of blocks with nothing between them. */
-function listRuns(blocks: readonly TextBlock[]): number[][] {
+export function listRuns(blocks: readonly TextBlock[]): number[][] {
   const runs: number[][] = [[]];
   for (const [at, { shape }] of blocks.entries()) {
     if (shape.kind === 'list') {
@@ -104,6 +104,15 @@ function isApart(
   });
 }
 
+/** Whether a new list has an empty line after some of its items alone, as two lists in a row have. */
+const isNewInParts = (
+  blocks: readonly TextBlock[],
+  run: readonly number[],
+  was: (at: number) => WrittenParagraph | undefined,
+): boolean =>
+  run.every((at) => was(at)?.list === undefined) &&
+  new Set(run.map((at) => blocks[at]!.loose === true)).size > 1;
+
 /** Whether a paragraph is an inner item of a list in a style, which it keeps. */
 const isStyledInner = (from: WrittenParagraph | undefined): boolean =>
   from?.style !== undefined && from.list !== undefined && from.list.level > 0;
@@ -112,7 +121,8 @@ const isStyledInner = (from: WrittenParagraph | undefined): boolean =>
  * The blocks, where each item of a list that has both bullets and numbers takes no style, for a format
  * whose list styles end their list. So does each item of a list with inner items, since those take
  * none, unless an inner item was in a style before. So does each item of a list whose items an empty
- * line comes to part, since the items of a style have no such line between them. An item that was in no
+ * line comes to part, since the items of a style have no such line between them, and each item of a new
+ * list with such a line in a part of it. An item that was in no
  * style stays as it was, and so does one whose
  * text gives it a style.
  *
@@ -149,6 +159,7 @@ export function unstyledMixes(
     (run) =>
       new Set(run.map(isNumbered)).size > 1 ||
       partsItsLook(run) ||
+      isNewInParts(blocks, run, was) ||
       run.some((at) => isParagraphNew(blocks[at]!, was(at))) ||
       isApart(blocks, run, was, losesBetween),
   );

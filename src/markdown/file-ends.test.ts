@@ -116,7 +116,7 @@ describe('the end of a file', () => {
       ['0.md', MORE],
       ['2.md', LINE],
     ] as const) {
-      const held = await blank({ 'a.md': files[name]! });
+      const held = await inUse({ 'a.md': files[name]! });
       const { classification } = await ingested(held);
       expect(await compiled(held)).toEqual({ 'a.md': files['1.md'] });
       expect(classification.files[0]!.otherwise).toEqual([said]);
@@ -233,7 +233,7 @@ describe('the end of a file', () => {
   it.each(['# A', '* a', '> q', TABLE, 'x[^cf1]\n\n[^cf1]: n'])(
     'is not lost after %j and a line of spaces',
     async (tail) => {
-      const held = await blank({ 'a.md': `${tail}\n  \n` });
+      const held = await inUse({ 'a.md': `${tail}\n  \n` });
       const { classification } = await ingested(held);
       expect(await compiled(held)).toEqual({ 'a.md': `${tail}\n` });
       expect(classification.files[0]!.otherwise).toEqual([

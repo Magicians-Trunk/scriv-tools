@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { again, SECTION_GAPS, taken } from '../../test/ingest-again.ts';
-import { compiled, escaping, fromFolder } from '../../test/ingested-folder.ts';
+import { compiled, escaping, fromFolder, inUse } from '../../test/ingested-folder.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
 import { BoundText } from '../rtf/bound-text.ts';
 import type { StepToRunBack } from '../steps/runs-back.ts';
@@ -34,7 +34,7 @@ describe.each(COMMANDS)('$command: text that no compile writes', ({ run }) => {
     ['curly quotes in a cell', inCell('“c”'), SMART],
     ['a curly apostrophe', between('it’s'), SMART],
   ])('stays out with what to do: %s', async (_, now, advice) => {
-    const project = await taken({ 'a.md': FILE });
+    const project = await taken({ 'a.md': FILE }, undefined, inUse);
     const { files, leftOut } = await run(project, { 'a.md': now });
     expect(files).toEqual({ 'a.md': FILE });
     expect(leftOut).toEqual([expect.stringContaining(advice)]);
@@ -94,7 +94,7 @@ describe.each(COMMANDS)('$command: a numbered list beside another', ({ run }) =>
   });
 
   it.each([
-    ['with an empty line between', '1. a\n2. b\n\n1. c\n2. d', '1. a\n\n2. b\n\n3. c\n\n4. d'],
+    ['with an empty line between', '1. a\n2. b\n\n1. c\n2. d', '1. a\n2. b\n\n3. c\n4. d'],
     ['with no empty line', '1. a\n2. b\n1. c\n2. d', '1. a\n2. b\n3. c\n4. d'],
   ])(
     'comes in so where the style of a list ends in a break, and a line says so: %s',

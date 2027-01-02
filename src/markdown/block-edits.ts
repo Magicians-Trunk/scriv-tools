@@ -1,5 +1,6 @@
 /** The edits that give items the blocks of their Markdown. */
 import type { CompileWriting } from './compile-writing.ts';
+import type { StyleEnds } from './style-ends.ts';
 import { markdownParagraphs } from './markdown-form.ts';
 import type { GivesSpace } from './markdown-form.ts';
 import { emptiesHeld, withFileSpaces } from './item-spaces.ts';
@@ -65,6 +66,8 @@ interface BlockReading {
   writing?: CompileWriting | undefined;
   /** The spaces at the end of each line stay as the project has them. */
   keepsLineEnds?: boolean;
+  /** Which styles of the format end their text, where no compile read the Markdown. */
+  ends?: StyleEnds | undefined;
 }
 
 /**
@@ -76,7 +79,7 @@ export async function blockEdits(
   items: ReadItem[],
   groups: ItemBlocks[],
   roles: StyleRoles,
-  { looks, writing, keepsLineEnds }: BlockReading = {},
+  { looks, writing, keepsLineEnds, ends }: BlockReading = {},
 ): Promise<ImportEdits & { left: Refusal[] }> {
   const byId = new Map(items.map((each) => [each.item, each]));
   const refused: Refusal[] = [];
@@ -104,6 +107,7 @@ export async function blockEdits(
               read && keepsLineEnds ? (each) => alertsParted(each, before, read, roles) : spaced,
             sizes,
             keepsLineEnds,
+            ends,
           }),
         },
       ],
