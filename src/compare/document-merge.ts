@@ -24,7 +24,8 @@ export const CHOSEN_SIDES = ['ours', 'theirs'] as const;
 /**
  * What settles a conflict: a side, or `both`. `both` is for a paragraph that each side adds at one
  * place, with words of its own: theirs goes in beside ours. With it, theirs also goes in where it stands
- * in place of one that ours took away or changed. Any other conflict stays one with it.
+ * in place of one that ours took away or changed. A split of one side goes in where the other side alone
+ * typed. Any other conflict stays one with it.
  */
 export type Choice = (typeof CHOSEN_SIDES)[number] | 'both';
 
@@ -86,14 +87,38 @@ export async function mergeDocument(
   choose: Choose = () => undefined,
 ): Promise<MergedDocument> {
   const given = sidesInOneFont({ base, ours, theirs });
+  let isBoth = false;
+  const chosen: Choose = (conflict) => {
+    const choice = choose(conflict);
+    isBoth ||= choice === 'both';
+    return choice;
+  };
+  const { merged, isApart } = await mergeShared(project, given, chosen, false);
+  // The text of both sides goes in, so a split is no conflict where one side alone typed.
+  return isBoth && isApart ? (await mergeShared(project, given, choose, true)).merged : merged;
+}
+
+/**
+ * Merges versions that are in one font, with the splits and the joins of each side made in all. Says
+ * whether a split stays a conflict, as it has more than one place.
+ */
+async function mergeShared(
+  project: Styles,
+  given: Sides<DocumentText>,
+  choose: Choose,
+  isBoth: boolean,
+): Promise<{ merged: MergedDocument; isApart: boolean }> {
   const faces = facesOf(project, given);
-  const shared = withSharedBreaks({
-    base: { text: given.base, faces: faces.base },
-    ours: { text: given.ours, faces: faces.ours },
-    theirs: { text: given.theirs, faces: faces.theirs },
-  });
+  const shared = withSharedBreaks(
+    {
+      base: { text: given.base, faces: faces.base },
+      ours: { text: given.ours, faces: faces.ours },
+      theirs: { text: given.theirs, faces: faces.theirs },
+    },
+    isBoth,
+  );
   if (!shared) {
-    return await mergeSides(project, given, faces, choose);
+    return { merged: await mergeSides(project, given, faces, choose), isApart: false };
   }
   const { versions, inBase, apart } = shared;
   const merged = await mergeSides(
@@ -103,7 +128,10 @@ export async function mergeDocument(
     (conflict) => choose(inBase(conflict)),
     apart,
   );
-  return { ...merged, conflicts: merged.conflicts.map(inBase) };
+  return {
+    merged: { ...merged, conflicts: merged.conflicts.map(inBase) },
+    isApart: apart.length > 0,
+  };
 }
 
 /** The paragraphs of each version, read. */

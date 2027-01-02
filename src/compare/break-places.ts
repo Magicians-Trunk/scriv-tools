@@ -55,11 +55,15 @@ const isOpen = ({ faces }: Version, all: readonly Token[], [one, next]: Gap) =>
  * What becomes of a split or a join between two words that stand side by side in the base. It is a
  * conflict where a split has more than one place for the text that the other side typed there. None where
  * the two words are not in each version, or where the other side has more than blank paragraphs there.
+ *
+ * @param isBoth - Whether the merge takes the text of both sides in a conflict. Then a split is none where
+ *   one side alone typed, as the text of that side goes in whole.
  */
 export function breakAt(
   versions: Sides<Version>,
   tokens: Sides<readonly Token[]>,
   gaps: Sides<Gap>,
+  isBoth: boolean,
 ): Break | 'conflict' | undefined {
   const ends = endsBetween(...gaps.base);
   const isBreak = (side: Side) => (endsBetween(...gaps[side]) === 0) !== (ends === 0);
@@ -82,6 +86,9 @@ export function breakAt(
   const beside = typedAt(tokens[other], gaps[other]);
   if (!typed && !beside) {
     return { gaps, by };
+  }
+  if (isBoth && !(typed && beside)) {
+    return { gaps, by: typed && isBreak(other) ? other : by };
   }
   if (isBreak(other)) {
     return isSameText(tokens, gaps) ? { gaps, by } : 'conflict';

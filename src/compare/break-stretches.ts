@@ -100,6 +100,7 @@ function stretchesIn(
   versions: Sides<Version>,
   tokens: Sides<readonly Token[]>,
   changes: Record<Side, Changes>,
+  isBoth: boolean,
 ): Stretch[] {
   const { base } = region.tokens;
   const stretches = [emptyStretch(region.run.from)];
@@ -117,7 +118,7 @@ function stretchesIn(
       theirs: [other, otherNext],
     };
     if (isMoved(gaps.base, gaps.ours) || isMoved(gaps.base, gaps.theirs)) {
-      const made = breakAt(versions, tokens, gaps);
+      const made = breakAt(versions, tokens, gaps, isBoth);
       const isAnew = CHANGED.some((side) =>
         gaps.base.some(({ paragraph }) => changes[side].rewritten.has(paragraph)),
       );
@@ -187,8 +188,9 @@ export function breaksIn(
   versions: Sides<Version>,
   tokens: Sides<readonly Token[]>,
   changes: Record<Side, Changes>,
+  isBoth: boolean,
 ): Found {
-  const stretches = grown(stretchesIn(region, versions, tokens, changes), changes);
+  const stretches = grown(stretchesIn(region, versions, tokens, changes, isBoth), changes);
   const isTouched = (run: Run) =>
     CHANGED.every((side) => placesIn(run).some((place) => changes[side].changed.has(place)));
   const apart = stretches.filter((stretch) => stretch.isApart);
