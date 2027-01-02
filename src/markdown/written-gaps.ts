@@ -94,6 +94,14 @@ function linesParted({ reading }: FileReading, { last }: GapBlock, inFile: numbe
   return Math.max(writing.spaces ? inFile : 0, byStyle + 1);
 }
 
+/** Whether two lists take no style where one stands right under the other, as `withSpace` has it. */
+const standsBeside = ({ reading: { writing } }: FileReading, one: GapBlock, next: GapBlock) =>
+  writing.spaces &&
+  writing.endsLists &&
+  one.isList &&
+  next.isList &&
+  [one.last, next.first].every(({ style }) => style.by === 'markdown');
+
 /**
  * How many empty lines the compile writes between two blocks of one item. A list and a table have
  * one between them and other text, and so do two blocks of rich text, but for two of raw markup. The
@@ -115,6 +123,9 @@ export function writtenBetween(
   }
   if (scripts && opens && isTable(one) && !next.isList) {
     return Math.max(read.reading.writing.spaces ? lines : 0, 1);
+  }
+  if (lines === 0 && standsBeside(read, one, next)) {
+    return 0;
   }
   const areRaw = one.last.style.by === 'raw' && next.last.style.by === 'raw';
   const byRichText = scripts && !areRaw && !(one.isList && next.isList);

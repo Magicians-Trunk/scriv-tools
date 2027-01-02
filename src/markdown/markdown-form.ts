@@ -25,6 +25,8 @@ import { joinedItem, listEndsMoved, unstyledMixes, withStart } from './list-bloc
 import { pairByNotes } from '../edit/paragraph-notes.ts';
 import type { TextSizes } from '../edit/text-sizes.ts';
 import { same } from '../rtf/rich-text.ts';
+import { endedByStyles } from './style-ends.ts';
+import type { StyleEnds } from './style-ends.ts';
 import type { BlockShape, StyleRoles } from './style-mapping.ts';
 import { fenceRefusal, joinedFences } from './fence-languages.ts';
 import { keptBlock } from './paragraph-blocks.ts';
@@ -56,6 +58,8 @@ export interface FileForm {
   sizes?: TextSizes | undefined;
   /** An editor can have changed the spaces at a line's end, so the paragraphs keep their own. */
   keepsLineEnds?: boolean;
+  /** Which styles of the format end their text, where no compile reads the Markdown. */
+  ends?: StyleEnds | undefined;
   /** The compile numbers each list from 1, so the Markdown shows no other number that a list starts at. */
   hidesStarts?: boolean;
   /** What the file shows of the levels of its lists, where a compile wrote it. */
@@ -265,7 +269,8 @@ function placedInLists(
       const isFlat = level !== undefined && levels?.written(was?.style, level) !== level;
       return levels && isFlat ? undefined : was;
     };
-    return atLevels(withHiddenDepths(blocks, before, wasAt, roles));
+    const placed = atLevels(withHiddenDepths(blocks, before, wasAt, roles));
+    return file?.ends ? endedByStyles(placed, before, pairs, file.ends, roles) : placed;
   }
   return atLevels(fits.endsLists ? unstyledMixes(blocks, before, pairs) : blocks);
 }
@@ -288,6 +293,17 @@ function asFileShows(
     file.levels.written(style, list.level) !== shape.level;
   return isOther ? { ...paragraph, list: { ...list, level: shape.level } } : paragraph;
 }
+
+/** Whether a block is a paragraph as it was, in the same place of its table. */
+const staysAs = (
+  block: TextBlock,
+  was: WrittenParagraph,
+  {
+    cell,
+    alignment,
+  }: { cell: WrittenParagraph['cell'] | undefined } & Pick<WrittenParagraph, 'alignment'>,
+  form: Form,
+): boolean => unchanged(block, was, form) && same(was.cell, cell) && alignment === was.alignment;
 
 /**
  * Markdown's parts as paragraphs, lined up with those that the Markdown came from, and what stops
@@ -348,12 +364,8 @@ export function formed(parts: readonly FormPart[], form: Form): Formed {
       return [];
     }
     const side = cell ? cellAlignment(block, was, form, headings) : {};
-    if (
-      was &&
-      unchanged(block, was, form) &&
-      same(was.cell, cell) &&
-      side.alignment === was.alignment
-    ) {
+    const spaced = block.linesAfter !== edged[at]!.linesAfter;
+    if (was && !spaced && staysAs(block, was, { cell, ...side }, form)) {
       return [was];
     }
     return made(at, was).map((paragraph) => ({ ...paragraph, ...(cell ? { cell } : {}), ...side }));

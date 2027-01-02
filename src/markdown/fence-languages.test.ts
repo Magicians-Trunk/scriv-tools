@@ -13,6 +13,7 @@ import {
   saved,
   writeText,
 } from '../../test/fence-languages-project.ts';
+import { formsOf, made, save } from '../../test/editable-project.ts';
 import type { FixtureFiles } from '../../test/fixture.ts';
 import { readDocumentText } from '../document/document.ts';
 import { readTextAsync } from '../project/files.ts';
@@ -63,19 +64,19 @@ describe('a code fence with a language', () => {
     });
     await saved(fixture, FENCED_TS, model);
     const { project: held } = await readForEditing(await opened(fixture));
-    const made = held.styles.find(({ name }) => name === 'Code Block ts')!;
+    const inLanguage = held.styles.find(({ name }) => name === 'Code Block ts')!;
     const was = held.styles.find(({ name }) => name === 'Code Block')!;
-    expect(held.styles.indexOf(made)).toBe(held.styles.indexOf(was) + 1);
-    expect(made).toEqual({
+    expect(held.styles.indexOf(inLanguage)).toBe(held.styles.indexOf(was) + 1);
+    expect(inLanguage).toEqual({
       name: 'Code Block ts',
-      id: made.id,
+      id: inLanguage.id,
       type: was.type,
       fontChange: 'Face+Size',
       box: [0.5, 0.25, 1],
-      next: made.id,
+      next: inLanguage.id,
       format: was.format,
     });
-    expect(made.id).not.toBe(was.id);
+    expect(inLanguage.id).not.toBe(was.id);
     const [format] = await listFormats(held);
     const styles = readFormatDesign(format!).styles;
     const fenced = styles.find(({ name }) => name === 'Code Block ts')!;
@@ -191,6 +192,14 @@ describe('a code fence with a language', () => {
     });
     expect((await readForEditing(await opened(fixture))).project.styles).toEqual(before);
     expect((await refusalOf(fixture, '```\nlet x;\n```\n')).problems).toEqual([]);
+  });
+
+  it('takes an edited item in beside a format that the compile cannot read', async () => {
+    const fixture = await unknownIn(fencedBy('```\n', '\n```\n'));
+    const model = await readForEditing(await opened(fixture));
+    const forms = await formsOf(model, ['A']);
+    await save(model, made(await forms.markdownEdits(forms.markdown.replace('old', '> new'))));
+    expect(await markdownOf(fixture)).toBe('> new\n');
   });
 
   it('gives a format that holds an element it does not know the style, and keeps the element', async () => {

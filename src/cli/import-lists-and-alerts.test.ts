@@ -36,10 +36,17 @@ async function printed(...args: string[]): Promise<string> {
   return stdout.trim();
 }
 
-/** An item of a new project with some Markdown, and the file that an export of the item writes. */
-async function exported(text: string) {
+/** Adds a note, so that the files which come in leave the format of the project as it is. */
+const inUse = (dir: string) => printed('item', 'add', dir, 'path:Research', '--title', 'A note');
+
+/**
+ * An item of a new project with some Markdown, and the file that an export of the item writes. `ready`
+ * changes the project before the Markdown comes in.
+ */
+async function exported(text: string, ready?: (dir: string) => Promise<string>) {
   const folder = scratchFolder('import-alerts');
   const dir = await printed('project', 'new', 'Book', '--folder', folder);
+  await ready?.(dir);
   const source = path.join(folder, 'x.md');
   fs.writeFileSync(source, text);
   await printed('item', 'ingest', dir, 'path:Draft', source);
@@ -49,8 +56,8 @@ async function exported(text: string) {
 }
 
 /** What an import says of an item whose Markdown a person changed, and what the project compiles to. */
-async function imported(was: string, now: string) {
-  const { dir, file } = await exported(`${was}\n`);
+async function imported(was: string, now: string, ready?: (dir: string) => Promise<string>) {
+  const { dir, file } = await exported(`${was}\n`, ready);
   const markdown = fs.readFileSync(file, 'utf8');
   expect(markdown).toContain(`-->\n\n${was}\n`);
   fs.writeFileSync(file, markdown.replace(`-->\n\n${was}\n`, `-->\n\n${now}\n`));
@@ -181,9 +188,43 @@ describe('item import of a numbered list', () => {
   });
 });
 
+describe('item import of a quote into a file that a new project took in', () => {
+  it.each([
+    ['right above a list', 'Words.\n\n* One\n* Two', 'Words.\n\n> A new quote.\n\n* One\n* Two'],
+    ['above text', 'One\n\nTwo', 'One\n\n> Q\n\nTwo'],
+    ['in the place of text', 'One\n\nTwo', '> One\n\nTwo'],
+    ['of two paragraphs', 'One\n\nTwo', 'One\n\n> Q\n> \n> R\n\nTwo'],
+    ['with a paragraph more', 'One\n\n> Q\n\nTwo', 'One\n\n> Q\n> \n> R\n\nTwo'],
+    ['with a paragraph less', 'One\n\n> Q\n>\n> R\n\nTwo', 'One\n\n> Q\n\nTwo'],
+    ['under a list', '* One\n* Two', '* One\n* Two\n\n> Q'],
+  ])('writes it as typed, %s', async (_, was, now) => {
+    expect(await imported(was, now)).toEqual({ exit: EXIT.done, stderr: '', text: now });
+  });
+});
+
+describe('item import of a list into a file that a new project took in', () => {
+  // The Markdown form indents an inner item by two spaces, and the compile by four.
+  const NESTED = '* a\n  * b\n* c';
+
+  it.each([
+    ['a list', 'One\n\nTwo', 'One\n\n* a\n* b\n\nTwo'],
+    ['a list with inner items', 'One\n\nTwo', `One\n\n${NESTED}\n\nTwo`],
+    ['bullets and numbers', 'One\n\nTwo', 'One\n\n* a\n1. b\n2. c\n\nTwo'],
+    ['two lists', 'One\n\nTwo', 'One\n\n* a\n* b\n\n1. a\n2. b\n\nTwo'],
+    ['an item of a list', '* a\n* b\n\nTwo', '* a\n* b\n* c\n\nTwo'],
+    ['an inner item', '* a\n* b\n\nTwo', '* a\n  * c\n* b\n\nTwo'],
+    ['a number for a bullet', '* a\n* b\n\nTwo', '* a\n1. b\n\nTwo'],
+    ['new words in a list', `${NESTED}\n\nTwo`, `${NESTED} d\n\nTwo`],
+    ['no change', `One\n\n${NESTED}\n\n> Q\n\nTwo`, `One\n\n${NESTED}\n\n> Q\n\nTwo`],
+  ])('writes it as typed: %s', async (_, was, now) => {
+    const text = now.replace('\n  * ', '\n    * ');
+    expect(await imported(was, now)).toEqual({ exit: EXIT.done, stderr: '', text });
+  });
+});
+
 const TABLE = '| h |\n| :----- |\n| t |';
 
-describe('item import of a quote, where the format gives the style of quotes a space', () => {
+describe('item import of a quote, where the format of a project in use gives the style of quotes a space', () => {
   const SAID = 'The compile writes a line with ">" alone after a quote in ';
 
   it.each([
@@ -194,7 +235,7 @@ describe('item import of a quote, where the format gives the style of quotes a s
     ['above a new table', 'One', `One\n\n> Q\n\n${TABLE}`, '> Q\n> \n'],
     ['that was there, with new text after it', '> q', '> q\n\nTwo', '> q\n> \nTwo'],
   ])('names the line with the mark alone: %s', async (_, was, now, written) => {
-    const made = await imported(was, now);
+    const made = await imported(was, now, inUse);
     expect(made.exit).toBe(EXIT.done);
     expect(made.stderr).toContain(SAID);
     expect(made.text).toContain(written);
@@ -207,7 +248,7 @@ describe('item import of a quote, where the format gives the style of quotes a s
     ['new words in a quote', '> One two\n\nTwo', '> One two three\n\nTwo'],
     ['other text', 'One', 'One\n\nTwo'],
   ])('says nothing of %s', async (_, was, now) => {
-    expect((await imported(was, now)).stderr).toBe('');
+    expect((await imported(was, now, inUse)).stderr).toBe('');
   });
 });
 

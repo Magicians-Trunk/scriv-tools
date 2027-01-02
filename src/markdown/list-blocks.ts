@@ -48,13 +48,17 @@ export const linesSpace = (lines: number, size: number): ParagraphSpace => ({
   spaceAfter: spaceOfLines(lines, size),
 });
 
-/** The places of the list items in each stretch of blocks with nothing between them. */
-function listRuns(blocks: readonly TextBlock[]): number[][] {
+/**
+ * The places of the list items in each stretch of blocks with nothing between them. An empty line
+ * between a list of bullets and one of numbers ends the stretch.
+ */
+export function listRuns(blocks: readonly TextBlock[]): number[][] {
   const runs: number[][] = [[]];
-  for (const [at, { shape }] of blocks.entries()) {
+  for (const [at, { shape, endsList }] of blocks.entries()) {
     if (shape.kind === 'list') {
       runs.at(-1)!.push(at);
-    } else {
+    }
+    if (shape.kind !== 'list' || endsList) {
       runs.push([]);
     }
   }

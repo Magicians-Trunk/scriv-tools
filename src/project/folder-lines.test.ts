@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { blank, compiled, converting, fromFolder, ingested } from '../../test/ingested-folder.ts';
+import { compiled, converting, fromFolder, ingested, inUse } from '../../test/ingested-folder.ts';
 
 /** What the ingest of a file into a project from its folder says, and the file after a compile. */
 async function thereAndBack(texts: Record<string, string>) {
@@ -55,9 +55,9 @@ async function converted(text: string) {
   };
 }
 
-/** What comes back of one file in a blank project. */
-async function inBlank(text: string) {
-  const project = await blank({ 'a.md': text });
+/** What comes back of one file in a project in use, whose format stays as it is. */
+async function inUsed(text: string) {
+  const project = await inUse({ 'a.md': text });
   const { classification } = await ingested(project);
   return {
     now: (await compiled(project))['a.md'],
@@ -73,9 +73,14 @@ describe('keepFileLines', () => {
     expect(leftOut).toEqual([]);
   });
 
+  it('keeps a number right under a bullet', async () => {
+    const now = '# T\n\n* a\n1. b\n';
+    expect(await ofFile(now)).toEqual({ now, otherwise: [] });
+  });
+
   it('leaves a project that starts another way as it was', async () => {
     const text = '# T\n\nfoo\n\n## B\n\nbar\n';
-    const project = await blank({ 'a.md': text });
+    const project = await inUse({ 'a.md': text });
     const { classification } = await ingested(project);
     expect((await compiled(project))['a.md']).toBe('# T\n\nfoo\n\n\n## B\n\nbar\n');
     expect(classification.files[0]!.otherwise).toEqual([
@@ -165,11 +170,6 @@ describe('keepFileLines', () => {
       '# T\n\n* a\n\n\n* b\n',
       '# T\n\n* a\n\n* b\n',
       'The compile leaves out empty lines before 1 block, the first on line 6.',
-    ],
-    [
-      '# T\n\n* a\n1. b\n',
-      '# T\n\n* a\n\n1. b\n',
-      'The compile writes empty lines more before 1 block, the first on line 4.',
     ],
     [
       'a[^cf1] b[^cf2]\n\n[^cf1]: c\n\n[^cf2]: d',
@@ -370,7 +370,7 @@ describe('a project that keeps its text as typed', () => {
 
 describe('a project that starts another way', () => {
   it('names the lines whose curly quotes and dashes become plain', async () => {
-    expect(await inBlank('# T\n\nx — y “q”')).toEqual({
+    expect(await inUsed('# T\n\nx — y “q”')).toEqual({
       now: '# T\n\nx --- y "q"',
       otherwise: [
         'The compile writes plain characters for the curly quotes, dashes or ellipses of 1 line, the first on line 3.',
@@ -380,12 +380,12 @@ describe('a project that starts another way', () => {
 
   it('gives back a heading right under front matter', async () => {
     const now = `${FRONT}# T\n`;
-    expect(await inBlank(now)).toEqual({ now });
+    expect(await inUsed(now)).toEqual({ now });
   });
 
   it.each(['1. x', TABLE])('names the empty line that goes after %j', async (block) => {
     const line = block.split('\n').length + 3;
-    expect(await inBlank(`${block}\n\n\n## B\n`)).toEqual({
+    expect(await inUsed(`${block}\n\n\n## B\n`)).toEqual({
       now: `${block}\n\n## B\n`,
       otherwise: [`The compile leaves out empty lines before 1 block, the first on line ${line}.`],
     });
@@ -395,7 +395,7 @@ describe('a project that starts another way', () => {
     ['```\nc\n```', 7],
     ['> q', 5],
   ])('names the third empty line between %j and a heading', async (block, line) => {
-    expect(await inBlank(`${block}\n\n\n\n## B\n`)).toEqual({
+    expect(await inUsed(`${block}\n\n\n\n## B\n`)).toEqual({
       now: `${block}\n\n\n## B\n`,
       otherwise: [`The compile leaves out empty lines before 1 block, the first on line ${line}.`],
     });
@@ -403,10 +403,10 @@ describe('a project that starts another way', () => {
 
   it('gives back each empty line between a list with gaps and a heading', async () => {
     const now = '* a\n\n* b\n\n\n\n## B\n';
-    expect(await inBlank(now)).toEqual({ now });
+    expect(await inUsed(now)).toEqual({ now });
   });
 
   it('gives back a file that ends in a quote', async () => {
-    expect(await inBlank('> a\n')).toEqual({ now: '> a\n' });
+    expect(await inUsed('> a\n')).toEqual({ now: '> a\n' });
   });
 });

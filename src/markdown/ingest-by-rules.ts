@@ -15,6 +15,7 @@ import type { UpdatedFile } from '../compile/updated-files.ts';
 import type { ItemDocumentsChange } from '../project/save-types.ts';
 import { PlainLooks } from '../rtf/plain-look.ts';
 import type { FolderClassification } from './classify-folder.ts';
+import { takenAsFirst } from './first-files.ts';
 import { heldItems } from './held-items.ts';
 import type { HeldItems } from './held-items.ts';
 import { heldNames, unreadOf } from './ignored-files.ts';
@@ -244,6 +245,10 @@ async function linesLeftOut(
  * the Trash that keeps its path, and more than one such item stops the ingest. Text with no place
  * in a project takes the format's raw markup style. Where the format has none, it gets one.
  *
+ * The first files of a blank project give the format the settings of `keepFileLines`, among the
+ * formats to save. A project is blank where no item has a title or text, and the format is as a new
+ * project has it.
+ *
  * The project changes only where nothing stops the ingest, once every read ends.
  *
  * @param model - The project to take the files into.
@@ -268,7 +273,9 @@ export async function ingestByRules(
   settings: IngestSettings = INGEST_SETTINGS,
 ): Promise<IngestedByRules> {
   return await inRun(() =>
-    ingestedByRules(model, parent, source, classified, roles, field, settings),
+    takenAsFirst(model.project, classified, (given) =>
+      ingestedByRules(model, parent, source, given, roles, field, settings),
+    ),
   );
 }
 

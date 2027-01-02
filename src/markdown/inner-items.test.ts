@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { formsOf, reread, save } from '../../test/editable-project.ts';
-import { blank, compiled, fromFolder, ingested, modelOf, put } from '../../test/ingested-folder.ts';
+import { compiled, fromFolder, ingested, inUse, modelOf, put } from '../../test/ingested-folder.ts';
 import type { Blank } from '../../test/ingested-folder.ts';
 import { FLAT, itemIn, NESTED, older, renamed, styleItems } from '../../test/older-list.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
@@ -33,7 +33,7 @@ async function stylesIn(project: Blank): Promise<Record<string, string | undefin
 
 describe('an inner item of a list, in an ingest', () => {
   it('takes no list style, and each outer item takes its own', async () => {
-    const project = await blank(NESTED);
+    const project = await inUse(NESTED);
     await ingested(project);
     expect(await stylesIn(project)).toMatchObject({
       one: 'Bullet List',
@@ -53,8 +53,8 @@ describe('an inner item of a list, in an ingest', () => {
   });
 
   it.each([
-    ['a blank project that names the indent', blank, SCRIVENER_STYLE],
-    ['a blank project', blank, undefined],
+    ['a project in use that names the indent', inUse, SCRIVENER_STYLE],
+    ['a project in use', inUse, undefined],
     ['a project from a folder that names the indent', fromFolder, SCRIVENER_STYLE],
     ['a project from a folder', fromFolder, undefined],
   ])('keeps the list style that it had, in %s', async (_, make, style) => {
@@ -69,7 +69,7 @@ describe('an inner item of a list, in an ingest', () => {
   });
 
   it('takes no style from the outer items beside it, and gives them none', async () => {
-    const project = await blank(NESTED);
+    const project = await inUse(NESTED);
     await ingested(project);
     const more = { 'a.md': NESTED['a.md'].replace('* two', '    * new\n* two\n* three') };
     await put(project, more);
@@ -176,7 +176,7 @@ describe('the end of a file whose list has numbers and bullets', () => {
 
 describe('an inner item of a list, in an uncompile', () => {
   it.each(EDITS)('comes back in %j as %j', async (was, now) => {
-    for (const make of [blank, fromFolder]) {
+    for (const make of [inUse, fromFolder]) {
       const project = await make({ 'a.md': was });
       await ingested(project);
       const { files, leftOut } = await uncompiled(project, { 'a.md': now });
@@ -188,7 +188,7 @@ describe('an inner item of a list, in an uncompile', () => {
 describe('a section after a list with an inner item at its end', () => {
   it('keeps the empty line before it', async () => {
     const texts = { 'a.md': '# A\n\n* a\n    * b\n\n# B\n\ny\n' };
-    for (const make of [blank, fromFolder]) {
+    for (const make of [inUse, fromFolder]) {
       const project = await make(texts);
       await ingested(project);
       expect(await compiled(project)).toEqual(texts);

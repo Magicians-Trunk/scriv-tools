@@ -134,7 +134,7 @@ export function withStyleIn(
   const project = { ...model.project, styles: [...model.project.styles] };
   addProjectStyle(project, style, type);
   // The model can hold a style already that the format's file gets with the ingest.
-  const styles = new Map([...model.format.styles, ...readStyles(copy.model)]);
+  const styles = new Map([...readStyles(copy.model), ...model.format.styles]);
   return { ...model, project, format: { ...model.format, styles } };
 }
 

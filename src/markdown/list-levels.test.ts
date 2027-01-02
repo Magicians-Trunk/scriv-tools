@@ -111,7 +111,12 @@ describe('the levels of a list whose file shows none', () => {
 
   it.each([
     ['keeps its style', '* one\n* zzz\n* two\n', { style: 'List', list: { level: 1 } }],
-    ['is in a list with numbers now', '* one\n* zzz\n\n1. two\n', { list: { level: 0 } }],
+    ['is in a list with numbers now', '* one\n* zzz\n1. two\n', { list: { level: 0 } }],
+    [
+      'has a list of numbers after it',
+      '* one\n* zzz\n\n1. two\n',
+      { style: 'List', list: { level: 1 } },
+    ],
   ])('are those that compile to the file in an uncompile, where a point %s', (_, file, now) => {
     const before = [point('one', 0), point('inner', 1), point('two', 0)].map((each) => ({
       ...each,

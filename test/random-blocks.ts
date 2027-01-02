@@ -414,9 +414,10 @@ async function runBlocks(
   const { now, written, what, table } = edited(was, kind, next);
   const edit = `${seed} ${kind} ${what} of ${kinds.join(', ')}`;
   try {
-    const { leftOut, standing, files } = await COMMANDS[command](project, { 'a.md': now });
+    const result = await COMMANDS[command](project, { 'a.md': now });
+    const { leftOut, standing, files } = result;
     const gives = files['a.md']!;
-    const lines = [...leftOut, ...standing];
+    const lines = [...leftOut, ...standing, ...('otherwise' in result ? result.otherwise : [])];
     const came = cameAs(gives, written, lines);
     const empties = await emptyParagraphs(project);
     return {

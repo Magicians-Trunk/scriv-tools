@@ -31,14 +31,7 @@ const UNNAMED: Record<string, Record<string, readonly string[]>> = {
     'a quote': KINDS,
     code: KINDS,
   },
-  'a single return': {
-    text: ['a table'],
-    bullets: ['a table'],
-    numbers: ['a table'],
-    'loose bullets': ['a table'],
-    'loose numbers': ['a table'],
-    code: ['a table'],
-  },
+  'a single return': {},
 };
 
 /** Each block that ends the section, with each block that takes its place. */
@@ -105,5 +98,33 @@ describe('project uncompile: a list with an inner list that ends a section', () 
     const { files, leftOut } = await uncompiled(project, { 'a.md': now });
     expect(leftOut).toEqual([]);
     expect(files['a.md']!.replace(/\n+# B/, '\n\n# B')).toBe(now);
+  });
+});
+
+describe('project uncompile: a table that ends a section, with a single return after it', () => {
+  it.each(['text', 'bullets', 'a quote', 'code'])(
+    'takes its empty lines with it, where the file has two after %s in its place',
+    async (now) => {
+      const project = await taken({ 'a.md': ended('a table') }, undefined, fromFolder);
+      const text = ended(now).replace('\n\n# B', '\n\n\n# B');
+      const { files, leftOut } = await uncompiled(project, { 'a.md': text });
+      expect({ files, leftOut }).toEqual({ files: { 'a.md': text }, leftOut: [] });
+    },
+  );
+
+  it('keeps its empty lines where its words change', async () => {
+    const project = await taken({ 'a.md': ended('a table') }, undefined, fromFolder);
+    const { files, leftOut } = await uncompiled(project, {
+      'a.md': ended('a table').replace('| t |', '| u |'),
+    });
+    expect(leftOut).toEqual([]);
+    expect(files['a.md']).toBe(ended('a table').replace('| t |\n', '| u |\n\n'));
+  });
+
+  it('can go, with the lines after it as the file has them', async () => {
+    const project = await taken({ 'a.md': ended('a table') }, undefined, fromFolder);
+    const text = '# A\n\nOne.\n\n# B\n\nEnd.\n';
+    const { files, leftOut } = await uncompiled(project, { 'a.md': text });
+    expect({ files, leftOut }).toEqual({ files: { 'a.md': text }, leftOut: [] });
   });
 });

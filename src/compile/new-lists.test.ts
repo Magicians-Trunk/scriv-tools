@@ -114,12 +114,11 @@ describe.each(COMMANDS)('$command: a new list in an item that has none', ({ run 
     expect({ files, leftOut }).toEqual({ files: { 'a.md': now }, leftOut: [] });
   });
 
-  it('comes in as two lists, which the compile writes with no line between', async () => {
+  it('comes in as two lists, and the compile keeps the empty line between them', async () => {
     const project = await taken({ 'a.md': FILE });
     const now = 'One.\n\n* a\n* b\n\n1. c\n2. d\n\nTwo.\n';
     const { files, leftOut } = await run(project, { 'a.md': now });
-    expect(leftOut).toEqual([]);
-    expect(files).toEqual({ 'a.md': now.replace('b\n\n', 'b\n') });
+    expect({ files, leftOut }).toEqual({ files: { 'a.md': now }, leftOut: [] });
   });
 
   it.each([

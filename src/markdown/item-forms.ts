@@ -91,8 +91,9 @@ export interface FormEdits {
   /** The project's own compile formats the edits change, to save with them. */
   formats?: FoundFormat[];
   /**
-   * What to know of each compile format that keeps what it has, since it cannot take the style that
-   * the edits make for a code language, in words.
+   * What to know of each compile format, in words: one that keeps what it has, since it cannot take the
+   * style that the edits make for a code language, and the one that the first files of a blank project
+   * change.
    */
   passedOver?: string[];
 }

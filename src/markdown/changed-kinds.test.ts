@@ -1,7 +1,15 @@
 import * as path from 'node:path';
 import { describe, expect, it } from 'vite-plus/test';
 import { include } from '../../test/compile-project.ts';
-import { blank, fromFolder, ingested, inOwnStyle, put, tried } from '../../test/ingested-folder.ts';
+import {
+  blank,
+  fromFolder,
+  ingested,
+  inOwnStyle,
+  inUse,
+  put,
+  tried,
+} from '../../test/ingested-folder.ts';
 import { rtfDocument } from '../../test/rtf-builder.ts';
 import { textBytes } from '../project/files.ts';
 import { changedKinds } from './changed-kinds.ts';
@@ -145,12 +153,17 @@ describe('changedKinds', () => {
     ['punctuation', '# T\n\nx — y'],
     ['unescaped', '# T\n\n\\<$title>'],
   ])('names the kind "%s" with its place', async (kind, text) => {
-    const [found] = await changedKinds(await tried(await blank({ 'a.md': text })));
+    const [found] = await changedKinds(await tried(await inUse({ 'a.md': text })));
     expect(found).toMatchObject({ kind, keepsMeaning: false, example: { file: 'a.md' } });
   });
 
+  it('names no punctuation for the first files of a blank project', async () => {
+    const found = await changedKinds(await tried(await blank({ 'a.md': '# T\n\nx — y' })));
+    expect(found.map(({ kind }) => kind)).not.toContain('punctuation');
+  });
+
   it('names the kinds with no place where an old item stops the compile', async () => {
-    const project = await blank({ 'old.md': '# Old\n\ntext' });
+    const project = await inUse({ 'old.md': '# Old\n\ntext' });
     await ingested(project);
     const names = [...project.files.all()].map(([name]) => name);
     const old = names.find((name) => name.endsWith('/content.rtf'))!;

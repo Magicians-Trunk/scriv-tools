@@ -176,7 +176,7 @@ const WITH_TS: Partial<FixtureOptions> = {
 };
 
 describe('an import of items', () => {
-  it('makes the edits of its file, from the text of its own items alone', async () => {
+  it('makes the edits of its file, from the format and the text of its own items alone', async () => {
     const whole = await opened();
     const { markdown } = await exportItems(whole, [whole.item('A'), whole.item('U')], whole);
     const version = await opened();
@@ -188,7 +188,7 @@ describe('an import of items', () => {
     );
     expect({ problems, refused }).toEqual({ problems: [], refused: [] });
     expect(await wordsAfter(version, edits, 'A')).toEqual(['Other words']);
-    expect(version.asked).toEqual(['Files/Data/A/content.rtf']);
+    expect(version.asked).toEqual(['Files/Data/A/content.rtf', FORMAT]);
   });
 
   it('refuses an item whose edits the check cannot make, and goes on', async () => {
@@ -268,7 +268,7 @@ describe('an ingest of a folder', () => {
     'alpha.md': 'Other words\n',
   };
 
-  it('adds the items in name order, and reads the Markdown and the items that it changes', async () => {
+  it('adds the items in name order, and reads the Markdown, the format and the items that it changes', async () => {
     const version = await opened(FOLDER);
     const { asked } = version;
     const { added, edits, problems } = await ingest(version);
@@ -286,6 +286,7 @@ describe('an ingest of a folder', () => {
     ]);
     expect(await wordsAfter(version, edits, 'A')).toEqual(['Other words']);
     expect(asked).toEqual([
+      FORMAT,
       beside('alpha.md'),
       beside('sub/one.mdx'),
       beside('sub/two.md'),

@@ -1081,6 +1081,7 @@ export { namedDefinition } from './markdown/link-references.ts';
 export { parsedTree as markdownTree } from './markdown/markdown-tree.ts';
 export { markdownParagraphs } from './markdown/markdown-form.ts';
 export type { FileLevels, LevelWritten, UnknownLevel } from './markdown/list-levels.ts';
+export type { StyleEnds } from './markdown/style-ends.ts';
 export type { FileForm, GivesSpace } from './markdown/markdown-form.ts';
 export { alertLineOf } from './markdown/block-style.ts';
 export type { AlertLine } from './markdown/block-style.ts';
