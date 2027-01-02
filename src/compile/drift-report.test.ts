@@ -477,7 +477,7 @@ describe('reasonText', () => {
       ],
       [
         { reason: 'footnote-half' },
-        "This footnote moved between two items, and the change to the other item can't map back. So neither item changes, and the footnote stays where it was.",
+        "This footnote moved between two items, and the change to the other item can't map back. So neither item changes, and the footnote stays where it was. To move it, move it in the project.",
       ],
       [
         { reason: 'before-sections' },

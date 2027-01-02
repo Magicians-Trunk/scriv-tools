@@ -138,8 +138,22 @@ function sameTitles(lines: readonly AlignedLine[], blocks: Blocks): void {
  * the run, so that it pairs with the heading that holds its title, if one came. One lined up with
  * a heading of another level stays, as a change to the layout's hashes. A heading that stays where
  * one with its title went beside it can't be told from that one.
+ *
+ * @param parts - The lined-up blocks, in the parts of the text that a break between two sections ends.
+ *   No block of one part pairs with one of another.
+ * @returns The blocks of each part.
  */
-export function pairedByKind(lines: readonly AlignedLine[], blocks: Blocks): AlignedLine[] {
+export function pairedByKind(
+  parts: readonly (readonly AlignedLine[])[],
+  blocks: Blocks,
+): AlignedLine[][] {
+  const paired = parts.map((lines) => pairedPart(lines, blocks));
+  sameTitles(paired.flat(), blocks);
+  return paired;
+}
+
+/** The lined-up blocks of one part of the text, as `pairedByKind` pairs them. */
+function pairedPart(lines: readonly AlignedLine[], blocks: Blocks): AlignedLine[] {
   const { was, now, titled, holdsTitle } = blocks;
   const paired: AlignedLine[] = [];
   let run: AlignedLine[] = [];
@@ -156,9 +170,7 @@ export function pairedByKind(lines: readonly AlignedLine[], blocks: Blocks): Ali
     paired.push(...pairedRun(run, blocks), line);
     run = [];
   }
-  const lined = [...paired, ...pairedRun(run, blocks)];
-  sameTitles(lined, blocks);
-  return lined;
+  return [...paired, ...pairedRun(run, blocks)];
 }
 
 /** For each lined-up pair of blocks, the old block of the first pair from it on that has one. */

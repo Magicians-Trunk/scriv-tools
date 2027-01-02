@@ -26,7 +26,8 @@ interface PlacedWord {
   line: number;
 }
 
-const WORD = /\S+/g;
+/** A word, without the bars of a table. The compile writes those that a short row of a file lacks. */
+const WORD = /[^\s|]+/g;
 
 /** A line of a quote that holds its marks alone, which reads as an empty line of the quote. */
 const MARKS_ALONE = /^[ \t]*>[> \t]*$/gm;

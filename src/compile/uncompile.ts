@@ -23,6 +23,8 @@ import { emptySet, heldItems, newFilesOf } from './change-set.ts';
 import type { ChangeSet, NewFile } from './change-set.ts';
 import { ownTexts } from './tool-words.ts';
 import { fileChanges } from './file-changes.ts';
+import { astrayParts } from './astray-words.ts';
+import type { FileAfter } from './astray-words.ts';
 import { askedNow } from './asked-now.ts';
 import { newItemIds } from './new-item-ids.ts';
 import { withNewItems } from './new-item-links.ts';
@@ -42,6 +44,9 @@ import { withCommentsSettled } from './moved-comments.ts';
 import { wholeMoves } from './whole-moves.ts';
 import { withWordLinksSettled, wordLinkPlan, wordModel } from './word-link-set.ts';
 import type { WordModel } from './word-link-set.ts';
+import { withPartedBreaks } from './file-sections.ts';
+import { withLineBreaks, withSectionsApart } from './section-breaks.ts';
+import { BoundText } from '../rtf/bound-text.ts';
 import { inRun } from '../markdown/run-reads.ts';
 import { unreadable } from '../project/files.ts';
 import { baseOf } from './settled-input.ts';
@@ -195,6 +200,43 @@ function refuseUnread(output: string, { unread = [] }: Pick<FolderClassification
   }
 }
 
+/** The input, where both projects compile with their sections apart. */
+const withModelsApart = (given: UncompileInput): UncompileInput => ({
+  ...given,
+  committed: withSectionsApart(readingOnce(given.committed)),
+  project: withSectionsApart(given.project),
+});
+
+/** The files now, and as the compile at the last commit has them. */
+const askedOf = (sides: readonly [string, FileSides][]) => ({
+  texts: new Map(sides.map(([file, { now }]) => [file, now])),
+  compiled: new Map(sides.map(([file, { was }]) => [file, was])),
+});
+
+/** The input, where each file has its sections apart as the compile at the last commit has them. */
+function withFilesApart(input: UncompileInput, written: readonly MarkedFile[]): UncompileInput {
+  const { read, base, moved = [] } = input;
+  const wrote = new Map(written.map(({ name, marked }) => [name, marked]));
+  const from = new Map(moved.map((each) => [each.to, each.from]));
+  const parted = (file: string, text: string | undefined) => {
+    const marked = wrote.get(from.get(file) ?? file);
+    return text === undefined || marked === undefined
+      ? text
+      : withPartedBreaks(marked, plainFile(text));
+  };
+  return {
+    ...input,
+    read: async (file) => parted(file, await read(file)),
+    ...(base === undefined ? {} : { base: (file) => parted(file, base(file)) }),
+  };
+}
+
+/** A compiled file as the compile writes it, with its line breaks between sections. */
+const asWritten = (file: MarkedFile): MarkedFile => ({
+  ...file,
+  marked: new BoundText(withLineBreaks(file.marked), file.marked.marks),
+});
+
 /** A compiled file that moved, with the items that take its new path. */
 async function movedFile(
   { from, to }: FileMove,
@@ -269,6 +311,30 @@ async function filesThere(
   return found;
 }
 
+/** The items that a compiled file holds, where the project compiles to it. */
+function heldIn(files: readonly MarkedFile[], name: string): string[] {
+  const found = files.find((file) => file.name === name);
+  return found === undefined ? [] : heldItems(found.marked);
+}
+
+/** Each file that is there, with what the project compiles to it before and after the changes. */
+function filesAfter(
+  there: readonly ThereFile[],
+  sides: readonly [string, FileSides][],
+  ours: readonly MarkedFile[],
+  after: readonly MarkedFile[],
+): FileAfter[] {
+  return sides.flatMap(([file, { now }], at) => {
+    const { name, marked } = there[at]!.file;
+    const [before, made] = [ours, after].map((all) =>
+      all.find((each) => each.name === name || each.name === file),
+    );
+    return before === undefined || made === undefined
+      ? []
+      : [{ file, was: marked, text: now, before: before.marked, after: made.marked }];
+  });
+}
+
 /**
  * The change set, as `uncompile` gives it.
  *
@@ -280,26 +346,24 @@ async function changeSetOf(
   lastCommit: ScrivenerModel,
   before?: TakenBefore,
 ): Promise<ChangeSet> {
-  const input = { ...given, committed: readingOnce(given.committed) };
-  const { output, project } = input;
-  for (const model of [input.committed, project]) {
-    stopOnPassingContents(model, options.group);
-  }
-  const words = await wordModel(input.committed);
-  const last = await committedOf(words?.model ?? input.committed, output, options);
+  const parted = withModelsApart(given);
+  const { output, project } = parted;
+  [parted.committed, project].forEach((model) => stopOnPassingContents(model, options.group));
+  const words = await wordModel(parted.committed);
+  const last = await committedOf(words?.model ?? parted.committed, output, options);
   const { field, state } = last;
   const set = emptySet();
   const written = await compiledFiles(last.model, output, field, options, state);
-  const ours = await compiledFiles(ordered(last, project), output, field, last.options);
+  const compileOf = (model: ScrivenerModel) =>
+    compiledFiles(ordered(last, model), output, field, last.options);
+  const ours = await compileOf(project);
+  const input = withFilesApart(parted, written);
   const base =
     before !== undefined ? undefined : await baseOf(input, words, { last, written, ours }, options);
   if (base !== undefined) {
     return await changeSetOf(base.input, options, lastCommit, base.before);
   }
-  const held = (name: string) => {
-    const found = ours.find((file) => file.name === name);
-    return found === undefined ? [] : heldItems(found.marked);
-  };
+  const held = (name: string) => heldIn(ours, name);
   const { unsure = [] } = input;
   const mayHaveMoved = new Set(unsure.flatMap(({ from }) => from));
   const movedTo = new Map((input.moved ?? []).map(({ from, to }) => [from, to]));
@@ -351,14 +415,16 @@ async function changeSetOf(
     }
     await newFileLinks(found, input, plan ? () => undefined : linksOf);
   };
+  const after = async (model: ScrivenerModel) =>
+    filesAfter(there, sides, ours, await compileOf(model));
   const made = await withNewItems(map, partTexts, input.linkAnswers ?? [], () =>
-    wholeMoves(set, project, partTexts, run, (found) => heldComments(found, input, partTexts)),
+    wholeMoves(set, project, partTexts, run, {
+      comments: (found) => heldComments(found, input, partTexts),
+      astray: (found) => astrayParts(found, project, committed.model, after),
+    }),
   );
   const linked = plan ? await withWordLinksSettled(made, words!, plan, project, input) : made;
   const found = await withCommentsSettled(linked, input, partTexts);
-  const asked = {
-    texts: new Map(sides.map(([file, { now }]) => [file, now])),
-    compiled: new Map(sides.map(([file, { was }]) => [file, was])),
-  };
-  return { ...found, was: files, now: await askedNow(found, lastCommit, project, asked) };
+  const now = await askedNow(found, lastCommit, project, askedOf(sides));
+  return { ...found, was: files.map(asWritten), now };
 }

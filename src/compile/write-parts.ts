@@ -17,6 +17,7 @@ import type { PreparedNote } from './note-definitions.ts';
 import { headingAnchors, linkingHeadings, titleHeadings } from './heading-anchors.ts';
 import { namesIn } from './named-headings.ts';
 import { withImageLabels } from './image-names.ts';
+import { joinedWarnings } from './joined-sections.ts';
 import { joinSections } from './join-sections.ts';
 import { headingContents, writeContents } from './table-of-contents.ts';
 import type { TableOfContents } from './table-of-contents.ts';
@@ -80,6 +81,7 @@ export function writeParts(
   const before = texts.slice(0, first.length);
   const joined = texts[first.length]!;
   const notes = texts.slice(first.length + 1, -1);
+  joinedWarnings(joined, sections).forEach(warn);
   const defined = images.map(([label, image]) => `\n\n[${label}]: ${definitionOf(image, format)}`);
   const beside = [...before, ...notes];
   // MultiMarkdown reads metadata only at the top of a file, which is before the sections.

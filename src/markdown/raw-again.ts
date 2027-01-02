@@ -26,7 +26,7 @@ import { checkingModel } from './checking-model.ts';
 import { classifyFile } from './classify-folder.ts';
 import type { ClassifiedFile } from './classify-folder.ts';
 import { frontMatter } from './front-matter.ts';
-import { withSet } from './given-back.ts';
+import { withSet } from '../compile/with-set.ts';
 import type { HeldFiles } from './held-files.ts';
 import { tagStyleOf } from './inline-tags.ts';
 import { INLINE } from './inline-constructs.ts';
@@ -219,7 +219,7 @@ async function itemsKept(
  */
 export async function rawAgain(source: RawAgainSource): Promise<RawAgain | undefined> {
   const { again, set, field } = source;
-  const { held } = again.reading;
+  const held = again.reading;
   const { rawStyle } = held.reading;
   if (rawStyle === undefined) {
     return undefined;

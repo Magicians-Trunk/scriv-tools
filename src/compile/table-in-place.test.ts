@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vite-plus/test';
 import { again } from '../../test/ingest-again.ts';
 import { blocksTaken, SPACING_NAMES, SPACINGS } from '../../test/random-blocks.ts';
 import { fileTables, projectTables } from '../../test/table-cells.ts';
-import { compiled } from '../../test/ingested-folder.ts';
+import { compiled, fromFolder } from '../../test/ingested-folder.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
 
 const COMMANDS = [
@@ -45,6 +45,27 @@ describe.each(COMMANDS)('$command: a table in the place of a block', ({ run }) =
     const { files, leftOut } = await run(project, { 'a.md': now });
     expect({ files, leftOut }).toEqual({ files: { 'a.md': now }, leftOut: [] });
     expect(await projectTables(project)).toEqual(fileTables(now));
+  });
+});
+
+describe.each([
+  { command: 'item ingest', run: again, reasons: [] },
+  {
+    command: 'project uncompile',
+    run: uncompiled,
+    reasons: [expect.stringContaining('The format writes this separator')],
+  },
+])('$command: a table in the place of a section', ({ run, reasons }) => {
+  it('comes in right below text with no space after it, and a line names the empty line', async () => {
+    const spacing = SPACINGS['spaced, typed'];
+    const project = await blocksTaken('One.\n\n### H\n\nTwo.\n', spacing, fromFolder);
+    expect(await compiled(project)).toEqual({ 'a.md': 'One.  \n### H\n\n\nTwo.' });
+    const { files, leftOut } = await run(project, { 'a.md': `One.\n\n${TABLE}\n\nTwo.` });
+    expect(files).toEqual({ 'a.md': `One.  \n${TABLE}\n\nTwo.` });
+    expect(leftOut).toEqual(reasons);
+    expect((await again(project)).writtenOtherwise).toEqual([
+      'a.md: The compile leaves out empty lines before 1 block, the first on line 3.',
+    ]);
   });
 });
 

@@ -28,14 +28,14 @@ export const PLACES = [
   'after a layout',
 ] as const;
 
-/** Has the format of a project write a separator at a place. */
+/** Has the format of a project write a separator at a place, by its name in the table or as it is. */
 export async function separated(
   project: Project,
-  name: keyof typeof SEPARATORS,
+  what: keyof typeof SEPARATORS | Separator,
   place: (typeof PLACES)[number],
 ): Promise<void> {
   const github = (await listFormats(project)).find((each) => each.name === 'GitHub')!;
-  const separator: Separator = SEPARATORS[name];
+  const separator: Separator = typeof what === 'string' ? SEPARATORS[what] : what;
   const single = SEPARATORS['a single return'];
   const isAll = place === 'all';
   const settings = github.model.separatorSettings;

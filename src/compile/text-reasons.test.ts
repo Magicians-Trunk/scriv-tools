@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { again, taken } from '../../test/ingest-again.ts';
-import { compiled, escaping } from '../../test/ingested-folder.ts';
+import { again, SECTION_GAPS, taken } from '../../test/ingest-again.ts';
+import { compiled, escaping, fromFolder } from '../../test/ingested-folder.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
 import { BoundText } from '../rtf/bound-text.ts';
 import type { StepToRunBack } from '../steps/runs-back.ts';
@@ -91,6 +91,57 @@ describe.each(COMMANDS)('$command: a numbered list beside another', ({ run }) =>
     const lines = 'otherwise' in result ? result.otherwise : result.standing;
     expect(lines).toEqual([expect.stringContaining(said)]);
     expect(await run(project)).toMatchObject({ leftOut: [], standing: [], changedItems: 0 });
+  });
+
+  it.each([
+    ['with an empty line between', '1. a\n2. b\n\n1. c\n2. d', '1. a\n\n2. b\n\n3. c\n\n4. d'],
+    ['with no empty line', '1. a\n2. b\n1. c\n2. d', '1. a\n2. b\n3. c\n4. d'],
+  ])(
+    'comes in so where the style of a list ends in a break, and a line says so: %s',
+    async (_, lists, written) => {
+      const project = await taken({ 'a.md': FILE }, undefined, fromFolder);
+      const result = await run(project, { 'a.md': between(lists) });
+      const { files, leftOut } = result;
+      expect({ files, leftOut }).toEqual({ files: { 'a.md': between(written) }, leftOut: [] });
+      const lines = 'otherwise' in result ? result.otherwise : result.standing;
+      expect(lines).toEqual([expect.stringContaining(said)]);
+      expect(await run(project)).toMatchObject({ leftOut: [], standing: [], changedItems: 0 });
+    },
+  );
+
+  it.each(
+    SECTION_GAPS.flatMap(
+      ({ gap, make }) =>
+        [
+          [gap, 'a list', '1. a\n2. b', '1. a\n2. b\n1. c\n2. d', '1. a\n2. b\n3. c\n4. d', make],
+          [
+            gap,
+            'a list with bullets in it',
+            '1. a\n2. b\n    * x',
+            '1. a\n2. b\n    * x\n1. c\n2. d\n    * y',
+            '1. a\n2. b\n    * x\n3. c\n4. d\n    * y',
+            make,
+          ],
+        ] as const,
+    ),
+  )(
+    'goes on with the one that the project has, and a line says so, with %s between sections: %s',
+    async (_gap, _name, was, lists, written, make) => {
+      const project = await taken({ 'a.md': between(was) }, undefined, make);
+      const result = await run(project, { 'a.md': between(lists) });
+      const { files, leftOut } = result;
+      expect({ files, leftOut }).toEqual({ files: { 'a.md': between(written) }, leftOut: [] });
+      const lines = 'otherwise' in result ? result.otherwise : result.standing;
+      expect(lines).toEqual([expect.stringContaining(said)]);
+      expect(await run(project)).toMatchObject({ leftOut: [], standing: [], changedItems: 0 });
+    },
+  );
+
+  it('says nothing of the numbers where the change stays out', async () => {
+    const project = await taken({ 'a.md': between('1. a\n2. b') });
+    const result = await run(project, { 'a.md': between('1. a\n2. b\n\n1. c\n2. d') });
+    expect(result).toMatchObject({ files: { 'a.md': between('1. a\n2. b') }, standing: [] });
+    expect(result.leftOut).toEqual([expect.stringContaining('The style and spacing')]);
   });
 
   it('says nothing of a list whose items all have one number', async () => {

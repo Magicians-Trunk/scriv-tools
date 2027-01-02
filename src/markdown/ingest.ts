@@ -22,6 +22,8 @@ import { readItems } from './item-forms.ts';
 import type { Refusal } from './item-forms.ts';
 import { writingOf } from './compile-writing.ts';
 import type { FormatRequest } from '../compile/format-request.ts';
+import { otherNumbers } from '../compile/list-numbers.ts';
+import { withLineBreaks } from '../compile/section-breaks.ts';
 import { AlertReader } from './file-alerts.ts';
 import { checkingModel } from './checking-model.ts';
 import { blockEdits } from './item-imports.ts';
@@ -90,13 +92,15 @@ async function takenAgain(
     const again = await heldFiles(model, source, place, roles, settings);
     const { set, comments, left, linksPlain, compiled } =
       again.changed.size > 0
-        ? await guardedChanges(intake, source, again, settings, newFiles)
+        ? await guardedChanges(intake, again, settings, newFiles)
         : {
             set: undefined,
             comments: new Map(),
             left: [],
             linksPlain: [],
-            compiled: again.compiled,
+            compiled: new Map(
+              [...again.marked].map(([file, marked]) => [file, withLineBreaks(marked)]),
+            ),
           };
     const followed = set && (await followedLinks(plan, set, named, new Map()));
     const out = await linksTakenOut({ plan, followed }, asked, classified.takesLinkOut);
@@ -108,6 +112,9 @@ async function takenAgain(
         ...settled,
         comments,
         linksPlain,
+        numbers: [...again.read].flatMap(([file, text]) =>
+          otherNumbers(text, compiled.get(file)!).map((line) => `${named(file)}: ${line}`),
+        ),
         emptyLines: new Map(
           [...again.read].map(([file, text]) => [
             named(file),

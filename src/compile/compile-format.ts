@@ -114,6 +114,11 @@ export interface CompileFormat extends FormatFile {
   /** Paragraph spacing becomes empty lines, by "Convert to plain text". */
   paragraphSpacing: boolean;
   /**
+   * Whether an empty line stands where a line break alone would go between two sections. An uncompile
+   * and an ingest read the compile so. No setting of a format gives it.
+   */
+  sectionsApart?: true;
+  /**
    * Writes Pandoc's syntax: the metadata as a YAML block between `---` lines, its keys in
    * lowercase, and links to headings by their anchors (`heading-anchors.ts`).
    */

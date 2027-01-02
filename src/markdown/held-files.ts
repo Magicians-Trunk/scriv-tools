@@ -5,8 +5,7 @@
  */
 import * as path from 'pathe';
 import { comparedFiles } from '../compile/compared-files.ts';
-import { markedFiles } from '../compile/compile-files.ts';
-import { filesAsWritten } from '../compile/files-as-written.ts';
+import { BLANK_LINE } from '../compile/section-layout.ts';
 import type { BlockPlace } from '../compile/compiled-changes.ts';
 import type { BoundText } from '../rtf/bound-text.ts';
 import type { CompiledFile } from '../compile/compile-files.ts';
@@ -15,7 +14,6 @@ import type { EditingModel } from '../edit/editable.ts';
 import { isThere } from '../project/file-reads.ts';
 import type { FileReads } from '../project/file-reads.ts';
 import { isOutside } from '../project/files.ts';
-import { flatten } from '../project/project.ts';
 import { writingOf } from './compile-writing.ts';
 import { folderReading } from './classify-folder.ts';
 import { naming } from './file-naming.ts';
@@ -23,11 +21,15 @@ import { placeholdersIn } from './filled-text.ts';
 import { htmlEnds } from './html-ends.ts';
 import { headingsInside } from './headings-inside.ts';
 import { emptyLinesLeft, linesAfterEmpty } from './held-lines.ts';
-import { frontHolder, textsOf, withFront } from './front-holder.ts';
+import { frontHolder, withFront } from './front-holder.ts';
 import { frontOf, heldChange } from './held-changes.ts';
 import type { HeldChange } from './held-changes.ts';
 import type { HeldReading } from './block-words.ts';
-import type { LeftOutItem } from './left-out-parts.ts';
+import { withPartedBreaks } from '../compile/file-sections.ts';
+import { withSectionsApart } from '../compile/section-breaks.ts';
+import { FileCompiles } from './file-compiles.ts';
+import { standingFiles } from './standing-files.ts';
+import type { StandingFile } from './standing-files.ts';
 import type { ClassifiedSource } from './classified-source.ts';
 import { lostLooks } from './lost-looks.ts';
 import { readMarkdown } from './markdown-files.ts';
@@ -35,7 +37,7 @@ import type { Block } from './markdown-tree.ts';
 import type { IngestSettings } from './ingest-settings.ts';
 import { noLines, rawParagraphs } from './raw-lines.ts';
 import type { StyleRoles } from './style-mapping.ts';
-import { wrapsTaken, wrapWords } from './taken-wraps.ts';
+import { wrapWords } from './taken-wraps.ts';
 import { quotedItem, leftOutLine, emptyWords, quoteWords, staysOut, quoted } from './held-words.ts';
 
 /** Where a second ingest reads the files that the project compiles. */
@@ -53,10 +55,17 @@ export interface HeldPlace {
 
 /** What changed in the files that the project compiles. */
 export interface HeldFiles {
+  /**
+   * The model that compiles the files, with the items that the project's compile leaves out and whose
+   * text the files hold.
+   */
+  model: ScrivenerModel;
   /** Each file that changed, by its full path, with its changes in the compile's own form. */
   changed: Map<string, string>;
-  /** Every file as the compile writes it, by its full path. */
+  /** Every file as `model` compiles it, by its full path, with its sections apart. */
   compiled: Map<string, string>;
+  /** The same files with their marks. */
+  marked: Map<string, BoundText>;
   /** The item that holds each changed file's front matter alone, by the file's full path. */
   frontItems: Map<string, string>;
   /** The full path of each changed file whose front matter is in an item with more of its text. */
@@ -77,7 +86,7 @@ export interface HeldFiles {
   /** The lines after the empty lines that `writtenOtherwise` counts, from 1, by the file's path. */
   saidLines: Map<string, number[]>;
   /** What a read of a file again goes by, as `changedAgain` reads it. */
-  reading: FileReading;
+  reading: HeldReading;
   /** The text of each file that the project compiles and that came in, by its full path. */
   read: Map<string, string>;
   /** The text of each changed file, by its full path. */
@@ -93,53 +102,20 @@ export interface HeldFiles {
   titles: Map<string, string>;
 }
 
-/** What the read of a file goes by, beside its compile. */
-interface FileReading {
-  held: HeldReading;
-  /** The items that keep each path and that the compile leaves out, by the path. */
-  leftOut: Map<string, LeftOutItem[]>;
-}
-
-/** A model's compile to many files, with what only some files need, read once when one needs it. */
-export class FileCompiles {
-  #marked: Map<string, BoundText> | undefined;
-  #asWritten: Map<string, string> | undefined;
-
-  readonly model: ScrivenerModel;
-  readonly field: string;
-
-  constructor(model: ScrivenerModel, field: string) {
-    this.model = model;
-    this.field = field;
-  }
-
-  /** A file's compile with its marks. */
-  async marked(name: string): Promise<BoundText> {
-    this.#marked ??= new Map(
-      (await markedFiles(this.model, this.field)).map((each) => [each.name, each.marked]),
-    );
-    return this.#marked.get(name)!;
-  }
-
-  /** A file's compile with each placeholder as the project has it. */
-  async asWritten(name: string): Promise<string | undefined> {
-    this.#asWritten ??= await filesAsWritten(this.model, this.field);
-    return this.#asWritten.get(name);
-  }
-}
-
 /**
  * What changed in a file beside its compile. A first look compares the two alone. Where they
  * differ, the look goes by the compile's marks, and by its placeholders where the file has one.
  */
 export async function changeOf(
-  { held, leftOut }: FileReading,
+  held: HeldReading,
   compiles: FileCompiles,
   { name, text: compiled }: CompiledFile,
   text: string,
 ): Promise<HeldChange> {
-  const dropped = leftOut.get(name) ?? [];
-  const change = naming(name, () => heldChange(held, name, compiled, text, dropped));
+  const marked = await compiles.marked(name);
+  const change = naming(name, () =>
+    heldChange(held, name, compiled, text, undefined, undefined, undefined, marked),
+  );
   const isChanged =
     change.text !== compiled ||
     change.front !== undefined ||
@@ -148,10 +124,9 @@ export async function changeOf(
   if (!isChanged) {
     return change;
   }
-  const marked = await compiles.marked(name);
   const [isLayouts, ends] = [layoutsOwn(marked), htmlEnds(marked)];
   const asWritten = placeholdersIn(text).length > 0 ? await compiles.asWritten(name) : undefined;
-  return heldChange(held, name, compiled, text, dropped, isLayouts, asWritten, ends);
+  return heldChange(held, name, compiled, text, isLayouts, asWritten, ends, marked);
 }
 
 /**
@@ -162,14 +137,14 @@ export async function changeOf(
  * @param field - The custom field that holds each path.
  * @param root - The folder that the paths of the files start from.
  * @param held - What the first read of the files found.
- * @returns The full path of each such file, and each file as the model compiles it, by its full path.
+ * @returns The full path of each such file, and the model's compile of each file, by its full path.
  */
 export async function changedAgain(
   compiling: ScrivenerModel,
   field: string,
   root: string,
   { reading, texts, frontsInPage }: Pick<HeldFiles, 'reading' | 'texts' | 'frontsInPage'>,
-): Promise<{ again: Set<string>; compiled: Map<string, string> }> {
+): Promise<{ again: Set<string>; marked: Map<string, BoundText> }> {
   const { files } = await comparedFiles(compiling, field);
   const compiles = new FileCompiles(compiling, field);
   const again = new Set<string>();
@@ -183,32 +158,11 @@ export async function changedAgain(
       again.add(full);
     }
   }
-  return {
-    again,
-    compiled: new Map(files.map(({ name, text }) => [path.join(root, name), text])),
-  };
-}
-
-/** The items that keep each path and that the compile leaves out, by the path. */
-export async function leftOutItems(
-  model: EditingModel,
-  field: string,
-  written: readonly CompiledFile[],
-): Promise<Map<string, LeftOutItem[]>> {
-  const { binder } = model.project;
-  const compiled = new Set(written.flatMap(({ items }) => items.map(({ id }) => id)));
-  const trash = flatten(binder.filter(({ type }) => type === 'TrashFolder'));
-  const trashed = new Set(trash.map(({ id }) => id));
-  const names = new Set(written.map(({ name }) => name));
-  const leftOut = new Map<string, LeftOutItem[]>();
-  for (const { id, title, metadata } of flatten(binder)) {
-    const file = metadata?.custom[field];
-    if (file !== undefined && names.has(file) && !compiled.has(id)) {
-      const item = { id, title, texts: await textsOf(model, id), inTrash: trashed.has(id) };
-      leftOut.set(file, [...(leftOut.get(file) ?? []), item]);
-    }
+  const marked = new Map<string, BoundText>();
+  for (const { name } of files) {
+    marked.set(path.join(root, name), await compiles.marked(name));
   }
-  return leftOut;
+  return { again, marked };
 }
 
 /** Whether a part of a compiled file holds none of an item's title, text, synopsis or notes. */
@@ -254,7 +208,7 @@ async function holdChanged(
 
 /** Takes a file's changed front matter in, or says why it stays out. `holder` is the item that is it. */
 function holdFront(
-  { fronts, left, reading: { held } }: HeldFiles,
+  { fronts, left, reading: held }: HeldFiles,
   name: string,
   front: string | undefined,
   holder: string | undefined,
@@ -278,10 +232,47 @@ function holdFront(
   }
 }
 
+/** The text of each file, by its path from the folder. */
+async function textsAt({
+  reads,
+  root,
+  files,
+}: Pick<HeldPlace, 'reads' | 'root' | 'files'>): Promise<Map<string, string>> {
+  const texts = new Map<string, string>();
+  for (const full of files) {
+    texts.set(path.relative(root, full), await readMarkdown(reads, full));
+  }
+  return texts;
+}
+
+/** The text that a changed file reads as. One that holds more than the project takes reads without the rest. */
+const textHeld = (
+  { text, leftOut, left }: StandingFile,
+  marked: BoundText,
+  whole: string,
+): string => (leftOut.length + left.length === 0 ? withPartedBreaks(marked, whole) : text);
+
+/** Says what of a file stays out, or comes in beside what stays out, by the place of its items. */
+function sayStanding(
+  result: HeldFiles,
+  name: string,
+  { leftOut, left, standing }: StandingFile,
+): void {
+  result.left.push(...left);
+  result.standing.push(...standing);
+  for (const each of leftOut) {
+    // A part with other words, or fewer, is a change to the file, which stays out.
+    const isChange = each.other.length > 0 || each.gone.length > 0;
+    (isChange ? result.left : result.standing).push(leftOutLine(name, each));
+  }
+}
+
 /** What the files hold before any of them is read. */
-const nothingHeld = (reading: FileReading): HeldFiles => ({
+const nothingHeld = (reading: HeldReading, model: ScrivenerModel): HeldFiles => ({
+  model,
   changed: new Map(),
   compiled: new Map(),
+  marked: new Map(),
   frontItems: new Map(),
   frontsInPage: new Set(),
   fronts: [],
@@ -316,18 +307,21 @@ export async function heldFiles(
   roles: StyleRoles,
   settings: IngestSettings,
 ): Promise<HeldFiles> {
-  const { files: written } = await comparedFiles(compiling, field);
   const { reading } = await folderReading(compiling, roles);
   const held = { reading, writing: await writingOf(compiling) };
-  const leftOut = await leftOutItems(model, field, written);
+  const read = await textsAt({ reads, root, files });
+  const standing = await standingFiles(model, withSectionsApart(compiling), field, held, read);
+  const { compiles, written } = standing;
   const ignored = new Set(classification.ignored);
-  const result = nothingHeld({ held, leftOut });
-  const compiles = new FileCompiles(compiling, field);
+  const result = nothingHeld(held, standing.model);
   for (const file of written) {
     const { name, text: compiled, items } = file;
     const full = path.join(root, name);
     result.compiled.set(full, compiled);
-    if (!files.has(full)) {
+    const marked = await compiles.marked(name);
+    result.marked.set(full, marked);
+    const text = read.get(name);
+    if (text === undefined) {
       const isIn = whole !== undefined && !isOutside(whole, full);
       if (isIn && !ignored.has(name) && !(await isThere(reads, full))) {
         const named = items.map(quotedItem).join(', ');
@@ -335,11 +329,11 @@ export async function heldFiles(
       }
       continue;
     }
-    const text = await readMarkdown(reads, full);
     const saidBefore = result.left.length;
     result.read.set(full, text);
-    const wraps = naming(name, () => wrapsTaken(held, name, text, compiled));
-    const found = await changeOf(result.reading, compiles, file, wraps.spaced);
+    const stands = standing.files.get(name)!;
+    const { wraps } = stands;
+    const found = await changeOf(held, compiles, file, stands.text);
     const isChanged = found.text !== compiled || found.front !== undefined;
     const asWritten = await (isChanged && placeholdersIn(text).length > 0
       ? compiles.asWritten(name)
@@ -347,7 +341,7 @@ export async function heldFiles(
     const own = [asWritten ?? compiled, compiled].map(frontOf);
     const holder = await (isChanged && own[0] !== '' ? frontHolder(model, file, own) : undefined);
     const change = holder?.isAlone === false ? withFront(found, compiled) : found;
-    const empty = naming(name, () => emptyLinesLeft(held, name, change.text, wraps.spaced));
+    const empty = naming(name, () => emptyLinesLeft(held, name, change.text, stands.text));
     result.writtenOtherwise.push(
       ...[...wrapWords(wraps.lines), ...emptyWords(empty), ...quoteWords(change)].map(
         (each) => `${name}: ${each}`,
@@ -356,21 +350,19 @@ export async function heldFiles(
     result.standing.push(...(await headingsInside(classification, name, text, compiles)));
     result.saidLines.set(name, linesAfterEmpty(held, name, text, empty));
     if (change.text !== compiled) {
-      await holdChanged(result, compiles, { name, full }, { now: change.text, text, asWritten });
+      const texts = { now: change.text, text: textHeld(stands, marked, text), asWritten };
+      await holdChanged(result, compiles, { name, full }, texts);
       if (holder?.isAlone) {
         result.frontItems.set(full, holder.item);
       } else if (holder) {
         result.frontsInPage.add(full);
       }
     }
-    for (const each of change.leftOut) {
-      // A part with other words, or fewer, is a change to the file, which stays out.
-      const isChange = each.other.length > 0 || each.gone.length > 0;
-      const lines = isChange ? result.left : result.standing;
-      lines.push(leftOutLine(name, each));
-    }
+    sayStanding(result, name, stands);
     if (change.newNotes !== undefined || change.joined !== undefined) {
       result.leftTexts.set(full, text);
+    } else if (stands.out.length > 0) {
+      result.leftTexts.set(full, [stands.text.trimEnd(), ...stands.out].join(BLANK_LINE));
     }
     result.left.push(...staysOut(name, found));
     for (const { look, words } of await lostLooks(model, held, { name, text, compiled }, items)) {

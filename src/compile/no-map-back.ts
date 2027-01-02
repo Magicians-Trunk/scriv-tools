@@ -72,6 +72,15 @@ export type NoMapBack =
     }
   | {
       /**
+       * With the change, the item would hold words that the file has in another item's lines, or would
+       * not hold all of the words that the file has in its own.
+       */
+      reason: 'words-astray';
+      /** Those words. */
+      words: string[];
+    }
+  | {
+      /**
        * A paragraph that went from one place and one that came at another share most of their
        * words, or a word that stands nowhere else. So they may be one that moved, and the change at
        * the other place can't map back.
@@ -295,6 +304,15 @@ export type NoMapBack =
        * section's number, and no one of them alone does, so which one makes it can't be told.
        */
       reason: 'several-documents';
+    }
+  | {
+      /**
+       * The words that went stand side by side in more than one item, or words came right below one
+       * item where another went, so which item the change is of can't be told.
+       */
+      reason: 'several-items';
+      /** The binder IDs of the items. */
+      items: string[];
     }
   | {
       /**

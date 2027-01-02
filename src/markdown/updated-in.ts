@@ -2,6 +2,8 @@
 import * as path from 'pathe';
 import type { ChangeSet } from '../compile/change-set.ts';
 import { driftReport } from '../compile/drift-report.ts';
+import { TABLE_END } from '../compile/table-end.ts';
+import { renumberedItems } from '../compile/list-numbers.ts';
 import { updatedFiles } from '../compile/updated-files.ts';
 import type { UpdatedFile } from '../compile/updated-files.ts';
 import type { HeldFiles } from './held-files.ts';
@@ -48,10 +50,32 @@ export function heldWhole(
   });
 }
 
-/** What the project holds otherwise than a file whose change comes in, each with the file's path. */
-export const heldOtherwise = (set: ChangeSet | undefined, root: string): string[] =>
-  (set?.files ?? []).flatMap(({ file, changes }) =>
-    changes.flatMap(({ otherwise = [] }) =>
-      otherwise.map((line) => `${path.relative(root, file)}: ${line}`),
-    ),
+/** The changes of a change set to one file, and the file. */
+type ChangedFile = ChangeSet['files'][number];
+
+/** The numbers that the items of a file's lists lose as its changes come in with those of the compile. */
+function renumberedIn(
+  { texts, changed }: Pick<HeldFiles, 'texts' | 'changed'>,
+  { file, changes }: ChangedFile,
+): string[] {
+  const places = changes.flatMap(({ now, noMapBack }) =>
+    now === undefined || noMapBack !== undefined ? [] : [now],
   );
+  return renumberedItems(texts.get(file)!, changed.get(file)!, places);
+}
+
+/** What the project holds otherwise than a file whose change comes in, each with the file's path. */
+export const heldOtherwise = (
+  held: Pick<HeldFiles, 'texts' | 'changed'>,
+  set: ChangeSet | undefined,
+  root: string,
+): string[] =>
+  (set?.files ?? []).flatMap((each) => {
+    // The lines on the empty lines of a file name those after a table.
+    const lines = each.changes
+      .flatMap(({ otherwise = [] }) => otherwise)
+      .filter((line) => line !== TABLE_END);
+    return [...new Set([...lines, ...renumberedIn(held, each)])].map(
+      (line) => `${path.relative(root, each.file)}: ${line}`,
+    );
+  });

@@ -9,6 +9,7 @@ import { marksOf } from '../rtf/mark-index.ts';
 import {
   besideLists,
   bordered,
+  cameTo,
   inGap,
   moved,
   nowOf,
@@ -51,7 +52,9 @@ export function changedPieces(
       hunks.at(-1)?.end ?? 0,
       aligned[at + 1]?.start ?? before.length,
     ];
-    hunks.push(moved(hunk, between, before, own, starts));
+    hunks.push(
+      moved(cameTo(hunk, between, { before, after }, owned), between, before, own, starts),
+    );
   }
   const lists = marksOf(compiled).of('list').touching(was).map(relative);
   const pieces = splitBy(bordered(own, hunks, owned), hunks).map((piece) =>
