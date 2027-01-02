@@ -2,7 +2,7 @@
  * The typed edits of one paragraph that reads otherwise in the new version: each change to its
  * words one edit, with the edits of all else that changed in it.
  */
-import { alignWords } from '../compare/align.ts';
+import { wordHunks } from '../compare/word-hunks.ts';
 import type { Changed } from '../compare/document-compare.ts';
 import { plainText, wordsOf } from '../compare/text-compare.ts';
 import type { Inline, ReadParagraph } from './edit-pieces.ts';
@@ -74,7 +74,7 @@ export function typedEdits({ was, now }: Paired, beside?: string): DocumentEdit[
   const before = plainText(was.text);
   const after = plainText(now.text);
   const { paragraph } = was;
-  const words = alignWords(before, after, beside).flatMap(({ start, end, nowStart, nowEnd }) =>
+  const words = wordHunks(before, after, beside).flatMap(({ start, end, nowStart, nowEnd }) =>
     wordEdits(
       { paragraph, start, end },
       piecesBetween(was.text, start, Math.max(end, start + 1)),

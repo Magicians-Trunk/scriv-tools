@@ -2,7 +2,8 @@
 import { writtenRtf } from '../document/document.ts';
 import type { DocumentReads, DocumentText } from '../document/document.ts';
 import { EditError } from '../edit/edit-pieces.ts';
-import { inMakingOrder, makeEach } from '../edit/editable.ts';
+import { makeEach } from '../edit/editable.ts';
+import { inMakingOrder } from '../edit/making-order.ts';
 import type { DocumentEdit, Editing } from '../edit/editable.ts';
 import { inOneStep } from '../edit/in-one-step.ts';
 import type { FontOf } from '../rtf/text-font.ts';

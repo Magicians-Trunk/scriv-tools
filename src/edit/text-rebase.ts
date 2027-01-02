@@ -230,14 +230,14 @@ function eachOfBoth(
 }
 
 /** Whether an edit changes a paragraph of a run, or puts others in beside one. */
-const isIn = (edit: DocumentEdit, { from, to }: Run) =>
+export const isIn = (edit: DocumentEdit, { from, to }: Run) =>
   ('paragraph' in edit && from <= edit.paragraph && edit.paragraph < to) ||
   ('first' in edit &&
     (edit.count === 0
       ? from <= edit.first && edit.first <= to
       : edit.first < to && from < edit.first + edit.count));
 
-/** The conflicts of theirs' edits in paragraphs that stay apart, each over an edit of ours there. */
+/** The conflicts of theirs' edits in paragraphs that stay apart, each over another edit of ours there. */
 const heldApart = (
   edits: readonly DocumentEdit[],
   over: readonly DocumentEdit[],
@@ -246,7 +246,7 @@ const heldApart = (
   edits.flatMap((edit) => {
     const mates = apart
       .filter((run) => isIn(edit, run))
-      .flatMap((run) => over.find((each) => isIn(each, run)) ?? []);
+      .flatMap((run) => over.find((each) => isIn(each, run) && !sameEdit(edit, each)) ?? []);
     return mates.slice(0, 1).map((mate) => ({ reason: 'words' as const, edit, over: mate }));
   });
 

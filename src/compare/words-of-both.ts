@@ -1,0 +1,234 @@
+/**
+ * The words that a merge of some paragraphs has, where it has each word that a side typed between the
+ * words that it was typed between, and none that a side took away.
+ */
+import { changedStretches } from './align.ts';
+import type { WordHunk } from './align.ts';
+import type { Changes } from './break-regions.ts';
+
+/** What one side has in place of the words of the base from `start` to `end`. */
+interface Change {
+  start: number;
+  end: number;
+  /** The words, with no text for each end of a paragraph between them. */
+  put: readonly string[];
+}
+
+/** Words that come next in a merge: those of one text, and those of another that can be among them. */
+interface Step {
+  one: readonly string[];
+  other: readonly string[];
+}
+
+/** The words of a paragraph, and whether the base has no such paragraph, and both sides do. */
+export interface Words {
+  texts: readonly string[];
+  isNew: boolean;
+  /** Its place in its version. */
+  paragraph: number;
+}
+
+/** A word of a paragraph, or the end of one, which has no text. */
+type Word = Omit<Words, 'texts'> & { text: string };
+
+/** The words of some paragraphs, with the ends between them. */
+export const wordsOf = (paragraphs: readonly Words[]): Word[] =>
+  paragraphs.flatMap(({ texts, ...of }, at) =>
+    [...(at > 0 ? [''] : []), ...texts].map((text) => ({ text, ...of })),
+  );
+
+const textsOf = (words: readonly { text: string }[]) =>
+  words.flatMap(({ text }) => (text ? [text] : []));
+
+const withoutEnds = (put: readonly string[]) => put.filter((text) => text !== '');
+
+/**
+ * What a side changed. Words that it took or typed beside like ones can be any of them. They are the last
+ * ones with `isLast`, or else the first.
+ */
+function changesBetween(
+  base: readonly Word[],
+  side: readonly Word[],
+  rewritten: Changes['rewritten'],
+  isLast: boolean,
+): Change[] {
+  const isLike = (at: number, now: number) => {
+    const [one, other] = [base[at], side[now]];
+    return (
+      one !== undefined &&
+      other !== undefined &&
+      one.text === other.text &&
+      !other.isNew &&
+      rewritten.get(one.paragraph) !== other.paragraph
+    );
+  };
+  const found = changedStretches([...base.keys()], [...side.keys()], () => 1, isLike);
+  const moved: WordHunk[] = [];
+  for (const each of isLast ? found.toReversed() : found) {
+    let { start, end, nowStart, nowEnd } = each;
+    const beside = moved.at(-1);
+    const by = isLast ? 1 : -1;
+    // The word that the stretch gives up is like the one that it takes in.
+    while (
+      (start === end || nowStart === nowEnd) &&
+      (isLast
+        ? isLike(start, nowStart) && (!beside || end < beside.start)
+        : isLike(end - 1, nowEnd - 1) && (!beside || beside.end < start))
+    ) {
+      [start, end, nowStart, nowEnd] = [start + by, end + by, nowStart + by, nowEnd + by];
+    }
+    moved.push({ start, end, nowStart, nowEnd });
+  }
+  return (isLast ? moved.toReversed() : moved).map((hunk) => ({
+    start: hunk.start,
+    end: hunk.end,
+    put: side.slice(hunk.nowStart, hunk.nowEnd).map(({ text }) => text),
+  }));
+}
+
+const gone = (changes: readonly Change[]) =>
+  changes.reduce((sum, { start, end }) => sum + end - start, 0);
+
+/**
+ * What a side changed in some paragraphs. Where it has as many of them as the base, each is the one at its
+ * place, unless more words stay when they are read otherwise.
+ */
+export function changesTo(
+  base: readonly Words[],
+  side: readonly Words[],
+  { rewritten }: Changes,
+  isLast: boolean,
+): Change[] {
+  const whole = changesBetween(wordsOf(base), wordsOf(side), rewritten, isLast);
+  if (base.length !== side.length) {
+    return whole;
+  }
+  let from = 0;
+  const each = base.flatMap((was, at) => {
+    const words = wordsOf([was]);
+    const start = from;
+    from += words.length + 1;
+    return changesBetween(words, wordsOf([side[at]!]), rewritten, isLast).map((change) => ({
+      ...change,
+      start: start + change.start,
+      end: start + change.end,
+    }));
+  });
+  return gone(each) <= gone(whole) ? each : whole;
+}
+
+const isSame = (one: readonly string[], other: readonly string[]) =>
+  one.length === other.length && one.every((word, at) => word === other[at]);
+
+/** Whether a text has some words in a row. */
+const hasRun = (text: readonly string[], words: readonly string[]) =>
+  text.some((_, at) => isSame(text.slice(at, at + words.length), words));
+
+/** Where a place between two words is in its paragraph. */
+type Edge = 'start' | 'end' | 'inside';
+
+function edgeAt(base: readonly Word[], at: number): Edge {
+  if (!base[at]?.text) {
+    return 'end';
+  }
+  return base[at - 1]?.text ? 'inside' : 'start';
+}
+
+/** What a side put in at a place, as the words of the paragraph there, and the paragraphs beside it. */
+function partsAt(put: readonly string[], edge: Edge) {
+  if (edge === 'inside' || !put.includes('')) {
+    return { words: withoutEnds(put), beside: [] };
+  }
+  const at = edge === 'start' ? put.lastIndexOf('') : put.indexOf('');
+  const [first, last] = [withoutEnds(put.slice(0, at)), withoutEnds(put.slice(at))];
+  return edge === 'start' ? { words: last, beside: first } : { words: first, beside: last };
+}
+
+/**
+ * What a merge has where both sides put words in at one place: the words of the paragraph there, and the
+ * new paragraphs of both beside it. Each has two orders.
+ */
+function bothPut(one: readonly string[], other: readonly string[], edge: Edge): Step[] {
+  const [mine, their] = [partsAt(one, edge), partsAt(other, edge)];
+  const words = { one: mine.words, other: isSame(mine.words, their.words) ? [] : their.words };
+  const beside = { one: mine.beside, other: their.beside };
+  return edge === 'start' ? [beside, words] : [words, beside];
+}
+
+/** Whether one side put words in right where the other put the same ones in, and took others away. */
+const isInOther = (one: Change, other: Change) =>
+  (one.start === one.end || other.start === other.end) &&
+  (other.start === one.start || other.start === one.end) &&
+  (hasRun(one.put, other.put) || hasRun(other.put, one.put));
+
+/**
+ * The words of the base with the changes of both sides. None where the two change the same words.
+ */
+export function bothMade(
+  base: readonly Word[],
+  mine: readonly Change[],
+  theirs: readonly Change[],
+): Step[] | undefined {
+  const steps: Step[] = [];
+  const left = [...mine, ...theirs].toSorted((a, b) => a.start - b.start || a.end - b.end);
+  let at = 0;
+  const add = (from: number, to: number, made: readonly Step[]) => {
+    steps.push({ one: textsOf(base.slice(at, from)), other: [] }, ...made);
+    at = to;
+  };
+  for (let change = left.shift(); change; change = left.shift()) {
+    const { start, end, put } = change;
+    const [next] = left;
+    const isOne = next?.start === start && next.end === end;
+    const words = withoutEnds(put);
+    if (isOne && isSame(words, withoutEnds(next.put))) {
+      continue;
+    }
+    if (isOne && start === end) {
+      left.shift();
+      add(start, end, bothPut(put, next.put, edgeAt(base, start)));
+    } else if (next && isInOther(change, next)) {
+      left.shift();
+      add(start, Math.max(end, next.end), [{ one: words, other: withoutEnds(next.put) }]);
+    } else if (next && (isOne || next.start < end)) {
+      if (words.length > 0 || withoutEnds(next.put).length > 0) {
+        return undefined;
+      }
+      left[0] = { ...change, end: Math.max(end, next.end) };
+    } else {
+      add(start, end, [{ one: words, other: [] }]);
+    }
+  }
+  return [...steps, { one: textsOf(base.slice(at)), other: [] }];
+}
+
+/** Each place of a text where a step can end that starts at one of some places. */
+export function endsOf(text: readonly string[], starts: readonly number[], { one, other }: Step) {
+  const ends = new Set<number>();
+  for (const start of starts) {
+    // How many words of each are there, for each way to read the text up to a place.
+    let ways = new Map<string, readonly [number, number]>([['', [0, 0]]]);
+    for (let at = start; ways.size > 0; at += 1) {
+      const next: typeof ways = new Map();
+      for (const [mine, their] of ways.values()) {
+        if (mine === one.length && their === other.length) {
+          ends.add(at);
+          continue;
+        }
+        const isOne = mine < one.length && one[mine] === text[at];
+        const isOther = their < other.length && other[their] === text[at];
+        for (const way of [
+          isOne && ([mine + 1, their] as const),
+          isOther && ([mine, their + 1] as const),
+          isOne && isOther && ([mine + 1, their + 1] as const),
+        ]) {
+          if (way) {
+            next.set(way.join(' '), way);
+          }
+        }
+      }
+      ways = next;
+    }
+  }
+  return [...ends];
+}

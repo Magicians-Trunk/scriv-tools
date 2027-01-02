@@ -7,6 +7,7 @@ import { sidesInOneFont } from './one-font.ts';
 import { documentFaces } from './paragraph-faces.ts';
 import type { ParagraphFace } from './paragraph-faces.ts';
 import { withSharedBreaks } from './shared-breaks.ts';
+import { withWordsKept } from './words-kept.ts';
 import type { Run } from './break-regions.ts';
 import { editsFrom, editsOn, makeEdits } from '../edit/document-edits.ts';
 import type { DocumentText } from '../document/document.ts';
@@ -92,18 +93,19 @@ export async function mergeDocument(
     ours: { text: given.ours, faces: faces.ours },
     theirs: { text: given.theirs, faces: faces.theirs },
   });
-  if (!shared) {
-    return await mergeSides(project, given, faces, choose);
-  }
-  const { versions, inBase, apart } = shared;
-  const merged = await mergeSides(
-    project,
-    versions,
-    facesOf(project, versions),
-    (conflict) => choose(inBase(conflict)),
-    apart,
+  const versions = shared?.versions ?? given;
+  const sides = shared ? facesOf(project, versions) : faces;
+  const inBase = shared?.inBase ?? ((conflict) => conflict);
+  const merge = (choice: Choose) => (apart: readonly Run[]) =>
+    mergeSides(project, versions, sides, choice, apart);
+  const { merged, apart } = await withWordsKept(
+    sides,
+    shared?.apart ?? [],
+    merge(() => undefined),
   );
-  return { ...merged, conflicts: merged.conflicts.map(inBase) };
+  const isOpen = merged.conflicts.some((conflict) => choose(inBase(conflict)));
+  const settled = isOpen ? await merge((conflict) => choose(inBase(conflict)))(apart) : merged;
+  return { ...settled, conflicts: settled.conflicts.map(inBase) };
 }
 
 /** The paragraphs of each version, read. */
@@ -119,7 +121,7 @@ async function mergeSides(
   { base, ours, theirs }: Sides<DocumentText>,
   sides: Sides<ParagraphFace[]>,
   choose: Choose,
-  apart: readonly Run[] = [],
+  apart: readonly Run[],
 ): Promise<MergedDocument> {
   const faces = sides.base;
   const mine = await editsFrom(project, base, ours, faces, { beside: sides.theirs });
