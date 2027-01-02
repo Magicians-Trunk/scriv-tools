@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { fromFolder, inUse, modelOf } from '../../test/ingested-folder.ts';
-import type { blank } from '../../test/ingested-folder.ts';
+import { blank, fromFolder, modelOf } from '../../test/ingested-folder.ts';
 import { typed } from '../../test/typed-sections.ts';
 import type { CompileWarning } from './compile-contents.ts';
 import { compileModel } from './compile.ts';
@@ -30,7 +29,7 @@ describe('two sections that a line break alone stands between', () => {
   });
 
   it.each<[string, string[], typeof blank, object]>([
-    ['an empty line stands between them', ['Mine.', 'My words.'], inUse, {}],
+    ['an empty line stands between them', ['Mine.', 'My words.'], blank, {}],
     ['the second starts with a heading', ['Mine.', 'My words.'], fromFolder, { titles: true }],
     ['a code block ends the first', ['```\nx\n```', 'My words.'], fromFolder, {}],
     ['the second has no words', ['Mine.', ''], fromFolder, {}],

@@ -113,6 +113,8 @@ export interface TextBlock {
   alike?: string[];
   /** It is an item of a list, with an empty line between it and the next item. */
   loose?: true;
+  /** It ends a list, with an empty line between it and a list of the other kind, of bullets or numbers. */
+  endsList?: true;
   /** Whether it goes on in the run of its style that the paragraph before it is in. */
   continues?: true;
   /** Whether the next paragraph of its node starts on the line after it. */

@@ -1,7 +1,7 @@
 /** Edits of the raw markup and the quotes that a compiled page has as one block of Markdown. */
 import { describe, expect, it } from 'vite-plus/test';
 import { again } from '../../test/ingest-again.ts';
-import { blank, compiled, inUse } from '../../test/ingested-folder.ts';
+import { compiled } from '../../test/ingested-folder.ts';
 import { blocksTaken, SPACINGS } from '../../test/random-blocks.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
 
@@ -20,9 +20,8 @@ async function edited(
   spacing: Spacing,
   file: string,
   edit: (page: string) => string,
-  make: typeof blank = blank,
 ) {
-  const project = await blocksTaken(file, SPACINGS[spacing], make);
+  const project = await blocksTaken(file, SPACINGS[spacing]);
   const was = (await compiled(project))['a.md']!;
   const now = edit(was);
   const { files, leftOut, ...more } = await run(project, { 'a.md': now });
@@ -137,16 +136,15 @@ describe('ingestByRules again: an edit of raw markup that a compiled page has as
   });
 });
 
-/** A text with its second quote right under the first one. */
-const joined = (text: string) => text.replace('\n\n> ', '\n> ');
-
 describe('project uncompile: the last line breaks of a file whose quotes join', () => {
   it.each([
     ['raw markup first', '> c [d](https://a.example "t")\n\n> a b'],
     ['raw markup last', '> a b\n\n> c [d](https://a.example "t")\n'],
     ['raw markup last, with an empty line below', '> a b\n\n> c ~~d~~\n\n'],
   ])('stay as they are, with %s', async (_, file) => {
-    const { was, now, page, said } = await edited(uncompiled, 'spaced', file, joined, inUse);
+    const { was, now, page, said } = await edited(uncompiled, 'spaced', file, (text) =>
+      text.replace('\n\n> ', '\n> '),
+    );
     expect(now).not.toBe(was);
     expect({ page, said }).toEqual({ page: now, said: [] });
   });

@@ -294,6 +294,17 @@ function asFileShows(
   return isOther ? { ...paragraph, list: { ...list, level: shape.level } } : paragraph;
 }
 
+/** Whether a block is a paragraph as it was, in the same place of its table. */
+const staysAs = (
+  block: TextBlock,
+  was: WrittenParagraph,
+  {
+    cell,
+    alignment,
+  }: { cell: WrittenParagraph['cell'] | undefined } & Pick<WrittenParagraph, 'alignment'>,
+  form: Form,
+): boolean => unchanged(block, was, form) && same(was.cell, cell) && alignment === was.alignment;
+
 /**
  * Markdown's parts as paragraphs, lined up with those that the Markdown came from, and what stops
  * any of them. A paragraph whose words changed is still the one it was, so it keeps the style
@@ -353,12 +364,8 @@ export function formed(parts: readonly FormPart[], form: Form): Formed {
       return [];
     }
     const side = cell ? cellAlignment(block, was, form, headings) : {};
-    if (
-      was &&
-      unchanged(block, was, form) &&
-      same(was.cell, cell) &&
-      side.alignment === was.alignment
-    ) {
+    const spaced = block.linesAfter !== edged[at]!.linesAfter;
+    if (was && !spaced && staysAs(block, was, { cell, ...side }, form)) {
       return [was];
     }
     return made(at, was).map((paragraph) => ({ ...paragraph, ...(cell ? { cell } : {}), ...side }));

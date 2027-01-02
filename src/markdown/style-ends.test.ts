@@ -23,6 +23,9 @@ function ended(markdown: string, before: WrittenParagraph[] = [], ends = ENDS): 
 const lines = (blocks: readonly TextBlock[]) => blocks.map(({ linesAfter }) => linesAfter);
 const spaced = (blocks: readonly TextBlock[]) => blocks.map((block) => block.spaced === true);
 
+/** A paragraph in the style of quotes. */
+const quoted = (text: string): WrittenParagraph => ({ style: QUOTE, text: [{ text }] });
+
 /** An item of a list in the style of its kind. */
 const item = (text: string, ordered: boolean): WrittenParagraph => ({
   list: { ordered, level: 0 },
@@ -55,7 +58,16 @@ describe('styleEnds', () => {
 
 describe('endedByStyles', () => {
   it('gives the last paragraph of a new quote no space', () => {
-    expect(lines(ended('> a\n>\n> b\n\nText.\n\n> c\n'))).toEqual([undefined, 0, undefined, 0]);
+    expect(lines(ended('> a\n>\n> b\n\nText.\n\n> c\n'))).toEqual([1, 0, undefined, 0]);
+  });
+
+  it('gives the space of an empty line to a paragraph that ends its quote no more', () => {
+    expect(lines(ended('> a\n>\n> b\n', [quoted('a')]))).toEqual([1, 0]);
+    expect(lines(ended('> a\n\nb\n', [quoted('a'), quoted('b')]))).toEqual([0, undefined]);
+    expect(lines(ended('> a\n>\n> b\n', [quoted('a'), quoted('b')]))).toEqual([
+      undefined,
+      undefined,
+    ]);
   });
 
   it('leaves a quote as it is in a list item, and one that is an alert', () => {

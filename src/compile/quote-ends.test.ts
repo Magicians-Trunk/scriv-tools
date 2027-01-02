@@ -26,3 +26,33 @@ describe.each(RUNS)('$command in a project $kind: a quote that ends a file', ({ 
     expect(await again(project)).toMatchObject({ files, changedItems: 0, writtenOtherwise: [] });
   });
 });
+
+/** A file with a quote between two paragraphs. */
+const between = (quote: string): string => `One.\n\n${quote}\n\nTwo.\n`;
+
+/** A file whose first section ends in a quote. */
+const above = (quote: string): string => `# One\n\n${quote}\n\n# Two\n\nEnd.\n`;
+
+describe.each(RUNS)('$command in a project $kind: a quote whose end changes', ({ run, make }) => {
+  it.each([
+    ['a paragraph more', between('> q'), between('> q\n> \n> r')],
+    ['a paragraph less', between('> q\n> \n> r'), between('> q')],
+    ['a paragraph more in the middle', between('> q\n> \n> s'), between('> q\n> \n> r\n> \n> s')],
+    ['a paragraph more above a heading', above('> q'), above('> q\n> \n> r')],
+    ['a paragraph less above a heading', above('> q\n> \n> r'), above('> q')],
+    ['a paragraph more at the end of a file', '> q\n', '> q\n> \n> r\n'],
+  ])('compiles with the lines of the file, with %s', async (_, was, now) => {
+    const project = await taken({ 'a.md': was }, undefined, make);
+    const { files, leftOut } = await run(project, { 'a.md': now });
+    expect({ files, leftOut }).toEqual({ files: { 'a.md': now }, leftOut: [] });
+    expect(await again(project)).toMatchObject({ files, changedItems: 0, writtenOtherwise: [] });
+  });
+
+  it('keeps a quote right after another out, and says why', async () => {
+    const was = above('> said');
+    const project = await taken({ 'a.md': was }, undefined, make);
+    const { files, leftOut } = await run(project, { 'a.md': above('> said\n\n> new') });
+    expect(files).toEqual({ 'a.md': was });
+    expect(leftOut).toHaveLength(1);
+  });
+});

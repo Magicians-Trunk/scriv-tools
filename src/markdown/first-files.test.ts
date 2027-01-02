@@ -1,7 +1,16 @@
 import * as path from 'pathe';
 import { describe, expect, it } from 'vite-plus/test';
-import { blank, compiled, FIELD, modelOf, ROOT } from '../../test/ingested-folder.ts';
+import {
+  blank,
+  compiled,
+  FIELD,
+  modelOf,
+  put,
+  ROOT,
+  titledTexts,
+} from '../../test/ingested-folder.ts';
 import type { Blank } from '../../test/ingested-folder.ts';
+import type { BinderItem } from '../binder/binder-item.ts';
 import { withEdits } from '../compile/apply-change-set.ts';
 import { findFormatFile } from '../compile/compile-format.ts';
 import { readFormatDesign } from '../compile/format-design.ts';
@@ -10,9 +19,11 @@ import { setDesign } from '../compile/format-edit.ts';
 import { ingestNewFiles } from '../compile/new-files-in.ts';
 import { uncompile } from '../compile/uncompile.ts';
 import { plainDocument } from '../document/document.ts';
-import { utf8Text } from '../project/files.ts';
+import { textBytes, utf8Text } from '../project/files.ts';
 import type { Project } from '../project/project.ts';
 import { saveProject } from '../project/save.ts';
+import type { ItemDocumentsChange } from '../project/save-types.ts';
+import { newProjectLike } from '../project/section-copy.ts';
 import { classifyFolder } from './classify-folder.ts';
 import { ingestByRules } from './ingest-by-rules.ts';
 import { ingestMarkdown } from './ingest.ts';
@@ -117,6 +128,22 @@ describe('the first files of a blank project', () => {
     expect(await compiled(held)).toEqual({ 'a.md': PAGE });
   });
 
+  it('say what they change in the format', async () => {
+    const { result } = await takenIn(await blank({ 'a.md': PAGE }));
+    expect(result.passedOver).toEqual([
+      expect.stringContaining('The compile format "GitHub" now keeps the empty lines of the files'),
+    ]);
+  });
+
+  it('change it for an empty file too, so that the next files keep their lines', async () => {
+    const held = await blank({ 'a.md': '' });
+    await takenIn(held);
+    await put(held, { 'b.md': PAGE });
+    const { result } = await takenIn(held);
+    expect(result.formats).toBeUndefined();
+    expect(await compiled(held)).toEqual({ 'a.md': '', 'b.md': PAGE });
+  });
+
   it('leave the format as it is where none comes in', async () => {
     const { result } = await takenIn(await blank({ 'a.txt': PAGE }));
     expect(result.formats).toBeUndefined();
@@ -125,6 +152,18 @@ describe('the first files of a blank project', () => {
 
 /** The page, with the empty line more that a format with an empty line between sections writes. */
 const ONE_MORE = '# One\n\nText one.\n\n\n# Two\n\nText two.\n';
+
+/** Gives a document of a new project other parts than its text, as a person does in the Inspector. */
+const noted =
+  (of: (project: Project) => BinderItem, document: ItemDocumentsChange) =>
+  async (project: Project): Promise<void> => {
+    await saveProject(project, { documents: new Map([[of(project).id, document]]) });
+  };
+
+const draftItem = (project: Project) => draftOf(project).draft;
+const firstItem = (project: Project) => draftOf(project).first;
+const NOTES = { notes: plainDocument('My plan.') };
+const SYNOPSIS = { synopsis: 'My plan.' };
 
 /** Gives the empty document of a new project text. */
 async function written(project: Project) {
@@ -138,6 +177,23 @@ describe('files that come into a project in use', () => {
   it.each<[string, (project: Project) => void | Promise<void>, string]>([
     ['text', written, PAGE],
     ['a title', (project) => void (draftOf(project).first.title = 'Mine'), ONE_MORE],
+    ['notes of the Draft folder', noted(draftItem, NOTES), ONE_MORE],
+    ['a synopsis of the Draft folder', noted(draftItem, SYNOPSIS), ONE_MORE],
+    ['notes of the empty document', noted(firstItem, NOTES), ONE_MORE],
+    ['a synopsis of the empty document', noted(firstItem, SYNOPSIS), ONE_MORE],
+    ['no document at all', (project) => void (draftItem(project).children = []), ONE_MORE],
+    [
+      'a style with another name',
+      (project) => void (project.styles.find(({ name }) => name === 'Caption')!.name = 'Mine'),
+      ONE_MORE,
+    ],
+    [
+      'an option of the compile',
+      (project) =>
+        void (project.compileSettings!.projectSettings.options.removeTrailingWhitespace = true),
+      ONE_MORE,
+    ],
+    ['another layout for its sections', titledTexts, ONE_MORE],
     [
       'a page break between sections',
       designed(({ textSeparators }) => ({
@@ -155,5 +211,21 @@ describe('files that come into a project in use', () => {
     const { result } = await takenIn(held);
     expect(result.formats).toBeUndefined();
     expect((await compiled(held))['a.md']).toBe(now);
+  });
+
+  it('leave its format as it is where a format of the project cannot be read', async () => {
+    const held = await blank({ 'a.md': PAGE });
+    const broken = path.join(held.dir, 'Settings', 'Compile Formats', 'MultiMarkdown.scrformat');
+    await held.files.writeAll([[broken, textBytes('no format')]]);
+    expect((await takenIn(held)).result.formats).toBeUndefined();
+  });
+
+  it('leave its format as it is where it was made to compile as another one', async () => {
+    const source = await modelOf(await blank({}), 'GitHub');
+    const like = await newProjectLike(source.project, '/made', 'Like', 'Adas-Mac');
+    const held = { dir: like.dir, files: like.files };
+    await put(held, { 'a.md': PAGE });
+    expect((await takenIn(held)).result.formats).toBeUndefined();
+    expect((await compiled(held))['a.md']).toBe(ONE_MORE);
   });
 });

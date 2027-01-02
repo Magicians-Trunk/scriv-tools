@@ -41,6 +41,15 @@ describe.each(COMMANDS)('$command: text that no compile writes', ({ run }) => {
     expect(leftOut.join()).not.toMatch(/compiles to other text|Prefix|HTML/);
   });
 
+  it.each([inCell('“c”'), between('it’s')])(
+    'takes in curly quotes where the project was blank before its files: %j',
+    async (now) => {
+      const project = await taken({ 'a.md': FILE });
+      const { files, leftOut } = await run(project, { 'a.md': now });
+      expect({ files, leftOut }).toEqual({ files: { 'a.md': now }, leftOut: [] });
+    },
+  );
+
   it.each(BREAKS)('takes in a line break in a cell as it is written: %s', async (cell) => {
     const project = await taken({ 'a.md': FILE });
     const { files, leftOut } = await run(project, { 'a.md': inCell(cell) });

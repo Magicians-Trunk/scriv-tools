@@ -168,3 +168,36 @@ describe('withListLines', () => {
     expect(listed(paragraphs)).toBe(paragraphs);
   });
 });
+
+const LIST = '* a\n* b';
+
+/** A file whose first section holds some blocks. */
+const above = (...blocks: string[]) => `# One\n\n${blocks.join('\n\n')}\n\n# Two\n\nEnd.\n`;
+
+describe.each(RUNS)('$command, with $gap between sections: a new list', ({ run, make }) => {
+  it.each([
+    ['HTML', '<div>\nx\n</div>'],
+    ['a hard line break', 'one  \ntwo'],
+    ['an image', '![i](https://example.com/i.png)'],
+  ])('keeps the empty line above a heading, after %s', async (_, block) => {
+    const project = await taken({ 'a.md': above(block) }, undefined, make);
+    const now = above(block, LIST);
+    const { files, leftOut } = await run(project, { 'a.md': now });
+    expect({ files, leftOut }).toEqual({ files: { 'a.md': now }, leftOut: [] });
+    expect(await again(project)).toMatchObject({ files, changedItems: 0, writtenOtherwise: [] });
+  });
+});
+
+describe.each(COMMANDS)(
+  '$command: two new lists, with a single return between sections',
+  (each) => {
+    it.each([
+      ['bullets', '* a\n* b\n\n1. a\n2. b'],
+      ['numbers', '1. a\n2. b\n\n* a\n* b'],
+    ])('keeps the empty line before a list of the other kind, after %s', async (_, lists) => {
+      const project = await taken({ 'a.md': 'One.\n\nTwo.\n' }, undefined, fromFolder);
+      const { files, leftOut } = await each.run(project, { 'a.md': around(lists) });
+      expect({ files, leftOut }).toEqual({ files: { 'a.md': around(lists) }, leftOut: [] });
+    });
+  },
+);

@@ -2,7 +2,7 @@
 import * as path from 'pathe';
 import { flatten, openInMemory } from '../src/project/project.ts';
 import { formsOf, made, reread, save } from './editable-project.ts';
-import { ingested, inUse, put, ROOT } from './ingested-folder.ts';
+import { blank, ingested, put, ROOT } from './ingested-folder.ts';
 import type { Blank } from './ingested-folder.ts';
 
 /** A file with a list in a list. */
@@ -35,7 +35,7 @@ export async function styleItems(project: Blank): Promise<void> {
 
 /** A project of an older ingest, whose inner item is in the list style too, and its item. */
 export async function older(): Promise<{ project: Blank; item: string }> {
-  const project = await inUse(NESTED);
+  const project = await blank(NESTED);
   await ingested(project);
   await styleItems(project);
   return { project, item: await itemIn(project) };

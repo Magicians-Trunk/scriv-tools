@@ -31,6 +31,9 @@ export function styleEnds(format: CompileFormat | undefined, roles: StyleRoles):
   };
 }
 
+/** The empty line between two paragraphs of a quote. */
+const QUOTE_LINE = 1;
+
 /** The paragraph that a block came from, if any, by the block's place. */
 type WasAt = (at: number) => WrittenParagraph | undefined;
 
@@ -51,8 +54,9 @@ const isPlainQuote = (block: TextBlock | undefined): boolean =>
 
 /**
  * The blocks of an item, where the style of a list or a quote ends its text. Each item of a list that
- * changed takes no style where the style would write its line break between the items. The last
- * paragraph of a new quote has no space, which would write the quote's mark on the empty line.
+ * changed takes no style where the style would write its line break between the items. Where a quote
+ * ends at another paragraph than before, that paragraph has no space, which would write the quote's
+ * mark on the empty line. One that ends its quote no more has the space of an empty line.
  *
  * @param blocks - The blocks.
  * @param before - The paragraphs that the blocks came from.
@@ -74,10 +78,12 @@ export function endedByStyles(
       .flat(),
   );
   const unstyled = ends.lists ? unstyledMixes(blocks, before, pairs) : blocks;
+  const endedQuote = (at: number) =>
+    was(at)?.style === roles.quote ? before[pairs.get(at)! + 1]?.style !== roles.quote : undefined;
   return blocks.map((block, at) => {
-    const isEnd = isPlainQuote(block) && !isPlainQuote(blocks[at + 1]);
-    if (ends.quotes && isEnd && was(at)?.style !== roles.quote) {
-      return { ...block, linesAfter: 0 };
+    if (ends.quotes && isPlainQuote(block)) {
+      const isEnd = !isPlainQuote(blocks[at + 1]);
+      return endedQuote(at) === isEnd ? block : { ...block, linesAfter: isEnd ? 0 : QUOTE_LINE };
     }
     return changed.has(at) ? unstyled[at]! : block;
   });

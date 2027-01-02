@@ -1,7 +1,7 @@
 /** The empty lines between the items of a Markdown list. */
-import type { List, ListItem } from 'mdast';
+import type { List, ListItem, RootContent } from 'mdast';
 import type { CompileWriting } from './compile-writing.ts';
-import type { TextBlock } from './markdown-tree.ts';
+import type { Block, TextBlock } from './markdown-tree.ts';
 
 /** The lines that an item's own words start and end on. */
 interface ItemLines {
@@ -100,3 +100,25 @@ export function spacedItems(
   const areAll = spaces && endsLists && partsItsRun(blocks);
   return blocks.map(({ loose }) => areAll || (spaces && loose === true));
 }
+
+/** Whether a node is a list with an empty line between it and a list of the other kind. */
+const endsBeforeOther = (node: RootContent, next: RootContent | undefined): boolean =>
+  node.type === 'list' &&
+  next?.type === 'list' &&
+  node.ordered !== next.ordered &&
+  next.position!.start.line - node.position!.end.line > 1;
+
+/**
+ * The blocks of a node, whose last one says so where the node is a list with an empty line between it and
+ * a list of the other kind.
+ */
+export const withListEnd = (
+  blocks: readonly Block[],
+  node: RootContent,
+  next: RootContent | undefined,
+): Block[] =>
+  endsBeforeOther(node, next)
+    ? blocks.map((block, at) =>
+        at === blocks.length - 1 && block.kind === 'text' ? { ...block, endsList: true } : block,
+      )
+    : [...blocks];

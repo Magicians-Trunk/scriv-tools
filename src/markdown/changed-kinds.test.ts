@@ -157,6 +157,11 @@ describe('changedKinds', () => {
     expect(found).toMatchObject({ kind, keepsMeaning: false, example: { file: 'a.md' } });
   });
 
+  it('names no punctuation for the first files of a blank project', async () => {
+    const found = await changedKinds(await tried(await blank({ 'a.md': '# T\n\nx — y' })));
+    expect(found.map(({ kind }) => kind)).not.toContain('punctuation');
+  });
+
   it('names the kinds with no place where an old item stops the compile', async () => {
     const project = await inUse({ 'old.md': '# Old\n\ntext' });
     await ingested(project);

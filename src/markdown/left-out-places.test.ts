@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vite-plus/test';
 import { filtered } from '../../test/compile-project.ts';
 import { again, exclude, itemsOf, taken, trash, wrapped } from '../../test/ingest-again.ts';
 import type { LayoutDesign, Leaves } from '../../test/ingest-again.ts';
-import { compiled, inUse, titledTexts } from '../../test/ingested-folder.ts';
+import { blank, compiled, titledTexts } from '../../test/ingested-folder.ts';
 import { itemTexts } from '../../test/known-edits.ts';
 import { typed, TYPED_GAPS, without } from '../../test/typed-sections.ts';
 import { draftFolder, openInMemory } from '../project/project.ts';
@@ -147,7 +147,7 @@ describe('a new paragraph beside new words for the next section', () => {
   });
 
   it('stays out with them where nothing does, and no item loses its words', async () => {
-    const project = await typed(THREE, {}, inUse);
+    const project = await typed(THREE, {}, blank);
     const now = 'First.\n\nNew.\n\nOther.\n\nThird.';
     const result = await again(project, { 'a.md': now });
     expect(result).toMatchObject({ changedItems: 0 });

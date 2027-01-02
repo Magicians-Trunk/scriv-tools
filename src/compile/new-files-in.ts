@@ -28,7 +28,10 @@ export interface NewFilesIn {
   formats?: FoundFormat[];
   /** The IDs of the new items that name each file that came in, by the file's path as listed. */
   made: Map<string, string[]>;
-  /** What to know of each compile format that cannot take a new code language's style, in words. */
+  /**
+   * What to know of each compile format, in words: one that cannot take a new code language's style, and
+   * the one that the first files of a blank project change.
+   */
   passedOver: string[];
   /** Each new file that could not come in, with why, in words. Its items are not in the binder. */
   problems: {

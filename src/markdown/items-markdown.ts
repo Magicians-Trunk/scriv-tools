@@ -14,6 +14,7 @@ import { NOT_AN_ALERT } from './markdown-refusals.ts';
 import { isAlert } from './meaning-kept.ts';
 import { notesIn } from './notes-in.ts';
 import { numbersLost } from './plain-losses.ts';
+import { withListEnd } from './list-gaps.ts';
 import { heldPlace } from './split-lists.ts';
 import { PART_START, partComment, readPartComment } from './item-part.ts';
 import type { ItemPart } from './item-part.ts';
@@ -213,7 +214,7 @@ export function readItemsMarkdown(markdown: string, roles: StyleRoles): ItemMark
     if (node.type === 'list') {
       current?.renumbered.push(...numbersLost(node, SCRIVENER_STYLE));
     }
-    for (const block of blocksOf(node, notes)) {
+    for (const block of withListEnd(blocksOf(node, notes), node, children[index + 1])) {
       if (block.kind === 'item') {
         const { item, seal } = block;
         items.push({ item, ...(seal === undefined ? {} : { seal }), blocks: [], renumbered: [] });

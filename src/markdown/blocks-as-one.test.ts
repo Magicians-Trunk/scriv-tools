@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { again } from '../../test/ingest-again.ts';
-import { compiled, inUse } from '../../test/ingested-folder.ts';
+import { compiled } from '../../test/ingested-folder.ts';
 import { blocksTaken, SPACING_NAMES, SPACINGS } from '../../test/random-blocks.ts';
 
 const DIV = '<div>\none\ntwo\n</div>';
@@ -76,7 +76,7 @@ describe('ingestByRules again: blocks that a compiled page has as one', () => {
   });
 
   it('says that the project does not keep quotes apart, where the compile writes them as one', async () => {
-    const project = await blocksTaken('p\n\n> a\n>\n> b\n\nq\n', SPACINGS['spaced, rich'], inUse);
+    const project = await blocksTaken('p\n\n> a\n>\n> b\n\nq\n', SPACINGS['spaced, rich']);
     const was = (await compiled(project))['a.md']!;
     expect(was).toBe('p\n\n> a\n> \n> b\n> \nq\n');
     const result = await again(project, { 'a.md': was.replace('\n> \n', '\n\n') });

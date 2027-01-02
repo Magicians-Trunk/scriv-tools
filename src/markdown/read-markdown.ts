@@ -2,6 +2,7 @@
 import type { AsTyped } from './typed-text.ts';
 import { NOT_AS_COMPILED } from './markdown-refusals.ts';
 import type { RootContent } from 'mdast';
+import { withListEnd } from './list-gaps.ts';
 import { heldPlace, splitLists } from './split-lists.ts';
 import type { LostWords } from './split-lists.ts';
 import { blocksOf, MarkdownError, orStop, parsedTree } from './markdown-tree.ts';
@@ -80,10 +81,11 @@ export function readMarkdown(
     ...(codeAsText && { codeAsText }),
     keepsCellBreaks: asTyped !== false,
   };
-  return children.flatMap(
-    (node) =>
-      given?.get(spanOf(node).start) ?? rawItems?.blocksOf(node) ?? blocksOf(node, notes, styled),
-  );
+  return children.flatMap((node, at) => {
+    const blocks: Block[] =
+      given?.get(spanOf(node).start) ?? rawItems?.blocksOf(node) ?? blocksOf(node, notes, styled);
+    return withListEnd(blocks, node, children[at + 1]);
+  });
 }
 
 /**

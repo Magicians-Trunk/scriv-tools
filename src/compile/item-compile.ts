@@ -11,7 +11,7 @@ import type { CompileOptions } from './compile.ts';
 import type { FormatRequest } from './format-request.ts';
 import { filePieces, piecedFile } from './file-pieces.ts';
 import { targetFileField } from './target-file.ts';
-import type { CompiledPieces } from './file-pieces.ts';
+import type { CompiledPieces, PiecedFile } from './file-pieces.ts';
 import { sectionImages } from './image-names.ts';
 import { sectionLinks } from './section-links.ts';
 import { sectionShapes } from './section-shapes.ts';
@@ -49,6 +49,8 @@ export type ItemCompiles =
   | {
       /** Each item's pieces of the output, by binder ID. */
       pieces: Map<string, string[]>;
+      /** The files that hold the pieces, whole, with where each piece starts. */
+      files: PiecedFile[];
     }
   | {
       /** Why the compile could not run. */
@@ -95,8 +97,12 @@ export async function itemCompiles(
     return { stopped: error instanceof Error ? error.message : String(error) };
   }
   try {
-    const { pieces } = await compiledPieces((await ordered?.(model)) ?? model, options, items);
-    return { pieces };
+    const { pieces, files } = await compiledPieces(
+      (await ordered?.(model)) ?? model,
+      options,
+      items,
+    );
+    return { pieces, files };
   } catch (error) {
     if (!(error instanceof UnsupportedError)) {
       throw error;

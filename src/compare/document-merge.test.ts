@@ -50,6 +50,25 @@ async function chosen(
 /** An item of a list. */
 const item = (text: string) => `${LIST}${listItem(1, 0, BULLET, text)}`;
 
+/** How the merge of three texts ends. */
+const endOf = async (...sides: [string, string, string]) =>
+  (await merged(...sides)).document.paragraphs.at(-1)!.end.kind;
+
+describe('the line break that ends a text', () => {
+  it('goes where theirs takes it, and ours leaves the end as it was', async () => {
+    const text = `One${PARA}Two${PARA}`;
+    expect(await endOf(text, text, `One${PARA}Two`)).toBe('document');
+    expect(await endOf(text, text, 'One')).toBe('document');
+    expect(await endOf(text, `1${PARA}Two${PARA}`, `One${PARA}Two`)).toBe('document');
+  });
+
+  it('stays where both keep it, and where ours adds text there', async () => {
+    const text = `One${PARA}`;
+    expect(await endOf(text, text, `1${PARA}`)).toBe('paragraph');
+    expect(await endOf(text, `${text}Two${PARA}`, 'One')).toBe('paragraph');
+  });
+});
+
 describe('merging a document', () => {
   it('applies changes to different paragraphs', async () => {
     const { words, conflicts } = await merged(

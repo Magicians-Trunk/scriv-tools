@@ -4,15 +4,15 @@ import { flatten, openInMemory } from '../src/project/project.ts';
 import { saveProject } from '../src/project/save.ts';
 import { exclude, itemsOf, taken, wrapped } from './ingest-again.ts';
 import type { LayoutDesign, Leaves } from './ingest-again.ts';
-import { compiled, fromFolder, inUse, titledTexts } from './ingested-folder.ts';
-import type { Blank, blank } from './ingested-folder.ts';
+import { blank, compiled, fromFolder, titledTexts } from './ingested-folder.ts';
+import type { Blank } from './ingested-folder.ts';
 
 const FILE = 'a.md';
 
 /** What the compile has between two items of text that a person typed, and what makes such a project. */
 export const TYPED_GAPS = [
   { gap: 'a single return', make: fromFolder, between: '  \n' },
-  { gap: 'an empty line', make: inUse, between: '\n\n' },
+  { gap: 'an empty line', make: blank, between: '\n\n' },
 ];
 
 /** A project whose items hold these texts, with no space after a paragraph and no title in the file. */

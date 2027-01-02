@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { again, SECTION_GAPS, taken, withoutAlerts, withoutBoth } from '../../test/ingest-again.ts';
-import { compiled, escaping, fromFolder, inUse, put } from '../../test/ingested-folder.ts';
+import { compiled, escaping, fromFolder, put } from '../../test/ingested-folder.ts';
 import { fileTables, projectTables } from '../../test/table-cells.ts';
 import { blocksTaken, SPACINGS } from '../../test/random-blocks.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
@@ -189,7 +189,7 @@ describe.each(COMMANDS)('$command: a new table', ({ run }) => {
     ['dashes alone', '| a | b |\n| --- | --- |\n| c |  |'],
   ])('comes in between a table and a heading, with %s', async (_, table) => {
     const rest = '### Two\n\n* x\n* y\n';
-    const project = await blocksTaken(`${OLD}\n\n${rest}`, SPACINGS['spaced, rich'], inUse);
+    const project = await blocksTaken(`${OLD}\n\n${rest}`, SPACINGS['spaced, rich']);
     const now = (made: string) => `${OLD}\n\n${made}\n\n${rest}`;
     const { files, leftOut } = await run(project, { 'a.md': now(table) });
     const written = now(`${HEAD}\n| c |  |`);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { again, itemsOf, taken, trash, wrapped } from '../../test/ingest-again.ts';
 import type { Leaves } from '../../test/ingest-again.ts';
-import { compiled, inUse, titledTexts } from '../../test/ingested-folder.ts';
+import { blank, compiled, titledTexts } from '../../test/ingested-folder.ts';
 import type { Blank } from '../../test/ingested-folder.ts';
 import { itemTexts } from '../../test/known-edits.ts';
 import { separated } from '../../test/separators-table.ts';
@@ -182,7 +182,7 @@ describe('a new paragraph beside a separator that has text', () => {
 
 describe('a new paragraph between two sections with no heading', () => {
   it.each(COMMANDS)('is named with both items, by $command', async ({ take }) => {
-    const project = await typed(['Alpha.', 'Beta.'], {}, inUse);
+    const project = await typed(['Alpha.', 'Beta.'], {}, blank);
     const { said } = await take(project, 'Alpha.\n\nFresh remark.\n\nBeta.');
     expect(said).toEqual([
       expect.stringMatching(
@@ -192,7 +192,7 @@ describe('a new paragraph between two sections with no heading', () => {
   });
 
   it.each(COMMANDS)('is named beside an item with no title, by $command', async ({ take }) => {
-    const project = await typed(['Alpha.', 'Beta.'], {}, inUse);
+    const project = await typed(['Alpha.', 'Beta.'], {}, blank);
     const [first] = await itemsOf(project, FILE);
     const opened = await openInMemory(project.dir, project.files);
     delete findItem(indexBinder(opened.binder), first!.id).title;
@@ -202,7 +202,7 @@ describe('a new paragraph between two sections with no heading', () => {
   });
 
   it.each(COMMANDS)('quotes each of two, by $command', async ({ take }) => {
-    const project = await typed(['Alpha.', 'Beta.'], {}, inUse);
+    const project = await typed(['Alpha.', 'Beta.'], {}, blank);
     const { said } = await take(project, 'Alpha.\n\nOne.\n\nTwo.\n\nBeta.');
     expect(said).toEqual([
       expect.stringMatching(
@@ -218,7 +218,7 @@ describe('a new paragraph between two sections with no heading', () => {
   )(
     'is named in the place of the $which of two lines alike, by $command',
     async ({ take, which }) => {
-      const project = await typed(['Alpha.\n\nYes.', 'Yes.\n\nBeta.'], {}, inUse);
+      const project = await typed(['Alpha.\n\nYes.', 'Yes.\n\nBeta.'], {}, blank);
       const lines = which === 'first' ? ['New.', 'Yes.'] : ['Yes.', 'New.'];
       const now = ['Alpha.', ...lines, 'Beta.'].join('\n\n');
       const { files, said } = await take(project, now);
@@ -231,7 +231,7 @@ describe('a new paragraph between two sections with no heading', () => {
 /** A project of these sections, with no title in the file. */
 async function untitled(texts: readonly string[]): Promise<Blank> {
   const file = texts.map((text, at) => `# ${'ABCD'[at]}\n\n${text}\n`).join('\n');
-  const project = await taken({ [FILE]: file }, titledTexts, inUse);
+  const project = await taken({ [FILE]: file }, titledTexts, blank);
   await wrapped(await openInMemory(project.dir, project.files), { titles: false });
   return project;
 }
@@ -260,7 +260,7 @@ describe.each(COMMANDS)('text in the place of more than one item, by $command', 
 describe('an edit of the text of a left-out item', () => {
   it('stays out at the start and at the end of a file', async () => {
     const texts = ['Two words stand here.', 'Second.', 'Four words stand here too.'];
-    const project = await typed(texts, {}, inUse);
+    const project = await typed(texts, {}, blank);
     await without(project, [0, 2]);
     const now = 'Two words stand there.\n\nSecond. More.\n\nFour words stand there too.';
     const { leftOut } = await again(project, { [FILE]: now });
@@ -273,7 +273,7 @@ describe('an edit of the text of a left-out item', () => {
 
   it('stays out in the place of the item above it, which keeps its words', async () => {
     const texts = ['First.', 'Two words stand here.', 'Third.'];
-    const project = await typed(texts, {}, inUse);
+    const project = await typed(texts, {}, blank);
     await without(project, [1]);
     const { leftOut } = await again(project, { [FILE]: 'Two words stand there.\n\nThird.' });
     expect(leftOut.join()).toContain('"Two words stand there."');
@@ -294,7 +294,7 @@ describe('a file that the project compiles no more', () => {
 
 describe('new text with two empty lines between it and the text of a left-out item', () => {
   it('goes to the item above it', async () => {
-    const project = await typed(['First.', 'Second.', 'Third.'], {}, inUse);
+    const project = await typed(['First.', 'Second.', 'Third.'], {}, blank);
     await without(project, [1]);
     const now = 'First.\n\nNew.\n\n\nSecond.\n\nThird.';
     const { leftOut, standing } = await again(project, { [FILE]: now });
@@ -306,7 +306,7 @@ describe('new text with two empty lines between it and the text of a left-out it
 
 describe('the first line of a file that two items have side by side', () => {
   it('stays in both items where the file has it once', async () => {
-    const project = await typed(['Yes.', 'Yes.\n\nBeta.'], {}, inUse);
+    const project = await typed(['Yes.', 'Yes.\n\nBeta.'], {}, blank);
     const { leftOut } = await again(project, { [FILE]: 'Yes.\n\nBeta.' });
     expect(leftOut).toEqual([expect.stringContaining('"Yes." went from the file, and "A"')]);
     expect(await itemTexts(project)).toEqual(['Yes.', 'Yes. Beta.']);

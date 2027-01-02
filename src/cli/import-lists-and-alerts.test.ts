@@ -194,6 +194,8 @@ describe('item import of a quote into a file that a new project took in', () => 
     ['above text', 'One\n\nTwo', 'One\n\n> Q\n\nTwo'],
     ['in the place of text', 'One\n\nTwo', '> One\n\nTwo'],
     ['of two paragraphs', 'One\n\nTwo', 'One\n\n> Q\n> \n> R\n\nTwo'],
+    ['with a paragraph more', 'One\n\n> Q\n\nTwo', 'One\n\n> Q\n> \n> R\n\nTwo'],
+    ['with a paragraph less', 'One\n\n> Q\n>\n> R\n\nTwo', 'One\n\n> Q\n\nTwo'],
     ['under a list', '* One\n* Two', '* One\n* Two\n\n> Q'],
   ])('writes it as typed, %s', async (_, was, now) => {
     expect(await imported(was, now)).toEqual({ exit: EXIT.done, stderr: '', text: now });
@@ -208,6 +210,7 @@ describe('item import of a list into a file that a new project took in', () => {
     ['a list', 'One\n\nTwo', 'One\n\n* a\n* b\n\nTwo'],
     ['a list with inner items', 'One\n\nTwo', `One\n\n${NESTED}\n\nTwo`],
     ['bullets and numbers', 'One\n\nTwo', 'One\n\n* a\n1. b\n2. c\n\nTwo'],
+    ['two lists', 'One\n\nTwo', 'One\n\n* a\n* b\n\n1. a\n2. b\n\nTwo'],
     ['an item of a list', '* a\n* b\n\nTwo', '* a\n* b\n* c\n\nTwo'],
     ['an inner item', '* a\n* b\n\nTwo', '* a\n  * c\n* b\n\nTwo'],
     ['a number for a bullet', '* a\n* b\n\nTwo', '* a\n1. b\n\nTwo'],

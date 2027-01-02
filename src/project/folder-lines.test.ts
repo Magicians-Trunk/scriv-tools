@@ -73,6 +73,11 @@ describe('keepFileLines', () => {
     expect(leftOut).toEqual([]);
   });
 
+  it('keeps a number right under a bullet', async () => {
+    const now = '# T\n\n* a\n1. b\n';
+    expect(await ofFile(now)).toEqual({ now, otherwise: [] });
+  });
+
   it('leaves a project that starts another way as it was', async () => {
     const text = '# T\n\nfoo\n\n## B\n\nbar\n';
     const project = await inUse({ 'a.md': text });
@@ -165,11 +170,6 @@ describe('keepFileLines', () => {
       '# T\n\n* a\n\n\n* b\n',
       '# T\n\n* a\n\n* b\n',
       'The compile leaves out empty lines before 1 block, the first on line 6.',
-    ],
-    [
-      '# T\n\n* a\n1. b\n',
-      '# T\n\n* a\n\n1. b\n',
-      'The compile writes empty lines more before 1 block, the first on line 4.',
     ],
     [
       'a[^cf1] b[^cf2]\n\n[^cf1]: c\n\n[^cf2]: d',
