@@ -200,6 +200,19 @@ describe.each(SECTION_GAPS)(
       await changesNothing(project);
     });
 
+    it('names an item in one line of the next ingest, where its text stands at two places', async () => {
+      const { project, names } = await trashed('* one\n* two\n\nOld.\n', undefined);
+      const now = '* one\n* two\n\nOld.\n\nNew.\n\n* one\n* two\n* three\n\nMore.\n';
+      expect((await takes(project, now)).texts).toEqual(['New.|More.']);
+      const { leftOut, standing } = await changesNothing(project);
+      expect({ leftOut, standing }).toEqual({
+        leftOut: [
+          `a.md: it holds the text of ${names[0]}, which is in the Trash. So the ingest does not add that text again. The file has other words there, which stay out too: "three".`,
+        ],
+        standing: [],
+      });
+    });
+
     it.each([
       ['a picture', '![A dog](dog.png)'],
       ['a table', '| a | b |\n| - | - |\n| c | d |'],
