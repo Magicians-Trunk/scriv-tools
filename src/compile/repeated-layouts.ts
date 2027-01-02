@@ -98,56 +98,6 @@ function openAfter(
 }
 
 /**
- * The lines of a compile and of its file, where a block that came at the end of an item keeps its own last
- * line. That line can be the same as the last one of the layout, which then is the next one like it.
- */
-export function withWholeBlocks(aligned: AlignedFile): AlignedFile {
-  const { was, now } = aligned;
-  const steps = [...aligned.steps];
-  const words = layoutWords(was);
-  for (const [at, step] of steps.entries()) {
-    if (
-      step.kind !== 'same' ||
-      !isLayout(was[step.was]!) ||
-      !words.below.has(was[step.was]!.words)
-    ) {
-      continue;
-    }
-    const from = steps.slice(0, at).findLastIndex(({ kind }) => kind !== 'came') + 1;
-    const open = openAfter(linesOf(now, steps.slice(from, at)), words);
-    // A gap of one text alone stands between the two lines.
-    const isGap = (each: LineStep) =>
-      (each.kind === 'came' && now[each.now]!.isBreak) ||
-      (each.kind === 'gone' && was[each.was]!.isBreak);
-    const gaps = steps.slice(at + 1);
-    gaps.splice(
-      Math.max(
-        gaps.findIndex((each) => !isGap(each)),
-        0,
-      ),
-    );
-    const next = at + gaps.length + 1;
-    const last = steps[next];
-    if (
-      open !== undefined &&
-      open.layouts + open.others > 0 &&
-      last?.kind === 'came' &&
-      now[last.now]!.words === was[step.was]!.words
-    ) {
-      steps.splice(
-        at,
-        gaps.length + 2,
-        { kind: 'came', now: step.now },
-        ...gaps.filter(({ kind }) => kind === 'came'),
-        { ...step, now: last.now },
-        ...gaps.filter(({ kind }) => kind === 'gone'),
-      );
-    }
-  }
-  return { was, now, steps };
-}
-
-/**
  * Where the last line of a layout stands below a block that came and that ends with the same line, in both
  * texts. The blocks above it are of the item, and it is of the layout.
  */

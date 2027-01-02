@@ -25,8 +25,6 @@ export interface TrashedText {
   items: readonly { item: TrashedItem; texts: readonly string[] }[];
   /** The paragraphs of the file as the compile would write it from those items, as their words. */
   paragraphs: readonly string[];
-  /** The item of each block of that compile, by the block's words with its marks. */
-  blocks: ReadonlyMap<string, TrashedItem>;
 }
 
 /** Words of a file that stay out, with the item in the Trash that holds them or a part of them. */
@@ -44,8 +42,8 @@ export interface StayingWords extends HeldWords {
 
 /** A file without the blocks that hold the text of items in the Trash. */
 interface PartedFile {
-  /** What comes in of the file. None where it has no new text. */
-  file: ClassifiedFile | undefined;
+  /** What comes in of the file, which has no section where it has no new text. */
+  file: ClassifiedFile;
   /** What stays out of it. */
   held: HeldWords[];
 }
@@ -68,7 +66,7 @@ interface Unit {
 const READS = /[\p{L}\p{N}]/u;
 
 /** The words of a block of Markdown as the file has it. */
-export const sourceOf = (text: string, { position }: RootContent): string =>
+const sourceOf = (text: string, { position }: RootContent): string =>
   wordsOf(text.slice(position!.start.offset, position!.end.offset));
 
 /** Whether a text starts or ends with another one, at the end of a word. */
@@ -100,24 +98,17 @@ function headingHeld(words: string, { items }: TrashedText): HeldWords | undefin
 /** The paragraphs of a block, as their words. */
 const paragraphsIn = (blocks: readonly TextBlock[]): string[] => worded(blocks.map(plainOf));
 
-/**
- * What the items in the Trash hold of a block that is no heading: each of its paragraphs, or only some.
- *
- * @param source - The words of the block with its marks, which say what a block with no text is.
- */
-function blockHeld(
-  words: readonly string[],
-  source: string,
-  trashed: TrashedText,
-): HeldWords | undefined {
+/** What the items in the Trash hold of a block that is no heading: each of its paragraphs, or only some. */
+function blockHeld(words: readonly string[], trashed: TrashedText): HeldWords | undefined {
   const held = words.map((each) => paragraphHeld(each, trashed));
   const first = held.find((each) => each !== undefined);
-  if (first !== undefined) {
-    const isPart = held.some((each) => each?.isPart !== false);
-    return { item: first.item, words: words.join(' '), isPart };
-  }
-  const item = trashed.blocks.get(source);
-  return item && { item, words: source, isPart: false };
+  return (
+    first && {
+      item: first.item,
+      words: words.join(' '),
+      isPart: held.some((each) => each?.isPart !== false),
+    }
+  );
 }
 
 /** The titles and the blocks of a file's sections, in order. */
@@ -137,7 +128,7 @@ function unitsOf(
         return { section, block, depth: node.depth, held };
       }
       const source = sourceOf(body, node);
-      const held = blockHeld(words, source, trashed);
+      const held = blockHeld(words, trashed);
       return { section, block, held, isBlank: !READS.test(source) };
     });
     // A layout can write a title with no hashes.
@@ -190,7 +181,7 @@ export function partedFile(
     return isIn ? [{ ...section, out: new Set(own) }] : [];
   });
   return {
-    file: sections.length === 0 ? undefined : { ...classified, sections },
+    file: { ...classified, sections },
     held: out.map(({ held }) => held!),
   };
 }
@@ -214,8 +205,7 @@ export function heldBlocks(
   const { nodes, blocks } = blocksByNode(text, classified, whole, writing);
   return nodes.flatMap((node, at) => {
     const paragraphs = paragraphsIn(blocks[at]!);
-    const held =
-      node.type === 'heading' ? undefined : blockHeld(paragraphs, sourceOf(text, node), trashed);
+    const held = node.type === 'heading' ? undefined : blockHeld(paragraphs, trashed);
     const { start, end } = node.position!;
     return held ? [{ start: start.offset!, end: end.offset!, held, paragraphs }] : [];
   });

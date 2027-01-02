@@ -39,9 +39,6 @@ export function trashedLines(
   const blocks = heldBlocks(held, name, text, {
     items: inTrash.map((item) => ({ item, texts: worded(item.texts) })),
     paragraphs: lines.map(({ words }) => words),
-    blocks: new Map(
-      lines.map(({ words, item }) => [words, inTrash.find(({ id }) => id === item)!]),
-    ),
   });
   const layouts = aligned.was.flatMap((line) => (startsWithMark(line) ? [line.layout] : []));
   // A paragraph of Markdown can hold lines of two sections, and then it is no block of one item.

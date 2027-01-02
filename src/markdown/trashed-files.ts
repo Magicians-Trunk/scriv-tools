@@ -4,12 +4,10 @@
  */
 import * as path from 'pathe';
 import type { BinderItem } from '../binder/binder-item.ts';
-import { placedLines } from '../compile/placed-lines.ts';
 import type { EditingModel } from '../edit/editable.ts';
 import type { FileReads } from '../project/file-reads.ts';
 import type { ScrivenerModel } from '../project/model.ts';
 import { draftFolder, flatten } from '../project/project.ts';
-import type { BoundText } from '../rtf/bound-text.ts';
 import { plainOf, readAlone } from './block-words.ts';
 import type { HeldReading } from './block-words.ts';
 import { folderReading } from './classify-folder.ts';
@@ -21,9 +19,8 @@ import { stayLines, trashedLine } from './held-words.ts';
 import { withLeftOut } from './left-out-model.ts';
 import { worded } from './left-out-parts.ts';
 import { readMarkdown } from './markdown-files.ts';
-import { markdownTree } from './markdown-tree.ts';
 import type { StyleRoles } from './style-mapping.ts';
-import { besideTrashed, partedFile, sourceOf, withGone } from './trashed-words.ts';
+import { besideTrashed, partedFile, withGone } from './trashed-words.ts';
 import type { TrashedText } from './trashed-words.ts';
 import { filesOut, settledFiles } from './unsure-files.ts';
 
@@ -43,19 +40,6 @@ interface Reading {
   trashed: ReadonlyMap<string, BinderItem[]>;
 }
 
-/** The item of each block of a compile, by the block's words with its marks. */
-function blocksOf(marked: BoundText, items: readonly BinderItem[]): Map<string, BinderItem> {
-  const lines = placedLines(marked).filter(({ isOwn }) => isOwn);
-  return new Map(
-    markdownTree(marked.text).children.flatMap((node) => {
-      const end = node.position!.end.offset!;
-      const line = lines.findLast((each) => each.start < end);
-      const item = items.find(({ id }) => id === line?.item);
-      return item ? [[sourceOf(marked.text, node), item] as const] : [];
-    }),
-  );
-}
-
 /** What the items in the Trash that keep a file's path hold of it. */
 async function trashedText(
   { model, compiling, held, field, trashed }: Reading,
@@ -70,7 +54,6 @@ async function trashedText(
   return {
     items: items.map((item, at) => ({ item, texts: worded(texts[at]!) })),
     paragraphs: worded(readAlone(held, file, marked.text).map(plainOf)),
-    blocks: blocksOf(marked, items),
   };
 }
 
@@ -138,7 +121,7 @@ export async function settledOutsideTrash(
     const text = await readMarkdown(from.reads, path.join(from.root, each.file));
     const now = worded(readAlone(held, each.file, text).map(plainOf));
     read.set(each.file, { text, now });
-    if (partedFile(text, each, trashed, held.writing).file === undefined) {
+    if (partedFile(text, each, trashed, held.writing).file.sections.length === 0) {
       const part = besideTrashed(now, trashed);
       const isChanged = part.other.length + part.gone.length > 0;
       const items = trashed.items.map(({ item }) => item);
@@ -167,7 +150,7 @@ export async function settledOutsideTrash(
       said.leftOut.push(...leftOut);
       said.standing.push(...standing);
     }
-    return parted.file ?? each;
+    return parted.file;
   });
   return {
     ...settled,

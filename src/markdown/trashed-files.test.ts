@@ -10,6 +10,8 @@ import {
 } from '../../test/ingest-again.ts';
 import { compiled, FIELD, modelOf, titledTexts } from '../../test/ingested-folder.ts';
 import type { Blank } from '../../test/ingested-folder.ts';
+import { blocksTaken, SPACINGS } from '../../test/random-blocks.ts';
+import { separated } from '../../test/separators-table.ts';
 import { typed, TYPED_GAPS, without } from '../../test/typed-sections.ts';
 import { plainDocument } from '../document/document.ts';
 import { flatten, openInMemory } from '../project/project.ts';
@@ -105,8 +107,10 @@ describe.each(SECTION_GAPS)(
         const { leftOut, standing, newItems, files } = await takes(project, now);
         expect({ leftOut, standing }).toEqual({ leftOut: [], standing: [] });
         expect(newItems).toBeGreaterThan(0);
-        const other = await taken({ 'b.md': '# B\n\nWords.\n' }, layouts, make);
-        expect(files[FILE]).toBe((await again(other, { [FILE]: now })).files[FILE]);
+        // With no title in the layout, a section can have another number of empty lines below it.
+        const inWords = (text: string) => text.split(/\s+/);
+        expect(inWords(files[FILE]!)).toEqual(inWords(now));
+        expect(layouts === undefined || files[FILE] === now).toBe(true);
         await changesNothing(project);
       }
     });
@@ -225,6 +229,21 @@ describe.each(SECTION_GAPS)(
     });
   },
 );
+
+it.each([
+  ['above the new text', '* a\n* b\n\nNew one.\n\nNew two.\n'],
+  ['in the middle of it', 'New one.\n\n* a\n* b\n\nNew two.\n'],
+  ['below it', 'New one.\n\nNew two.\n\n* a\n* b\n'],
+])('keeps the empty lines of the new text, with the old list %s', async (_, now) => {
+  const project = await blocksTaken('* a\n* b\n', SPACINGS.unspaced);
+  const single = { type: 'Single', text: '' } as const;
+  await separated(await openInMemory(project.dir, project.files), single, 'all');
+  await trashAll(project);
+  const { standing, files } = await takes(project, now);
+  expect(standing).toEqual([expect.stringContaining('"a b" stays in the Trash')]);
+  expect(files[FILE]).toBe('New one.\n\nNew two.\n');
+  await changesNothing(project);
+});
 
 it.each(TYPED_GAPS)(
   'knows the text of such a file by any number that its layout writes, with $gap',

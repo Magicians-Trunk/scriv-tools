@@ -5,7 +5,7 @@ import type { LineStep } from './aligned-lines.ts';
 import { goneWords, isFrom } from './gone-words.ts';
 import { HASHES, linesIn, placedLines } from './placed-lines.ts';
 import type { FileLine, PlacedLine } from './placed-lines.ts';
-import { endsBelowBlocks, withWholeBlocks } from './repeated-layouts.ts';
+import { endsBelowBlocks } from './repeated-layouts.ts';
 
 /** The lines of a compile and of the file, and what became of each. */
 export interface AlignedFile {
@@ -36,8 +36,7 @@ export function alignedFile(
   const read = canLack === undefined ? last.find((each) => each.text === text) : undefined;
   const was = last[0]?.aligned.was ?? placedLines(marked);
   const now = read?.aligned.now ?? linesIn(text);
-  const aligned =
-    read?.aligned ?? withWholeBlocks({ was, now, steps: alignedLines(was, now, canLack) });
+  const aligned = read?.aligned ?? { was, now, steps: alignedLines(was, now, canLack) };
   if (canLack === undefined) {
     const others = last.filter((each) => each.text !== text);
     lastRead.set(marked, [{ text, aligned }, ...others].slice(0, KEPT));
