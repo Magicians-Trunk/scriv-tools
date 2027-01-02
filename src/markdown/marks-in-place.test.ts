@@ -217,6 +217,46 @@ describe.each(WAYS)(
       expect((await itemTexts(project))[0]).not.toContain(':::');
     });
 
+    it.each([
+      {
+        where: 'a paragraph that moved below it has new words above it',
+        texts: ['Alpha begins.\n\nAlpha ends.', 'Beta stays.'],
+        around: FENCE,
+        from: 'Alpha ends.\n\n:::',
+        to: 'Alpha soon ends.\n\n:::\n\nAlpha ends.',
+      },
+      {
+        where:
+          'the one paragraph stands above the first and below the last, with new words between',
+        texts: ['Alpha.', 'Beta stays.'],
+        around: FENCE,
+        from: '::: note\n\nAlpha.\n\n:::',
+        to: 'Alpha.\n\n::: note\n\nNew Alpha.\n\n:::\n\nAlpha.',
+      },
+      {
+        where:
+          'one of two like paragraphs above it is left, and the text above that has other words',
+        texts: ['Yes.\n\nAlpha.\n\nAlpha.', 'Beta stays.'],
+        around: FENCE,
+        from: 'Yes.\n\nAlpha.\n\nAlpha.\n\n:::',
+        to: 'Other.\n\nAlpha.\n\nInfo.',
+      },
+      {
+        where: 'the text above it moved down to it, behind new words on its own line',
+        texts: ['Alpha.', 'Beta stays.'],
+        around: { titles: false, prefix: 'Note: ' },
+        from: /Note: Alpha\.(\s+)Note: Beta/,
+        to: 'Note: Fresh words.\n\nAlpha.$1Remark: Beta',
+      },
+    ])('stays out of the text where $where', async ({ texts, around, from, to }) => {
+      const project = await typed(texts, around, make);
+      const file = (await compiled(project))[FILE]!;
+      const edit = file.replace(from, to);
+      expect(edit).not.toBe(file);
+      expect(await take(project, edit)).not.toEqual([]);
+      expect(await itemTexts(project)).toEqual(texts.map((text) => text.replaceAll('\n\n', ' ')));
+    });
+
     it('lets in new text right beside it, where the file has it as it was', async () => {
       const project = await marked(KINDS[0]!, make);
       const file = (await compiled(project))[FILE]!;

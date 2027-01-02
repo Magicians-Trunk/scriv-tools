@@ -146,8 +146,7 @@ function putBack(
   const at = steps.findIndex((step) => 'was' in step && step.was === from);
   const above = steps.slice(0, at).findLast((step) => 'now' in step);
   if (from === 0 || above === undefined) {
-    const end = was[to + 1]?.start ?? was[to]!.end;
-    return { start: 0, end: 0, text: compiled.slice(was[from]!.start, end) };
+    return { start: 0, end: 0, text: compiled.slice(was[from]!.start, was[to + 1]?.start) };
   }
   const place = now[above.now]!.end;
   return { start: place, end: place, text: compiled.slice(was[from - 1]!.end, was[to]!.end) };
