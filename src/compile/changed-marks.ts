@@ -7,6 +7,7 @@ import type { BoundText } from '../rtf/bound-text.ts';
 import type { LineStep } from './aligned-lines.ts';
 import type { BlockPlace } from './compiled-changes.ts';
 import type { AlignedFile } from './file-sections.ts';
+import { lackingLayouts } from './lacking-layouts.ts';
 import { isOther, markRuns } from './mark-runs.ts';
 import type { MarkRun, Reading, RunLines } from './mark-runs.ts';
 import { ownText } from './placed-lines.ts';
@@ -126,7 +127,7 @@ function withElsewhere(
 
 /**
  * The lines of a file that can be lines of the format with other words, or that are such lines at another
- * place.
+ * place. A section that has none of its layout's text has no such lines.
  *
  * @param compiled - The compile, with its marks.
  * @param text - The file.
@@ -138,8 +139,13 @@ export function changedMarks(
   aligned: AlignedFile,
 ): ChangedMark[] {
   const reading = { compiled, text, aligned };
-  const all = markRuns(reading).map((each) => markOf(reading, each));
-  return withElsewhere(aligned, all);
+  const runs = markRuns(reading);
+  const lacking = lackingLayouts(aligned, runs);
+  const found = runs.filter(({ marks }) => !marks.every((mark) => lacking.has(mark)));
+  return withElsewhere(
+    aligned,
+    found.map((each) => markOf(reading, each)),
+  );
 }
 
 /** What says why lines stay out that can be lines of the format, as the file and the compile have them. */
