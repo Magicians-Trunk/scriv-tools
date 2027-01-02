@@ -1,6 +1,6 @@
 /** What an ingest says of the whitespace that Remove trailing whitespace from documents cuts. */
 import { describe, expect, it } from 'vite-plus/test';
-import { blank, compiled, ingested } from '../../test/ingested-folder.ts';
+import { compiled, ingested, inUse } from '../../test/ingested-folder.ts';
 import type { Project } from '../project/project.ts';
 
 const GRID = '| a | b |\n| :----- | :----- |\n| c | d |';
@@ -14,7 +14,7 @@ function trims({ compileSettings }: Project): void {
 
 /** What the ingest of a file leaves out, and the text that the file then compiles to. */
 async function taken(text: string, change?: (project: Project) => void) {
-  const project = await blank({ 'a.md': text }, change);
+  const project = await inUse({ 'a.md': text }, change);
   const { result } = await ingested(project);
   return { left: result.leftOut, text: (await compiled(project))['a.md'] };
 }

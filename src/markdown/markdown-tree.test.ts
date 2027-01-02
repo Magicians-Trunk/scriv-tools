@@ -15,7 +15,12 @@ describe('writing and reading', () => {
       { kind: 'text', shape: { kind: 'quote' }, atoms: text('said') },
       { kind: 'text', shape: { kind: 'quote' }, atoms: text('more') },
       { kind: 'text', shape: { kind: 'list', ordered: false, level: 0 }, atoms: text('a') },
-      { kind: 'text', shape: { kind: 'list', ordered: false, level: 1 }, atoms: text('b') },
+      {
+        kind: 'text',
+        shape: { kind: 'list', ordered: false, level: 1 },
+        atoms: text('b'),
+        endsList: true,
+      },
       { kind: 'text', shape: { kind: 'list', ordered: true, level: 0 }, atoms: text('c') },
       { kind: 'text', shape: { kind: 'code' }, atoms: text('line `one'), fence: true },
       { kind: 'text', shape: { kind: 'code' }, atoms: text('line two') },

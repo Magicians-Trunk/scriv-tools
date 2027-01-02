@@ -62,15 +62,16 @@ async function isEmpty(documents: DocumentReads, { id }: BinderItem): Promise<bo
  * @param documents - Its documents, as promises.
  */
 export async function isAsMade(project: Project, documents: DocumentReads): Promise<boolean> {
+  for (const item of flatten(project.binder)) {
+    if (!(await isEmpty(documents, item))) {
+      return false;
+    }
+  }
   const { options } = project.compileSettings?.projectSettings ?? {};
   const made = await createProject('/', 'Made', '', memoryFiles(), {
     convertLinks: options?.convertLinksToMmd !== undefined,
   });
   // A project with a format that the library can't read is not as it was made.
   const settings = await settingsOf(project).catch(() => undefined);
-  if (!same(settings, await settingsOf(made))) {
-    return false;
-  }
-  const empty = await Promise.all(flatten(project.binder).map((item) => isEmpty(documents, item)));
-  return empty.every(Boolean);
+  return same(settings, await settingsOf(made));
 }
