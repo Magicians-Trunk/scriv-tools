@@ -50,7 +50,10 @@ export function wordsAcross(faces: readonly ParagraphFace[]): [string, string][]
  * The words of some paragraphs and their notes, in order. A word that `cuts` has is two, as a paragraph
  * can end inside it in another version.
  */
-export function tokensOf(faces: readonly ParagraphFace[], cuts: ReadonlyMap<string, string[]>): Token[] {
+export function tokensOf(
+  faces: readonly ParagraphFace[],
+  cuts: ReadonlyMap<string, string[]>,
+): Token[] {
   const texts = textTokens(faces.map(({ read }) => plainText(read.text)));
   const tokens: Token[] = [];
   for (const [paragraph, pieces] of texts.entries()) {

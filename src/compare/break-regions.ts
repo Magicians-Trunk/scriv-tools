@@ -62,7 +62,8 @@ export interface Region {
 }
 
 /** The paragraphs of a run. */
-export const placesIn = ({ from, to }: Run) => Array.from({ length: to - from }, (_, at) => from + at);
+export const placesIn = ({ from, to }: Run) =>
+  Array.from({ length: to - from }, (_, at) => from + at);
 
 /** The runs of paragraphs that both sides changed, each between two paragraphs that no side changed. */
 export function regionsIn(
