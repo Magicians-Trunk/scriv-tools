@@ -75,7 +75,7 @@ describe.each(TYPED_GAPS)(
     it('gives no step for the number of the layout where a list of that item stays out', async () => {
       const held = await project(NUMBER, ['Alpha ends.', 'Beta stays.']);
       const was = await fileOf(held);
-      const edit = was.replace('Beta stays.', 'Beta stays.\n\n5. x\n6. y');
+      const edit = was.replace('Beta stays.', 'Beta stays.\n\n5. x\n6. y\n');
       const { leftOut, texts, file } = await takenTwice(held, edit);
       expect(leftOut).toEqual([expect.stringContaining('To bring it in, start it from 1.')]);
       expect({ texts, file }).toEqual({ texts: ['Alpha ends.', 'Beta stays.'], file: was });

@@ -27,7 +27,7 @@ import type { WrapReading } from './soft-wraps.ts';
 import type { ClassifiedConstruct } from './classify-constructs.ts';
 import { formBlocks, partedStarts } from './parted-blocks.ts';
 import { notesReferredTo } from './meaning-kept.ts';
-import type { List, Paragraph, RootContent } from 'mdast';
+import type { Paragraph, RootContent } from 'mdast';
 import { addressesPut, ownText } from './block-text.ts';
 import {
   compiledWords,
@@ -251,7 +251,19 @@ function partsOf(
 /** The form of a block from those of its paragraphs. */
 export const formOfParts = (parts: readonly string[]) => `[${parts.join(',')}]`;
 
-const isList = (node: RootContent): node is List => node.type === 'list';
+/** The text of a list with the marks that the compile writes, where each list in it counts from its own number. */
+function inListMarks(
+  { held, numbered, wrapping }: FormsReading,
+  node: RootContent,
+  words: string,
+): { inMarks?: string } {
+  const lists = withListsParted([node], wrapping.body, numbered).filter(
+    (each) => each.type === 'list',
+  );
+  return lists.length === 0
+    ? {}
+    : { inMarks: listInMarks(lists, words, held.reading.model.format.markdown) };
+}
 
 /** The form of a part of a node. */
 function formOf(
@@ -324,15 +336,7 @@ function formOf(
     markdown,
     indent,
     own: inOwnMarks(node, next, words, reading.model.format.markdown),
-    ...(type === 'list'
-      ? {
-          inMarks: listInMarks(
-            withListsParted([node], wrapping.body, read.numbered).filter(isList),
-            words,
-            reading.model.format.markdown,
-          ),
-        }
-      : {}),
+    ...inListMarks(read, node, words),
     heading: type === 'heading',
     level: place?.level ?? 0,
     columns: place === undefined ? 0 : writtenColumns(place, reading.model.format.markdown),

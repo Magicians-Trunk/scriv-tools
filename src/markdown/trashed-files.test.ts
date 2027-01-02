@@ -105,8 +105,8 @@ describe.each(SECTION_GAPS)(
         const { leftOut, standing, newItems, files } = await takes(project, now);
         expect({ leftOut, standing }).toEqual({ leftOut: [], standing: [] });
         expect(newItems).toBeGreaterThan(0);
-        const alone = await taken({ [FILE]: now }, layouts, make);
-        expect(files).toEqual(await compiled(alone));
+        const other = await taken({ 'b.md': '# B\n\nWords.\n' }, layouts, make);
+        expect(files[FILE]).toBe((await again(other, { [FILE]: now })).files[FILE]);
         await changesNothing(project);
       }
     });

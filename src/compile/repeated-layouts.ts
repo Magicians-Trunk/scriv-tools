@@ -51,21 +51,11 @@ const START = /^(?:[^\p{L}\p{N}\s]+|\S+)/u;
 
 const startOf = (words: string) => START.exec(words)![0];
 
-/** Whether the lines that came stand inside one section: not past its first line or its last one. */
-function isInside(
-  { was, steps }: AlignedFile,
-  { from, to }: Came,
-  { above, below }: LayoutWords,
-): boolean {
+/** The line of the compile that stands right above a step, and the one from that step on, but for the gaps. */
+function besideRun({ was, steps }: AlignedFile, { from, to }: Came): (PlacedLine | undefined)[] {
   const placed = (some: AlignedFile['steps']) =>
     some.flatMap((step) => ('was' in step && !was[step.was]!.isBreak ? [was[step.was]!] : []));
-  const [before, after] = [placed(steps.slice(0, from)).at(-1), placed(steps.slice(to))[0]];
-  return (
-    before !== undefined &&
-    before.section === after?.section &&
-    !(isLayout(before) && below.has(before.words)) &&
-    !(isLayout(after) && above.has(after.words))
-  );
+  return [placed(steps.slice(0, from)).at(-1), placed(steps.slice(to))[0]];
 }
 
 /** The blocks that some lines start and do not end: by the first line of a layout, and by a line like it. */
@@ -175,25 +165,49 @@ export function endsBelowBlocks({ was, now, steps }: AlignedFile): { was: number
   });
 }
 
+/** Lines that came, and that can be a new section. */
+interface Repeated {
+  /** The places in the compile of the lines of section layouts that they repeat, each text once. */
+  marks: number[];
+  /** The step where the first of them stands. */
+  from: number;
+}
+
 /**
- * The lines of section layouts that lines which came repeat, as a new section does, each text once. None
- * where those lines stand inside an item as whole blocks.
+ * The lines that came and that repeat lines of section layouts, as a new section does. None where they stand
+ * inside an item as whole blocks. Whole blocks at the start of the lines are of the item above them.
  *
  * @param aligned - The lines of the compile and of the file.
  * @param run - The lines that came, and the steps where they stand.
- * @returns The places of the repeated lines in the compile.
  */
-export function repeatedLayouts(aligned: AlignedFile, run: Came): number[] {
-  const { was, now } = aligned;
-  const lines = run.came.map((at) => now[at]!);
-  const left = new Set(lines.map(({ words }) => words));
-  const places = was.flatMap((line, at) => (isLayout(line) && left.delete(line.words) ? [at] : []));
-  if (places.length === 0) {
-    return [];
-  }
+export function repeatedLayouts(aligned: AlignedFile, run: Came): Repeated | undefined {
+  const { was, now, steps } = aligned;
   const words = layoutWords(was);
+  const lines = run.came.map((at) => now[at]!);
+  const [above, below] = besideRun(aligned, run);
   // Where one line is both the first and the last, nothing tells a block from two sections.
   const isTold = [...words.above].every((each) => !words.below.has(each));
-  const isWhole = openAfter(lines, words)?.layouts === 0;
-  return isTold && isWhole && isInside(aligned, run, words) ? [] : places;
+  const isInItem = above !== undefined && !(isLayout(above) && words.below.has(above.words));
+  const openAt = (count: number) => openAfter(lines.slice(0, count), words);
+  const endsBlock = (count: number) => {
+    const open = openAt(count);
+    return (
+      open !== undefined &&
+      open.layouts + open.others === 0 &&
+      words.below.has(lines[count - 1]!.words)
+    );
+  };
+  let own = 0;
+  if (isTold && isInItem) {
+    const isInside = above.section === below?.section && !words.above.has(below.words);
+    own =
+      isInside && openAt(lines.length)?.layouts === 0
+        ? lines.length
+        : (lines.map((_, at) => at + 1).findLast(endsBlock) ?? 0);
+  }
+  const left = new Set(lines.slice(own).map((line) => line.words));
+  const marks = was.flatMap((line, at) => (isLayout(line) && left.delete(line.words) ? [at] : []));
+  const from =
+    own === 0 ? run.from : steps.findIndex((step) => 'now' in step && step.now === run.came[own]);
+  return marks.length === 0 ? undefined : { marks, from };
 }

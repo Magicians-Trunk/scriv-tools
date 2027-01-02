@@ -248,9 +248,8 @@ export function besideTrashed(
     trashed.paragraphs.includes(words) ||
     headingHeld(words, trashed) !== undefined ||
     paragraphHeld(words, trashed)?.isPart === false;
-  const isThere = (text: string) => now.some((words) => words === text || hasAtEdge(words, text));
   return {
     other: now.filter((words) => !isHeld(words)),
-    gone: trashed.items.flatMap(({ texts }) => texts).filter((text) => !isThere(text)),
+    gone: trashed.items.flatMap(({ texts }) => goneFrom(now, texts)),
   };
 }

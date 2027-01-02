@@ -84,7 +84,7 @@ export function leftOutLine(file: string, { item, other, gone }: LeftOutPart): s
 /** What the report says of a file that holds the text of items in the Trash, and of no other item. */
 export const trashedLine = (
   file: string,
-  items: readonly BinderItem[],
+  items: readonly Pick<BinderItem, 'id' | 'title'>[],
   part: Pick<LeftOutPart, 'other' | 'gone'>,
 ): string =>
   [
@@ -95,6 +95,10 @@ export const trashedLine = (
     ),
   ].join(' ');
 
+/** How to bring words in that an item in the Trash holds. */
+const toAdd = (them: string) =>
+  `To take ${them} in, put ${them} in an item of this file in the project.`;
+
 /**
  * What to say of the words of a file that comes in without them, since items in the Trash hold them. It is a
  * failure where the file has other words in the same block, or lacks some of the item.
@@ -104,8 +108,6 @@ export function stayLines(
   held: readonly StayingWords[],
 ): Record<'leftOut' | 'standing', string[]> {
   const lines: Record<'leftOut' | 'standing', string[]> = { leftOut: [], standing: [] };
-  const toAdd = (them: string) =>
-    `To take ${them} in, put ${them} in an item of this file in the project.`;
   for (const [item, all] of Map.groupBy(held, (each) => each.item)) {
     const words = all.flatMap((each) => (each.isPart ? [] : [each.words]));
     const { gone } = all[0]!;
@@ -113,7 +115,7 @@ export function stayLines(
     if (words.length > 0) {
       const said = [
         `${file}: ${quoted(words)} ${stay} in the Trash, in ${quotedItem(item)}. So the ingest does not add ${them} again. ${toAdd(them)}`,
-        ...otherPart({ other: [], gone }, 'the item, which the item keeps'),
+        ...otherPart({ other: [], gone: [...gone] }, 'the item, which the item keeps'),
       ];
       lines[gone.length > 0 ? 'leftOut' : 'standing'].push(said.join(' '));
     }

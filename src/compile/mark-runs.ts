@@ -307,7 +307,16 @@ export function markRuns(reading: Reading): MarkRun[] {
       return [{ run, marks: moved, isMoved: true, isMore: false }];
     }
     const more = repeatedLayouts(aligned, run);
-    return more.length === 0 ? [] : [{ run, marks: more, isMoved: false, isMore: true }];
+    return more === undefined
+      ? []
+      : [
+          {
+            run: withLines(aligned, { from: more.from, to: run.to }),
+            marks: more.marks,
+            isMoved: false,
+            isMore: true,
+          },
+        ];
   });
   return apart(aligned, [...slid, ...found]);
 }

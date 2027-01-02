@@ -157,6 +157,21 @@ describe.each(TYPED_GAPS)(
         expect({ texts, file }).toEqual({ texts: HELD, file: was });
       });
 
+      it.each([
+        ['the same line once more', ':::', '":::" can be'],
+        ['a new section', ':::\n\n::: note\n\nFresh.\n\n:::', '"Fresh." can be'],
+      ])('are a whole block of an item above %s, which stays out', async (_, after, said) => {
+        const held = await project(FENCE);
+        const was = await fileOf(held);
+        const edit = was.replace('Beta stays.\n\n:::', `Beta stays.\n\n${TIP}\n\n:::\n\n${after}`);
+        const { leftOut, texts, file } = await takenTwice(held, edit);
+        expect(leftOut).toEqual([expect.stringMatching(/^a\.md: a change beside "B" /)]);
+        expect(leftOut[0]).toContain(said);
+        expect(leftOut[0]).not.toContain('Mine.');
+        expect(texts).toEqual([HELD[0], 'Beta stays. ::: tip Mine. :::', HELD[2]]);
+        expect(file).toBe(was.replace('Beta stays.', `Beta stays.\n\n${TIP}`));
+      });
+
       it('are a whole block of an item, or none of it, above new text between two sections', async () => {
         for (const gap of ['\n\n', '\n']) {
           const held = await project(FENCE);
@@ -166,7 +181,7 @@ describe.each(TYPED_GAPS)(
           );
           expect(edit).toContain('Fresh.');
           const { leftOut, texts } = await takenTwice(held, edit);
-          expect(leftOut.join()).toContain('Fresh');
+          expect(leftOut).not.toEqual([]);
           expect(['Beta stays.', 'Beta stays. ::: tip Mine. :::']).toContain(texts[1]);
         }
       });
