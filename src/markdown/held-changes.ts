@@ -9,6 +9,7 @@ import { bestPairs } from '../compare/align.ts';
 import type { BlockPlace } from '../compile/compiled-changes.ts';
 import { sectionCuts } from '../compile/file-sections.ts';
 import type { SectionCut } from '../compile/file-sections.ts';
+import { startsInFile } from '../compile/list-sections.ts';
 import { PARTED_BREAK } from '../compile/section-breaks.ts';
 import { BoundText } from '../rtf/bound-text.ts';
 import { formsOf, sameForm, withLooksByLine } from './block-forms.ts';
@@ -379,7 +380,7 @@ export function heldChange(
     compiledWords(held.reading, words),
   );
   const { text } = notes;
-  const read = formsOf(held, file, text, false);
+  const read = formsOf(held, file, text, false, startsInFile(marked, text));
   const blocks = compiledForms(held, file, compiled, places);
   const lines = read && blocks && withHtmlJoined(read, blocks);
   const { scripts, spaces } = held.writing;

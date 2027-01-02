@@ -19,7 +19,11 @@ import { fixtureFiles } from '../../test/fixture.ts';
 import type { FixtureOptions } from '../../test/fixture.ts';
 import { onDisk } from '../../test/memory-node-fs.ts';
 import { orderWith } from '../../test/compile-orders.ts';
+import { compileFiles } from '../compile/compile-files.ts';
+import { listFormats } from '../compile/compile-format.ts';
 import { AS_IS_LAYOUT } from '../compile/compile-settings.ts';
+import { readFormatDesign } from '../compile/format-design.ts';
+import { setFormatDesign } from '../compile/format-edit.ts';
 import type { Scrformat } from '../compile/scrformat.ts';
 import { SCRIVENER_STYLE } from '../document/markdown-style.ts';
 import type { MarkdownStyle } from '../document/markdown-style.ts';
@@ -445,6 +449,41 @@ describe('item ingest by the rules of the Source step', () => {
       expect.objectContaining({ kind: 'items', files: ['list.md'], keepsMeaning: true }),
     );
   });
+
+  it.each([
+    ['text of the layout', { prefix: '::: note\n\n' }, '::: note\n\n', '::: note'],
+    ['text of the layout at the end of a line', { suffix: ' (end)' }, ' (end)', '(end)'],
+  ])(
+    'names with --dry-run what the file lacks and the compile writes, as a real run does: %s',
+    async (_, around, lost, words) => {
+      const { scriv, docs } = await opened(
+        { rules: {} },
+        { 'a.md': 'First.\n\nMore.\n' },
+        { fixture: { compile: undefined } },
+      );
+      await ingest(scriv, docs);
+      const project = await openProject(scriv);
+      const [format] = await listFormats(project);
+      const design = readFormatDesign(format!);
+      const layouts = design.layouts.map((each) => ({ ...each, titles: false, ...around }));
+      await setFormatDesign(project, format!, { ...design, layouts });
+      await saveProject(project, { formats: [format!] });
+      const { files } = await compileFiles(await readModel(await openProject(scriv)), 'targetfile');
+      const was = files.find(({ name }) => name === 'a.md')!.text;
+      expect(was).toContain(lost);
+      write(docs, { 'a.md': was.replace(lost, '') });
+      const dry = await ingest(scriv, docs, '--dry-run');
+      const real = await ingest(scriv, docs);
+      const line = new RegExp(
+        `^ {2}a\\.md: the file lacks "${words.replaceAll(/[()]/g, String.raw`\$&`)}" beside "a" .*$`,
+        'gm',
+      );
+      const said = (ran: typeof dry) => `${ran.stdout}${ran.stderr}`.match(line);
+      expect(said(dry)).toHaveLength(1);
+      expect(said(dry)).toEqual(said(real));
+      expect(dry.exit).toBe(real.exit);
+    },
+  );
 
   it('says with --dry-run how most files write lists, and the options that keep it', async () => {
     const { scriv, docs } = await opened(
@@ -989,11 +1028,16 @@ describe('item ingest by the rules: a second ingest', () => {
   });
 
   it.each([
-    ['the same words', 'Words.\n', EXIT.done],
-    ['more words', 'Words.\n\nMore.\n', EXIT.failed],
+    [
+      'holds nothing else',
+      'Words.\n',
+      [],
+      'it holds the text of "gone" [G], which is in the Trash.',
+    ],
+    ['holds new text', 'Words.\n\nMore.\n', ['a'], '"Words." stays in the Trash, in "gone" [G].'],
   ])(
-    'takes in no file that has the text of an item in the Trash, and %s',
-    async (_, file, exit) => {
+    'adds no text of an item in the Trash again, where the file %s',
+    async (_, file, titles, line) => {
       const trashed = { id: 'G', title: 'gone', custom: { targetfile: 'a.md' }, text: 'Words.' };
       const { scriv, docs } = await opened(
         { rules: {} },
@@ -1005,11 +1049,9 @@ describe('item ingest by the rules: a second ingest', () => {
         },
       );
       const ran = await ingest(scriv, docs);
-      expect(ran.exit).toBe(exit);
-      expect(`${ran.stdout}${ran.stderr}`).toContain(
-        'a.md: it holds the text of "gone" [G], which is in the Trash.',
-      );
-      expect(await taken(scriv)).toEqual([]);
+      expect(ran.exit).toBe(EXIT.done);
+      expect(`${ran.stdout}${ran.stderr}`).toContain(`a.md: ${line}`);
+      expect((await taken(scriv)).map(([title]) => title)).toEqual(titles);
     },
   );
 });

@@ -96,6 +96,8 @@ export interface ClassifiedSection {
   ambiguous?: true;
   /** Whether it lacks the text of its item's layout, which the compile then writes around it. */
   lacksLayout?: true;
+  /** The top-level blocks of its text that stay out, by their order, since an item in the Trash holds them. */
+  out?: ReadonlySet<number>;
 }
 
 /** One file of the folder, classified. */

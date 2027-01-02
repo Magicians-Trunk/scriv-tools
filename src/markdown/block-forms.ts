@@ -14,6 +14,7 @@ import { fileTree } from './file-tree.ts';
 import { frontMatter } from './front-matter.ts';
 import { indentBefore } from './raw-lines.ts';
 import type { BlockPlace } from '../compile/compiled-changes.ts';
+import { withListsParted } from '../compile/list-sections.ts';
 import { lostWordsIn, writtenColumns } from './held-losses.ts';
 import { inOwnMarks, listInMarks } from './own-marks.ts';
 import { goesOn, heldPlace } from './split-lists.ts';
@@ -26,7 +27,7 @@ import type { WrapReading } from './soft-wraps.ts';
 import type { ClassifiedConstruct } from './classify-constructs.ts';
 import { formBlocks, partedStarts } from './parted-blocks.ts';
 import { notesReferredTo } from './meaning-kept.ts';
-import type { Paragraph, RootContent } from 'mdast';
+import type { List, Paragraph, RootContent } from 'mdast';
 import { addressesPut, ownText } from './block-text.ts';
 import {
   compiledWords,
@@ -188,6 +189,8 @@ interface FormsReading {
   sections: readonly ClassifiedSection[];
   /** Where each block starts that the project would join to the text beside it. */
   apart: ReadonlySet<number>;
+  /** Where each item of a list starts that is the first line of a section with a number of its layout. */
+  numbered: ReadonlySet<number>;
   wrapping: WrapReading;
 }
 
@@ -247,6 +250,8 @@ function partsOf(
 
 /** The form of a block from those of its paragraphs. */
 export const formOfParts = (parts: readonly string[]) => `[${parts.join(',')}]`;
+
+const isList = (node: RootContent): node is List => node.type === 'list';
 
 /** The form of a part of a node. */
 function formOf(
@@ -320,7 +325,13 @@ function formOf(
     indent,
     own: inOwnMarks(node, next, words, reading.model.format.markdown),
     ...(type === 'list'
-      ? { inMarks: listInMarks(node, words, reading.model.format.markdown) }
+      ? {
+          inMarks: listInMarks(
+            withListsParted([node], wrapping.body, read.numbered).filter(isList),
+            words,
+            reading.model.format.markdown,
+          ),
+        }
       : {}),
     heading: type === 'heading',
     level: place?.level ?? 0,
@@ -340,13 +351,15 @@ function formOf(
 
 /**
  * Each top-level block of a file after its front matter, or none where the two reads differ. The
- * text of a file that the compile wrote has the compile's own changes already.
+ * text of a file that the compile wrote has the compile's own changes already. `numbered` has the places
+ * where a layout writes the number of a section, as `startsInFile` gives them.
  */
 export function formsOf(
   held: HeldReading,
   file: string,
   text: string,
   isCompiled: boolean,
+  numbered: ReadonlySet<number> = new Set(),
 ): Form[] | undefined {
   const { reading, writing } = held;
   const from = frontMatter(text).end;
@@ -380,6 +393,7 @@ export function formsOf(
         .map(({ place }) => place.start),
       ...partedStarts(nodes, blocks, isRaw, writing).map((start) => from + start),
     ]),
+    numbered: new Set([...numbered].map((start) => start - from)),
     wrapping: wrapReading(text, from, constructs, writing),
   };
   const referred = new Set(notesReferredTo(nodes));

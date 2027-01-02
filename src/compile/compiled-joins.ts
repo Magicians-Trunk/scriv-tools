@@ -289,7 +289,10 @@ export function fileBlocks(compiled: BoundText, markdown: string, styles: Styles
     nodes: readonly RootContent[],
     places: readonly BlockPlace[],
     starts: ReadonlySet<number>,
-  ) => withListsParted(nodes, starts).flatMap((node) => dividedAt(node, text, separators, places));
+  ) =>
+    withListsParted(nodes, text, starts).flatMap((node) =>
+      dividedAt(node, text, separators, places),
+    );
   const wasFrom = (first: number) =>
     writtenBlocks(compiled, styles, first, () =>
       divided(

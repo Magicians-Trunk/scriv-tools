@@ -36,7 +36,8 @@ import type { LeftOutItem, LeftOutPart } from './left-out-parts.ts';
 import { withLosses, withMarks, withoutLines, withOutSections } from './out-sections.ts';
 import { wrapsTaken } from './taken-wraps.ts';
 import type { TakenWraps } from './taken-wraps.ts';
-import { unsureLines } from './unsure-lines.ts';
+import { trashedLines } from './trashed-lines.ts';
+import { unsureLines, withoutHashes } from './unsure-lines.ts';
 
 /** A file that comes in again, beside its compile. */
 export interface StandingFile {
@@ -154,6 +155,13 @@ function heldLines(
     return own === undefined ? [] : [own];
   });
   const { out, near, own, titles: written } = unsureLines(aligned, titles, without);
+  const blocks = trashedLines(held, name, wraps.spaced, aligned, items, placeless);
+  for (const [line, block] of blocks) {
+    if (!out.has(line) && !own.has(line)) {
+      own.set(line, block.held.item.id);
+      near.delete(line);
+    }
+  }
   const named = namesOf(model);
   const wordsAt = (lines: readonly number[]) => lines.map((line) => aligned.now[line]!.words);
   const asks = (lines: ReadonlyMap<number, ReadonlySet<string>>, say: typeof besideLine) =>
@@ -175,10 +183,30 @@ function heldLines(
     standing: asks(near, inPlaceLine),
     changed: items.flatMap((item) => {
       const lines = [...own].flatMap(([line, id]) => (id === item.id ? [line] : []));
-      return lines.length === 0 ? [] : [leftOutPart(item, item.texts, wordsAt(lines))];
+      const words = [
+        ...wordsAt(lines.filter((line) => !blocks.has(line))),
+        ...new Set(lines.flatMap((line) => blocks.get(line) ?? [])),
+      ].flatMap((each) => (typeof each === 'string' ? [each] : each.paragraphs));
+      if (lines.length === 0) {
+        return [];
+      }
+      const part = leftOutPart(item, item.texts, words);
+      const isThere = (text: string) =>
+        item.inTrash && aligned.now.some((line) => withoutHashes(line.words) === text);
+      return [{ ...part, gone: part.gone.filter((text) => !isThere(text)) }];
     }),
     has: items.flatMap(({ id }) => (there.has(id) ? [id] : [])),
   };
+}
+
+/** What the file holds of each item, in the place of the item and at other places. */
+function withOthers(parts: readonly LeftOutPart[], others: readonly LeftOutPart[]): LeftOutPart[] {
+  const placed = parts.map((part) => {
+    const other = others.filter(({ item }) => item.id === part.item.id);
+    return { ...part, other: [...part.other, ...other.flatMap((each) => each.other)] };
+  });
+  const isPlaced = ({ item }: LeftOutPart) => parts.some((part) => part.item.id === item.id);
+  return [...placed, ...others.filter((part) => !isPlaced(part))];
 }
 
 /** The file as it stands beside a compile that leaves out no item whose text it has. */
@@ -310,7 +338,7 @@ export async function standingFiles(
       items.length === 0
         ? kept
         : withOutSections(held, name, compiled, kept.text, alignedFile(marked, kept.text), items);
-    files.set(name, { ...kept, text, leftOut: [...parts, ...others] });
+    files.set(name, { ...kept, text, leftOut: withOthers(parts, others) });
   }
   for (const [name, file] of files) {
     const marked = await result.compiles.marked(name);

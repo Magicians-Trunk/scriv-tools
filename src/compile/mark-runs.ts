@@ -8,8 +8,9 @@ import { likeness } from './aligned-lines.ts';
 import type { LineStep } from './aligned-lines.ts';
 import type { AlignedFile } from './file-sections.ts';
 import { edgeWord } from './line-words.ts';
-import { HASHES, ownText, startsAs } from './placed-lines.ts';
+import { ownText, startsAs } from './placed-lines.ts';
 import type { PlacedLine } from './placed-lines.ts';
+import { repeatedLayouts } from './repeated-layouts.ts';
 
 /** Steps side by side whose lines differ, by the places of the first and of the one after the last. */
 interface Run {
@@ -279,20 +280,6 @@ function readRun(reading: Reading, each: Run): Pick<MarkRun, 'run' | 'marks'> {
 }
 
 /**
- * The lines of section layouts that lines which came repeat, as a new section does, each text once. A
- * heading among those lines says itself where a new section starts.
- */
-function repeated({ was, now }: AlignedFile, { came }: RunLines): number[] {
-  const words = new Set(came.map((line) => now[line]!.words));
-  if ([...words].some((each) => HASHES.test(each))) {
-    return [];
-  }
-  return was.flatMap((line, at) =>
-    !line.isOwn && line.layout.trim() !== '' && words.delete(line.words) ? [at] : [],
-  );
-}
-
-/**
  * The runs of lines that can be lines of the format with other words, or that are such lines at another
  * place, in order.
  */
@@ -319,7 +306,7 @@ export function markRuns(reading: Reading): MarkRun[] {
     if (moved.length > 0) {
       return [{ run, marks: moved, isMoved: true, isMore: false }];
     }
-    const more = repeated(aligned, run);
+    const more = repeatedLayouts(aligned, run);
     return more.length === 0 ? [] : [{ run, marks: more, isMoved: false, isMore: true }];
   });
   return apart(aligned, [...slid, ...found]);

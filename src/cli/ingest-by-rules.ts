@@ -35,6 +35,7 @@ import { stopOnCommittedChoice } from './committed-choice.ts';
 import {
   classLines,
   otherwiseLines,
+  otherwiseMore,
   classReport,
   addedStyleLines,
   untoldLines,
@@ -191,7 +192,7 @@ async function reported(
     ownStyle && { files: { ...compile, ...ownStyle }, compile },
   );
   if (!json) {
-    for (const line of classLines(report)) {
+    for (const line of classLines(report, otherwiseMore(classification, ingested))) {
       process.stdout.write(`${line}\n`);
     }
   }

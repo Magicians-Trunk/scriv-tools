@@ -1,10 +1,20 @@
-import { expect, it } from 'vite-plus/test';
-import { again, itemsOf, SECTIONS, taken, trash, wrapped } from '../../test/ingest-again.ts';
-import { compiled, FIELD, titledTexts } from '../../test/ingested-folder.ts';
+import { describe, expect, it } from 'vite-plus/test';
+import {
+  again,
+  itemsOf,
+  SECTION_GAPS,
+  SECTIONS,
+  taken,
+  trash,
+  wrapped,
+} from '../../test/ingest-again.ts';
+import { compiled, FIELD, modelOf, titledTexts } from '../../test/ingested-folder.ts';
 import type { Blank } from '../../test/ingested-folder.ts';
 import { typed, TYPED_GAPS, without } from '../../test/typed-sections.ts';
+import { plainDocument } from '../document/document.ts';
 import { flatten, openInMemory } from '../project/project.ts';
 import { saveProject } from '../project/save.ts';
+import { textsOf } from './front-holder.ts';
 
 const FILE = 'a.md';
 
@@ -41,20 +51,180 @@ it.each([
   },
 );
 
-it('names the words that such a file has otherwise, and the words that it lacks', async () => {
-  const project = await taken({ [FILE]: SECTIONS }, titledTexts);
-  const names = await trashAll(project);
-  const edit = SECTIONS.replace('Second words.', 'Other words.');
-  for (const _ of [1, 2]) {
-    expect(await again(project, { [FILE]: edit })).toMatchObject({
-      ...NOTHING,
-      standing: [],
-      leftOut: [
-        `${lineOf(names)} The file has other words there, which stay out too: "Other words.". The file lacks these words of the items, which the items keep: "Second words.".`,
+/** What an ingest of a file says and does, and the texts of the items outside the Trash after it. */
+async function takes(project: Blank, file: string) {
+  const result = await again(project, { [FILE]: file });
+  return { ...result, texts: (await liveTexts(project)).map(({ text }) => text) };
+}
+
+/** The items of the file outside the Trash, each with its title and its text. */
+async function liveTexts(project: Blank) {
+  const model = await modelOf(project, 'GitHub');
+  const inTrash = flatten(model.project.binder.filter(({ type }) => type === 'TrashFolder'));
+  const live = flatten(model.project.binder).filter(
+    (item) => item.metadata?.custom[FIELD] === FILE && !inTrash.includes(item),
+  );
+  return await Promise.all(
+    live.map(async ({ id, title }) => ({ title, text: (await textsOf(model, id)).join('|') })),
+  );
+}
+
+/** Ingests the same file once more, which makes and changes no item, and gives what that says. */
+async function changesNothing(project: Blank) {
+  const before = await liveTexts(project);
+  const result = await again(project);
+  expect(result).toMatchObject({ newItems: 0, changedItems: 0 });
+  expect(await liveTexts(project)).toEqual(before);
+  return result;
+}
+
+describe.each(SECTION_GAPS)(
+  'a file with new text beside items in the Trash, with $gap',
+  ({ make }) => {
+    const trashed = async (file: string, layouts: typeof titledTexts | undefined = titledTexts) => {
+      const project = await taken({ [FILE]: file }, layouts, make);
+      return { project, names: await trashAll(project) };
+    };
+
+    it.each([
+      [
+        'the same heading',
+        '# Introduction\n\nOld text here.\n',
+        '# Introduction\n\nAll new.\n\nMore of it.\n',
       ],
+      ['the same heading above a new one', '# Top\n\nOld.\n', '# Top\n\n## Under\n\nAll new.\n'],
+      [
+        'the same front matter',
+        '---\ntitle: T\n---\n\n# A\n\nOld.\n',
+        '---\ntitle: T\n---\n\n# Z\n\nAll new.\n',
+      ],
+      ['a list with new items', '# A\n\n* one\n* two\n', '# A\n\n* three\n* four\n'],
+    ])('comes in whole where only its page has %s', async (_, was, now) => {
+      for (const layouts of [titledTexts, undefined]) {
+        const { project } = await trashed(was, layouts);
+        const { leftOut, standing, newItems, files } = await takes(project, now);
+        expect({ leftOut, standing }).toEqual({ leftOut: [], standing: [] });
+        expect(newItems).toBeGreaterThan(0);
+        const alone = await taken({ [FILE]: now }, layouts, make);
+        expect(files).toEqual(await compiled(alone));
+        await changesNothing(project);
+      }
     });
-  }
-});
+
+    it.each([
+      ['above the new text', 'Hello.\n\nNew one.\n\nNew two.\n'],
+      ['in the middle of it', 'New one.\n\nHello.\n\nNew two.\n'],
+      ['below it', 'New one.\n\nNew two.\n\nHello.\n'],
+    ])('comes in without a line that an item in the Trash holds, %s', async (_, now) => {
+      const { project, names } = await trashed('Hello.\n\nOld.\n', undefined);
+      const { leftOut, standing, newItems, texts } = await takes(project, now);
+      expect({ standing, newItems, texts }).toEqual({
+        standing: [],
+        newItems: 1,
+        texts: ['New one.|New two.'],
+      });
+      const lacks = 'The file lacks these words of the item, which the item keeps: "Old.".';
+      expect(leftOut).toEqual([
+        `a.md: "Hello." stays in the Trash, in ${names[0]}. So the ingest does not add it again. To take it in, put it in an item of this file in the project. ${lacks}`,
+      ]);
+      const { leftOut: then } = await changesNothing(project);
+      expect(then).toEqual([
+        `a.md: it holds the text of ${names[0]}, which is in the Trash. So the ingest does not add that text again. ${lacks}`,
+      ]);
+    });
+
+    it('comes in with the line once a person puts it in the item', async () => {
+      const { project } = await trashed('Hello.\n\nOld.\n', undefined);
+      await takes(project, 'Hello.\n\nNew one.\n');
+      const model = await openInMemory(project.dir, project.files);
+      const inTrash = new Set(
+        flatten(model.binder.filter(({ type }) => type === 'TrashFolder')).map(({ id }) => id),
+      );
+      const { id } = (await itemsOf(project, FILE)).find((item) => !inTrash.has(item.id))!;
+      const content = plainDocument('Hello.\n\nNew one.');
+      await saveProject(model, { documents: new Map([[id, { content }]]) });
+      const { leftOut, files } = await again(project);
+      expect({ leftOut, file: files[FILE]!.trimEnd() }).toEqual({
+        leftOut: [],
+        file: 'Hello.\n\nNew one.',
+      });
+    });
+
+    it('comes in without the sections that the Trash holds', async () => {
+      const { project, names } = await trashed(SECTIONS);
+      const now = SECTIONS.replace('Second words.', 'Other text.');
+      const { leftOut, standing, newItems } = await takes(project, now);
+      expect({ leftOut, newItems }).toEqual({ leftOut: [], newItems: 1 });
+      expect(await liveTexts(project)).toEqual([{ title: 'B', text: 'Other text.' }]);
+      expect(standing).toEqual([
+        `a.md: "A", "First words." stay in the Trash, in ${names[0]}. So the ingest does not add them again. To take them in, put them in an item of this file in the project.`,
+      ]);
+      await changesNothing(project);
+    });
+
+    it.each([
+      ['a paragraph that goes on', 'Hello there.\n\nOld.\n', 'Hello there. And more.'],
+      ['a list with one more item', '* one\n* two\n', '* one\n* two\n* three'],
+    ])('names a block that has old words and new ones: %s', async (_, was, block) => {
+      const { project, names } = await trashed(was, undefined);
+      const { leftOut, standing, texts } = await takes(
+        project,
+        `New one.\n\n${block}\n\nNew two.\n`,
+      );
+      const words = block.replaceAll('* ', '').replaceAll('\n', ' ');
+      expect({ standing, texts }).toEqual({ standing: [], texts: ['New one.|New two.'] });
+      expect(leftOut).toEqual([
+        `a.md: "${words}" stays out. It holds text of ${names[0]}, which is in the Trash, beside other words, and nothing tells which words are new. To take it in, put it in an item of this file in the project.`,
+      ]);
+      await changesNothing(project);
+    });
+
+    it.each([
+      ['a picture', '![A dog](dog.png)'],
+      ['a table', '| a | b |\n| - | - |\n| c | d |'],
+      ['code', '```\nx();\n```'],
+    ])('adds no %s again that the Trash holds', async (_, block) => {
+      const { project } = await trashed(`${block}\n\nOld.\n`, undefined);
+      const { texts, leftOut } = await takes(project, `${block}\n\n---\n\nAll new.\n`);
+      expect(texts.join()).toContain('All new.');
+      expect(texts.join()).not.toMatch(/dog|x\(\)|\bd\b/);
+      expect(leftOut).toEqual([expect.stringContaining('in the Trash')]);
+      const { leftOut: then } = await changesNothing(project);
+      expect(then).toEqual([expect.not.stringContaining('other words')]);
+    });
+
+    it.each([0, 2])(
+      'comes in where the layout writes %i hashes before a title',
+      async (hashCount) => {
+        const project = await taken({ [FILE]: SECTIONS }, titledTexts, make);
+        await wrapped(await openInMemory(project.dir, project.files), { titles: true, hashCount });
+        const was = (await compiled(project))[FILE]!;
+        await trashAll(project);
+        const { newItems, standing } = await takes(
+          project,
+          was.replace('Second words.', 'All new.'),
+        );
+        expect(newItems).toBe(1);
+        expect(standing).toEqual([expect.stringContaining('"First words." stay')]);
+        await changesNothing(project);
+      },
+    );
+
+    it('stays out with its other words where it has no new text', async () => {
+      const { project, names } = await trashed('# A\n\nFirst words.\n\nOld.\n');
+      const now = '# A\n\nFirst words. And more.\n';
+      for (const _ of [1, 2]) {
+        expect(await again(project, { [FILE]: now })).toMatchObject({
+          ...NOTHING,
+          standing: [],
+          leftOut: [
+            `${lineOf(names)} The file has other words there, which stay out too: "First words. And more.". The file lacks these words of the item, which the item keeps: "Old.".`,
+          ],
+        });
+      }
+    });
+  },
+);
 
 it.each(TYPED_GAPS)(
   'knows the text of such a file by any number that its layout writes, with $gap',

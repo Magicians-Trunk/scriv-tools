@@ -380,7 +380,9 @@ async function ingestedByRules(
     ...saidOf(ingested, settled, leftOut.length > 0),
     questions,
     cameWhole: [
-      ...classification.files.flatMap(({ file }) => (held.has(file) ? [] : [file])),
+      ...classification.files.flatMap(({ file }) =>
+        held.has(file) || settled.parted.includes(file) ? [] : [file],
+      ),
       ...(ingested.heldWhole ?? []),
     ],
     writtenOtherwise: [...otherwiseSaid(classification, held), ...wrapped],

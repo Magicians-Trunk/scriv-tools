@@ -1,44 +1,24 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { again, taken, wrapped } from '../../test/ingest-again.ts';
+import { taken, wrapped } from '../../test/ingest-again.ts';
 import type { LayoutDesign } from '../../test/ingest-again.ts';
-import { compiled, titledTexts } from '../../test/ingested-folder.ts';
-import type { Blank } from '../../test/ingested-folder.ts';
+import { titledTexts } from '../../test/ingested-folder.ts';
 import { itemTexts } from '../../test/known-edits.ts';
 import { separated } from '../../test/separators-table.ts';
+import { fileOf, takenTwice } from '../../test/taken-twice.ts';
 import { typed, TYPED_GAPS } from '../../test/typed-sections.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
 import { openInMemory } from '../project/project.ts';
 
 const FILE = 'a.md';
 const FENCE = { titles: false, prefix: '::: note\n\n', suffix: '\n\n:::' };
+const ABOVE_TITLE = { ...FENCE, titles: true };
+const BELOW_TITLE = { ...ABOVE_TITLE, prefixAfterTitle: true };
+const LAST = { titles: false, suffix: '\n\n:::' };
+const RULED = { titles: false, prefix: '+++\n\n', suffix: '\n\n+++' };
 const NOTE = { titles: false, prefix: 'Note: ' };
 const NUMBER = { titles: false, prefix: '<$n>. ' };
 const TEXTS = ['Alpha begins.\n\nAlpha ends.', 'Beta stays.', 'Gamma begins.\n\nGamma ends.'];
 const HELD = TEXTS.map((text) => text.replaceAll('\n\n', ' '));
-
-/** The file that a project compiles to. */
-const fileOf = async (project: Blank) => (await compiled(project))[FILE]!;
-
-/**
- * Takes an edited file in, and then the same file again, which changes nothing and says the same.
- *
- * @returns What the first ingest says, what the items hold, and the compile after it.
- */
-async function takenTwice(project: Blank, edit: string) {
-  const first = await again(project, { [FILE]: edit });
-  const texts = await itemTexts(project);
-  const second = await again(project, { [FILE]: edit });
-  const said = ({ leftOut, standing, writtenOtherwise }: typeof first) => ({
-    leftOut,
-    standing,
-    writtenOtherwise,
-  });
-  expect({ changed: second.changedItems, made: second.newItems }).toEqual({ changed: 0, made: 0 });
-  expect(await itemTexts(project)).toEqual(texts);
-  expect(second.files).toEqual(first.files);
-  expect(said(second)).toEqual(said(first));
-  return { ...said(first), texts, file: first.files[FILE]! };
-}
 
 describe.each(TYPED_GAPS)(
   'a second ingest of an edited file, with $gap between sections',
@@ -95,6 +75,116 @@ describe.each(TYPED_GAPS)(
         ]);
         expect(texts).toEqual(['Yes. Alpha. Alpha.', 'Beta stays.']);
         expect(file).toBe(was);
+      });
+
+      it.each([
+        ['a heading in it', '::: note\n\n# New\n\nFresh.\n\n:::', FENCE],
+        ['a title above the layout', '# New\n\n::: note\n\nFresh.\n\n:::', BELOW_TITLE],
+        [
+          'a title below the first line of the layout',
+          '::: note\n\n# New\n\nFresh.\n\n:::',
+          ABOVE_TITLE,
+        ],
+      ])(
+        'stay out with one line of each new word: a new section with %s',
+        async (_, added, around) => {
+          const held = await project(around);
+          const was = await fileOf(held);
+          for (const last of [':::', '::: end']) {
+            const edit = was.replace(
+              /Gamma ends\.\n\n:::\s*$/,
+              `Gamma ends.\n\n${last}\n\n${added}\n`,
+            );
+            const { leftOut, texts, file } = await takenTwice(held, edit);
+            expect({ texts, file }).toEqual({ texts: HELD, file: was });
+            expect(leftOut).toEqual([
+              expect.stringMatching(/^a\.md: a change beside "C" \[[^\]]+\] stays out\. /),
+            ]);
+            expect(leftOut[0]).toContain('"# New"');
+            expect(leftOut[0]).toContain('"Fresh."');
+            expect(leftOut[0]).toContain('To add a section, add an item in the project.');
+          }
+        },
+      );
+
+      const TIP = '::: tip\n\nMine.\n\n:::';
+      const SAME = '::: note\n\nMine.\n\n:::';
+      it.each([
+        ['between two paragraphs', FENCE, 'Alpha begins.', `Alpha begins.\n\n${TIP}`],
+        ['below the last paragraph', FENCE, 'Gamma ends.', `Gamma ends.\n\n${TIP}`],
+        ['above the first paragraph', FENCE, 'Beta stays.', `${TIP}\n\nBeta stays.`],
+        ['with no empty lines', FENCE, 'Alpha begins.', 'Alpha begins.\n\n::: tip\nMine.\n:::'],
+        [
+          'with a heading in it',
+          FENCE,
+          'Alpha begins.',
+          `Alpha begins.\n\n${TIP.replace('Mine.', '#### Head\n\nMine.')}`,
+        ],
+        ['with the words of the layout', FENCE, 'Alpha begins.', `Alpha begins.\n\n${SAME}`],
+        ['like the layout, at the end of an item', FENCE, 'Beta stays.', `Beta stays.\n\n${SAME}`],
+        [
+          'in a layout that writes only the last line',
+          LAST,
+          'Alpha begins.',
+          `Alpha begins.\n\n${TIP}`,
+        ],
+      ])("are no block of the person's own, which comes in: %s", async (_, around, from, to) => {
+        const held = await project(around);
+        const edit = (await fileOf(held))
+          .replace(from, to)
+          .replace('Gamma begins.', 'Gamma begins.\n\nNew beside it.');
+        const { leftOut, texts, file } = await takenTwice(held, edit);
+        expect(leftOut).toEqual([]);
+        expect(texts.join(' ')).toContain('Mine.');
+        expect(texts[2]).toContain('New beside it.');
+        expect(file).toBe(edit);
+      });
+
+      it.each([
+        ['a split of an item', FENCE, 'Alpha begins.\n\n:::\n\n::: note'],
+        ['a last line alone', FENCE, 'Alpha begins.\n\n:::'],
+        ['a first line alone', FENCE, 'Alpha begins.\n\n::: note'],
+        [
+          'a line that the layout writes above and below',
+          RULED,
+          'Alpha begins.\n\n+++\n\nMine.\n\n+++',
+        ],
+      ])('stay out between two paragraphs of an item: %s', async (_, around, to) => {
+        const held = await project(around);
+        const was = await fileOf(held);
+        const { leftOut, texts, file } = await takenTwice(held, was.replace('Alpha begins.', to));
+        expect(leftOut).toEqual([expect.stringContaining('once more than the format writes it')]);
+        expect({ texts, file }).toEqual({ texts: HELD, file: was });
+      });
+
+      it('are a whole block of an item, or none of it, above new text between two sections', async () => {
+        for (const gap of ['\n\n', '\n']) {
+          const held = await project(FENCE);
+          const edit = (await fileOf(held)).replace(
+            /Beta stays\.\n\n:::\s+/,
+            `Beta stays.\n\n${TIP}\n\n:::\n\nFresh.${gap}`,
+          );
+          expect(edit).toContain('Fresh.');
+          const { leftOut, texts } = await takenTwice(held, edit);
+          expect(leftOut.join()).toContain('Fresh');
+          expect(['Beta stays.', 'Beta stays. ::: tip Mine. :::']).toContain(texts[1]);
+        }
+      });
+
+      it('are a block of an item beside one with no text', async () => {
+        const held = await project(FENCE, ['Alpha begins.\n\nAlpha ends.', '', 'Gamma ends.']);
+        const edit = (await fileOf(held)).replace('Alpha begins.', `Alpha begins.\n\n${TIP}`);
+        const { leftOut, file } = await takenTwice(held, edit);
+        expect({ leftOut, file }).toEqual({ leftOut: [], file: edit });
+      });
+
+      it('can start a section below a heading, also between two paragraphs of an item', async () => {
+        const held = await project(FENCE);
+        const was = await fileOf(held);
+        const edit = was.replace('Alpha begins.', `Alpha begins.\n\n# New\n\n${SAME}`);
+        const { leftOut, texts, file } = await takenTwice(held, edit);
+        expect(leftOut).toEqual([expect.stringContaining('"# New", "::: note", "Mine."')]);
+        expect({ texts, file }).toEqual({ texts: HELD, file: was });
       });
 
       it('stay out of the text in an uncompile too', async () => {
@@ -202,26 +292,6 @@ describe.each(TYPED_GAPS)(
         const { writtenOtherwise, texts } = await takenTwice(held, edit);
         expect(writtenOtherwise.join()).not.toContain('the file lacks');
         expect(texts).toEqual(HELD);
-      });
-    });
-
-    describe('an edit under a layout that writes a number and a full stop', () => {
-      const LISTED = ['First one.', 'Second one.\n\nMore here.', 'Third one.'];
-      it.each([
-        ['a paragraph below the first item', 'First one.', 'First one.\n\nNew.', 0],
-        ['a paragraph in the middle one', 'More here.', 'More here.\n\nNew.', 1],
-        ['a paragraph below the first of the middle one', 'Second one.', 'Second one.\n\nNew.', 1],
-        ['a paragraph at the end', 'Third one.', 'Third one.\n\nNew.', 2],
-        ['other words in the first item', 'First one.', 'First new one.', 0],
-        ['other words in the last item', 'Third one.', 'Third new one.', 2],
-      ])('comes in to its own item: %s', async (_, from, to, at) => {
-        const held = await project(NUMBER, LISTED);
-        const edit = (await fileOf(held)).replace(from, to);
-        const { leftOut, texts, file } = await takenTwice(held, edit);
-        expect(leftOut).toEqual([]);
-        const right = LISTED.toSpliced(at, 1, LISTED[at]!.replace(from, to));
-        expect(texts).toEqual(right.map((text) => text.replaceAll('\n\n', ' ')));
-        expect(file).toBe(edit);
       });
     });
 

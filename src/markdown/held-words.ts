@@ -8,6 +8,7 @@ import { reasonText } from '../compile/reason-text.ts';
 import type { EmptyLines } from './held-lines.ts';
 import type { HeldChange } from './held-changes.ts';
 import type { LeftOutItem, LeftOutPart } from './left-out-parts.ts';
+import type { StayingWords } from './trashed-words.ts';
 
 export const quotedItem = ({ id, title }: Pick<BinderItem, 'id' | 'title'>) =>
   `"${title ?? ''}" [${id}]`;
@@ -93,6 +94,37 @@ export const trashedLine = (
       items.length === 1 ? 'the item, which the item keeps' : 'the items, which the items keep',
     ),
   ].join(' ');
+
+/**
+ * What to say of the words of a file that comes in without them, since items in the Trash hold them. It is a
+ * failure where the file has other words in the same block, or lacks some of the item.
+ */
+export function stayLines(
+  file: string,
+  held: readonly StayingWords[],
+): Record<'leftOut' | 'standing', string[]> {
+  const lines: Record<'leftOut' | 'standing', string[]> = { leftOut: [], standing: [] };
+  const toAdd = (them: string) =>
+    `To take ${them} in, put ${them} in an item of this file in the project.`;
+  for (const [item, all] of Map.groupBy(held, (each) => each.item)) {
+    const words = all.flatMap((each) => (each.isPart ? [] : [each.words]));
+    const { gone } = all[0]!;
+    const [stay, them] = words.length === 1 ? ['stays', 'it'] : ['stay', 'them'];
+    if (words.length > 0) {
+      const said = [
+        `${file}: ${quoted(words)} ${stay} in the Trash, in ${quotedItem(item)}. So the ingest does not add ${them} again. ${toAdd(them)}`,
+        ...otherPart({ other: [], gone }, 'the item, which the item keeps'),
+      ];
+      lines[gone.length > 0 ? 'leftOut' : 'standing'].push(said.join(' '));
+    }
+    for (const each of all.filter(({ isPart }) => isPart)) {
+      lines.leftOut.push(
+        `${file}: "${each.words}" stays out. It holds text of ${quotedItem(item)}, which is in the Trash, beside other words, and nothing tells which words are new. ${toAdd('it')}`,
+      );
+    }
+  }
+  return lines;
+}
 
 /** What to say of the quotes that the compile writes as one, or nothing with none. */
 export const quoteWords = ({ quotes }: HeldChange): string[] =>

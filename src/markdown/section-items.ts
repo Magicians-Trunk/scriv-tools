@@ -236,6 +236,7 @@ export function sectionItems(split: FileSplit): FileItems {
     const own = {
       place: section.text!,
       after: breaksAfter(split, section, at),
+      out: section.out,
       isHeld: at === 0 && split.isHeld,
     };
     const read = classifiedBlocks(text, classified, own, split.writing);
