@@ -139,6 +139,10 @@ export function placedLines({ text, marks }: BoundText): PlacedLine[] {
   return lines;
 }
 
+/** The item's own text in a line, without what the layout or a style writes around it. */
+export const ownText = ({ words, before, after }: PlacedLine): string =>
+  words.slice(before.length, words.length - after.length);
+
 /** What tells the lines of a section from those of the sections beside it. */
 export type Telling = 'heading' | 'layout' | 'nothing';
 
