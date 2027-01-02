@@ -157,6 +157,13 @@ describe('raw markup that has a form now', () => {
     expect(await formsIn(typed)).toEqual(['Raw Markup', 'Raw Markup']);
   });
 
+  it('keeps the empty lines of a list that ends a section', async () => {
+    const project = await heldRaw('* One\n* Two', { after: '\n# B\n\nEnd.\n' });
+    const before = await compiled(project);
+    const { files, changedItems } = await again(project);
+    expect({ files, changedItems }).toEqual({ files: before, changedItems: 1 });
+  });
+
   it('takes it in one round with an edit of the file', async () => {
     const project = await heldRaw(`* One\n* Two\n\n${TABLE}`, { after: '\nEnd.\n' });
     const now = (await compiled(project))['a.md']!.replace('One', 'New').replace('End', 'Last');

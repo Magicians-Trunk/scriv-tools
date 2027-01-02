@@ -139,7 +139,8 @@ export interface BlockResult {
   edit: string;
   /**
    * `in` where the project compiles to the file, `lines` where it does but for its empty lines,
-   * `named` where a line says why it does not, and `silent` where nothing does.
+   * `named` where a line says why it does not, and `silent` where nothing does. The `lines` of the
+   * result can name the empty lines too.
    */
   came: 'in' | 'lines' | 'named' | 'silent';
   was: string;
@@ -346,10 +347,10 @@ function cameAs(gives: string, now: string, lines: readonly string[]): BlockResu
   if (gives === now) {
     return 'in';
   }
-  if (lines.length > 0) {
-    return 'named';
+  if (wordLines(gives) === wordLines(now)) {
+    return 'lines';
   }
-  return wordLines(gives) === wordLines(now) ? 'lines' : 'silent';
+  return lines.length > 0 ? 'named' : 'silent';
 }
 
 /** How many empty paragraphs the items of the file hold. */

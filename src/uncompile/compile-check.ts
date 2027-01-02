@@ -2,6 +2,8 @@
 import { differingFiles } from '../compile/compile-differs.ts';
 import type { ComparedCompiles, DifferingFile } from '../compile/compile-differs.ts';
 import type { ChangeSet } from '../compile/change-set.ts';
+import { gapWords, lineGaps } from '../compile/line-gaps.ts';
+import { plainFile } from '../compile/plain-file.ts';
 import { compiledTexts } from '../compile/recompile.ts';
 import type { UncompileRead } from './read-uncompile.ts';
 
@@ -95,6 +97,23 @@ export function checkOfNew(
     isOwn: news.length === 0,
     wrong: news,
   };
+}
+
+/**
+ * Names each place where the compile of a new file that came in has other empty lines than the file. The
+ * report names those of every other file.
+ */
+export async function linesOfNew(
+  { wrong }: Pick<CompileCheck, 'wrong'>,
+  made: ReadonlyMap<string, unknown>,
+  { after, read }: Pick<ComparedCompiles, 'after' | 'read'>,
+): Promise<string[]> {
+  const lines: string[] = [];
+  for (const { file } of wrong.filter((each) => made.has(each.file))) {
+    const gaps = lineGaps(plainFile((await read(file))!), plainFile(after.get(file)!));
+    lines.push(...gaps.map((gap) => `${file}: ${gapWords(gap)}`));
+  }
+  return lines;
 }
 
 /**

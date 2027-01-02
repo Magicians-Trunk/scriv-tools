@@ -20,28 +20,12 @@ const KINDS = [...BLOCKS.keys()];
 /** The file whose first section ends in a block. */
 const ended = (kind: string) => `# A\n\nOne.\n\n${BLOCKS.get(kind)}\n\n# B\n\nEnd.\n`;
 
-/**
- * The blocks after which the uncompile writes an empty line more than the file has, and names none
- * (#53), by what goes between sections, each with the blocks that it takes the place of.
- */
-const UNNAMED: Record<string, Record<string, readonly string[]>> = {
-  'an empty line': {
-    'loose numbers': ['bullets', 'a list in a list'],
-    'loose bullets': ['numbers'],
-    'a quote': KINDS,
-    code: KINDS,
-  },
-  'a single return': {},
-};
-
 /** Each block that ends the section, with each block that takes its place. */
 const TURNS = KINDS.flatMap((was) =>
   KINDS.filter((now) => now !== was).map((now): [string, string] => [was, now]),
 );
 
-describe.each(SECTION_GAPS)('the end of a section, with $gap between sections', ({ gap, make }) => {
-  const isUnnamed = ([was, now]: [string, string]) => UNNAMED[gap]![now]?.includes(was) === true;
-
+describe.each(SECTION_GAPS)('the end of a section, with $gap between sections', ({ make }) => {
   it.each(TURNS)('an ingest gives the file back or names the line: %s to %s', async (was, now) => {
     const project = await taken({ 'a.md': ended(was) }, undefined, make);
     const { files, leftOut, writtenOtherwise } = await again(project, { 'a.md': ended(now) });
@@ -49,24 +33,13 @@ describe.each(SECTION_GAPS)('the end of a section, with $gap between sections', 
     expect(await again(project)).toMatchObject({ files, changedItems: 0, newItems: 0 });
   });
 
-  it.each(TURNS.filter((turn) => !isUnnamed(turn)))(
+  it.each(TURNS)(
     'an uncompile gives the file back or names the line: %s to %s',
     async (was, now) => {
       const project = await taken({ 'a.md': ended(was) }, undefined, make);
       const { files, leftOut, otherwise } = await uncompiled(project, { 'a.md': ended(now) });
       expect([...leftOut, ...otherwise].length > 0).toBe(files['a.md'] !== ended(now));
       expect(await again(project)).toMatchObject({ files, changedItems: 0, newItems: 0 });
-    },
-  );
-
-  it.each(TURNS.filter(isUnnamed))(
-    'an uncompile keeps each word, with empty lines more at the end: %s to %s',
-    async (was, now) => {
-      const project = await taken({ 'a.md': ended(was) }, undefined, make);
-      const { files, leftOut } = await uncompiled(project, { 'a.md': ended(now) });
-      expect(leftOut).toEqual([]);
-      expect(files['a.md']).not.toBe(ended(now));
-      expect(files['a.md']!.replace(/\n+# B/, '\n\n# B')).toBe(ended(now));
     },
   );
 });

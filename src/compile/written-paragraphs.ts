@@ -332,6 +332,37 @@ function withoutTableEnd(
   return [...put.slice(0, now! + 1), ...empties.slice(0, Math.max(lines - 1, 0))];
 }
 
+/**
+ * An item's paragraphs, where raw markup ended the item before and other text does now, with as many of
+ * the empty ones at their end as the file has lines there. Raw markup writes none itself, and the text
+ * that ends the item now can. It gives the same paragraphs where the item ends as it did.
+ *
+ * @param put - The item's paragraphs, with those that came.
+ * @param held - Those that it held before.
+ * @param end - The last stretch, with the lines that stand after it or that end the file.
+ * @param isRaw - Whether a style is raw markup.
+ * @param ownLines - Gives how many line breaks the text that ends the item now writes.
+ */
+async function withoutRawEnd(
+  put: WrittenParagraph[],
+  held: readonly WrittenParagraph[],
+  end: PutStretch | undefined,
+  isRaw: (style?: string) => boolean,
+  ownLines: () => Promise<number>,
+): Promise<WrittenParagraph[]> {
+  const [was, now] = [held, put].map((each) => each.findLastIndex((one) => !isGap(one)));
+  const last = put[now!];
+  const isGone = isRaw(held[was!]?.style) && last !== undefined && !isRaw(last.style) && !last.cell;
+  const inFile = end?.linesAfter ?? end?.fileEnd;
+  if (!isGone || inFile === undefined) {
+    return put;
+  }
+  const own = await ownLines();
+  const empties = put.length - 1 - now!;
+  const lines = held.length - 1 - was! + inFile.now - inFile.was - own;
+  return own === 0 || lines >= empties ? put : put.slice(0, now! + 1 + Math.max(lines, 0));
+}
+
 /** Whether a paragraph goes on with the raw markup before it. One that came as a block of its own doesn't. */
 const goesOn = ({ paragraphs, came = [] }: PutStretch, at: number): boolean =>
   paragraphs[at]!.style === paragraphs[at - 1]!.style &&
@@ -472,7 +503,10 @@ export async function withParagraphs(
       const isMore = endedBy(spacedIn(paragraphs, document), paragraphs) > endedBy(heldSpace);
       return shown !== put || (!hasMore && isMore && !held.includes(paragraphs.at(-1)!));
     });
-  const { fitted, spaced } = await fittedToFile(shown, held, {
+  const ended = await withoutRawEnd(shown, held, placed.at(-1), isMarkup, async () =>
+    linesAtEnd(shown, spacedIn(shown, await made(shown)), suffixEnds),
+  );
+  const { fitted, spaced } = await fittedToFile(ended, held, {
     gaps,
     roles,
     styles,
@@ -481,14 +515,7 @@ export async function withParagraphs(
     spacedIn,
     made,
   });
-  const whole = separated(
-    model,
-    fitted,
-    roles,
-    spacedIn(fitted, spaced),
-    held,
-    new Map(),
-    rawLines,
-  );
+  const spacedAt = spacedIn(fitted, spaced);
+  const whole = separated(model, fitted, roles, spacedAt, held, new Map(), rawLines);
   return whole.length === fitted.length ? spaced : await made(whole);
 }

@@ -22,7 +22,13 @@ import { readModel } from '../project/model.ts';
 import type { Project } from '../project/project.ts';
 import { saveProject } from '../project/save.ts';
 import type { ProjectChanges, SaveResult } from '../project/save-types.ts';
-import { checkOfNew, comparedWith, compileCheck, writtenTexts } from './compile-check.ts';
+import {
+  checkOfNew,
+  comparedWith,
+  compileCheck,
+  linesOfNew,
+  writtenTexts,
+} from './compile-check.ts';
 import { cannotComeIn } from './file-ties.ts';
 import type { UncompileRead } from './read-uncompile.ts';
 import type { UncompileChanges } from './uncompile-changes.ts';
@@ -231,6 +237,7 @@ async function prepared(
       ...newFileLines(taken),
       ...refused.flatMap(({ lines }) => lines),
       ...check.lines,
+      ...(await linesOfNew(checked, taken.made, { after, read: readFile })),
     ],
     escaped: check.escaped,
     refused: refused.map(({ file }) => file),

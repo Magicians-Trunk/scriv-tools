@@ -84,6 +84,11 @@ export interface UncompileInput extends WordLinkAnswers {
    */
   keepsAddresses?: boolean;
   /**
+   * Whether a change names each place where the compile then writes more or fewer empty lines than the
+   * file has. Yes by default. An ingest names these lines itself.
+   */
+  namesLines?: boolean;
+  /**
    * The items of the `ties` that an earlier run gave whose fix the person doesn't pick, so neither
    * goes in. None by default: each tie waits for a fix.
    */

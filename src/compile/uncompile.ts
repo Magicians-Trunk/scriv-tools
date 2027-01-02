@@ -30,6 +30,7 @@ import type { FileAfter } from './astray-words.ts';
 import { askedNow } from './asked-now.ts';
 import { newItemIds } from './new-item-ids.ts';
 import { withNewItems } from './new-item-links.ts';
+import type { FileHeadings } from './heading-rules.ts';
 import { FileLinks } from './page-links.ts';
 import { plainFile } from './plain-file.ts';
 import { newFileLinks, pageMap } from './uncompile-links.ts';
@@ -47,7 +48,14 @@ import { wholeMoves } from './whole-moves.ts';
 import { withWordLinksSettled, wordLinkPlan, wordModel } from './word-link-set.ts';
 import type { WordModel } from './word-link-set.ts';
 import { withPartedBreaks } from './file-sections.ts';
-import { withLineBreaks, withSectionsApart } from './section-breaks.ts';
+import {
+  hasPartedBreaks,
+  PARTED_BREAK,
+  withLineBreaks,
+  withSectionsApart,
+} from './section-breaks.ts';
+import { HARD_BREAK } from './section-layout.ts';
+import { withLinesNamed } from './line-gaps.ts';
 import { BoundText } from '../rtf/bound-text.ts';
 import { inRun } from '../markdown/run-reads.ts';
 import { unreadable } from '../project/files.ts';
@@ -363,6 +371,38 @@ function filesAfter(
   });
 }
 
+/** What the person says of the headings of a file, with the answers of one try. */
+const headingsOf = (
+  { headingAnswers = [] }: Pick<UncompileInput, 'headingAnswers'>,
+  file: string,
+  answers: FileHeadings['answers'],
+  trial: FileHeadings['trial'],
+): FileHeadings => ({ file, answers: [...answers, ...headingAnswers], trial });
+
+/** Names each place where the compile of the project with the changes has other empty lines than a file. */
+function nameLines(
+  set: ChangeSet,
+  { namesLines = true }: Pick<UncompileInput, 'namesLines'>,
+  compiled: readonly FileAfter[],
+): void {
+  if (!namesLines) {
+    return;
+  }
+  const byFile = new Map(compiled.map((each) => [each.file, each]));
+  set.files = set.files.map(({ file, changes }) => {
+    const found = byFile.get(file);
+    if (found === undefined) {
+      return { file, changes };
+    }
+    const before = withLineBreaks(found.before);
+    const after = withLineBreaks(found.after);
+    const text = hasPartedBreaks(found.was)
+      ? found.text.replaceAll(PARTED_BREAK, HARD_BREAK)
+      : found.text;
+    return { file, changes: withLinesNamed(changes, { text, before, after }) };
+  });
+}
+
 /**
  * The change set, as `uncompile` gives it.
  *
@@ -422,7 +462,11 @@ async function changeSetOf(
   const partTexts = { ...(await movesFrom(input, files, came, new Map(sides))), before };
   const { twoChanges } = partTexts;
   const everyFile = otherFiles(there, own);
+  const after: { last: FileAfter[] } = { last: [] };
+  const compiledAfter = async (model: ScrivenerModel) =>
+    (after.last = filesAfter(there, sides, ours, await compileOf(model)));
   const run = async (found: ChangeSet, stay: HeldParts) => {
+    after.last = [];
     for (const [at, { file, now, notes }] of there.entries()) {
       const links = linksOf(file.name, now);
       const script = input.writeScript;
@@ -430,11 +474,7 @@ async function changeSetOf(
       const apart = { ...NOTHING_APART, twoChanges, held: stay };
       const fits = styleAnswered(committed.fits, now, input.styleAnswers ?? []);
       const tries: TriesFile = async (into, { answers, trial }) => {
-        const headings = {
-          file: now,
-          answers: [...answers, ...(input.headingAnswers ?? [])],
-          trial,
-        };
+        const headings = headingsOf(input, now, answers, trial);
         const others = everyFile.toSpliced(at, 1);
         const whole = { ...own[at]!, now, notes, links, headings, sections, others, script };
         await fileChanges({ ...committed, fits, newIds }, project, file, whole, into, apart);
@@ -443,16 +483,15 @@ async function changeSetOf(
     }
     await newFileLinks(found, input, plan ? () => undefined : linksOf);
   };
-  const after = async (model: ScrivenerModel) =>
-    filesAfter(there, sides, ours, await compileOf(model));
   const made = await withNewItems(map, partTexts, input.linkAnswers ?? [], () =>
     wholeMoves(set, project, partTexts, run, {
       comments: (found) => heldComments(found, input, partTexts),
-      astray: (found) => astrayParts(found, project, committed.model, after),
+      astray: (found) => astrayParts(found, project, committed.model, compiledAfter),
     }),
   );
   const linked = plan ? await withWordLinksSettled(made, words!, plan, project, input) : made;
   const found = await withCommentsSettled(linked, input, partTexts);
   const now = await askedNow(found, lastCommit, project, askedOf(sides));
+  nameLines(found, input, after.last);
   return { ...found, was: files.map(asWritten), now };
 }
