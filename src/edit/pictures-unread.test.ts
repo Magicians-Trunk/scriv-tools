@@ -15,7 +15,7 @@ import { isFailedRead } from '../project/held-files.ts';
 import { findItem, indexBinder } from '../project/project.ts';
 import type { Project } from '../project/project.ts';
 import { readItems } from '../markdown/item-forms.ts';
-import { itemEdits } from '../markdown/item-imports.ts';
+import { itemEdits } from '../markdown/item-edits.ts';
 import { styleRoles } from '../markdown/style-mapping.ts';
 import { composeEdits, documentEdits, makeEdits, reverseEdits } from './document-edits.ts';
 import { insertParagraphs } from './edit.ts';

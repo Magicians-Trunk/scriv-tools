@@ -24,7 +24,7 @@ import { flatten, openInMemory } from '../project/project.ts';
 import { saveProject } from '../project/save.ts';
 import { addHeldFormats } from './held-formats.ts';
 import { readItems, shownOf } from './item-forms.ts';
-import { itemEdits } from './item-imports.ts';
+import { itemEdits } from './item-edits.ts';
 import { takeMarkdown } from './markdown-taken.ts';
 import { markdownMeaning } from './markdown-meaning.ts';
 import { paragraphsMarkdown } from './paragraph-blocks.ts';

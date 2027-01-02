@@ -13,8 +13,8 @@ import { checkingModel } from './checking-model.ts';
 import type { ClassifiedSource } from './classified-source.ts';
 import { writingOf } from './compile-writing.ts';
 import type { Intake, SharedIntake } from './intake-files.ts';
-import { blockEdits } from './item-imports.ts';
-import type { ItemBlocks } from './item-imports.ts';
+import { blockEdits } from './block-edits.ts';
+import type { ItemBlocks } from './block-edits.ts';
 import { writtenRoles } from './written-roles.ts';
 import type { StyleRoles } from './style-mapping.ts';
 
