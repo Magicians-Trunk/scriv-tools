@@ -83,13 +83,15 @@ export class CodeReader {
     const end = index + mark.length;
     const closes = mark === TEMPLATE ? kind === 'template' : CLOSES.has(mark);
     switch (mark) {
-      case '/*':
+      case '/*': {
+        const past = this.search.next(COMMENT_END, end);
         return {
           index,
-          end: this.search.next(COMMENT_END, end)?.index ?? end,
+          end: past === null ? end : past.index + past[0].length,
           opens: undefined,
           closes,
         };
+      }
       case '//':
         return { index, end: this.search.next(LINE_BREAK, end)!.index, opens: undefined, closes };
       case TEMPLATE:
