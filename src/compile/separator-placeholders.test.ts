@@ -350,14 +350,14 @@ describe('the way back of a separator with placeholders', () => {
     expect(trip.again).toBe(trip.file);
   });
 
-  it('takes a separator that changed alone as a fixed one: its line is text, and the report says why', async () => {
+  it('takes no separator that changed alone as text of an item, and the report says why', async () => {
     const trip = await roundTrip({
       fixture: { format: separatedBy('[ <$title> ]') },
       change: ['[ Beta ]', '[ Bet ]'],
     });
     expect([trip.reasons, trip.text, trip.titles]).toEqual([
-      [undefined, ['separator']],
-      ['One', '[ Bet ]'],
+      [['maybe-layout'], ['separator']],
+      ['One'],
       ['Alpha', 'Beta'],
     ]);
   });
