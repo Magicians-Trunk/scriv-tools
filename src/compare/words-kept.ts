@@ -17,7 +17,7 @@ import type { Sides } from './page-merge.ts';
 import type { ParagraphFace } from './paragraph-faces.ts';
 import { plainText } from './text-compare.ts';
 import { isWord } from './word-hunks.ts';
-import { bothMade, changesTo, endsOf, wordsOf } from './words-of-both.ts';
+import { endsOf, endsOfBoth } from './words-of-both.ts';
 import type { Words } from './words-of-both.ts';
 
 const wordsIn = (texts: readonly string[]) => textTokens(texts).map((all) => all.filter(isWord));
@@ -32,10 +32,10 @@ function paragraphsIn(
     new Set(words[each].slice(runs[each].from, runs[each].to).map((texts) => texts.join(' ')));
   const held = { base: textIn('base'), ours: textIn('ours'), theirs: textIn('theirs') };
   const { from, to } = runs[side];
-  return words[side].slice(from, to).map((texts, at) => {
+  return words[side].slice(from, to).map((texts) => {
     const text = texts.join(' ');
     const isNew = !held.base.has(text) && held.ours.has(text) && held.theirs.has(text);
-    return { texts, isNew, paragraph: from + at };
+    return { texts, isNew };
   });
 }
 
@@ -93,16 +93,11 @@ function lostIn(
       suspect = undefined;
     } else {
       suspect = isByBoth(run.base, changes) ? run.base : suspect;
-      const [was, mine, theirs] = SIDES.map((side) => paragraphsIn(words, side, run));
-      const readings = [false, true].map((isLast) => {
-        const steps = bothMade(
-          wordsOf(was!),
-          changesTo(was!, mine!, changes.ours, isLast),
-          changesTo(was!, theirs!, changes.theirs, isLast),
-        );
-        return new Set(steps?.reduce((starts, step) => endsOf(text, starts, step), ends));
+      ends = endsOfBoth(text, ends, {
+        base: paragraphsIn(words, 'base', run),
+        ours: paragraphsIn(words, 'ours', run),
+        theirs: paragraphsIn(words, 'theirs', run),
       });
-      ends = [...readings[0]!].filter((end) => readings[1]!.has(end));
     }
     const after = words.base[run.base.to];
     ends = after

@@ -69,10 +69,10 @@ describe('a merge of two sides that type and take away words', () => {
     ],
     [
       'a word beside one of two like words that the other side takes among other changes',
-      'aa the the ee ff',
-      'xx the ee yy',
-      'aa the the ee ff zz',
-      'xx the ee yy zz',
+      'aa bb the the ee ff',
+      'xx bb the ee yy',
+      'aa bb the the ee ff zz',
+      'xx bb the ee yy zz',
     ],
     [
       'a word after two like words that the other side takes one of among other changes',
@@ -80,6 +80,27 @@ describe('a merge of two sides that type and take away words', () => {
       'xx bb the cc dd yy',
       'aa bb the the cc zz dd',
       'xx bb the cc zz dd yy',
+    ],
+    [
+      'a word in a short paragraph where each side changes one of the two',
+      'The map',
+      'Old map',
+      'The plan',
+      'Old plan',
+    ],
+    [
+      'a paragraph that the other side puts in a part that one side takes words off',
+      'Part 3: No.',
+      'No.',
+      'Part 3: New One two.||No.',
+      'New One two.||No.',
+    ],
+    [
+      'a word after one that the other side moves to the next paragraph',
+      'aa bb||cc',
+      'aa|bb|cc',
+      'aa bb new||cc',
+      'aa|bb new|cc',
     ],
     [
       'a word on each side of a comma',

@@ -24,15 +24,15 @@ export interface Changes {
   changed: ReadonlySet<number>;
   /** The paragraphs that it put new ones before. */
   added: ReadonlySet<number>;
-  /** The paragraphs that it wrote anew, each with the place in the side of what is there now. */
-  rewritten: ReadonlyMap<number, number>;
+  /** The paragraphs that it wrote anew. */
+  rewritten: ReadonlySet<number>;
 }
 
 function changesIn(base: Read, side: Read, beside: Read): Changes {
   const same = new Map<number, number>();
   const changed = new Set<number>();
   const added = new Set<number>();
-  const rewritten = new Map<number, number>();
+  const rewritten = new Set<number>();
   let next = 0;
   for (const line of linesOf(base.faces, side.faces, beside.faces)) {
     if (line.kind === 'added') {
@@ -45,8 +45,8 @@ function changesIn(base: Read, side: Read, beside: Read): Changes {
     } else {
       changed.add(next);
     }
-    if (line.kind === 'changed' && isRewritten(line)) {
-      rewritten.set(next, line.now.paragraph);
+    if (isRewritten(line)) {
+      rewritten.add(next);
     }
     next += 1;
   }
