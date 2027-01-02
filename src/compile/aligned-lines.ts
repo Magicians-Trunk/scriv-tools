@@ -4,6 +4,11 @@
  */
 import { GAPS, HASHES, withoutNumbers } from './placed-lines.ts';
 import type { FileLine, PlacedLine } from './placed-lines.ts';
+import type { LineWords } from './line-words.ts';
+import { wordsIn } from './line-words.ts';
+import { anchorsOf } from './line-anchors.ts';
+
+export { likeness } from './line-words.ts';
 
 /**
  * What became of a line of the compile:
@@ -35,53 +40,6 @@ const COST = {
 
 /** What a line that changed costs less for each part of its words that stayed. */
 const ALIKE = 1024;
-
-/** A word, without the marks of Markdown. */
-const WORD = /[\p{L}\p{N}]+/gu;
-
-/** The words of a line, in small letters. */
-const wordsOf = (line: string): string[] => line.toLowerCase().match(WORD) ?? [];
-
-/** How much of the words of two lines is the same, from 0 to 1. */
-export function likeness(one: string, other: string): number {
-  const [words, others] = [wordsOf(one), wordsOf(other)];
-  const left = new Set(others);
-  const shared = words.filter((word) => left.delete(word)).length;
-  return shared === 0 ? 0 : (2 * shared) / (words.length + others.length);
-}
-
-/** The words of a line by their numbers, each once, and how many the line has. */
-interface LineWords {
-  numbers: readonly number[];
-  count: number;
-  /** What the layout writes before the text in a line of the compile, or a line of the file, with no numbers. */
-  alike: string;
-}
-
-/** The words of the lines of both texts in a part, each line split once. */
-interface TextsWords {
-  was: readonly LineWords[];
-  now: readonly LineWords[];
-  /** How many words there are. */
-  size: number;
-}
-
-/** The words of some lines of both texts, where each word has the same number in all of them. */
-function wordsIn(was: readonly PlacedLine[], now: readonly FileLine[]): TextsWords {
-  const numbers = new Map<string, number>();
-  const numberOf = (word: string) => {
-    const number = numbers.get(word) ?? numbers.size;
-    numbers.set(word, number);
-    return number;
-  };
-  const read = (words: string, alike: string): LineWords => {
-    const all = wordsOf(words).map(numberOf);
-    return { numbers: [...new Set(all)], count: all.length, alike: withoutNumbers(alike) };
-  };
-  const old = was.map(({ words, before }) => read(words, before));
-  const next = now.map(({ words }) => read(words, words));
-  return { was: old, now: next, size: numbers.size };
-}
 
 /**
  * What a line costs that changed, as `likeness` says it of the words of both lines.
@@ -201,79 +159,6 @@ function absentRuns(
     from = at;
   }
   return runs;
-}
-
-/** The words of the lines above and below each line of a text, of those that are `counted`. */
-function besideLines(
-  lines: readonly FileLine[],
-  counted: (at: number) => boolean,
-): (at: number) => [string, string] {
-  const words = lines.flatMap(({ isBreak }, at) => (isBreak || !counted(at) ? [] : [at]));
-  const nth = new Map(words.map((at, index) => [at, index]));
-  const wordsAt = (index: number) => (words[index] === undefined ? '' : lines[words[index]]!.words);
-  return (at) => [wordsAt(nth.get(at)! - 1), wordsAt(nth.get(at)! + 1)];
-}
-
-/** The place of each line that a text has once, by its words. One that it has twice has the place -1. */
-function soleLines(lines: readonly FileLine[]): Map<string, number> {
-  const places = new Map<string, number>();
-  for (const [place, { words, isBreak }] of lines.entries()) {
-    if (!isBreak) {
-      places.set(words, places.has(words) ? -1 : place);
-    }
-  }
-  return places;
-}
-
-/**
- * The lines that both texts have once, in the same order, which the alignment goes by. Each has the same
- * line above it or below it in both. A line of an item that the file can lack says nothing so.
- */
-function anchorsOf(
-  was: readonly PlacedLine[],
-  now: readonly FileLine[],
-  canLack: ReadonlySet<string>,
-): [number, number][] {
-  const there = soleLines(now);
-  const isLacked = (at: number) => {
-    const { item } = was[at]!;
-    return item !== undefined && canLack.has(item);
-  };
-  const aroundWas = besideLines(was, (at) => !isLacked(at));
-  const aroundNow = besideLines(now, () => true);
-  const isBeside = (at: number, place: number) => {
-    const [one, other] = [aroundWas(at), aroundNow(place)];
-    return one[0] === other[0] || one[1] === other[1];
-  };
-  const pairs = [...soleLines(was)].flatMap(([words, at]): [number, number][] => {
-    const place = there.get(words) ?? -1;
-    return at < 0 || place < 0 || isLacked(at) || !isBeside(at, place) ? [] : [[at, place]];
-  });
-  return inOrder(pairs.toSorted(([a], [b]) => a - b));
-}
-
-/** The most pairs that are in the same order in both texts. */
-function inOrder(pairs: readonly [number, number][]): [number, number][] {
-  const ends: number[] = [];
-  const before: number[] = [];
-  for (const [at, [, now]] of pairs.entries()) {
-    let [low, high] = [0, ends.length];
-    while (low < high) {
-      const middle = (low + high) >> 1;
-      if (pairs[ends[middle]!]![1] < now) {
-        low = middle + 1;
-      } else {
-        high = middle;
-      }
-    }
-    before.push(low === 0 ? -1 : ends[low - 1]!);
-    ends[low] = at;
-  }
-  const kept: [number, number][] = [];
-  for (let at = ends.at(-1) ?? -1; at >= 0; at = before[at]!) {
-    kept.unshift(pairs[at]!);
-  }
-  return kept;
 }
 
 /** The steps of one part, with the fewest changed lines, and then with the fewest places that change. */
