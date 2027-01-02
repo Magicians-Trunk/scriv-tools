@@ -48,24 +48,29 @@ interface Scores {
   pair: (at: number, now: number) => number;
 }
 
-/** Scores each place of two texts. */
+/** Scores each place of two texts. Each word is a number there, so that the many pairs compare fast. */
 function scoresOf(base: readonly Word[], side: readonly Word[]): Scores {
-  const width = side.length + 1;
+  const numbers = new Map([...new Set(base.map(({ text }) => text))].map((text, at) => [text, at]));
+  const was = Int32Array.from(base, ({ text }) => numbers.get(text)!);
+  const next = Int32Array.from(side, ({ text, isNew }) => (isNew ? -1 : (numbers.get(text) ?? -1)));
+  const worth = Uint32Array.from(base, ({ text }) => (isWord(text) ? WORD_WORTH : 1));
+  const [length, width] = [side.length, side.length + 1];
   const scores = new Uint32Array((base.length + 1) * width);
-  const from = (at: number, now: number) => scores[at * width + now]!;
-  const pair = (at: number, now: number) => {
-    const word = base[at]!;
-    const kept = isWord(word.text) ? WORD_WORTH : 1;
-    return isLike(word, side[now]!) ? kept : 0;
-  };
   for (let at = base.length - 1; at >= 0; at -= 1) {
-    for (let now = side.length - 1; now >= 0; now -= 1) {
-      const own = pair(at, now);
-      const matched = own > 0 ? own + from(at + 1, now + 1) : 0;
-      scores[at * width + now] = Math.max(from(at + 1, now), from(at, now + 1), matched);
+    const [word, kept, row] = [was[at]!, worth[at]!, at * width];
+    for (let now = length - 1; now >= 0; now -= 1) {
+      const place = row + now;
+      // A match of the two words here is never worse than a way without it.
+      scores[place] =
+        next[now] === word
+          ? kept + scores[place + width + 1]!
+          : Math.max(scores[place + width]!, scores[place + 1]!);
     }
   }
-  return { from, pair };
+  return {
+    from: (at, now) => scores[at * width + now]!,
+    pair: (at, now) => (was[at] === next[now] ? worth[at]! : 0),
+  };
 }
 
 /**
