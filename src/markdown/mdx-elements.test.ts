@@ -52,6 +52,10 @@ describe('an element of an MDX file', () => {
     expect(blocksIn('<div\n\n# b\n\na > b\n')).toEqual(['<div', 'heading', 'paragraph']);
   });
 
+  it('ends at the first empty line, where its tag never ends', () => {
+    expect(blocksIn('<div\n\n# b\n')).toEqual(['<div', 'heading']);
+  });
+
   it.each(['Foo', 'Script', 'Style', 'Pre', 'Textarea', 'Link', 'Table'])(
     'is a paragraph, where words are on the line after a component: <%s>',
     (name) => {

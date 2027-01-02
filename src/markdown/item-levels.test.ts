@@ -17,10 +17,10 @@ async function pointsOf(project: Blank, id: string) {
 }
 
 /** Takes the item's text in by its ID, and gives its points with their levels, and what the ingest says. */
-async function byId(text: string, markdownStyle?: MarkdownStyle) {
+async function byId(text: string, markdownStyle?: MarkdownStyle, title = 'a') {
   const { project, item: id } = await older();
   const model = await reread(project.dir, project.files);
-  const file = `/in/a [${id}].md`;
+  const file = `/in/${title} [${id}].md`;
   await project.files.promises.mkdir('/in', { recursive: true });
   await project.files.promises.writeFile(file, new TextEncoder().encode(text));
   const { edits, left = [] } = await ingestMarkdown(
@@ -78,6 +78,11 @@ describe('the levels of a list, in a file that comes in by its item ID', () => {
       ]);
     },
   );
+
+  it('names a point of an item with no title', async () => {
+    const { left } = await byId(FLAT.replace('* two', '* two\n* new'), undefined, '');
+    expect(left).toEqual([expect.stringContaining('the point "new" in the item ""')]);
+  });
 
   it('names each changed point beside a new one, as it can be the new one', async () => {
     const { points, left } = await byId(FLAT.replace('* inner\n* two', '* in\n* new\n* last'));
