@@ -75,6 +75,20 @@ describe('a merge of two sides that type and take away words', () => {
       'xx the ee yy zz',
     ],
     [
+      'a word after two like words that the other side takes one of among other changes',
+      'aa bb the the cc dd',
+      'xx bb the cc dd yy',
+      'aa bb the the cc zz dd',
+      'xx bb the cc zz dd yy',
+    ],
+    [
+      'a word on each side of a comma',
+      'He left, she stayed.',
+      'He left now, she stayed.',
+      'He left, but she stayed.',
+      'He left now, but she stayed.',
+    ],
+    [
       'the same word from both sides, before a paragraph that one of them adds',
       'aa bb|cc dd',
       'aa bb new|cc dd',
