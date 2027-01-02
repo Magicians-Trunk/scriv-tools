@@ -356,6 +356,7 @@ export type {
 } from './project/scrivx.ts';
 export { CUSTOM_DATE, DATE_TYPES } from './project/date-types.ts';
 export { CUSTOM_FIELD_TYPES, NEUTRAL_DEVICE, scrivxColorSchema } from './project/scrivx.ts';
+export { scrivxState } from './project/scrivx-state.ts';
 export { isProjectFile, isProjectFolder } from './project/project-names.ts';
 export {
   NoRepositoryError,
