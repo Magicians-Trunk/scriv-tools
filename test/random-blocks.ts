@@ -11,7 +11,7 @@ import { makeEdits } from '../src/edit/document-edits.ts';
 import { EditError, isBlank, readParagraphs } from '../src/edit/edit-pieces.ts';
 import type { WrittenParagraph } from '../src/edit/paragraph-edits.ts';
 import { readItems, shownOf } from '../src/markdown/item-forms.ts';
-import { itemEdits } from '../src/markdown/item-imports.ts';
+import { itemEdits } from '../src/markdown/item-edits.ts';
 import { styleRoles } from '../src/markdown/style-mapping.ts';
 import { openInMemory } from '../src/project/project.ts';
 import type { Project } from '../src/project/project.ts';

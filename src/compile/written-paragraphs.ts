@@ -18,7 +18,7 @@ import { isListFenceName, LIST_FENCE_LINE } from '../markdown/fence-words.ts';
 import { isHeldText } from '../markdown/held-styles.ts';
 import { isRawName } from '../markdown/raw-names.ts';
 import { usedStyles } from '../markdown/code-styles.ts';
-import { itemEdits } from '../markdown/item-imports.ts';
+import { itemEdits } from '../markdown/item-edits.ts';
 import type { StyleRoles } from '../markdown/style-mapping.ts';
 import { PlainLooks } from '../rtf/plain-look.ts';
 import type { PlainLook } from '../rtf/plain-look.ts';

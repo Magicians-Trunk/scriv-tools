@@ -19,7 +19,7 @@ import type { WrittenParagraph } from '../edit/paragraph-edits.ts';
 import { flatten, openInMemory } from '../project/project.ts';
 import { saveProject } from '../project/save.ts';
 import { readItems, shownOf } from './item-forms.ts';
-import { itemEdits } from './item-imports.ts';
+import { itemEdits } from './item-edits.ts';
 import { paragraphsMarkdown } from './paragraph-blocks.ts';
 import { styleRoles } from './style-mapping.ts';
 

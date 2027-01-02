@@ -13,7 +13,8 @@ import { findItem, indexBinder, openInMemory } from '../project/project.ts';
 import type { Project } from '../project/project.ts';
 import { saveProject } from '../project/save.ts';
 import { exportItems, readItems, shownOf } from './item-forms.ts';
-import { importItems, itemEdits } from './item-imports.ts';
+import { itemEdits } from './item-edits.ts';
+import { importItems } from './item-imports.ts';
 import { styleRoles } from './style-mapping.ts';
 
 /** The check-editor fixture, Scrivener's own RTF with only its words swapped, read once. */

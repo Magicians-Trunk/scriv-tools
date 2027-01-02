@@ -26,7 +26,7 @@ import { otherNumbers } from '../compile/list-numbers.ts';
 import { withLineBreaks } from '../compile/section-breaks.ts';
 import { AlertReader } from './file-alerts.ts';
 import { checkingModel } from './checking-model.ts';
-import { blockEdits } from './item-imports.ts';
+import { blockEdits } from './block-edits.ts';
 import { leftAgain, saidAgain } from './taken-again.ts';
 import type { TakenAgain } from './taken-again.ts';
 import { writtenRoles } from './written-roles.ts';
