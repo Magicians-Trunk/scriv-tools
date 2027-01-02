@@ -26,6 +26,8 @@ export interface ChangedMark {
   kept: PlacedLine[];
   /** Whether the file has a line of the format at another place. */
   isMoved: boolean;
+  /** Whether the file has a line of the format once more than the format writes it. */
+  isMore: boolean;
   /** The stretch between the lines above and below that are the same, in the compile. */
   was: BlockPlace;
   /** The same stretch in the file. */
@@ -74,7 +76,7 @@ function keptLines(aligned: AlignedFile, { from, to, came }: RunLines): PlacedLi
  */
 function markOf(
   { compiled, text, aligned }: Reading,
-  { run, marks, isMoved }: MarkRun,
+  { run, marks, isMoved, isMore }: MarkRun,
 ): ChangedMark {
   const { was, now, steps } = aligned;
   const wasIn = (some: readonly LineStep[]) =>
@@ -85,7 +87,9 @@ function markOf(
   const own = steps
     .slice(run.from, run.to)
     .flatMap((step) => ('was' in step && was[step.was]!.isOwn ? [step.was] : []));
-  const places = [...marks, ...own].toSorted((a, b) => a - b);
+  // A line that the file has once more says nothing of its place, so the line beside it does.
+  const beside = above.flatMap((step) => ('was' in step ? [step.was] : [])).slice(-1);
+  const places = [...(isMore ? beside : marks), ...own].toSorted((a, b) => a - b);
   return {
     marks: marks.map((at) => was[at]!),
     lines: run.came.map((at) => now[at]!),
@@ -93,6 +97,7 @@ function markOf(
     kept: keptLines(aligned, run),
     items: [...new Set(places.flatMap((at) => itemsBeside(was, at)))],
     isMoved,
+    isMore,
     was: between(compiled.text, wasIn(above).at(-1), wasIn(below)[0]),
     now: between(text, nowIn(above).at(-1), nowIn(below)[0]),
   };
@@ -152,29 +157,42 @@ export interface MaybeMark {
   kept: readonly string[];
   /** Whether the file has a line of the format at another place. */
   isMoved: boolean;
+  /** Whether the file has a line of the format once more than the format writes it. */
+  isMore: boolean;
 }
 
 /** The words of the lines that can be lines of the format, and of those. */
-export const wordsOfMark = ({ marks, lines, kept, isMoved }: ChangedMark) => ({
+export const wordsOfMark = ({ marks, lines, kept, isMoved, isMore }: ChangedMark) => ({
   was: marks.map(({ words, layout, isOwn }) => (isOwn ? layout.trim() : words)),
   now: lines.map(({ words }) => words),
   kept: kept.map(ownText),
   isMoved,
+  isMore,
 });
 
 /** Lines in quotes, as one list. */
 const quoted = (lines: readonly string[]) => lines.map((line) => `"${line}"`).join(', ');
 
+/** What lines can be that stand where the format writes other ones, or writes them not at all. */
+function canBe({ was, now, isMoved, isMore }: MaybeMark): string {
+  const words = quoted([...new Set(was)]);
+  if (isMore) {
+    return `The file has ${words} once more than the format writes it. So ${quoted(now)} can be a new section, or text of an item`;
+  }
+  if (isMoved) {
+    return `The format writes ${words} at another place than the file has it. So ${quoted(now)} can be text that the format writes, or text of an item`;
+  }
+  return `The format writes ${quoted(was)} there, and the file has ${quoted(now)} in its place. ${now.length === 1 ? 'That' : 'Those'} can be the text of the format with other words, or text of an item`;
+}
+
 /** Why lines stay out that can be lines of the format. */
-export function maybeMarkText({ was, now, kept, isMoved }: MaybeMark): string {
-  const isOne = now.length === 1;
-  const them = isOne ? 'it' : 'them';
-  const why = isMoved
-    ? `The format writes ${quoted([...new Set(was)])} at another place than the file has it. So ${quoted(now)} can be text that the format writes, or text of an item`
-    : `The format writes ${quoted(was)} there, and the file has ${quoted(now)} in its place. ${isOne ? 'That' : 'Those'} can be the text of the format with other words, or text of an item`;
+export function maybeMarkText(mark: MaybeMark): string {
+  const { now, kept, isMore } = mark;
+  const them = now.length === 1 ? 'it' : 'them';
   const lacks =
     kept.length === 0
       ? ''
       : ` The file lacks ${quoted(kept)}, which ${kept.length === 1 ? 'stays' : 'stay'} in the project.`;
-  return `${why}, and nothing tells which.${lacks} To change what the format writes, change its section layout or its separator. To take ${them} in as text, put ${them} in the item in the project.`;
+  const toAdd = isMore ? ' To add a section, add an item in the project.' : '';
+  return `${canBe(mark)}, and nothing tells which.${lacks}${toAdd} To change what the format writes, change its section layout or its separator. To take ${them} in as text, put ${them} in the item in the project.`;
 }

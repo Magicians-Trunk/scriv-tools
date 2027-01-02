@@ -2,6 +2,9 @@
 import type { BinderItem } from '../binder/binder-item.ts';
 import { maybeMarkText, wordsOfMark } from '../compile/changed-marks.ts';
 import type { ChangedMark } from '../compile/changed-marks.ts';
+import type { GoneMark } from '../compile/gone-marks.ts';
+import { layoutReasons } from '../compile/no-map-back.ts';
+import { reasonText } from '../compile/reason-text.ts';
 import type { EmptyLines } from './held-lines.ts';
 import type { HeldChange } from './held-changes.ts';
 import type { LeftOutItem, LeftOutPart } from './left-out-parts.ts';
@@ -52,19 +55,44 @@ export const lossLine = (
 export const markLine = (file: string, mark: ChangedMark, items: readonly string[]) =>
   `${file}: a change beside ${items.join(' and ')} stays out. ${maybeMarkText(wordsOfMark(mark))}`;
 
+/** What to know of text of the format that the file has no more, beside some items. */
+export const goneMarkLine = (
+  file: string,
+  { words, part }: Pick<GoneMark, 'words' | 'part'>,
+  items: readonly string[],
+): string =>
+  `${file}: the file lacks "${words}" beside ${items.join(' and ')}, and the compile writes it again. ${layoutReasons(part).map(reasonText).join(' ')}`;
+
+/** What of a file an ingest leaves out beside the text of an item, in words: other words, and fewer. */
+const otherPart = ({ other, gone }: Pick<LeftOutPart, 'other' | 'gone'>, holder: string) => [
+  ...(other.length > 0
+    ? [`The file has other words there, which stay out too: ${quoted(other)}.`]
+    : []),
+  ...(gone.length > 0 ? [`The file lacks these words of ${holder}: ${quoted(gone)}.`] : []),
+];
+
 /** What the report says of an item that the compile leaves out, whose text the file holds still. */
 export function leftOutLine(file: string, { item, other, gone }: LeftOutPart): string {
   const where = whereOf(item);
   return [
     `${file}: it holds the text of ${quotedItem(item)}, which is ${where}. So the ingest does not add that text again.`,
-    ...(other.length > 0
-      ? [`The file has other words there, which stay out too: ${quoted(other)}.`]
-      : []),
-    ...(gone.length > 0
-      ? [`The file lacks these words of the item, which the item keeps: ${quoted(gone)}.`]
-      : []),
+    ...otherPart({ other, gone }, 'the item, which the item keeps'),
   ].join(' ');
 }
+
+/** What the report says of a file that holds the text of items in the Trash, and of no other item. */
+export const trashedLine = (
+  file: string,
+  items: readonly BinderItem[],
+  part: Pick<LeftOutPart, 'other' | 'gone'>,
+): string =>
+  [
+    `${file}: it holds the text of ${items.map(quotedItem).join(' and ')}, which ${items.length === 1 ? 'is' : 'are'} in the Trash. So the ingest does not add that text again. To take the file in, move ${items.length === 1 ? 'the item' : 'the items'} out of the Trash.`,
+    ...otherPart(
+      part,
+      items.length === 1 ? 'the item, which the item keeps' : 'the items, which the items keep',
+    ),
+  ].join(' ');
 
 /** What to say of the quotes that the compile writes as one, or nothing with none. */
 export const quoteWords = ({ quotes }: HeldChange): string[] =>

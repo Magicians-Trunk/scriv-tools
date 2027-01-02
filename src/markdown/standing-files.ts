@@ -9,6 +9,7 @@ import type { AlignedFile } from '../compile/file-sections.ts';
 import type { LineStep } from '../compile/aligned-lines.ts';
 import { comparedFiles } from '../compile/compared-files.ts';
 import type { CompiledFile } from '../compile/compile-files.ts';
+import { goneMarks, withLayoutEnds } from '../compile/gone-marks.ts';
 import { withLineBreaks } from '../compile/section-breaks.ts';
 import { unsureLosses } from '../compile/unsure-places.ts';
 import type { EditingModel } from '../edit/editable.ts';
@@ -19,7 +20,14 @@ import type { HeldReading } from './block-words.ts';
 import { FileCompiles } from './file-compiles.ts';
 import { naming } from './file-naming.ts';
 import { textsOf } from './front-holder.ts';
-import { besideLine, inPlaceLine, lossLine, markLine, quotedItem } from './held-words.ts';
+import {
+  besideLine,
+  goneMarkLine,
+  inPlaceLine,
+  lossLine,
+  markLine,
+  quotedItem,
+} from './held-words.ts';
 import { withLeftOut } from './left-out-model.ts';
 import { allTaken } from './left-out-compile.ts';
 import type { AllTaken, Reading } from './left-out-compile.ts';
@@ -41,6 +49,8 @@ export interface StandingFile {
   left: string[];
   /** The lines of those changes, which the text lacks. */
   out: string[];
+  /** The text of the format that the file has no more, and that the compile writes again, in words. */
+  rewritten: string[];
   /** What to know of a change that comes in beside the place of an item that is left out, in words. */
   standing: string[];
 }
@@ -77,7 +87,7 @@ async function leftOutItems(
 }
 
 /** What a file holds of the items that the compile leaves out, by the compile that takes them all. */
-interface HeldLines extends Omit<StandingFile, 'leftOut'> {
+interface HeldLines extends Omit<StandingFile, 'leftOut' | 'rewritten'> {
   /** The items whose words it has, where nothing of the item is as the compile writes it. */
   changed: LeftOutPart[];
   /** The items whose text it has, by their binder IDs. */
@@ -179,7 +189,7 @@ function standingAlone(
   compiled: string,
 ): StandingFile {
   const wraps = naming(name, () => wrapsTaken(held, name, raw, compiled));
-  return { text: wraps.spaced, wraps, leftOut: [], left: [], out: [], standing: [] };
+  return { text: wraps.spaced, wraps, leftOut: [], left: [], out: [], rewritten: [], standing: [] };
 }
 
 /** The file with the lines again that went from it, where nothing tells which item lost them. */
@@ -293,7 +303,7 @@ export async function standingFiles(
     }
     const { changed: others, has, ...rest } = found;
     const items = leftOut.get(name)!.filter(({ id }) => has.includes(id));
-    const whole = { ...rest, text: parted(marked, rest.text), leftOut: [] };
+    const whole = { ...rest, text: parted(marked, rest.text), leftOut: [], rewritten: [] };
     // A line of the format can move from such an item to another one.
     const kept = withoutChangedMarks(name, whole, marked, named);
     const { text, leftOut: parts } =
@@ -305,7 +315,11 @@ export async function standingFiles(
   for (const [name, file] of files) {
     const marked = await result.compiles.marked(name);
     const marksKept = withoutChangedMarks(name, file, marked, named);
-    files.set(name, withoutUnsureLosses(name, marksKept, marked, named));
+    const ended = withLayoutEnds(marked, marksKept.text, alignedFile(marked, marksKept.text));
+    const settled = withoutUnsureLosses(name, { ...marksKept, text: ended.text }, marked, named);
+    const gone = [...ended.gone, ...goneMarks(marked, alignedFile(marked, settled.text))];
+    const rewritten = gone.map((mark) => goneMarkLine(name, mark, mark.items.map(named)));
+    files.set(name, { ...settled, rewritten });
   }
   return { ...result, files };
 }
