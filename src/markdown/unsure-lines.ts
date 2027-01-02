@@ -7,7 +7,8 @@ import { isBetween } from '../compile/file-sections.ts';
 import { likeness } from '../compile/aligned-lines.ts';
 import type { LineStep } from '../compile/aligned-lines.ts';
 import type { AlignedFile } from '../compile/file-sections.ts';
-import { HASHES, tellingOf } from '../compile/placed-lines.ts';
+import { goneWords, isFrom } from '../compile/gone-words.ts';
+import { GAPS, HASHES, startsAs, tellingOf } from '../compile/placed-lines.ts';
 import type { PlacedLine } from '../compile/placed-lines.ts';
 
 export const withoutHashes = (words: string) => words.replace(HASHES, '');
@@ -61,9 +62,9 @@ function besideStep(
 export interface Unsure {
   /** The lines that stay out. */
   out: Map<number, Set<string>>;
-  /** The lines that come in, as the change to a line beside the place of such an item. */
+  /** The lines that come in, where the file holds no line of such an item and they can be of it. */
   near: Map<number, Set<string>>;
-  /** The lines with the words that the layout of such an item writes, which are in its place. */
+  /** The lines that are in the place of such an item, as its layout or its own words tell. */
   own: Map<number, string>;
   /** The lines with the title of such an item, whose layout writes none now. */
   titles: Set<number>;
@@ -74,44 +75,62 @@ function add(lines: Map<number, Set<string>>, line: number, item: string): void 
   lines.set(line, (lines.get(line) ?? new Set()).add(item));
 }
 
-/** Takes the lines beside the place of an item that the file has no line of. */
-function takeAbsent(
-  aligned: AlignedFile,
+/** How much of the words of a line stands in a line of an item where it is that line with an edit. */
+const MOST = 0.5;
+
+/** The file beside its compile, with the words that went from it and the lines that only moved. */
+interface Reading extends AlignedFile {
+  /** Whether a line that came has words that went from an item that compiles, so that it is not new. */
+  isMoved: (line: number) => boolean;
+}
+
+/** An item that the compile leaves out and that the file holds no line of. */
+interface LackedItem {
+  item: string;
+  /** Its lines, as the compile would write them. */
+  own: readonly PlacedLine[];
+}
+
+/** Takes the lines that came or changed where an item can stand that the file holds no line of. */
+function takeLacked(
+  { was, now, isMoved }: Reading,
   unsure: Unsure,
-  { item, first, sides }: { item: string; first: PlacedLine; sides: readonly Beside[] },
+  { item, own }: LackedItem,
+  { came, changed }: Beside,
 ): void {
-  const { was, now } = aligned;
-  const telling = tellingOf(first);
-  const own = was.filter((line) => line.item === item && !line.isBreak);
+  const [first] = own;
+  const telling = tellingOf(first!);
   if (telling === 'heading') {
     return;
   }
-  const isBeside = sides.some(({ came }) => came.some((line) => !now[line]!.isBreak));
-  for (const { came, changed } of sides) {
-    const lines = came.toSorted((a, b) => a - b).filter((line) => !now[line]!.isBreak);
-    // Text below a heading that came is a new section. Where other new text stands above the heading, the
-    // section stays out with it, since that text has no other place once the section is in.
-    const isHeaded = lines.slice(0, 1).some((line) => HASHES.test(now[line]!.words));
-    const from =
-      telling === 'nothing'
-        ? Number(isHeaded) * lines.length
-        : lines.findIndex((line) => now[line]!.words.startsWith(first.layout));
-    for (const line of from < 0 ? [] : lines.slice(from)) {
-      if (telling === 'nothing') {
-        add(unsure.out, line, item);
-      } else {
-        unsure.own.set(line, item);
-      }
+  const lines = came.toSorted((a, b) => a - b).filter((line) => !now[line]!.isBreak);
+  const isOwn = (line: number) => {
+    const { words } = now[line]!;
+    return telling === 'layout'
+      ? startsAs(words, first!.layout)
+      : own.some((each) => likeness(each.words, words) > MOST);
+  };
+  const from = lines.findIndex((line) => !isMoved(line) && isOwn(line));
+  // Text below a heading that came is a new section.
+  const heading = lines.findIndex((line) => HASHES.test(now[line]!.words));
+  for (const [at, line] of lines.entries()) {
+    if (isMoved(line)) {
+      continue;
     }
-    for (const step of changed) {
-      const { words } = now[step.now]!;
-      if (likeness(was[step.was]!.words, words) > 0) {
-        continue;
-      }
-      // Beside new text, a line that changed can be the new one, and the new one the change.
-      const isLike = own.some((line) => likeness(line.words, words) > 0);
-      const isMixed = telling === 'nothing' && (isBeside || isLike);
-      add(isMixed ? unsure.out : unsure.near, step.now, item);
+    if (from >= 0 && at >= from) {
+      unsure.own.set(line, item);
+    } else if (telling === 'nothing' && (heading < 0 || at < heading)) {
+      add(unsure.near, line, item);
+    }
+  }
+  for (const step of changed) {
+    if (likeness(was[step.was]!.words, now[step.now]!.words) > 0) {
+      continue;
+    }
+    if (telling === 'nothing' && isOwn(step.now)) {
+      unsure.own.set(step.now, item);
+    } else {
+      add(unsure.near, step.now, item);
     }
   }
 }
@@ -122,7 +141,7 @@ const isGap = (was: readonly PlacedLine[], step: LineStep): boolean =>
 
 /** Takes the lines right above the first line of an item, where nothing stands between. */
 function takeAbove(
-  { was, now, steps }: AlignedFile,
+  { was, now, steps, isMoved }: Reading,
   unsure: Unsure,
   { item, first, at, title }: { item: string; first: PlacedLine; at: number; title?: string },
 ): void {
@@ -131,6 +150,10 @@ function takeAbove(
   }
   const above = steps.slice(0, at).toReversed();
   const [next] = above;
+  // More than one empty line stands between two sections alone.
+  if (next?.kind === 'came' && now[next.now]!.words === GAPS.emptyLines) {
+    return;
+  }
   // Of two line breaks around new lines, each can be the one between the two sections.
   const isPastBreak = next?.kind === 'same' && isBetween(was[next.was]!);
   const came = isPastBreak ? above.slice(1) : above;
@@ -150,7 +173,7 @@ function takeAbove(
     unsure.titles.add(lowest);
     return;
   }
-  lines.forEach((line) => add(unsure.out, line, item));
+  lines.filter((line) => !isMoved(line)).forEach((line) => add(unsure.out, line, item));
 }
 
 /** Takes the lines of a new section below the text of an item, from its heading on. */
@@ -169,14 +192,14 @@ function takeNewSection({ was, now, steps }: AlignedFile, unsure: Unsure, item: 
  * The lines at an end of a section that can be of an item with no place: those that the compile lacks, and
  * beside them those with other words than the compile's.
  */
-function edgeLines({ was, now, steps }: AlignedFile): number[] {
+function edgeLines({ was, now, steps }: AlignedFile): Beside {
   const there = steps.filter(({ kind }) => kind !== 'absent');
   const isOther = (
     step: LineStep | undefined,
   ): step is Extract<LineStep, { kind: 'came' | 'changed' }> =>
     step?.kind === 'came' ||
     (step?.kind === 'changed' && likeness(was[step.was]!.words, now[step.now]!.words) === 0);
-  const lines: number[] = [];
+  const edges: Beside = { came: [], changed: [] };
   for (let at = 0; at < there.length; at += 1) {
     let end = at;
     while (isOther(there[end])) {
@@ -187,12 +210,12 @@ function edgeLines({ was, now, steps }: AlignedFile): number[] {
       step === undefined || step.kind === 'came' ? undefined : was[step.was]!.section,
     );
     if (sections[0] !== sections[1] && run.some(({ kind }) => kind === 'came')) {
-      const words = run.map((step) => step.now);
-      lines.push(...words.filter((line) => !now[line]!.isBreak));
+      edges.came.push(...run.flatMap((step) => (step.kind === 'came' ? [step.now] : [])));
+      edges.changed.push(...run.filter((step) => step.kind === 'changed'));
     }
     at = end;
   }
-  return lines;
+  return edges;
 }
 
 /**
@@ -200,15 +223,18 @@ function edgeLines({ was, now, steps }: AlignedFile): number[] {
  *
  * @param aligned - The file beside the compile that takes the items too.
  * @param titles - The title of each item, by its binder ID.
- * @param placeless - The first line of each item that has no place in that compile.
+ * @param placeless - The lines of each item that has no place in that compile.
  */
 export function unsureLines(
   aligned: AlignedFile,
   titles: ReadonlyMap<string, string | undefined>,
-  placeless: readonly PlacedLine[],
+  placeless: readonly (readonly PlacedLine[])[],
 ): Unsure {
   const { was, now, steps } = aligned;
   const first = firstLines(was);
+  const gone = [...goneWords(aligned).values()];
+  const isMoved = (line: number) => gone.some((words) => isFrom(now[line]!.words, words));
+  const reading: Reading = { ...aligned, isMoved };
   const unsure: Unsure = { out: new Map(), near: new Map(), own: new Map(), titles: new Set() };
   for (const [at, step] of steps.entries()) {
     const line = step.kind === 'came' ? undefined : was[step.was]!;
@@ -220,24 +246,21 @@ export function unsureLines(
       const last = steps.findLastIndex(
         (each) => 'was' in each && was[each.was]!.section === line.section,
       );
-      const own = new Set(was.flatMap((each) => (each.item === item ? [each.words] : [])));
-      const sides = [besideStep(aligned, at, -1, own), besideStep(aligned, last, 1, own)];
-      takeAbsent(aligned, unsure, { item, first: line, sides });
+      const own = was.filter((each) => each.item === item && !each.isBreak);
+      const words = new Set(own.map((each) => each.words));
+      const beside = [besideStep(aligned, at, -1, words), besideStep(aligned, last, 1, words)];
+      beside.forEach((side) => takeLacked(reading, unsure, { item, own }, side));
       continue;
     }
-    takeAbove(aligned, unsure, { item, first: line, at, title: titles.get(item) });
+    takeAbove(reading, unsure, { item, first: line, at, title: titles.get(item) });
     takeNewSection(aligned, unsure, item);
   }
+  const edges = edgeLines(aligned);
   const came = steps.flatMap((step) => (step.kind === 'came' ? [step.now] : []));
-  for (const line of placeless) {
-    const telling = tellingOf(line);
-    if (telling === 'nothing') {
-      edgeLines(aligned).forEach((each) => add(unsure.out, each, line.item!));
-    } else if (telling === 'layout') {
-      came
-        .filter((each) => now[each]!.words.startsWith(line.layout))
-        .forEach((each) => unsure.own.set(each, line.item!));
-    }
+  for (const own of placeless) {
+    const isTold = tellingOf(own[0]!) === 'layout';
+    const beside = isTold ? { came, changed: [] } : edges;
+    takeLacked(reading, unsure, { item: own[0]!.item!, own }, beside);
   }
   return unsure;
 }

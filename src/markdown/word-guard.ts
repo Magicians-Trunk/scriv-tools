@@ -16,8 +16,8 @@ import type { HeldFiles } from './held-files.ts';
 import { heldStyle } from './held-styles.ts';
 import { styleRoles } from './style-mapping.ts';
 import type { StyleRoles } from './style-mapping.ts';
-import { count, otherwise } from './word-counts.ts';
-import type { WordCounts } from './word-counts.ts';
+import { count, otherwise } from '../compile/word-counts.ts';
+import type { WordCounts } from '../compile/word-counts.ts';
 import { withoutFiles } from './without-files.ts';
 
 /** The words of a text. A note is no part of the text around it. */

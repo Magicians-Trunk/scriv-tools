@@ -44,6 +44,16 @@ const LINE = /[^\n]+/g;
 /** The marks of a heading, which say how deep its item is in the binder. */
 export const HASHES = /^#+ +/;
 
+/** A number of an item, such as `2.1`, which goes by its place. */
+const NUMBER = /\d+(?:\.\d+)*/g;
+
+/** A text with each number in it the same, as the number that a layout writes goes by the item's place. */
+export const withoutNumbers = (text: string): string => text.replaceAll(NUMBER, '0');
+
+/** Whether a line starts as a layout starts the lines of its items, whatever number the layout writes. */
+export const startsAs = (words: string, layout: string): boolean =>
+  withoutNumbers(words).startsWith(withoutNumbers(layout));
+
 /** The lines of a text that have words, with each gap between two of them that says where a section ends. */
 export function linesIn(text: string): FileLine[] {
   const lines: FileLine[] = [];
@@ -76,6 +86,7 @@ export function placedLines({ text, marks }: BoundText): PlacedLine[] {
       (mark) =>
         mark.kind === 'source' ||
         mark.kind === 'field' ||
+        mark.kind === 'note' ||
         (mark.kind === 'heading' && mark.part === 'title'),
     )
     .filter(({ start, end }) => start < end)

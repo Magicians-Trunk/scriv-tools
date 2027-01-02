@@ -394,12 +394,16 @@ const of = (texts: readonly string[], { start, end }: BlockPlace): readonly stri
 /** The blocks of one part of both texts, lined up. */
 function alignedPart({ was, now, other: own }: BlocksPart, texts: BlockTexts): AlignedLine[] {
   const { key, other } = texts;
-  const lines = alignParagraphs(
-    of(texts.was, was),
-    of(texts.now, now),
-    { was: of(key.was, was), now: of(key.now, now) },
-    other && own && { now: of(other.now, own), key: of(other.key, own) },
-  );
+  const both = { was: of(texts.was, was), now: of(texts.now, now) };
+  const keys = { was: of(key.was, was), now: of(key.now, now) };
+  const isSame =
+    both.was.length === both.now.length &&
+    both.was.every((text, at) => text === both.now[at] && keys.was[at] === keys.now[at]);
+  if (isSame) {
+    return both.was.map((_, at) => ({ was: was.start + at, now: now.start + at }));
+  }
+  const beside = other && own && { now: of(other.now, own), key: of(other.key, own) };
+  const lines = alignParagraphs(both.was, both.now, keys, beside);
   return lines.map((line) => ({
     ...(line.was === undefined ? {} : { was: line.was + was.start }),
     ...(line.now === undefined ? {} : { now: line.now + now.start }),

@@ -34,9 +34,9 @@ export const besideLine = (
 ): string =>
   `${file}: ${quoted(words)} ${words.length === 1 ? 'stays' : 'stay'} out. Nothing tells whether ${words.length === 1 ? 'it is' : 'they are'} new text of ${beside}, or other words of ${outItems(items)}. To take the text in, put it in the item in the project.`;
 
-/** What to know of words of a file that take the place of text beside such an item, as `besideLine` says it. */
+/** What to know of words that come in where the file holds no line of such an item, as `besideLine` says it. */
 export const inPlaceLine: typeof besideLine = (file, words, beside, items) =>
-  `${file}: ${quoted(words)} ${words.length === 1 ? 'counts' : 'count'} as a change to ${beside}. Right beside it is the place of ${outItems(items)}. The file has no line of that item as it was.`;
+  `${file}: ${quoted(words)} ${words.length === 1 ? 'counts' : 'count'} as text of ${beside}. The file holds no line of ${outItems(items)}. If ${words.length === 1 ? 'it is' : 'they are'} other words of ${items.length === 1 ? 'that item' : 'one of those items'}, move ${words.length === 1 ? 'it' : 'them'} there in the project.`;
 
 /** Why words that went from a file stay in the project, where each of some items can have lost them. */
 export const lossLine = (
@@ -45,10 +45,6 @@ export const lossLine = (
   items: readonly string[],
 ): string =>
   `${file}: ${quoted(words)} went from the file, and ${items.join(' and ')} have those words side by side. Nothing tells which one lost them, so the project keeps them. To take them out, change the item in the project.`;
-
-/** Why the changes of a file stay out, where they would put words in another item than their lines are of. */
-export const movedWordsLine = (file: string, words: readonly string[]): string =>
-  `${file}: its changes stay out, since the project would hold these words in another item than the file has them in: ${words.join(', ')}.`;
 
 /** What the report says of an item that the compile leaves out, whose text the file holds still. */
 export function leftOutLine(file: string, { item, other, gone }: LeftOutPart): string {

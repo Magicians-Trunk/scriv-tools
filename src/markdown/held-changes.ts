@@ -240,8 +240,8 @@ function withChanges(
   // A run of changed blocks ends at a block that stays, or at a break between two sections.
   const ends = [
     ...pairs,
-    ...cuts.flatMap((cut) => (stays.has(cut.was) ? [] : [[cut.was, cut.now] as const])),
-  ].toSorted(([a], [b]) => a - b);
+    ...cuts.flatMap((cut) => (stays.get(cut.was) === cut.now ? [] : [[cut.was, cut.now] as const])),
+  ].toSorted(([a, b], [c, d]) => a - c || b - d);
   ends.push([was.length, now.length]);
   const top = compiled.slice(0, was[0]?.start ?? compiled.length);
   const text: BothTexts = { compiled: top, written: top };

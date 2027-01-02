@@ -4,8 +4,9 @@ import { isBetween } from './file-sections.ts';
 import type { AlignedFile } from './file-sections.ts';
 import { likeness } from './aligned-lines.ts';
 import type { LineStep } from './aligned-lines.ts';
-import { tellingOf } from './placed-lines.ts';
-import type { PlacedLine } from './placed-lines.ts';
+import { GAPS, tellingOf } from './placed-lines.ts';
+import type { FileLine, PlacedLine } from './placed-lines.ts';
+import { goneWords, isFrom } from './gone-words.ts';
 
 /** Lines that went from the file, and that more than one item can have lost. */
 export interface UnsureLoss {
@@ -157,5 +158,89 @@ export function unsureArrivals(aligned: AlignedFile): UnsureArrival[] {
         items: [...new Set(items)],
       },
     ];
+  });
+}
+
+/** New lines at the border of two sections, where nothing tells which of the two they are of. */
+export interface UnsureBorder {
+  /** Where the lines stand in the file. */
+  now: BlockPlace;
+  /** The items above and below them, by their binder IDs. */
+  items: [above: string, below: string];
+}
+
+/**
+ * The lines that came between two sections, where the gap between the sections can be the one above the
+ * lines or the one below them. So they can be the end of the one section or the start of the other. So can
+ * other words in the place of a line that stands on both sides of the border.
+ */
+export function unsureBorders(aligned: AlignedFile): UnsureBorder[] {
+  const { was, now, steps } = aligned;
+  const gone = goneWords(aligned);
+  return steps.flatMap((step, at): UnsureBorder[] => {
+    if (step.kind !== 'same' && step.kind !== 'changed') {
+      return [];
+    }
+    const start = was[step.was]!;
+    const hasGap = was[step.was - 1]?.isBreak === true;
+    const last = was[step.was - (hasGap ? 2 : 1)];
+    if (
+      last === undefined ||
+      last.section === start.section ||
+      last.item === undefined ||
+      start.item === undefined ||
+      tellingOf(start) !== 'nothing'
+    ) {
+      return [];
+    }
+    const gap = hasGap ? was[step.was - 1]!.words : '';
+    const end = steps
+      .slice(0, at)
+      .findLastIndex((each) => 'was' in each && !was[each.was]!.isBreak);
+    const above = steps[end];
+    if (
+      above === undefined ||
+      !('now' in above) ||
+      above.kind === 'came' ||
+      was[above.was] !== last
+    ) {
+      return [];
+    }
+    const lines = steps
+      .slice(end + 1, at)
+      .flatMap((each) => ('now' in each ? [now[each.now]!] : []));
+    // Each line with the gap above it, and the gap below the last one.
+    const words = lines.filter(({ isBreak }) => !isBreak);
+    const gapAbove = (line: FileLine | undefined) => {
+      const before = line === undefined ? lines.at(-1) : lines[lines.indexOf(line) - 1];
+      return before?.isBreak ? before.words : '';
+    };
+    const all = [...words, undefined].map(gapAbove);
+    // More than one empty line stands between two sections alone.
+    const border = all.includes(GAPS.emptyLines) ? GAPS.emptyLines : gap;
+    const gaps = all.map((each) => each === border);
+    const unsure = words
+      .slice(gaps.indexOf(true), Math.max(0, gaps.lastIndexOf(true)))
+      .filter(({ words: line }) =>
+        [last, start].every(({ section }) => !isFrom(line, gone.get(section))),
+      );
+    // Of the same line at the end of the one section and the start of the other, the file can have either.
+    const isReplaced = (each: LineStep) =>
+      each.kind === 'changed' &&
+      last.words === start.words &&
+      likeness(start.words, now[each.now]!.words) === 0;
+    const named = [
+      ...(isReplaced(above) ? [now[above.now]!] : []),
+      ...unsure,
+      ...(isReplaced(step) ? [now[step.now]!] : []),
+    ];
+    return named.length === 0
+      ? []
+      : [
+          {
+            now: { start: named[0]!.start, end: named.at(-1)!.end },
+            items: [last.item, start.item],
+          },
+        ];
   });
 }

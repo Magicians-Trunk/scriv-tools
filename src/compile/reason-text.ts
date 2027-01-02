@@ -76,8 +76,6 @@ export function reasonText(noMapBack: NoMapBack): string {
     case 'style-unclosed':
     case 'styles-alike':
       return styleText(noMapBack);
-    case 'left-out':
-      return `The option ${OPTION_NAMES[noMapBack.option]} of the Options tab leaves text out. ${withFix('To compile the text, turn the option off', 'common-settings')}`;
     case 'smart-punctuation':
       return `The option Convert "Smart" punctuation to "dumb" punctuation makes curly quotes, dashes and ellipses plain text. ${withFix("To keep them, turn the option off in the format's Transformations pane", 'transformations')}`;
     case 'layout-text':
@@ -105,6 +103,7 @@ export function reasonText(noMapBack: NoMapBack): string {
     case 'unsure-link':
     case 'link-title':
       return choiceText(noMapBack);
+    case 'left-out':
     case 'title-case':
     case 'titles-off':
     case 'uppercased-words':
@@ -130,6 +129,7 @@ export function reasonText(noMapBack: NoMapBack): string {
     case 'footnote-half':
     case 'paragraph-half':
     case 'words-half':
+    case 'words-astray':
     case 'maybe-moved':
     case 'comment-places':
       return footnoteText(noMapBack);
@@ -223,10 +223,12 @@ function fileText(
   }
 }
 
-/** What a layout loses of a change, with the setting that keeps it. */
+/** What a layout or an option loses of a change, with the setting that keeps it. */
 // oxlint-disable-next-line typescript/consistent-return -- each reason has a case, so the type check fails on a new reason with none.
-function lossText(noMapBack: LayoutLoss): string {
+function lossText(noMapBack: LayoutLoss | Because<'left-out'>): string {
   switch (noMapBack.reason) {
+    case 'left-out':
+      return `The option ${OPTION_NAMES[noMapBack.option]} of the Options tab leaves text out. ${withFix('To compile the text, turn the option off', 'common-settings')}`;
     case 'title-case':
       return `The layout "${noMapBack.layout}" writes titles in capitals or small letters, so the title lost its case. ${withFix('To keep the case, set the Title Case of the layout to Normal', 'title-options')}`;
     case 'titles-off':
@@ -308,6 +310,7 @@ function footnoteText(
     | 'footnote-half'
     | 'paragraph-half'
     | 'words-half'
+    | 'words-astray'
     | 'maybe-moved'
     | 'comment-places'
   >,
@@ -320,15 +323,17 @@ function footnoteText(
     case 'footnote-in-words':
       return "A title and a synopsis hold words alone, so a footnote has no place in them. To keep the footnote, move its marker into the item's text.";
     case 'paragraph-half':
-      return "This paragraph moved between two items, or into a new document, and the change at its other place can't map back. So neither place changes, and the paragraph stays where it was.";
+      return "This paragraph moved between two items, or into a new document, and the change at its other place can't map back. So neither place changes, and the paragraph stays where it was. To move it, move it in the project.";
     case 'words-half':
-      return "Words of this change may have moved to or from another place, and the change there can't map back. So neither place changes.";
+      return "Words of this change may have moved to or from another place, and the change there can't map back. So neither place changes. To take the change in, make it at both places in the project.";
+    case 'words-astray':
+      return `With this change, these words would not go where the file has them: ${noMapBack.words.join(', ')}. To take the change in, make it in the item in the project.`;
     case 'maybe-moved':
-      return `"${noMapBack.was}" and "${noMapBack.now}" share words, so they may be one paragraph that moved. The change at one of its places can't map back, so neither place changes.`;
+      return `"${noMapBack.was}" and "${noMapBack.now}" share words, so they may be one paragraph that moved. The change at one of its places can't map back, so neither place changes. To take the change in, make it at both places in the project.`;
     case 'comment-places':
       return `The words "${noMapBack.words}" of the ${noteKind(noMapBack)} "${noMapBack.comment}" are not where they were, and the files do not show where the ${noteKind(noMapBack)} goes. So no place changes, and the ${noteKind(noMapBack)} stays on its words.`;
     case 'footnote-half':
-      return "This footnote moved between two items, and the change to the other item can't map back. So neither item changes, and the footnote stays where it was.";
+      return "This footnote moved between two items, and the change to the other item can't map back. So neither item changes, and the footnote stays where it was. To move it, move it in the project.";
     case 'footnote-elsewhere':
       return "This footnote is not in one paragraph of the item's own text. It has more than one paragraph, or it is in another document that the item includes, in the item's notes or in another footnote. To change it, change it there in the project.";
     case 'after-footnotes':

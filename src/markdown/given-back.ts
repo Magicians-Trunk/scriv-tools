@@ -4,28 +4,13 @@
  * the file. So the file's changes stay out, and the result says so.
  */
 import * as path from 'pathe';
-import { applyChangeSet } from '../compile/apply-change-set.ts';
 import type { ChangeSet } from '../compile/change-set.ts';
-import { documentsWith } from '../compile/changed-model.ts';
 import { withLineBreaks } from '../compile/section-breaks.ts';
 import type { ScrivenerModel } from '../project/model.ts';
 import { changedAgain } from './held-files.ts';
 import type { HeldFiles } from './held-files.ts';
-import { misplacedWords } from './misplaced-words.ts';
-import { movedWordsLine } from './held-words.ts';
+import { withSet } from '../compile/with-set.ts';
 import { withoutFiles } from './without-files.ts';
-
-/** The model with the change set in it. The model itself stays as it is. */
-export function withSet(model: ScrivenerModel, set: ChangeSet): ScrivenerModel {
-  const { binder, styles } = model.project;
-  const project = { ...model.project, binder: structuredClone(binder), styles: [...styles] };
-  const changes = applyChangeSet({ project, documents: model.documents }, set, model.project);
-  const documents = documentsWith(model.documents, {
-    text: (id, part = 'content') => changes.get(id)?.[part],
-    synopsis: (id) => changes.get(id)?.synopsis,
-  });
-  return { ...model, project, documents };
-}
 
 /**
  * A change set without the changes of each file that the project would compile otherwise than
@@ -66,32 +51,17 @@ export async function givingBack(
     ...held,
     texts,
   });
-  const misplaced = new Map<string, string[]>();
-  for (const file of taken) {
-    // The words of a file with placeholders stand otherwise in its lines than in the compile.
-    const words =
-      again.has(file) || held.asWritten.has(file)
-        ? []
-        : misplacedWords(held.marked.get(file)!, held.changed.get(file)!, marked.get(file)!);
-    if (words.length > 0) {
-      misplaced.set(file, words);
-    }
-  }
-  const out = new Set([...again, ...misplaced.keys()]);
   return {
-    set: withoutFiles(set, out),
-    left: [
-      ...[...again].map(
-        (file) =>
-          `${path.relative(root, file)}: its changes stay out, since the project would compile them otherwise than the file says. So each later ingest would find a change.`,
-      ),
-      ...[...misplaced].map(([file, words]) => movedWordsLine(path.relative(root, file), words)),
-    ],
+    set: withoutFiles(set, again),
+    left: [...again].map(
+      (file) =>
+        `${path.relative(root, file)}: its changes stay out, since the project would compile them otherwise than the file says. So each later ingest would find a change.`,
+    ),
     // A file whose changes stay out compiles as the project had it.
     compiled: new Map(
       [...marked].map(([file, each]) => [
         file,
-        out.has(file) ? asItWas(file) : withLineBreaks(each),
+        again.has(file) ? asItWas(file) : withLineBreaks(each),
       ]),
     ),
   };

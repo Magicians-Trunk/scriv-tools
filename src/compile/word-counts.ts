@@ -1,5 +1,5 @@
 /** The words of texts, counted to compare what a file changed with what the project would change. */
-import { wordPlaces } from './text-words.ts';
+import { wordPlaces } from '../markdown/text-words.ts';
 
 /** How many times a text holds each word, or how many more times than another does. */
 export type WordCounts = Map<string, number>;

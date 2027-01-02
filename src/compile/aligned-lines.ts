@@ -2,7 +2,7 @@
  * Which line of a file each line of its compile is now. The compile's own lines say which item each
  * is of, so the lines of the file go by their places, and not by a search for their words.
  */
-import { GAPS, HASHES } from './placed-lines.ts';
+import { GAPS, HASHES, withoutNumbers } from './placed-lines.ts';
 import type { FileLine, PlacedLine } from './placed-lines.ts';
 
 /**
@@ -50,9 +50,55 @@ export function likeness(one: string, other: string): number {
   return shared === 0 ? 0 : (2 * shared) / (words.length + others.length);
 }
 
-/** What a line costs that changed. */
-const changedCost = (was: PlacedLine, now: FileLine): number =>
-  COST.changed - Math.round(ALIKE * likeness(was.words, now.words));
+/** The words of a line by their numbers, each once, and how many the line has. */
+interface LineWords {
+  numbers: readonly number[];
+  count: number;
+  /** What the layout writes before the text in a line of the compile, or a line of the file, with no numbers. */
+  alike: string;
+}
+
+/** The words of the lines of both texts in a part, each line split once. */
+interface TextsWords {
+  was: readonly LineWords[];
+  now: readonly LineWords[];
+  /** How many words there are. */
+  size: number;
+}
+
+/** The words of some lines of both texts, where each word has the same number in all of them. */
+function wordsIn(was: readonly PlacedLine[], now: readonly FileLine[]): TextsWords {
+  const numbers = new Map<string, number>();
+  const numberOf = (word: string) => {
+    const number = numbers.get(word) ?? numbers.size;
+    numbers.set(word, number);
+    return number;
+  };
+  const read = (words: string, alike: string): LineWords => {
+    const all = wordsOf(words).map(numberOf);
+    return { numbers: [...new Set(all)], count: all.length, alike: withoutNumbers(alike) };
+  };
+  const old = was.map(({ words, before }) => read(words, before));
+  const next = now.map(({ words }) => read(words, words));
+  return { was: old, now: next, size: numbers.size };
+}
+
+/**
+ * What a line costs that changed, as `likeness` says it of the words of both lines.
+ *
+ * @param was - The words of the line in the compile.
+ * @param now - The words of the line in the file.
+ * @param lastIn - The last line of the compile that has each word. It is `line` for the words of `was`.
+ * @param line - The line of the compile.
+ */
+function changedCost(was: LineWords, now: LineWords, lastIn: Int32Array, line: number): number {
+  let shared = 0;
+  for (const word of now.numbers) {
+    shared += lastIn[word] === line ? 1 : 0;
+  }
+  const alike = shared === 0 ? 0 : (2 * shared) / (was.count + now.count);
+  return COST.changed - Math.round(ALIKE * alike);
+}
 
 /** Which lines of both texts start a section: a heading, or what a layout writes before its text. */
 interface Starts {
@@ -64,12 +110,14 @@ interface Starts {
 function startsOf(was: readonly PlacedLine[], now: readonly FileLine[]): Starts {
   const isFirst = (at: number) => was[at]!.section !== was[at - 1]?.section;
   const layouts = was.map(({ layout }, at) => (isFirst(at) ? layout.trimEnd() : ''));
-  const prefixes = [...new Set(layouts)].filter((layout) => layout !== '');
+  const starts = layouts.filter((layout) => layout !== '').map(withoutNumbers);
+  const prefixes = [...new Set(starts)];
   return {
     was: was.map(({ words }, at) => HASHES.test(words) || layouts[at] !== ''),
-    now: now.map(
-      ({ words }) => HASHES.test(words) || prefixes.some((prefix) => words.startsWith(prefix)),
-    ),
+    now: now.map(({ words }) => {
+      const alike = prefixes.length === 0 ? words : withoutNumbers(words);
+      return HASHES.test(words) || prefixes.some((prefix) => alike.startsWith(prefix));
+    }),
   };
 }
 
@@ -103,12 +151,23 @@ const NO_PATH = 2 ** 30;
 /** The steps, as the table of the paths holds them. */
 const [SAME, CHANGED, GONE, CAME, ABSENT] = [0, 1, 2, 3, 4] as const;
 
-/** Whether a line of the file has what the layout writes around the text of a line of the compile. */
-const fitsAround = ({ isOwn, before, after }: PlacedLine, words: string): boolean =>
-  isOwn &&
-  words.length >= before.length + after.length &&
-  words.startsWith(before) &&
-  words.endsWith(after);
+/**
+ * Whether a line of the file has what the layout writes around the text of a line of the compile. A number
+ * before the text goes by the place of the item, so it can be another one.
+ */
+function fitsAround(
+  { isOwn, before, after }: PlacedLine,
+  { words }: FileLine,
+  was: LineWords,
+  now: LineWords,
+): boolean {
+  return (
+    isOwn &&
+    words.length >= before.length + after.length &&
+    words.endsWith(after) &&
+    (words.startsWith(before) || now.alike.startsWith(was.alike))
+  );
+}
 
 /** Some lines of the compile, and some of the file. */
 interface Part {
@@ -226,17 +285,23 @@ function partSteps(
   isStart: Starts,
 ): LineStep[] {
   const [rows, width] = [to - from, last - first + 1];
+  if (rows === 0 && width === 1) {
+    return [];
+  }
+  const words = wordsIn(was.slice(from, to), now.slice(first, last));
   // Two states for each place: after a line that the file has as it was, and after a change.
   const size = width * 2;
   const step = new Uint8Array((rows + 1) * size);
   const held = new Map<number, Int32Array>();
   const starts = new Set([...runs].flatMap(([end, all]) => (end > from && end <= to ? all : [])));
+  const lastIn = new Int32Array(words.size).fill(-1);
   let above = new Int32Array(0);
   for (let i = 0; i <= rows; i += 1) {
     const isOldStart = isStart.was[from + i - 1] ?? false;
     const between = { above: was[from + i - 1], below: was[from + i] };
     const row = new Int32Array(size).fill(NO_PATH);
     const line = was[from + i - 1];
+    words.was[i - 1]?.numbers.forEach((word) => (lastIn[word] = i));
     for (let j = 0; j < width; j += 1) {
       const here = now[first + j - 1];
       const put = (state: number, cost: number, kind: number, by: number) => {
@@ -267,10 +332,15 @@ function partSteps(
           } else if (
             !line!.isBreak &&
             !here!.isBreak &&
-            isOldStart === isNewStart &&
-            fitsAround(line!, here!.words)
+            (isOldStart === isNewStart || (!isOldStart && !HASHES.test(here!.words))) &&
+            fitsAround(line!, here!, words.was[i - 1]!, words.now[j - 1]!)
           ) {
-            put(1, cost + changedCost(line!, here!) + opens, CHANGED, by);
+            const pair = [words.was[i - 1]!, words.now[j - 1]!] as const;
+            const change = changedCost(...pair, lastIn, i);
+            // A line that only starts as a layout does, such as one of a list, keeps some words.
+            if (isOldStart === isNewStart || change < COST.changed) {
+              put(1, cost + change + opens, CHANGED, by);
+            }
           }
         }
       }

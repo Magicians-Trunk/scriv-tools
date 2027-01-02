@@ -5,6 +5,7 @@
  */
 import * as path from 'pathe';
 import { comparedFiles } from '../compile/compared-files.ts';
+import { BLANK_LINE } from '../compile/section-layout.ts';
 import type { BlockPlace } from '../compile/compiled-changes.ts';
 import type { BoundText } from '../rtf/bound-text.ts';
 import type { CompiledFile } from '../compile/compile-files.ts';
@@ -360,6 +361,8 @@ export async function heldFiles(
     sayStanding(result, name, stands);
     if (change.newNotes !== undefined || change.joined !== undefined) {
       result.leftTexts.set(full, text);
+    } else if (stands.out.length > 0) {
+      result.leftTexts.set(full, [stands.text.trimEnd(), ...stands.out].join(BLANK_LINE));
     }
     result.left.push(...staysOut(name, found));
     for (const { look, words } of await lostLooks(model, held, { name, text, compiled }, items)) {

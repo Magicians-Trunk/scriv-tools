@@ -21,11 +21,10 @@ describe('two sections that a line break alone stands between', () => {
     ]);
   });
 
-  it('are named by their last and first paragraphs', async () => {
+  it('are named once, with the count of the places', async () => {
     const { said } = await warned(['One.\n\nTwo.', 'Three.\n\nFour.', 'Five.']);
     expect(said).toEqual([
-      expect.stringContaining('between "A" and "B"'),
-      expect.stringContaining('between "B" and "C"'),
+      expect.stringMatching(/between "A" and "B".* in 2 places, and this is the first\./),
     ]);
   });
 

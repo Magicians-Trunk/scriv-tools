@@ -38,7 +38,7 @@ import { heldOut, sureDocuments } from './sure-documents.ts';
 import type { Fresh } from './title-text-back.ts';
 import type { LeftChange, OwnText } from './tool-words.ts';
 import { unsureIn, unsureInto } from './uncompile-links.ts';
-import { unsureArrivals, unsureLosses } from './unsure-places.ts';
+import { unsureArrivals, unsureBorders, unsureLosses } from './unsure-places.ts';
 
 /** Where a change is in the compiled text, to order changes: where its block was, or where one came. */
 const readingAt = ({ was, at }: CompiledChange) => was?.start ?? at!;
@@ -247,6 +247,40 @@ function refusedBy(
   return noMapBack;
 }
 
+/** The line ends between two lines with words. */
+const LINES = /\s*\n\s*/;
+
+/** What to say of new text that can be the end of one item or the start of the next. */
+function borderLines({ project }: ScrivenerModel, marked: BoundText, markdown: string) {
+  const { byId } = binderIndex(project.binder);
+  const named = (item: string) => `"${byId.get(item)?.title ?? ''}" [${item}]`;
+  return unsureBorders(alignedFile(marked, markdown)).map(({ now, items: [above, below] }) => {
+    const words = markdown.slice(now.start, now.end).split(LINES);
+    const it = words.length === 1 ? 'it is' : 'they are';
+    return {
+      // The line goes with the first change there alone.
+      start: now.start,
+      end: now.start + 1,
+      lines: [
+        `${words.map((line) => `"${line.trim()}"`).join(', ')} can be the end of ${named(above)} or the start of ${named(below)}, and nothing there tells which. If ${it} in the wrong one, move ${words.length === 1 ? 'it' : 'them'} in the project.`,
+      ],
+    };
+  });
+}
+
+/** Each place of a file that a line says more of, where its changes come in. */
+const placesToName = async (
+  model: ScrivenerModel,
+  items: readonly ItemBack[],
+  changes: readonly CompiledChange[],
+  marked: BoundText,
+  markdown: string,
+) => [
+  ...joinedNumbers(markdown),
+  ...(await tablesSetApart(model, items, changes)),
+  ...borderLines(model, marked, markdown),
+];
+
 /** Whether two places share a character. */
 const isIn = (one: BlockPlace, other: BlockPlace) => one.start < other.end && other.start < one.end;
 
@@ -454,14 +488,13 @@ export async function fileChanges(
   const { documents } = fresh;
   const unsureHeadings = headingsToAsk(sure.unsureHeadings, fresh.unsureHeadings, changes);
   foundInto(set, { items, ties, unsureMoves: apart.unsure, unsureHeadings, documents });
-  const tables = await tablesSetApart(committed.model, items, changes);
-  const joined = joinedNumbers(markdown).concat(tables);
+  const otherwise = await placesToName(committed.model, items, changes, file.marked, markdown);
   leftInto(
     set,
     now,
     leftOut,
     changes.map((change) =>
-      outcome(change, noMapBack, first, fresh.made, joined, sectionOf.get(change)),
+      outcome(change, noMapBack, first, fresh.made, otherwise, sectionOf.get(change)),
     ),
     texts.script,
   );

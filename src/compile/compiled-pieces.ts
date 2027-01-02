@@ -150,6 +150,43 @@ export function moved(
 }
 
 /**
+ * Words that only came, moved out of what a layout writes between two parts, to where the text of a part
+ * starts or ends. Such words can stand on either side of text that repeats in them, as the space after
+ * the marker `* ` of a list line does. So words typed before the first word of a part can seem to stand
+ * in the marker. They move only between `low` and `high`, where the hunks beside them end and start.
+ */
+export function cameTo(
+  hunk: WordHunk,
+  [low, high]: [number, number],
+  texts: { before: string; after: string },
+  owned: readonly Owned[],
+): WordHunk {
+  const { start, end, nowStart, nowEnd } = hunk;
+  if (start !== end || owned.some((mark) => mark.start <= start && start <= mark.end)) {
+    return hunk;
+  }
+  const { before, after } = texts;
+  const edges = new Set(owned.flatMap((mark) => [mark.start, mark.end]));
+  const at = (by: number) => ({
+    start: start + by,
+    end: end + by,
+    nowStart: nowStart + by,
+    nowEnd: nowEnd + by,
+  });
+  for (let by = 0; start + by < high && before[start + by] === after[nowStart + by]; by += 1) {
+    if (edges.has(start + by + 1)) {
+      return at(by + 1);
+    }
+  }
+  for (let by = 0; start + by > low && before[start + by - 1] === after[nowEnd + by - 1]; by -= 1) {
+    if (edges.has(start + by - 1)) {
+      return at(by - 1);
+    }
+  }
+  return hunk;
+}
+
+/**
  * The pieces of a block, with the border between two moved back to where words that went across
  * it start, when the words before the border hold no mark of the first part. Those words are the
  * empty lines between the two parts, which go with the line of the second part that went with

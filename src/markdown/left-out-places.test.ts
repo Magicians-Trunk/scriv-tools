@@ -199,12 +199,16 @@ describe.each(TYPED_GAPS)(
       expect(result.standing).toHaveLength(1);
     });
 
-    it('stays out where nothing tells it from text of the item above, and names both', async () => {
+    it('comes in where the file holds no line of the item, and a line names both', async () => {
       const result = await changing(THREE, [1], otherSecond);
-      expect(result).toMatchObject({ changedItems: 0, files: { 'a.md': result.was } });
-      expect(result.leftOut).toEqual([
+      const files = { 'a.md': joined('First.', 'Other.', 'Third.') };
+      expect(result).toMatchObject({ changedItems: 1, files, leftOut: [] });
+      expect(result.standing).toEqual([
         expect.stringMatching(
-          /^a\.md: "Other\." stays out\. Nothing tells whether it is new text of "A" \[.*\], or other words of "B" \[.*\], which is excluded from the compile\. To take the text in, put it in the item in the project\.$/,
+          /^a\.md: "Other\." counts as text of "A" \[.*\]\. The file holds no line of "B" \[.*\], which is excluded from the compile\. If it is other words of that item, move it there in the project\.$/,
+        ),
+        expect.stringMatching(
+          /^a\.md: "Other\." can be the end of "A" \[.*\] or the start of "C" /,
         ),
       ]);
     });
@@ -227,13 +231,13 @@ describe.each(TYPED_GAPS)(
       expect(result.standing).toEqual([expect.stringContaining('the text of "B"')]);
     });
 
-    it('stays out above the first item that compiles, and names each that it can be of', async () => {
+    it('comes in above the first item that compiles, and a line names each that it can be of', async () => {
       const edit = joined('New.', 'Other.', 'Third.');
       const result = await changing(THREE, [0, 1], edit);
-      expect(result).toMatchObject({ changedItems: 0, files: { 'a.md': result.was } });
-      expect(result.leftOut).toEqual([
+      expect(result).toMatchObject({ changedItems: 1, files: { 'a.md': edit }, leftOut: [] });
+      expect(result.standing).toEqual([
         expect.stringMatching(
-          /^a\.md: "New\.", "Other\." stay out\. .* new text of "C" \[.*\], or other words of "A" \[.*\], which is .*, or of "B" \[/,
+          /^a\.md: "New\.", "Other\." count as text of "C" \[.*\]\. The file holds no line of "A" \[.*\], which is .*, or of "B" \[/,
         ),
       ]);
     });
@@ -243,7 +247,7 @@ describe.each(TYPED_GAPS)(
       const files = { 'a.md': joined('1st.', '3rd.') };
       expect(result).toMatchObject({ files, changedItems: 2, leftOut: [] });
       expect(result.standing).toEqual([
-        expect.stringMatching(/^a\.md: "1st\.", "3rd\." count as a change to "A" /),
+        expect.stringMatching(/^a\.md: "1st\.", "3rd\." count as text of "A" /),
       ]);
     });
 
@@ -271,17 +275,19 @@ describe.each(TYPED_GAPS)(
       expect(result.standing).toEqual([expect.stringContaining('the text of "C"')]);
     });
 
-    it('stays out beside other new lines there, and each item keeps its words', async () => {
+    it('comes in beside other new lines there, and a line names the item', async () => {
       const edit = joined('Xx.', 'Yy.', 'Zz.');
       const result = await changing(THREE, [1], edit);
-      expect(result).toMatchObject({ changedItems: 0, files: { 'a.md': result.was } });
-      expect(result.leftOut).toEqual([expect.stringContaining('"Xx.", "Yy.", "Zz." stay out.')]);
+      expect(result).toMatchObject({ changedItems: 2, files: { 'a.md': edit }, leftOut: [] });
+      expect(result.standing[0]).toContain('The file holds no line of "B"');
     });
 
     it('stays out where the one item that compiles has no words', async () => {
       const result = await changing(['', 'Second.'], [1], 'New.');
       expect(result).toMatchObject({ changedItems: 0, files: { 'a.md': result.was } });
-      expect(result.leftOut).toEqual([expect.stringContaining('it is new text of another item,')]);
+      expect(result.leftOut).toEqual([
+        expect.stringContaining('it belongs to no item. To keep the'),
+      ]);
     });
 
     it('takes the place of the first item, whose layout writes words, as the file has it', async () => {
@@ -300,15 +306,14 @@ describe.each(TYPED_GAPS)(
     });
 
     it.each([
-      ['comes in right below the item above', [], ['First.\n\n# D\n\nMore.']],
-      ['stays out with new text above it', ['New.'], ['First.']],
-    ])('%s, as a new section in the place of the item', async (_, above, now) => {
+      ['right below the item above', []],
+      ['with new text above it, which a line names', ['New.']],
+    ])('comes in %s, as a new section in the place of the item', async (_, above) => {
       const own = ['First.', ...above].join(between);
       const edit = joined(`${own}\n\n# D\n\nMore.`, 'Third.');
       const result = await changing(THREE, [1], edit);
-      expect(result.files).toEqual({ 'a.md': joined(...now, 'Third.') });
-      expect(result.leftOut).toHaveLength(above.length);
-      expect(result.leftOut.join()).toContain(above.map(() => '"New.", "# D", "More."').join());
+      expect(result).toMatchObject({ files: { 'a.md': edit }, leftOut: [] });
+      expect(result.standing.join()).toContain(above.map(() => '"New." counts as').join());
     });
 
     it('goes to its own item beside one in the Trash whose title has its number', async () => {

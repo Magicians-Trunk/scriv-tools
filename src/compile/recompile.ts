@@ -29,7 +29,7 @@ import { blockPlace, compiledChanges, titleText } from './compiled-changes.ts';
 import type { BlockPlace, CompiledChange, TitleReading, TitleText } from './compiled-changes.ts';
 import type { SectionLayout } from './section-layout.ts';
 import type { RunBack } from './item-back.ts';
-import { blockOf, bringsAlone, said, saysTheSame, wholeSays } from './block-says.ts';
+import { blockOf, bringsAlone, said, saysTheSame } from './block-says.ts';
 import type { FileLinks } from './page-links.ts';
 import type { FileHeadings } from './heading-rules.ts';
 import type { NoteNames } from './footnote-labels.ts';
@@ -358,7 +358,7 @@ function reproducedBy(
   const found = new Set<CompiledChange>();
   const other: CompiledChange[] = [];
   const reading = { titleAt: file.reading.titleAt };
-  for (const change of compiledChanges(file.marked, text, reading, committed.styles)) {
+  for (const change of compiledChanges(file.marked, text, reading, committed.styles, markdown)) {
     const says = blockOf(text, change, committed.styles, file.links);
     const match = allowed.find(
       (each) =>
@@ -375,16 +375,6 @@ function reproducedBy(
       // the quote ends the text.
       other.push(change);
     }
-  }
-  // Blocks that change places can pair in another order. No block is lost where the whole text says the same.
-  if (
-    other.length > 0 &&
-    words.length === 0 &&
-    !allowed.some((change) => bringsAlone(file.marked.text, markdown, change)) &&
-    wholeSays(text, committed.styles, file.links) ===
-      wholeSays(markdown, committed.styles, file.links)
-  ) {
-    return { found: new Set(allowed), other: [] };
   }
   for (const change of allowed) {
     // The compile makes no change where only the address of a link differs, which goes to the item

@@ -26,7 +26,7 @@ import { checkingModel } from './checking-model.ts';
 import { classifyFile } from './classify-folder.ts';
 import type { ClassifiedFile } from './classify-folder.ts';
 import { frontMatter } from './front-matter.ts';
-import { withSet } from './given-back.ts';
+import { withSet } from '../compile/with-set.ts';
 import type { HeldFiles } from './held-files.ts';
 import { tagStyleOf } from './inline-tags.ts';
 import { INLINE } from './inline-constructs.ts';

@@ -72,6 +72,15 @@ export type NoMapBack =
     }
   | {
       /**
+       * With the change, the item would hold words that the file has in another item's lines, or would
+       * not hold all of the words that the file has in its own.
+       */
+      reason: 'words-astray';
+      /** Those words. */
+      words: string[];
+    }
+  | {
+      /**
        * A paragraph that went from one place and one that came at another share most of their
        * words, or a word that stands nowhere else. So they may be one that moved, and the change at
        * the other place can't map back.
