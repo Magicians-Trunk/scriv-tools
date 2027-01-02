@@ -3,7 +3,9 @@ import type { TextPlace } from '../src/binder/selector.ts';
 import type { EditingModel } from '../src/edit/editable.ts';
 import type { WrittenParagraph } from '../src/edit/paragraph-edits.ts';
 import { markdownItems, readItems, structuredItems } from '../src/markdown/item-forms.ts';
-import { blockEdits, itemEdits, markdownEdits } from '../src/markdown/item-imports.ts';
+import { blockEdits } from '../src/markdown/block-edits.ts';
+import { itemEdits } from '../src/markdown/item-edits.ts';
+import { markdownEdits } from '../src/markdown/item-imports.ts';
 import { readMarkdown } from '../src/markdown/read-markdown.ts';
 import { styleRoles } from '../src/markdown/style-mapping.ts';
 

@@ -3,6 +3,7 @@
  * have the text of an item that the compile leaves out now. So its compile here takes that item too,
  * and each line of the file goes by the place of its item in that compile.
  */
+import { changedMarks } from '../compile/changed-marks.ts';
 import { alignedFile, withPartedBreaks } from '../compile/file-sections.ts';
 import type { AlignedFile } from '../compile/file-sections.ts';
 import type { LineStep } from '../compile/aligned-lines.ts';
@@ -18,13 +19,13 @@ import type { HeldReading } from './block-words.ts';
 import { FileCompiles } from './file-compiles.ts';
 import { naming } from './file-naming.ts';
 import { textsOf } from './front-holder.ts';
-import { besideLine, inPlaceLine, lossLine, quotedItem } from './held-words.ts';
+import { besideLine, inPlaceLine, lossLine, markLine, quotedItem } from './held-words.ts';
 import { withLeftOut } from './left-out-model.ts';
 import { allTaken } from './left-out-compile.ts';
 import type { AllTaken, Reading } from './left-out-compile.ts';
 import { leftOutPart } from './left-out-parts.ts';
 import type { LeftOutItem, LeftOutPart } from './left-out-parts.ts';
-import { withLosses, withoutLines, withOutSections } from './out-sections.ts';
+import { withLosses, withMarks, withoutLines, withOutSections } from './out-sections.ts';
 import { wrapsTaken } from './taken-wraps.ts';
 import type { TakenWraps } from './taken-wraps.ts';
 import { unsureLines } from './unsure-lines.ts';
@@ -205,6 +206,25 @@ function withoutUnsureLosses(
   return { ...file, text, left: [...file.left, ...said] };
 }
 
+/** The file with the lines of the format as the compile has them, where it has others that can be those. */
+function withoutChangedMarks(
+  name: string,
+  file: StandingFile,
+  marked: BoundText,
+  named: (id: string) => string,
+): StandingFile {
+  const found = changedMarks(marked, file.text, alignedFile(marked, file.text));
+  if (found.length === 0) {
+    return file;
+  }
+  return {
+    ...file,
+    text: withMarks(file.text, marked.text, found),
+    left: [...file.left, ...found.map((mark) => markLine(name, mark, mark.items.map(named)))],
+    out: [...file.out, ...found.flatMap(({ lines }) => lines.map(({ words }) => words))],
+  };
+}
+
 /**
  * Reads the files that come in again beside the compile that holds what they hold.
  *
@@ -234,6 +254,7 @@ export async function standingFiles(
   const parted = (marked: BoundText, text: string) =>
     compiling.format.sectionsApart ? withPartedBreaks(marked, text) : text;
   const files = new Map<string, StandingFile>();
+  const named = namesOf(model);
   const lines = new Map<string, HeldLines>();
   let result = { model: compiling, compiles: own, written };
   if (leftOut.size > 0) {
@@ -272,16 +293,19 @@ export async function standingFiles(
     }
     const { changed: others, has, ...rest } = found;
     const items = leftOut.get(name)!.filter(({ id }) => has.includes(id));
-    const apart = parted(marked, rest.text);
+    const whole = { ...rest, text: parted(marked, rest.text), leftOut: [] };
+    // A line of the format can move from such an item to another one.
+    const kept = withoutChangedMarks(name, whole, marked, named);
     const { text, leftOut: parts } =
       items.length === 0
-        ? { text: apart, leftOut: [] }
-        : withOutSections(held, name, compiled, apart, alignedFile(marked, apart), items);
-    files.set(name, { ...rest, text, leftOut: [...parts, ...others] });
+        ? kept
+        : withOutSections(held, name, compiled, kept.text, alignedFile(marked, kept.text), items);
+    files.set(name, { ...kept, text, leftOut: [...parts, ...others] });
   }
-  const named = namesOf(model);
   for (const [name, file] of files) {
-    files.set(name, withoutUnsureLosses(name, file, await result.compiles.marked(name), named));
+    const marked = await result.compiles.marked(name);
+    const marksKept = withoutChangedMarks(name, file, marked, named);
+    files.set(name, withoutUnsureLosses(name, marksKept, marked, named));
   }
   return { ...result, files };
 }
