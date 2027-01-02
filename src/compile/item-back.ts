@@ -34,8 +34,8 @@ import { withWordLinks, writtenNotes } from './word-links.ts';
 import { frontCount, frontLines, frontNow } from './front-back.ts';
 import { cameIn, fileEndAt, heldBeside, linesAfterAt, linesAt, rawIn } from './file-gaps.ts';
 import { withParagraphs } from './written-paragraphs.ts';
-import { rawReaderOf, rawStyleOf } from './raw-stretches.ts';
-import type { StretchText } from './raw-stretches.ts';
+import { rawReaderOf, rawSidesOf } from './raw-stretches.ts';
+import type { RawSides, StretchText } from './raw-stretches.ts';
 import { rawItemsBack } from './raw-items-back.ts';
 import { plainRead } from './unconverted-back.ts';
 import { withEmptyLines } from './lossy-layout.ts';
@@ -192,6 +192,13 @@ async function linksRead(
 }
 
 /**
+ * The text of a stretch now. One that was raw markup ends before the line breaks that a style can write
+ * after its text, so it gets them.
+ */
+const formText = ({ now }: StretchText, { was }: RawSides): string =>
+  was === undefined ? now : `${now}\n\n`;
+
+/**
  * What reads the stretches of an item, as they were and as they are. It reads all of them as they
  * are before it stops on text that several styles fit, so that it names each such text.
  */
@@ -202,7 +209,7 @@ function readsOf(
   committed: DocumentText,
   paragraphOf: ReadonlyMap<WrittenParagraph, number>,
   { marked, stretches }: { marked: BoundText; stretches: readonly Stretch[] },
-): (texts: readonly StretchText[]) => ReadSides[] {
+): (texts: readonly StretchText[], raw: readonly RawSides[]) => ReadSides[] {
   const placedBy = (by: RunBack, at: number, text: string, held: WrittenParagraph[]) => {
     const asRead = readerOf(by, layout);
     const read = keptNotesRead(
@@ -220,15 +227,18 @@ function readsOf(
     return [...lines, ...captionsInPlace(rest, held, back.styles.caption)];
   };
   const past = asItWas(back);
-  return (texts) => {
-    const raw = texts.map((text) => rawReaderOf(back, text));
+  return (texts, raw) => {
+    const rawRead = (side: keyof RawSides, at: number) =>
+      rawReaderOf(back, texts[at]!, raw[at]![side])?.(texts[at]![side]);
     const now = withStylesPicked(back.fits, item.id, (fits) =>
       texts.map(
-        (text, at) => raw[at]?.(text.now) ?? placedBy({ ...back, fits }, at, text.now, text.held),
+        (text, at) =>
+          rawRead('now', at) ??
+          placedBy({ ...back, fits }, at, formText(text, raw[at]!), text.held),
       ),
     );
     return texts.map((text, at) => ({
-      was: raw[at]?.(text.was) ?? orHeld(placedBy(past, at, text.was, text.held), text, text.held),
+      was: rawRead('was', at) ?? orHeld(placedBy(past, at, text.was, text.held), text, text.held),
       now: now[at]!,
     }));
   };
@@ -240,13 +250,13 @@ async function versionsOf(
   item: BinderItem,
   marked: BoundText,
   markdown: string,
-  sides: readonly (ReadSides & { stretch: Stretch; isRaw: boolean })[],
+  sides: readonly (ReadSides & { stretch: Stretch; raw: RawSides })[],
   shown: readonly WrittenParagraph[],
 ): Promise<{ was: DocumentText; now: DocumentText }> {
   const styles = { ...back.styles, rawItems: rawItemsBack(back, shown) };
   const countOf = (block: string) => paragraphCount({ ...back, styles }, block, shown);
-  const cameOf = ({ start, end, changes }: Stretch, count: number, isRaw: boolean) =>
-    isRaw
+  const cameOf = ({ start, end, changes }: Stretch, count: number, raw: RawSides) =>
+    raw.now !== undefined
       ? rawIn(markdown, changes, count)
       : cameIn(
           marked,
@@ -257,16 +267,18 @@ async function versionsOf(
           linesAt(marked.text, end),
           (to = end, before) =>
             changedBack(marked, markdown, { start, end: Math.max(to, start) }, before),
+          raw.was !== undefined,
         );
   const now = sides.map((each) => ({
     ...each.stretch,
     paragraphs: each.now,
-    isRaw: each.isRaw,
-    came: cameOf(each.stretch, each.now.length, each.isRaw),
+    isRaw: each.raw.now !== undefined,
+    came: cameOf(each.stretch, each.now.length, each.raw),
     fileEnd: fileEndAt(marked.text, markdown, each.stretch.end),
     linesAfter: linesAfterAt(marked.text, markdown, each.stretch),
   }));
-  const was = sides.map(({ stretch, was: paragraphs, isRaw }, at) => {
+  const was = sides.map(({ stretch, was: paragraphs, raw }, at) => {
+    const isRaw = raw.was !== undefined;
     const { came, paragraphs: after } = now[at]!;
     const beside = heldBeside(marked.text, stretch, paragraphs.length, {
       count: after.length,
@@ -333,7 +345,8 @@ export async function textBack(
     return { held, ...withDefinitions(marked, markdown, changes, texts[at]!, linked, held) };
   });
   const read = readsOf(back, item, layout, committed, paragraphOf, { marked, stretches });
-  const sides = read(definitions).map((reads, at) => {
+  const raw = await rawSidesOf(back, definitions);
+  const sides = read(definitions, raw).map((reads, at) => {
     const stretch = stretches[at]!;
     const { held } = definitions[at]!;
     const noted = linkedSides(reads, held, linked);
@@ -341,7 +354,7 @@ export async function textBack(
     const own = withoutLayoutText(layout, model, held, sided);
     return {
       stretch,
-      isRaw: rawStyleOf(back, definitions[at]!) !== undefined,
+      raw: raw[at]!,
       ...withPlaceholders(withCutSpaces(own, stretch, cut), held, elsewhere, writ),
     };
   });

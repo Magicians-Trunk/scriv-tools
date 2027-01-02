@@ -113,7 +113,7 @@ export function linesAfterAt(
 const isQuote = (text: string, { start }: BlockPlace): boolean => text[start] === '>';
 
 /**
- * The blocks that came in a stretch, and those that became quotes, by the changes that hold them. None
+ * The blocks that came in a stretch, and those that became quotes or that take a form, by the changes that hold them. None
  * where the text around them reads as other paragraphs, so that none can be told to be a block's.
  *
  * @param marked - The compile at the last commit.
@@ -123,6 +123,7 @@ const isQuote = (text: string, { start }: BlockPlace): boolean => text[start] ==
  * @param countOf - How many paragraphs a block of Markdown is.
  * @param ended - How many empty lines the last compile wrote after the stretch.
  * @param textTo - The stretch's text now, up to a place in the compile, with these changes in it.
+ * @param takesForm - Whether the stretch was raw markup, and has a form of the project's own now.
  */
 export function cameIn(
   marked: BoundText,
@@ -132,6 +133,7 @@ export function cameIn(
   countOf: (block: string) => number,
   ended: number | undefined,
   textTo: (end: number | undefined, changes: readonly CompiledChange[]) => string,
+  takesForm = false,
 ): CameBlock[] {
   if (countOf(textTo(undefined, changes)) !== paragraphs) {
     return [];
@@ -143,7 +145,7 @@ export function cameIn(
       was !== undefined &&
       isQuote(markdown, now) &&
       !isQuote(marked.text, was);
-    if (now === undefined || (was !== undefined && !becameQuote)) {
+    if (now === undefined || (was !== undefined && !becameQuote && !takesForm)) {
       continue;
     }
     const place = was === undefined ? linesAround(marked.text, at!, at!) : undefined;

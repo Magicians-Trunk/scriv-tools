@@ -157,7 +157,9 @@ function blocksAgain(
   const words = whole.trimEnd();
   const rest = text.slice(start + words.length);
   const place = { start, end: start + words.length };
-  const after = rest.trim() === '' ? rest : undefined;
+  // The line breaks that the item holds after its words, which a form of its own can write itself.
+  const held = text.slice(place.end, end);
+  const after = rest.trim() === '' ? rest : held === '' ? undefined : held;
   const { blocks } = classifiedBlocks(text, classified, { place, after, isHeld: true }, writing);
   const above =
     front === undefined ? [] : rawParagraphs(front.slice(first, -1), reading.rawStyle!, writing)!;

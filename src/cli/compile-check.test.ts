@@ -121,6 +121,21 @@ describe('the end of a run', () => {
   });
 });
 
+describe('a new file', () => {
+  it('has a line for each place where the compile writes other empty lines', async () => {
+    const { dir, output } = await committed(FILED, { filed: true, fixture: { format: bare } });
+    const file = path.join(output, 'c.md');
+    fs.writeFileSync(file, '# C\n\nOne\n\n> A quote\n\n\nTwo\n');
+    const ran = await scrivTools('project', 'uncompile', dir, '-o', output, '--quiet');
+    expect(ran.stderr).toContain(
+      [
+        `${file}: The compile writes no empty line above "> A quote", and the file has 1 empty line there.`,
+        `${file}: The compile writes no empty line above "Two", and the file has 2 empty lines there.`,
+      ].join('\n'),
+    );
+  });
+});
+
 describe('an uncompile that leaves a file out', () => {
   it('names a new file that came in, whose compile differs', async () => {
     const { dir, output } = await committed(FILED, { filed: true });

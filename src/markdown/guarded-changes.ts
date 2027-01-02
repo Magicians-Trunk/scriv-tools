@@ -25,7 +25,7 @@ async function uncompiledOf(
   newTexts: NewTexts,
 ): Promise<ChangeSet> {
   const read = async (file: string) => changed.get(file) ?? compiled.get(file);
-  const files = { output: root, read, leftTexts, keepsAddresses: true };
+  const files = { output: root, read, leftTexts, keepsAddresses: true, namesLines: false };
   return await uncompile({ committed: model, project: model, ...files, newTexts });
 }
 
