@@ -13,6 +13,7 @@ import type { LayoutDesign } from './ingest-again.ts';
 import { compiled, fromFolder, ingested, inUse, titledTexts } from './ingested-folder.ts';
 import type { Blank, blank } from './ingested-folder.ts';
 import { numbers } from './seeded-binders.ts';
+import { separated } from './separators-table.ts';
 
 /** The titles of the items, in order. */
 const LETTERS = 'ABCDEFG';
@@ -29,6 +30,75 @@ const AROUND: Partial<LayoutDesign>[] = [
   { titles: false, prefix: '::: note\n\n', suffix: '\n\n:::' },
   { titles: true },
 ];
+
+/** Text that the format writes around the items, with what of it an edit can change. */
+interface Marked {
+  around: Partial<LayoutDesign>;
+  /** What the format writes between two sections, where that is no line break alone. */
+  separator?: string;
+  /** Each place of that text in the file. */
+  marks: RegExp;
+  /** The same place with one word of it changed. */
+  changed: (mark: string) => string;
+  /** Whether each mark is a line of its own, so that it can take other words, or move. */
+  isLine: boolean;
+}
+
+const MARKED: Marked[] = [
+  {
+    around: { titles: false, prefix: '::: note\n\n', suffix: '\n\n:::' },
+    marks: /^:::(?: note)?(?= *$)/gm,
+    changed: (mark) => (mark === ':::' ? '::: close' : '::: remark'),
+    isLine: true,
+  },
+  {
+    around: { titles: false, prefix: '::: {name="<$title>"}\n\n', suffix: '\n\n:::' },
+    marks: /^:::(?: \{.*\})?(?= *$)/gm,
+    changed: (mark) => (mark === ':::' ? '::: close' : mark.replace('name=', 'label=')),
+    isLine: true,
+  },
+  {
+    around: { titles: false, prefix: 'Read this.\n\n', suffix: '\n\nThe end.' },
+    marks: /^(?:Read this|The end)\.(?= *$)/gm,
+    changed: (mark) => mark.replace(/this|end/, 'close'),
+    isLine: true,
+  },
+  {
+    around: { titles: true, prefix: '::: note\n\n', prefixAfterTitle: true, suffix: '\n\n:::' },
+    marks: /^:::(?: note)?(?= *$)/gm,
+    changed: (mark) => (mark === ':::' ? '::: close' : '::: remark'),
+    isLine: true,
+  },
+  {
+    around: { titles: false, prefix: 'Note: ' },
+    marks: /^Note(?=: )/gm,
+    changed: () => 'Remark',
+    isLine: false,
+  },
+  {
+    around: { titles: true, titlePrefix: 'Part <$n>: ', titleSuffix: ' (draft)' },
+    marks: /Part(?= \d+: )|\(draft\)/g,
+    changed: (mark) => (mark === 'Part' ? 'Remark' : '(close)'),
+    isLine: false,
+  },
+  {
+    around: { titles: false },
+    separator: '\n\n* * *\n\n',
+    marks: /^\* \* \*(?= *$)/gm,
+    changed: () => '- - -',
+    isLine: true,
+  },
+  {
+    around: { titles: false },
+    separator: '\n\nNext part.\n\n',
+    marks: /^Next part\.(?= *$)/gm,
+    changed: () => 'Close part.',
+    isLine: true,
+  },
+];
+
+/** Words that stand in no text and no mark. */
+const OTHER_WORDS = 'Remark of its own.';
 
 /** Few words, so that two items often have the same. */
 const WORDS = ['Yes.', 'No.', 'One two.', 'Red.', 'Blue.', 'Tall tree.', 'Yes.'];
@@ -49,6 +119,7 @@ const wordEdited = (block: string) => block.replace(/\ba\b(?!.*\]:)/, 'a more');
 /** How a project holds its text, and what it is made of. */
 interface KnownProject {
   around: Partial<LayoutDesign>;
+  separator?: string | undefined;
   make: typeof blank;
   /** Whether the items hold text as a person types it, with no space after a paragraph. */
   isTyped: boolean;
@@ -76,6 +147,8 @@ export interface KnownEdit {
   isOutEdited: boolean;
   /** Whether an edit puts new text above the first block of an item, which can be the end of the one above. */
   isAbove: boolean;
+  /** Whether the file has a mark of the format otherwise than the compile writes it. */
+  isMarkChanged: boolean;
 }
 
 const made = new Map<string, Promise<Blank>>();
@@ -107,20 +180,24 @@ const withOwnNote = (block: string, at: number, nth: number) =>
 /** A project with an item for each list of blocks. Those with the same texts are copies of one. */
 async function projectOf(
   texts: readonly (readonly string[])[],
-  { around, make, isTyped, levels }: KnownProject,
+  { around, separator, make, isTyped, levels }: KnownProject,
 ): Promise<Blank> {
   const held = isTyped ? texts.map(() => ['Text.']) : texts;
   const markdown = held.map((blocks, at) => {
     const text = blocks.map((block, nth) => withOwnNote(block, at, nth)).join('\n\n');
     return `${'#'.repeat(levels[at]!)} ${LETTERS[at]}\n\n${text}\n`;
   });
-  const key = JSON.stringify([markdown, around, make.name]);
+  const key = JSON.stringify([markdown, around, separator, make.name]);
   const making =
     made.get(key) ??
     (async () => {
       const project = await make({ [FILE]: markdown.join('\n') }, titledTexts);
       await ingested(project);
       await wrapped(await openInMemory(project.dir, project.files), around);
+      if (separator !== undefined) {
+        const opened = await openInMemory(project.dir, project.files);
+        await separated(opened, { type: 'Custom', text: separator }, 'all');
+      }
       await nameItems(project);
       return project;
     })();
@@ -133,18 +210,24 @@ async function projectOf(
   return project;
 }
 
-/** What each item of a project's file holds, as its words line by line. */
-export async function itemTexts({ dir, files }: Blank): Promise<string[]> {
+/** What each item of a project's file holds, line by line. */
+export async function itemLines({ dir, files }: Blank): Promise<string[][]> {
   const model = await readForEditing(await openInMemory(dir, files));
   const items = await itemsOf({ dir, files }, FILE);
-  const texts = new Map<string, string>();
+  const texts = new Map<string, string[]>();
   for (const { id, title } of items) {
     const lines = (await textsOf(model, id)).flatMap((text) => text.split('\n'));
-    const words = lines.map((line) => line.trim()).filter((line) => line !== '');
-    texts.set(title ?? '', words.join(' '));
+    texts.set(
+      title ?? '',
+      lines.map((line) => line.trim()).filter((line) => line !== ''),
+    );
   }
-  return [...texts].toSorted(([a], [b]) => a.localeCompare(b)).map(([, text]) => text);
+  return [...texts].toSorted(([a], [b]) => a.localeCompare(b)).map(([, lines]) => lines);
 }
+
+/** What each item of a project's file holds, as its words in one line. */
+export const itemTexts = async (project: Blank): Promise<string[]> =>
+  (await itemLines(project)).map((lines) => lines.join(' '));
 
 /** Leaves some items out of the compile: excluded, or in the Trash. */
 async function leaveOut(project: Blank, out: ReadonlySet<number>, inTrash: boolean): Promise<void> {
@@ -162,6 +245,9 @@ async function leaveOut(project: Blank, out: ReadonlySet<number>, inTrash: boole
   await saveProject(opened, {});
 }
 
+/** The kinds of edit in a crowded file: most are at an end of an item, beside what the format writes. */
+const CROWDED = [0, 1, 1, 2, 3, 3, 5, 5];
+
 /** An edit of the blocks of an item. */
 interface Edit {
   at: number;
@@ -175,37 +261,104 @@ interface Edit {
 const edited = (blocks: readonly string[], { at, goes, came }: Edit) =>
   blocks.toSpliced(at, goes, ...came);
 
-/** The blocks of an item with all of its edits but one. */
-function withoutOne(blocks: readonly string[], edits: readonly Edit[], left: number): string[] {
-  const out = edits[left];
-  return edits
-    .filter((edit) => edit !== out)
-    .reduce(
-      (all, edit, index) => {
-        const isPast = out !== undefined && index >= left && edit.at > out.at;
-        return edited(all, {
-          ...edit,
-          at: isPast ? edit.at + out.goes - out.came.length : edit.at,
-        });
-      },
-      [...blocks],
-    );
+/** A block of an item, with the edit that puts it there and the one that takes it out. */
+interface EditedBlock {
+  text: string;
+  cameWith?: number;
+  wentWith?: number;
 }
 
-/** A project and an edited file of it, by a seed. */
-export async function knownEdit(seed: number): Promise<KnownEdit> {
+/**
+ * The blocks of an item with some of its edits, or with none where one of those changes what an edit
+ * that is out put there.
+ *
+ * @param isIn - Whether an edit is in, by its place.
+ */
+function withSome(
+  blocks: readonly string[],
+  edits: readonly Edit[],
+  isIn: (edit: number) => boolean,
+): string[] {
+  let all: EditedBlock[] = blocks.map((text) => ({ text }));
+  for (const [nth, { at, goes, came }] of edits.entries()) {
+    const there = all.filter(({ wentWith }) => wentWith === undefined);
+    const gone = there.slice(at, at + goes);
+    if (isIn(nth) && gone.some(({ cameWith }) => cameWith !== undefined && !isIn(cameWith))) {
+      return [...blocks];
+    }
+    const below = there[at + goes];
+    const place = below === undefined ? all.length : all.indexOf(below);
+    all = all
+      .toSpliced(place, 0, ...came.map((text) => ({ text, cameWith: nth })))
+      .map((block) => (gone.includes(block) ? { ...block, wentWith: nth } : block));
+  }
+  return all.flatMap(({ text, cameWith, wentWith }) =>
+    (cameWith === undefined || isIn(cameWith)) && (wentWith === undefined || !isIn(wentWith))
+      ? [text]
+      : [],
+  );
+}
+
+/**
+ * A file with one mark of the format changed, in the place of other words, or moved past the line below it.
+ *
+ * @param isCrowded - Whether it is a mark of the lower half, which can also go on one line with the text below.
+ */
+function withMarkChanged(
+  file: string,
+  { marks, changed, isLine }: Marked,
+  count: (below: number) => number,
+  isCrowded: boolean,
+): string {
+  const all = [...file.matchAll(marks)];
+  const found = isCrowded ? all.slice(Math.floor(all.length / 2)) : all;
+  const mark = found[count(found.length)];
+  if (mark === undefined) {
+    return file;
+  }
+  const [words] = mark;
+  const [above, below] = [file.slice(0, mark.index), file.slice(mark.index + words.length)];
+  const kind = isLine ? count(isCrowded ? 6 : 4) : 0;
+  const joined = kind > 3 ? /^ *\n\n(?=\p{L})/u.exec(below) : null;
+  if (joined !== null) {
+    return `${above}${changed(words)} ${below.slice(joined[0].length)}`;
+  }
+  const next =
+    kind === 3
+      ? /^(?<gap> *\n\n)(?<line>(?!\[\^)[^\n]+)(?= *(?:\n|$))/.exec(below)?.groups
+      : undefined;
+  if (next !== undefined) {
+    const moved = `${next['line']}${next['gap']}${words}`;
+    return above + moved + below.slice(next['gap']!.length + next['line']!.length);
+  }
+  return above + (kind === 2 ? OTHER_WORDS : changed(words)) + below;
+}
+
+/**
+ * A project and an edited file of it, by a seed.
+ *
+ * @param changesMark - Whether the file also has a mark of the format changed, which is text of no item. A
+ *   crowded one has more edits above that mark, each beside another, and can have a second mark changed.
+ */
+export async function knownEdit(
+  seed: number,
+  changesMark: boolean | 'crowded' = false,
+): Promise<KnownEdit> {
+  const isCrowded = changesMark === 'crowded';
   // Seeds side by side start alike, so each starts far from the next.
   const count = numbers(1 + seed * 7919);
   const pick = <T>(from: readonly T[]): T => from[count(from.length)]!;
   const isOneIn = (many: number) => count(many) === 0;
+  const marked = changesMark === false ? undefined : pick(MARKED);
   const how: KnownProject = {
-    around: pick(AROUND),
+    around: marked?.around ?? pick(AROUND),
+    separator: marked?.separator,
     make: pick([fromFolder, fromFolder, inUse]),
     isTyped: isOneIn(2),
     levels: [1, 1, 1, 1],
   };
   const anyBlock = () => (!how.isTyped && isOneIn(5) ? pick(BLOCKS) : pick(WORDS));
-  const was = Array.from({ length: 2 + count(3) }, () =>
+  const was = Array.from({ length: isCrowded ? 3 + count(2) : 2 + count(3) }, () =>
     Array.from({ length: 1 + count(3) }, anyBlock),
   );
   if (isOneIn(3)) {
@@ -216,15 +369,16 @@ export async function knownEdit(seed: number): Promise<KnownEdit> {
   const edits: Edit[][] = was.map(() => []);
   const now = was.map((blocks) => [...blocks]);
   let isAbove = false;
-  for (let left = 1 + count(2); left > 0; left -= 1) {
+  for (let left = (isCrowded ? 2 : 1) + count(2); left > 0; left -= 1) {
     const item = count(was.length);
     const blocks = now[item]!;
-    const at = count(blocks.length);
+    const place = count(blocks.length);
     if (wasOut && out.has(item)) {
       continue;
     }
+    const kind = isCrowded ? pick(CROWDED) : count(6);
+    const at = isCrowded && (kind === 1 || kind === 3) ? blocks.length - 1 : place;
     const block = blocks[at]!;
-    const kind = count(6);
     // A swap is the one edit of its item, so that what the item can hold stays plain.
     if (edits[item]!.some(({ goes }) => goes > 1) || (kind === 4 && edits[item]!.length > 0)) {
       continue;
@@ -248,12 +402,15 @@ export async function knownEdit(seed: number): Promise<KnownEdit> {
   const project = await projectOf(was, how);
   const wrote = await projectOf(now, how);
   const [before, after] = [await itemTexts(project), await itemTexts(wrote)];
-  // The items whose edits are all in but the one, for each edit.
+  // What the items hold with each choice of their edits, as the bits of a number.
+  const most = Math.max(...edits.map(({ length }) => length));
   const some = await Promise.all(
-    [0, 1].map(async (left) =>
+    Array.from({ length: 2 ** most }, async (_, choice) =>
       itemTexts(
         await projectOf(
-          was.map((blocks, at) => withoutOne(blocks, edits[at]!, left)),
+          was.map((blocks, at) =>
+            withSome(blocks, edits[at]!, (edit) => Math.floor(choice / 2 ** edit) % 2 === 1),
+          ),
           how,
         ),
       ),
@@ -262,7 +419,12 @@ export async function knownEdit(seed: number): Promise<KnownEdit> {
   if (wasOut) {
     await leaveOut(wrote, out, false);
   }
-  const file = (await compiled(wrote))[FILE]!;
+  const written = (await compiled(wrote))[FILE]!;
+  const once = marked === undefined ? written : withMarkChanged(written, marked, count, isCrowded);
+  const file =
+    marked !== undefined && isCrowded && isOneIn(3)
+      ? withMarkChanged(once, marked, count, isCrowded)
+      : once;
   const committed = { dir: project.dir, files: project.files.copy() };
   if (wasOut) {
     await leaveOut(committed, out, false);
@@ -275,8 +437,9 @@ export async function knownEdit(seed: number): Promise<KnownEdit> {
     was: before,
     right: after.map((text, at) => (out.has(at) ? before[at]! : text)),
     all: after,
-    partly: before.map((text, at) => [text, after[at]!, ...some.map((texts) => texts[at]!)]),
+    partly: before.map((_, at) => some.map((texts) => texts[at]!)),
     isOutEdited: [...out].some((at) => edits[at]!.length > 0),
     isAbove,
+    isMarkChanged: file !== written,
   };
 }

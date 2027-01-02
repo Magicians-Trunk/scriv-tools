@@ -86,7 +86,10 @@ async function takeLanguages(
   }
 }
 
-/** A document with these paragraphs in the place of its own. */
+/**
+ * A document with these paragraphs in the place of its own. Text that ends in a line break still does,
+ * unless `endsItself` says that its last paragraph now writes the line break that the text ended in.
+ */
 async function written(
   model: ScrivenerModel,
   items: ItemsModel,
@@ -94,6 +97,7 @@ async function written(
   read: ReadItem,
   paragraphs: WrittenParagraph[],
   roles: StyleRoles,
+  endsItself: (document: DocumentText) => boolean = () => false,
 ): Promise<DocumentText> {
   const looks = new PlainLooks(items.project, items.documents.promises);
   const asked = [{ item: item.id, paragraphs }];
@@ -112,8 +116,11 @@ async function written(
     await newLook(looks, read),
   );
   alignLists(document, runs);
-  // Text that ends in a line break still does, with a paragraph after the one that ended it.
-  if (isBroken) {
+  if (isBroken && endsItself(document)) {
+    const last = document.paragraphs.at(-1)!;
+    last.end = { ...last.end, kind: 'document' };
+  } else if (isBroken) {
+    // The line break stands after the paragraph that ends the text now.
     keepBreak(document);
   }
   return document;
@@ -151,6 +158,18 @@ function pastRawEnd(
   const isAfterRaw =
     first === last && isRaw(shown[first - 1]?.style) && shown.slice(first).every(empty);
   return isAfterRaw ? { ...stretch, first: shown.length, last: shown.length } : stretch;
+}
+
+/**
+ * The part of the text that each paragraph is in, once each stretch is in place of those that the item
+ * held. A stretch's paragraphs count its tables from 0, so each stretch is a part of its own.
+ */
+function partsOf(held: readonly WrittenParagraph[], stretches: readonly PutStretch[]): number[] {
+  const parts = held.map(() => 0);
+  for (const [at, { first, last, paragraphs }] of [...stretches.entries()].toReversed()) {
+    parts.splice(first, last - first, ...paragraphs.map(() => at + 1));
+  }
+  return parts;
 }
 
 /** An item's paragraphs with each stretch in place of those it held. */
@@ -229,7 +248,8 @@ function withFileEnd(
 
 /**
  * An item's stretches, with the space after a list on the point that ends it now, where the last ones
- * went or changed. That space sets the list apart from what stands after the item, and it went with them.
+ * went or changed. That space sets the list apart from what stands after the item, and it went with
+ * them. Where the file has more empty lines after the item than the last compile, or fewer, so does it.
  */
 function withListEnd(
   stretches: readonly PutStretch[],
@@ -244,10 +264,12 @@ function withListEnd(
     return [...stretches];
   }
   const now = withStretches(held, stretches).at(-1);
-  if (!now?.list || now.spaceAfter || suffixEnds(now.style) > 0) {
+  const { linesAfter } = end;
+  if (!now?.list || suffixEnds(now.style) > 0 || (linesAfter === undefined && now.spaceAfter)) {
     return [...stretches];
   }
-  const spaced = { ...now, spaceAfter: spaceOfLines(lines, sizes(now.style, now)) };
+  const wanted = linesAfter ? Math.max(lines + linesAfter.now - linesAfter.was, 0) : lines;
+  const spaced = { ...now, spaceAfter: spaceOfLines(wanted, sizes(now.style, now)) };
   if (held.includes(now)) {
     // The items after it went, so it takes their place with the space.
     return [...stretches.slice(0, -1), { ...end, first: end.first - 1, paragraphs: [spaced] }];
@@ -256,6 +278,16 @@ function withListEnd(
     ...stretch,
     paragraphs: stretch.paragraphs.map((each) => (each === now ? spaced : each)),
   }));
+}
+
+/** How many line breaks the last paragraph with text writes after it, by its space and its style. */
+function linesAtEnd(
+  paragraphs: readonly WrittenParagraph[],
+  spacedAt: SpacedAt,
+  suffixEnds: (style?: string) => number,
+): number {
+  const end = paragraphs.findLastIndex((each) => !empty(each));
+  return end === -1 ? 0 : spacedAt(end).after + suffixEnds(paragraphs[end]!.style);
 }
 
 /** Whether a paragraph goes on with the raw markup before it. One that came as a block of its own doesn't. */
@@ -321,17 +353,11 @@ export async function withParagraphs(
     ? withFileEnd(past, held, heldSpace, isMarkup, suffixEnds, sizes)
     : past;
   const gaps = gapsWanted(placed);
-  const end = held.findLastIndex((each) => !empty(each));
-  const endedBy = (spacedAt: SpacedAt) =>
-    end === -1 ? 0 : spacedAt(end).after + suffixEnds(held[end]!.style);
+  const endedBy = (spacedAt: SpacedAt, paragraphs = held) =>
+    linesAtEnd(paragraphs, spacedAt, suffixEnds);
   const rawLines = rawLinesIn(placed, isMarkup, back.styles.mdxCode !== undefined);
-  // A stretch's paragraphs count its tables from 0, so each part of the text names its own.
   const shown = withStretches(held, placed);
-  const parts = held.map(() => 0);
-  for (const [at, { first, last, paragraphs }] of [...placed.entries()].toReversed()) {
-    parts.splice(first, last - first, ...paragraphs.map(() => at + 1));
-  }
-  numberTables(shown, parts);
+  numberTables(shown, partsOf(held, placed));
   if (!paragraphSpacing) {
     // The conversion of rich text writes an empty line after each paragraph but raw markup.
     const converts = model.settings.text.richText !== undefined;
@@ -345,10 +371,17 @@ export async function withParagraphs(
     return await written(model, items, item, read!, whole, roles);
   }
   const endedIn = endedBy(heldSpace);
-  const first = await written(model, items, item, read!, shown, roles);
+  const hasMore = placed.some(({ linesAfter }) => linesAfter && linesAfter.now > linesAfter.was);
+  const made = (paragraphs: WrittenParagraph[]) =>
+    written(model, items, item, read!, paragraphs, roles, (document) => {
+      const spacedAt = spacedIn(paragraphs, document);
+      return (
+        !hasMore && endedBy(spacedAt, paragraphs) > endedIn && !held.includes(paragraphs.at(-1)!)
+      );
+    });
+  const first = await made(shown);
   const filled = withFileGaps(shown, gaps, roles, spacedIn(shown, first), styles, endedIn);
-  const filledIn =
-    filled === shown ? first : await written(model, items, item, read!, filled, roles);
+  const filledIn = filled === shown ? first : await made(filled);
   const fitted = withListLines(
     filled,
     gaps,
@@ -358,8 +391,7 @@ export async function withParagraphs(
     sizes,
     endedIn,
   );
-  const spaced =
-    fitted === filled ? filledIn : await written(model, items, item, read!, fitted, roles);
+  const spaced = fitted === filled ? filledIn : await made(fitted);
   const whole = separated(
     model,
     fitted,
@@ -369,7 +401,5 @@ export async function withParagraphs(
     new Map(),
     rawLines,
   );
-  return whole.length === fitted.length
-    ? spaced
-    : await written(model, items, item, read!, whole, roles);
+  return whole.length === fitted.length ? spaced : await made(whole);
 }
