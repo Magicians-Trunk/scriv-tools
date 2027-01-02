@@ -69,22 +69,19 @@ const READS = /[\p{L}\p{N}]/u;
 const sourceOf = (text: string, { position }: RootContent): string =>
   wordsOf(text.slice(position!.start.offset, position!.end.offset));
 
-/** Whether a text starts or ends with another one, at the end of a word. */
-const hasAtEdge = (text: string, other: string): boolean =>
-  text.startsWith(`${other} `) || text.endsWith(` ${other}`);
-
 /**
- * The item in the Trash that holds a paragraph of a file, or the start or the end of it. A number that the
- * layout writes before the text goes by the place of the item, and an item in the Trash has none.
+ * The item in the Trash that holds a paragraph of a file. A number that the layout writes before the text goes
+ * by the place of the item, and an item in the Trash has none.
  */
-function paragraphHeld(words: string, { items, paragraphs }: TrashedText): HeldWords | undefined {
+function paragraphHolder(
+  words: string,
+  { items, paragraphs }: TrashedText,
+): TrashedItem | undefined {
   const own = withoutNumbers(words);
   const wrote = paragraphs.filter((each) => withoutNumbers(each) === own);
-  const isWhole = (text: string) =>
+  const isHeld = (text: string) =>
     text === words || wrote.some((each) => each.includes(text) && words.includes(text));
-  const whole = items.find(({ texts }) => texts.some(isWhole));
-  const holder = whole ?? items.find(({ texts }) => texts.some((text) => hasAtEdge(words, text)));
-  return holder && { item: holder.item, words, isPart: whole === undefined };
+  return items.find(({ texts }) => texts.some(isHeld))?.item;
 }
 
 /** The item in the Trash that has a heading as its title, or as a paragraph. */
@@ -100,15 +97,9 @@ const paragraphsIn = (blocks: readonly TextBlock[]): string[] => worded(blocks.m
 
 /** What the items in the Trash hold of a block that is no heading: each of its paragraphs, or only some. */
 function blockHeld(words: readonly string[], trashed: TrashedText): HeldWords | undefined {
-  const held = words.map((each) => paragraphHeld(each, trashed));
-  const first = held.find((each) => each !== undefined);
-  return (
-    first && {
-      item: first.item,
-      words: words.join(' '),
-      isPart: held.some((each) => each?.isPart !== false),
-    }
-  );
+  const holders = words.map((each) => paragraphHolder(each, trashed));
+  const item = holders.find((each) => each !== undefined);
+  return item && { item, words: words.join(' '), isPart: holders.includes(undefined) };
 }
 
 /** The titles and the blocks of a file's sections, in order. */
@@ -237,7 +228,7 @@ export function besideTrashed(
   const isHeld = (words: string) =>
     trashed.paragraphs.includes(words) ||
     headingHeld(words, trashed) !== undefined ||
-    paragraphHeld(words, trashed)?.isPart === false;
+    paragraphHolder(words, trashed) !== undefined;
   return {
     other: now.filter((words) => !isHeld(words)),
     gone: trashed.items.flatMap(({ texts }) => goneFrom(now, texts)),

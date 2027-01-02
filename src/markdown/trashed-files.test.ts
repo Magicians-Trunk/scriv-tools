@@ -53,6 +53,9 @@ it.each([
   },
 );
 
+/** The words of a text, with the marks of Markdown. */
+const inWords = (text: string) => text.split(/\s+/);
+
 /** What an ingest of a file says and does, and the texts of the items outside the Trash after it. */
 async function takes(project: Blank, file: string) {
   const result = await again(project, { [FILE]: file });
@@ -107,10 +110,9 @@ describe.each(SECTION_GAPS)(
         const { leftOut, standing, newItems, files } = await takes(project, now);
         expect({ leftOut, standing }).toEqual({ leftOut: [], standing: [] });
         expect(newItems).toBeGreaterThan(0);
-        // With no title in the layout, a section can have another number of empty lines below it.
-        const inWords = (text: string) => text.split(/\s+/);
         expect(inWords(files[FILE]!)).toEqual(inWords(now));
-        expect(layouts === undefined || files[FILE] === now).toBe(true);
+        // A section with no text of its own can have another number of empty lines below it.
+        expect(now.includes('## ') || files[FILE] === now).toBe(true);
         await changesNothing(project);
       }
     });
@@ -136,6 +138,21 @@ describe.each(SECTION_GAPS)(
         `a.md: it holds the text of ${names[0]}, which is in the Trash. So the ingest does not add that text again. ${lacks}`,
       ]);
     });
+
+    it.each(['New Hello.', 'Hello. And more.', 'Hel.'])(
+      'comes in with a paragraph that is only like one in the Trash: %s',
+      async (words) => {
+        const { project } = await trashed('Hello.\n\nOld.\n', undefined);
+        const now = `New one.\n\n${words}\n\nNew two.\n`;
+        const { leftOut, standing, files } = await takes(project, now);
+        expect({ leftOut, standing, file: files[FILE] }).toEqual({
+          leftOut: [],
+          standing: [],
+          file: now,
+        });
+        await changesNothing(project);
+      },
+    );
 
     it('comes in with the line once a person puts it in the item', async () => {
       const { project } = await trashed('Hello.\n\nOld.\n', undefined);
@@ -167,7 +184,7 @@ describe.each(SECTION_GAPS)(
     });
 
     it.each([
-      ['a paragraph that goes on', 'Hello there.\n\nOld.\n', 'Hello there. And more.'],
+      ['a quote with one more paragraph', '> one\n>\n> two\n', '> one\n>\n> two\n>\n> three'],
       ['a list with one more item', '* one\n* two\n', '* one\n* two\n* three'],
     ])('names a block that has old words and new ones: %s', async (_, was, block) => {
       const { project, names } = await trashed(was, undefined);
@@ -175,7 +192,7 @@ describe.each(SECTION_GAPS)(
         project,
         `New one.\n\n${block}\n\nNew two.\n`,
       );
-      const words = block.replaceAll('* ', '').replaceAll('\n', ' ');
+      const words = 'one two three';
       expect({ standing, texts }).toEqual({ standing: [], texts: ['New one.|New two.'] });
       expect(leftOut).toEqual([
         `a.md: "${words}" stays out. It holds text of ${names[0]}, which is in the Trash, beside other words, and nothing tells which words are new. To take it in, put it in an item of this file in the project.`,
@@ -215,14 +232,14 @@ describe.each(SECTION_GAPS)(
     );
 
     it('stays out with its other words where it has no new text', async () => {
-      const { project, names } = await trashed('# A\n\nFirst words.\n\nOld.\n');
-      const now = '# A\n\nFirst words. And more.\n';
+      const { project, names } = await trashed('# A\n\n* one\n* two\n\nOld.\n');
+      const now = '# A\n\n* one\n* two\n* three\n';
       for (const _ of [1, 2]) {
         expect(await again(project, { [FILE]: now })).toMatchObject({
           ...NOTHING,
           standing: [],
           leftOut: [
-            `${lineOf(names)} The file has other words there, which stay out too: "First words. And more.". The file lacks these words of the item, which the item keeps: "Old.".`,
+            `${lineOf(names)} The file has other words there, which stay out too: "three". The file lacks these words of the item, which the item keeps: "Old.".`,
           ],
         });
       }
