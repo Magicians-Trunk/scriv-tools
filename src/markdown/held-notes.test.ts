@@ -11,16 +11,16 @@ describe('marksInFront', () => {
     ['a no-break space', 'the\u00A0note'],
     ['an ideographic space', '\u7B2C\u3000\u4E00'],
   ])('gives a mark in front matter whose label is %s', (_, label) => {
-    expect(marksInFront(fileWith(`[^${label}]`, label), '')).toEqual([`[^${label}]`]);
+    expect(marksInFront('a.md', fileWith(`[^${label}]`, label), '')).toEqual([`[^${label}]`]);
   });
 
   it('compares labels in any case, and gives no mark that was there before', () => {
     const file = fileWith('[^STRASSE]', 'stra\u00DFe');
-    expect(marksInFront(file, '')).toEqual(['[^STRASSE]']);
-    expect(marksInFront(file, 'Page[^strasse]')).toEqual([]);
+    expect(marksInFront('a.md', file, '')).toEqual(['[^STRASSE]']);
+    expect(marksInFront('a.md', file, 'Page[^strasse]')).toEqual([]);
   });
 
   it('gives no mark whose label holds a space of Markdown, since that is no footnote', () => {
-    expect(marksInFront(fileWith('[^the note]', 'the'), '')).toEqual([]);
+    expect(marksInFront('a.md', fileWith('[^the note]', 'the'), '')).toEqual([]);
   });
 });

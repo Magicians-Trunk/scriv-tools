@@ -1,7 +1,7 @@
 /** The pieces of a compiled text that come back in ways of their own, such as the code of an MDX file. */
-import type { RootContent } from 'mdast';
+import type { Nodes, RootContent } from 'mdast';
 import { isAlertText } from '../markdown/alert-line.ts';
-import { isMdxCode } from '../markdown/mdx-blocks.ts';
+import { isHtmlComment } from '../markdown/mdx-blocks.ts';
 import type { TextBlock } from '../markdown/markdown-tree.ts';
 import { blocksIn } from './block-places.ts';
 import type { StylesBack } from './styles-back.ts';
@@ -32,6 +32,12 @@ export interface Piece {
 /** The line breaks after a block, and the spaces on them. */
 const BREAKS = /(?:[ \t]*\n)*/y;
 
+/** Whether a tag goes over the end of a line in a node, where a paragraph would lose the spaces. */
+const holdsLongTag = (node: Nodes): boolean =>
+  node.type === 'html'
+    ? node.value.includes('\n') && !isHtmlComment(node.value)
+    : 'children' in node && node.children.some(holdsLongTag);
+
 /** What a block comes back as where it is raw markup, or none where the styles read it. */
 function rawOf(
   node: RootContent,
@@ -40,14 +46,18 @@ function rawOf(
   { mdxCode, rawAlert }: Pick<StylesBack, 'mdxCode' | 'rawAlert'>,
 ): TextBlock[] | string | undefined {
   if (node.type === 'html') {
-    return isMdxCode(node.value) ? mdxCode?.(text, isParted) : undefined;
+    return isHtmlComment(node.value) ? undefined : mdxCode?.(text, isParted);
+  }
+  if (node.type === 'paragraph' && mdxCode !== undefined && holdsLongTag(node)) {
+    return mdxCode(text, isParted);
   }
   return isAlertText(text) ? rawAlert?.(text, isParted) : undefined;
 }
 
 /**
  * Each block of a text that comes back as raw markup, with the line breaks after it, by where its first
- * line starts: the code of an MDX file, and an alert that no style writes.
+ * line starts: the code and the elements of an MDX file, and an alert that no style writes. A comment in
+ * HTML is none, since it can be a comment of the project.
  */
 export function rawPieces(
   text: string,

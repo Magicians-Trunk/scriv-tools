@@ -1,5 +1,6 @@
 /** A folder of Markdown files taken into a blank project by the Source rules, all in memory. */
 import * as path from 'pathe';
+import { newBinderItem } from '../src/binder/binder-item.ts';
 import { withEdits } from '../src/compile/apply-change-set.ts';
 import { compileFiles } from '../src/compile/compile-files.ts';
 import { listFormats } from '../src/compile/compile-format.ts';
@@ -55,6 +56,20 @@ export async function blank(
   await put(held, texts);
   return held;
 }
+
+/**
+ * A project that holds a note in its Research folder, so that files which come in leave its compile
+ * format as it is: with an empty line between sections, and no line break after a list or a quote.
+ */
+export const inUse = (
+  texts: Record<string, string>,
+  change?: (project: Project) => void | Promise<void>,
+): Promise<Blank> =>
+  blank(texts, async (project) => {
+    const research = project.binder.find(({ type }) => type === 'ResearchFolder')!;
+    research.children.push(newBinderItem('Text', 'A note'));
+    await change?.(project);
+  });
 
 /** Turns Convert rich text to Markdown on in a project, with its own marks as typed. */
 export function converting(project: Project): void {

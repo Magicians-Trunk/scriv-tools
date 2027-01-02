@@ -85,6 +85,22 @@ export async function itemCompiles(
   items?: ReadonlySet<string>,
   ordered?: OrderedModel,
 ): Promise<ItemCompiles> {
+  const compiled = await piecesOrStop(project, format, options, items, ordered);
+  return 'stopped' in compiled ? compiled : { pieces: compiled.pieces };
+}
+
+/**
+ * The pieces and the files of a project's compile, as `itemCompiles` runs it, or what stopped it.
+ *
+ * @throws Error When the read of a file in memory fails, as the files give it.
+ */
+export async function piecesOrStop(
+  project: Project,
+  format?: string | FormatRequest,
+  options: CompileOptions = {},
+  items?: ReadonlySet<string>,
+  ordered?: OrderedModel,
+): Promise<CompiledPieces | { stopped: string }> {
   let model: ScrivenerModel;
   try {
     model = await readModel(project, format, options.onWarning);
@@ -95,8 +111,7 @@ export async function itemCompiles(
     return { stopped: error instanceof Error ? error.message : String(error) };
   }
   try {
-    const { pieces } = await compiledPieces((await ordered?.(model)) ?? model, options, items);
-    return { pieces };
+    return await compiledPieces((await ordered?.(model)) ?? model, options, items);
   } catch (error) {
     if (!(error instanceof UnsupportedError)) {
       throw error;

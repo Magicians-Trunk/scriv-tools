@@ -11,6 +11,7 @@ import { namedDefinition } from '../markdown/link-references.ts';
 import { ofKind } from '../rtf/bound-marks.ts';
 import type { Range } from '../rtf/bound-marks.ts';
 import type { BoundText } from '../rtf/bound-text.ts';
+import type { MarkedFile } from './compile-files.ts';
 import { nodesIn, noteNames, placeOf } from './footnote-labels.ts';
 import type { NoteNames } from './footnote-labels.ts';
 import { labelIn } from './heading-label-text.ts';
@@ -184,11 +185,12 @@ function withOldNames(
  * What names the footnotes, the labels and the links to headings of a file, and of each compile that
  * is checked against it, as the compile at the last commit named them.
  *
- * @param compiled - The compile at the last commit, with its marks.
+ * @param file - The file as the compile at the last commit wrote it, with its marks.
  * @param markdown - The file now.
  * @returns What `noteNames` gives, for texts whose headings have their old labels.
  */
-export function fileNames(compiled: BoundText, markdown: string): NoteNames {
+export function fileNames(file: MarkedFile, markdown: string): NoteNames {
+  const { marked: compiled } = file;
   const marked = compiled.marks.filter(ofKind('heading-label'));
   const labels = new Set(marked.map(({ start, end }) => compiled.text.slice(start, end)));
   const isLinked = linkEnds(compiled).length > 0;
@@ -218,7 +220,7 @@ export function fileNames(compiled: BoundText, markdown: string): NoteNames {
     const headings = compiledHeadings(linked);
     return linked.edit(labelEdits(headings, pairsOf(was, headings)));
   };
-  const notes = noteNames(compiled, named(markdown));
+  const notes = noteNames(file, named(markdown));
   return {
     ...notes,
     named: (text) => notes.named(named(text)),

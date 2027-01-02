@@ -51,7 +51,7 @@ export const holdsCode = (node: Nodes): boolean =>
   node.type === 'inlineCode' || ('children' in node && node.children.some(holdsCode));
 
 /** Whether a node holds an HTML tag. */
-const holdsTag = (node: Nodes): boolean =>
+export const holdsTag = (node: Nodes): boolean =>
   node.type === 'html' || ('children' in node && node.children.some(holdsTag));
 
 /** The nodes whose marks stand for a look of their text. */

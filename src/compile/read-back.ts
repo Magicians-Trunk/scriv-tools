@@ -8,6 +8,7 @@ import type { WrittenParagraph } from '../edit/paragraph-edits.ts';
 import { readItems, shownOf } from '../markdown/item-forms.ts';
 import { bulletLines } from '../markdown/character-runs.ts';
 import type { ListLines } from '../markdown/character-runs.ts';
+import { levelWritten } from '../markdown/list-levels.ts';
 import { markdownParagraphs, readParagraphs } from '../markdown/markdown-form.ts';
 import type { IsHidden } from '../markdown/markdown-pieces.ts';
 import { OpenTexts } from '../markdown/style-fits.ts';
@@ -94,6 +95,7 @@ export function readBack(
   return markdownParagraphs(blocks, shown, back.roles, back.fits, leftOutBy(back), {
     sizes: back.sizes,
     hidesStarts: back.model.format.markdown?.listNumbers !== 'own',
+    levels: { written: levelWritten(back.model.project, back.model.format.markdown) },
   });
 }
 
@@ -181,6 +183,18 @@ export function readingsOf(back: RunBack, text: string, begun = false): string[]
   const { blocks } = styledBlocks(text, back.styles, undefined, begun);
   return readParagraphs(blocks, back.roles).map(readingOf);
 }
+
+/**
+ * How many paragraphs a piece of compiled text reads as, in the place of `shown`, as `readBack` reads
+ * it.
+ */
+export const paragraphCount = (
+  back: RunBack,
+  text: string,
+  shown: readonly WrittenParagraph[],
+): number =>
+  readParagraphs(styledBlocks(text, back.styles, listLines(text, shown, back)).blocks, back.roles)
+    .length;
 
 /**
  * The paragraphs with placeholders of the blocks that changes touched, each with whether its words

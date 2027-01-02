@@ -32,6 +32,8 @@ import type { TakenAgain } from './taken-again.ts';
 import { writtenRoles } from './written-roles.ts';
 import { changedFormats, documentsAgain, passedOverOf, withFormats } from './documents-again.ts';
 import { tagStyleOf } from './inline-tags.ts';
+import { styleEnds } from './style-ends.ts';
+import type { StyleEnds } from './style-ends.ts';
 import type { StyleRoles } from './style-mapping.ts';
 import { triedTexts, unread, withNewComments } from './new-file-comments.ts';
 import type { NewTexts } from './new-file-comments.ts';
@@ -39,7 +41,9 @@ import { classifiedOf, heldNames, ignoredOf, unreadOf } from './ignored-files.ts
 import type { IgnoredFiles } from './ignored-files.ts';
 import type { ClassifiedSource } from './classified-source.ts';
 import { heldEmptyLines } from './held-empty-lines.ts';
+import { takenAsFirst, takenPlain } from './first-files.ts';
 import { heldFiles } from './held-files.ts';
+import { levelWritten, unknownLevelLine } from './list-levels.ts';
 import { followedLinks } from './followed-links.ts';
 import { linkPlan } from './kept-links.ts';
 import type { KeptLink } from './kept-links.ts';
@@ -172,7 +176,14 @@ export async function ingestMarkdown(
     items: heldItems(model.project, field),
     looks: new PlainLooks(model.project, model.documents.promises),
   };
-  return await intakeOf(model, parent, source, roles, shared, field, classifiedOrIgnored);
+  const take = (given: ClassifiedSource | IgnoredFiles | undefined, ends?: StyleEnds) =>
+    intakeOf(model, parent, source, roles, { ...shared, ends }, field, given);
+  const classified = classifiedOf(classifiedOrIgnored);
+  return classified
+    ? await takenAsFirst(model.project, classified, (given) => take(given))
+    : await takenPlain(model, asked, (format) =>
+        take(classifiedOrIgnored, styleEnds(format, roles)),
+      );
 }
 
 /** An intake that has taken nothing in yet. */
@@ -234,6 +245,32 @@ const stoppedBy = (problems: string[], added: string[]): Ingested => ({
   renames: [],
 });
 
+/** What the files say that the project does not take as they have it, and each level that they can't show. */
+function leftBy(
+  { items }: Intake,
+  {
+    read,
+    made,
+    taken,
+  }: {
+    read: { left: string[] };
+    made: Awaited<ReturnType<typeof blockEdits>>;
+    taken: TakenAgain | undefined;
+  },
+  isClassified: boolean,
+  inFile: (each: Refusal) => string,
+): string[] {
+  const levels = made.unknownLevels.map(({ item, ...unknown }) => ({
+    item,
+    reason: unknownLevelLine(items.byId.get(item)!.title ?? '', unknown),
+  }));
+  return [
+    ...read.left,
+    ...(isClassified ? made.left : []).concat(levels).map(inFile),
+    ...leftAgain(taken),
+  ];
+}
+
 /**
  * Takes a file or folder in as `ingestMarkdown` does, with what the intakes of one project share, and
  * by the settings of the ingest.
@@ -243,7 +280,7 @@ export async function intakeOf(
   parent: BinderItem,
   source: string,
   roles: StyleRoles,
-  { looks, makesFolders, ...shared }: SharedIntake,
+  { looks, makesFolders, ends, ...shared }: SharedIntake,
   field?: string,
   classifiedOrIgnored?: ClassifiedSource | IgnoredFiles,
   settings: IngestSettings = INGEST_SETTINGS,
@@ -289,15 +326,15 @@ export async function intakeOf(
     // The look of an item in the binder goes by its place, which the intakes before this one move.
     looks.moved();
   }
-  const forms = [
-    ...(await readItems(model, before.map(alone))),
-    ...[...newItems.values()].map(unread),
-  ];
+  const held = await readItems(model, before.map(alone));
+  const forms = [...held, ...[...newItems.values()].map(unread)];
   const checking = checkingModel(model, groups, comesInBy(intake, classified));
   // The CLI makes every change or none: an item that its edits would not give its file stops them
   // all.
   const checkingRoles = classified ? writtenRoles(classified.model, roles) : { ...roles };
-  const made = await blockEdits(checking, forms, groups, checkingRoles, { looks, writing });
+  const levels = levelWritten(model.project, writing?.markdown ?? intake.markdownStyle);
+  const reading = { looks, writing, levelWritten: levels, ends };
+  const made = await blockEdits(checking, forms, groups, checkingRoles, reading);
   const edits = withNewComments(made.edits, taken?.comments, madeIn);
   const inFile = ({ item, reason }: Refusal) => `${fileOf.get(item)}: ${reason}`;
   const stopped = made.refused.map(inFile);
@@ -307,7 +344,7 @@ export async function intakeOf(
   commit(intake, checking.project.styles);
   roles.languages = checkingRoles.languages;
   const heldAgain = await documentsAgain(intake, classified, taken, roles);
-  const left = [...read.left, ...(classified ? made.left.map(inFile) : []), ...leftAgain(taken)];
+  const left = leftBy(intake, { read, made, taken }, classified !== undefined, inFile);
   const linksPlain = [...read.linksPlain, ...(taken?.linksPlain ?? [])];
   // A folder's files go to their new names before the folder does.
   const renames = intake.renames.toSorted((a, b) => depth(b.from) - depth(a.from));

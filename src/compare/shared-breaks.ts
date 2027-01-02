@@ -9,7 +9,7 @@ import type { EditConflict } from '../edit/edit-rebase.ts';
 import { isRange } from '../edit/edit-rebase.ts';
 import type { DocumentEdit } from '../edit/editable.ts';
 import type { Break } from './break-places.ts';
-import { changesIn, regionsIn } from './break-regions.ts';
+import { changesOf, regionsIn } from './break-regions.ts';
 import type { Run } from './break-regions.ts';
 import { breaksIn } from './break-stretches.ts';
 import { endsBetween, tokensOf, wordsAcross } from './break-words.ts';
@@ -129,10 +129,7 @@ export function withSharedBreaks(versions: Sides<Version>): SharedBreaks | undef
     ours: tokensOf(ours.faces, cuts),
     theirs: tokensOf(theirs.faces, cuts),
   };
-  const changes = {
-    ours: changesIn(base, ours, theirs),
-    theirs: changesIn(base, theirs, ours),
-  };
+  const changes = changesOf(versions);
   const found = regionsIn(versions, tokens, changes).map((region) =>
     breaksIn(region, versions, tokens, changes),
   );

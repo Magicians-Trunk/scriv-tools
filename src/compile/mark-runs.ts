@@ -10,6 +10,7 @@ import type { AlignedFile } from './file-sections.ts';
 import { edgeWord } from './line-words.ts';
 import { ownText, startsAs } from './placed-lines.ts';
 import type { PlacedLine } from './placed-lines.ts';
+import { repeatedLayouts } from './repeated-layouts.ts';
 
 /** Steps side by side whose lines differ, by the places of the first and of the one after the last. */
 interface Run {
@@ -47,13 +48,13 @@ function runsOf(aligned: AlignedFile): Run[] {
 }
 
 /** Whether a line of a compile is text of a section layout or of a separator alone. */
-const isMark = (compiled: BoundText, line: PlacedLine): boolean =>
+export const isMark = (compiled: BoundText, line: PlacedLine): boolean =>
   !line.isBreak &&
   !line.isOwn &&
   (line.layout.trim() !== '' || marksOf(compiled).of('format').touching(line).length > 0);
 
 /** Whether the layout writes text before the item's own in a line. */
-const startsWithMark = ({ isOwn, isTitle, layout }: PlacedLine): boolean =>
+export const startsWithMark = ({ isOwn, isTitle, layout }: PlacedLine): boolean =>
   isOwn && !isTitle && layout.trim() !== '';
 
 /** What a read of the marks goes by: the compile, the file, and the file beside the compile. */
@@ -102,6 +103,8 @@ export interface MarkRun {
   /** The marks, by their places in the compile. */
   marks: number[];
   isMoved: boolean;
+  /** Whether the file has the marks there once more than the format writes them. */
+  isMore: boolean;
 }
 
 /** The runs in order, with those that share lines as one. */
@@ -120,6 +123,7 @@ function apart(aligned: AlignedFile, found: readonly MarkRun[]): MarkRun[] {
       }),
       marks: [...new Set([...last.marks, ...each.marks])],
       isMoved: last.isMoved && each.isMoved,
+      isMore: last.isMore && each.isMore,
     };
   }
   return made;
@@ -261,7 +265,7 @@ function lostStart(aligned: AlignedFile, { to }: Run): { mark: number; to: numbe
 }
 
 /** A run of lines that differ, with the marks that went in it or beside it. */
-function readRun(reading: Reading, each: Run): Omit<MarkRun, 'isMoved'> {
+function readRun(reading: Reading, each: Run): Pick<MarkRun, 'run' | 'marks'> {
   const { aligned } = reading;
   const run = withLines(aligned, each);
   const marks = marksOfRun(reading, run);
@@ -285,19 +289,34 @@ export function markRuns(reading: Reading): MarkRun[] {
   const runs = runsOf(aligned).map((each) => readRun(reading, each));
   const slid = steps.flatMap((step, at): MarkRun[] => {
     const run = slidPast(reading, at);
-    return run === undefined || !('was' in step) ? [] : [{ run, marks: [step.was], isMoved: true }];
+    return run === undefined || !('was' in step)
+      ? []
+      : [{ run, marks: [step.was], isMoved: true, isMore: false }];
   });
   const isIn = ({ from, to }: Run) => slid.some(({ run }) => run.from <= from && to <= run.to);
   const lost = runs.flatMap(({ marks }) => marks);
   const rest = runs.filter(({ run }) => run.came.length > 0 && !isIn(run));
   const found = rest.flatMap(({ run, marks }): MarkRun[] => {
     if (marks.length > 0) {
-      return [{ run: pastLike(aligned, run), marks, isMoved: false }];
+      return [{ run: pastLike(aligned, run), marks, isMoved: false, isMore: false }];
     }
     const moved = lost.filter((mark) =>
       run.came.some((place) => now[place]!.words === was[mark]!.words),
     );
-    return moved.length === 0 ? [] : [{ run, marks: moved, isMoved: true }];
+    if (moved.length > 0) {
+      return [{ run, marks: moved, isMoved: true, isMore: false }];
+    }
+    const more = repeatedLayouts(aligned, run);
+    return more === undefined
+      ? []
+      : [
+          {
+            run: withLines(aligned, { from: more.from, to: run.to }),
+            marks: more.marks,
+            isMoved: false,
+            isMore: true,
+          },
+        ];
   });
   return apart(aligned, [...slid, ...found]);
 }

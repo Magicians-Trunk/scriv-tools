@@ -81,7 +81,7 @@ export interface HeldFiles {
    * item that the compile leaves out, a file that is not there, and what `headingsInside` says.
    */
   standing: string[];
-  /** Each file whose wrapped lines join as they come in, in words. */
+  /** Each file whose wrapped lines join as they come in, and each that lacks text of the format, in words. */
   writtenOtherwise: string[];
   /** The lines after the empty lines that `writtenOtherwise` counts, from 1, by the file's path. */
   saidLines: Map<string, number[]>;
@@ -347,6 +347,7 @@ export async function heldFiles(
         (each) => `${name}: ${each}`,
       ),
     );
+    result.writtenOtherwise.push(...stands.rewritten);
     result.standing.push(...(await headingsInside(classification, name, text, compiles)));
     result.saidLines.set(name, linesAfterEmpty(held, name, text, empty));
     if (change.text !== compiled) {

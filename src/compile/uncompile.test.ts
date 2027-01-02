@@ -573,7 +573,7 @@ describe('uncompile', () => {
   });
 
   it('names each reason once, though two steps give it', async () => {
-    const set = await changeSet(replaced('Bee text', '**Bee** text'));
+    const set = await changeSet(replaced('Bee text', '**Bee** text <$title>'));
     const reasons = set.files[0]!.changes[0]!.noMapBack!.map((reason) => JSON.stringify(reason));
     expect(new Set(reasons).size).toBe(reasons.length);
     expect(reasons.filter((reason) => reason.includes('"placeholders"'))).toHaveLength(1);
@@ -832,10 +832,6 @@ describe('uncompile', () => {
     expect(set.files[0]!.changes[0]!.noMapBack).toEqual([
       { reason: 'compiles-otherwise' },
       { reason: 'row-finds', list: 'project', row: 0 },
-      { reason: 'left-out', option: 'removeAnnotations' },
-      { reason: 'left-out', option: 'removeComments' },
-      { reason: 'left-out', option: 'removeFootnotes' },
-      { reason: 'placeholders' },
       { reason: 'regular-expression', list: 'project', row: 0 },
       { reason: 'smart-punctuation' },
     ]);

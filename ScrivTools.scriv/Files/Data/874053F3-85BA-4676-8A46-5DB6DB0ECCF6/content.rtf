@@ -345,7 +345,7 @@ In the output, a line of backticks in fenced code can end the fence too early. T
 \ls7\ilvl0
 \f0\fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>A file or folder whose name ends with a binder ID in brackets, such as <$Scr_Cs::0>
 \f3\fs22 \cf0 Chapter [ID].md
-\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, updates that item, wherever it is. It changes only what is different. A file that holds what the compile writes for its item changes nothing in the text. Its name gives the item its title.\
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>, updates that item, wherever it is. It changes only what is different. A file that holds what the compile writes for its item changes nothing in the text. Where the compile writes an inner point of a list with no indent, the point keeps its level in the project. The command names each point whose level the file can't show. Such a point is a new one in that list, one that moved, or one that changed beside a point that went. Its name gives the item its title.\
 {\listtext	\uc0\u8226 	}A file with no ID becomes a new item, and a folder with no ID becomes a folder. By the rules of the Source step, a folder whose files all go to items already makes no folder. <$Scr_Cs::0>
 \f3\fs22 \cf0 item ingest
 \f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> then renames each one to carry its new ID, so the next <$Scr_Cs::0>
@@ -475,7 +475,7 @@ Three more settings of the Source step serve that ingest:\
 \f3\fs22 \cf0 --dry-run
 \f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> or with no terminal. The command then names the link, and the exit status is 1. It asks again at each run until the file has the link too, or has no link of its own.\
 {\listtext	\uc0\u8226 	}Before it writes over the text of an item, it takes a snapshot of that text, titled "Pre-Uncompile Overwrite".\
-{\listtext	\uc0\u8226 	}The command names each change that cannot map back, such as a section that is no longer in its file, with the reason. A change to both a heading and its text is also such a change, and so is a block of raw markup that is new or goes whole. The code of an MDX file is not such a block, and neither is raw markup in a list item, so they come in and go. A new alert comes in too. New words in a block of raw markup come in, and lines can come or go inside it. Another such change is one that puts a quote beside another, or code beside code in the same language, where none stood before. Raw markup of the item that has a form of its own now, such as a list from an older ingest, takes that form. Where a file adds a footnote, the changes after its front matter stay out, and the command names the footnote. Front matter holds no footnote, so a change that puts the mark of one there stays out too. A footnote with other text, or one that goes, changes its item. A change comes in only where the project, with the change, compiles to what the file says, so that the next ingest finds no change. The item and the file stay as they are, and the exit status is 1.\
+{\listtext	\uc0\u8226 	}The command names each change that cannot map back, such as a section that is no longer in its file, with the reason. A change to both a heading and its text is also such a change, and so is a block of raw markup that is new or goes whole. The code of an MDX file is not such a block. Neither is an element there, where the compile format has a raw markup style, nor raw markup in a list item. So they come in and go. A new alert comes in too. New words in a block of raw markup come in, and lines can come or go inside it. Another such change is one that puts a quote beside another, or code beside code in the same language, where none stood before. Raw markup of the item that has a form of its own now, such as a list from an older ingest, takes that form. Where a file adds a footnote, the changes after its front matter stay out, and the command names the footnote. Front matter holds no footnote, so a change that puts the mark of one there stays out too. A footnote with other text, or one that goes, changes its item. A change comes in only where the project, with the change, compiles to what the file says, so that the next ingest finds no change. The item and the file stay as they are, and the exit status is 1.\
 {\listtext	\uc0\u8226 	}A table that loses every row under its heading row stays in the project as it was, and the command says why. The compile writes a table of one row under its alignment row, where Markdown shows no table. <$Scr_Cs::0>
 \f3\fs22 \cf0 project uncompile
 \f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> does the same.\
@@ -488,8 +488,18 @@ Three more settings of the Source step serve that ingest:\
 \f3\fs22 \cf0 project uncompile
 \f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>. In a file that is new to the project, a dry run lists each numbered list that takes new numbers, since it stands right after another. See {\field{\*\fldinst{HYPERLINK "#bring-changes-to-the-compiled-files-back"}}{\fldrslt Bring changes to the compiled files back}}.\
 {\listtext	\uc0\u8226 	}The text of an item that is excluded from the compile, or in the Trash, stays in the file. So does the text of an item that a contents filter leaves out. The command reads the file by the place of each item in the compile. It does not add that text again, and names the item. Where that part of the file has other words, or lacks some, the item keeps its text. The command then names those words, and the exit status is 1.\
+{\listtext	\uc0\u8226 	}A file whose items are all in the Trash does not come in again, where it holds only their text. The command names the items. To take the file in, move the items out of the Trash. Where the file has new text too, that text comes in to new items, with each heading above it. The command names the text that stays in the Trash. Where one block has the old words and new ones, such as a list with one more item, the block stays out, and the command names it. To take it in, put it in an item of that file in the project. The exit status is 1 where such a block stays out, or where the file lacks some of an item's text.\
 {\listtext	\uc0\u8226 	}New text can stand right beside the place of such an item, with no heading and no text of a layout between the two. Nothing then tells whether it is new text of the other item, or other words of the one that is left out. Where the file holds a line of that item, the text stays out. The command names both items, and the exit status is 1. To take the text in, put it in the item in the project. Where the file holds no line of that item, the text comes in, and the command names both items.\
-{\listtext	\uc0\u8226 	}A line that a section layout writes beside an item, or a separator, can have other words in the file. Nothing then tells whether that is the text of the format with other words, or text of the item. So the line stays out, with any other new line right beside it. The command names the lines, the text of the format and the item, and the exit status is 1. A line of the format that moved stays out too. To take the words in as text, put them in the item in the project. Where the file has the text of the format as it was, new text right beside it comes in.\
+{\listtext	\uc0\u8226 	}A line that a section layout writes beside an item, or a separator, can have other words in the file. Nothing then tells whether that is the text of the format with other words, or text of the item. So the line stays out, with any other new line right beside it. The command names the lines, the text of the format and the item, and the exit status is 1. A line of the format that moved stays out too. To take the words in as text, put them in the item in the project. Where the file has the text of the format as it was, new text right beside it comes in. Where new lines repeat a line that a section layout writes, such as in a whole new section, they stay out too. To add the section, add an item in the project. A whole block of your own inside the text of an item comes in, such as a <$Scr_Cs::0>
+\f3\fs22 \cf0 ::: tip
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> block where the layout writes <$Scr_Cs::0>
+\f3\fs22 \cf0 ::: note
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> and <$Scr_Cs::0>
+\f3\fs22 \cf0 :::
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0>.\
+{\listtext	\uc0\u8226 	}A file can lack a separator, or text that a section layout writes. No item holds that text, so nothing changes in the project, and the next compile writes the text again. The command names the text and the items beside it, and says where to change it. <$Scr_Cs::0>
+\f3\fs22 \cf0 --dry-run
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> names them too. That is no failure.\
 {\listtext	\uc0\u8226 	}New text between two sections with no heading can be the end of the one or the start of the other. It comes in, and the command names both items. If it is in the wrong one, move it in the project.\
 {\listtext	\uc0\u8226 	}Before it saves, the command compiles the project with the changes. Where an item would get other words than its own lines of the file have, the change to that item stays out, and the command names the words. The exit status is 1.\
 {\listtext	\uc0\u8226 	}Two items can have the same words side by side. Where the file no longer has one of the two lines, nothing tells which item lost it. The project keeps both lines, and the command names both items. The exit status is 1.\
@@ -713,7 +723,7 @@ In an MDX file, the <$Scr_Cs::0>
 \f3\fs22 import
 \f0\fs26 <!$Scr_Cs::0> or an <$Scr_Cs::0>
 \f3\fs22 export
-\f0\fs26 <!$Scr_Cs::0> ends at the first empty line where no bracket is open. An element with a fenced code block in it is one block of raw markup, with the empty lines of that code. A comment in HTML is one block up to its end, with each empty line in it. So is a <$Scr_Cs::0>
+\f0\fs26 <!$Scr_Cs::0> ends at the first empty line where no bracket is open. An element that stands alone on its lines is one block of raw markup, up to the first empty line after it. The empty lines in a fenced code block, in braces or in a tag are part of the block. A tag that MDX can't read keeps its lines in the same way. A tag that goes over lines in a sentence makes the whole paragraph raw markup, so each line keeps its indent. A comment in HTML is one block up to its end, with each empty line in it. So is a <$Scr_Cs::0>
 \f3\fs22 <pre>
 \f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
 \f3\fs22 <script>
@@ -721,7 +731,7 @@ In an MDX file, the <$Scr_Cs::0>
 \f3\fs22 <style>
 \f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
 \f3\fs22 <textarea>
-\f0\fs26 <!$Scr_Cs::0> element. An end tag in a fenced code block ends nothing. A component with one of these names, such as <$Scr_Cs::0>
+\f0\fs26 <!$Scr_Cs::0> element. An end tag in a fenced code block ends nothing. An end tag closes the last open element of its name. A line with a component and words after it is a paragraph. A component with one of these names, such as <$Scr_Cs::0>
 \f3\fs22 <Script>
 \f0\fs26 <!$Scr_Cs::0>, starts with a capital letter. It ends at the first empty line that is in no fenced code block and in no braces. So does an element that has no end tag. A comment with no end stops at the first empty line that is in no fenced code block. Each block ends with the quote or the list item that holds it. An indent makes no code in an MDX file.\
 The compile has a form of its own for these parts. They change the characters of a file, not its meaning. <$Scr_Cs::0>
@@ -732,7 +742,9 @@ The compile has a form of its own for these parts. They change the characters of
 \fs29\fsmilli14700 \cf1 {\listtext	\uc0\u8226 	}<$Scr_Ps::1>The number of empty lines between two sections, and between a list and the list after it.\
 {\listtext	\uc0\u8226 	}An empty line before the text that a section layout writes after an item. The last paragraph of the item keeps its space there, as each paragraph does, so a paragraph that you type after it stays apart.\
 {\listtext	\uc0\u8226 	}The empty line after a section that ends in raw markup or in the text of a section layout. It goes where the compile puts a single return between two sections and no line break ends the first. The compile then writes two spaces at the end of the section. Raw markup keeps its own line breaks, unless the compile cuts the white space at the end of each document.\
-{\listtext	\uc0\u8226 	}An empty line more after a table that ends a section, where a single return goes between two sections. The project can't hold the one empty line there, and the second one keeps the next section out of the table.\
+{\listtext	\uc0\u8226 	}An empty line more after a table that ends a section, where a single return goes between two sections. The project can't hold the one empty line there, and the second one keeps the next section out of the table. After an <$Scr_Cs::0>
+\f3\fs22 \cf0 item import
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> of such a table, the next section stands right under it, and the command says so.\
 {\listtext	\uc0\u8226 	}An empty line more between two quotes, alerts, tables or code blocks side by side. An empty paragraph keeps the two apart in the project, and the space of their style can write a line beside it.\
 {\listtext	\uc0\u8226 	}The indent of a second paragraph in a list item. The compile writes it one tab in. In an inner item, and after a block in an item, it goes in as far as an item under that one.\
 {\listtext	\uc0\u8226 	}The marker of a list item and the spaces that indent it, where they are not those of the compile's style.\
@@ -803,6 +815,9 @@ The compile has a form of its own for these parts. They change the characters of
 \f3\fs22 \cf0 true
 \f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> in the compile choices. See {\field{\*\fldinst{HYPERLINK "#change-the-choices-of-the-compile-panel"}}{\fldrslt Change the choices of the compile panel}}.\
 {\listtext	\uc0\u8226 	}Where the format does not turn paragraph spacing into empty lines, as the Default format of a blank project, each paragraph starts on the next line. Such a file reads as changed when you put it in again. Use a format that writes Markdown, such as GitHub. Where the format has a single return between sections, an empty line comes in as an empty paragraph, so the text stays the same. The empty lines inside a list or a quote do not come in, and the command names them.\
+{\listtext	\uc0\u8226 	}The first files of a blank project change its compile format. They then keep the empty lines between their sections, and the project writes no line with a quote's mark alone after a quote. A project is blank while it is as <$Scr_Cs::0>
+\f3\fs22 \cf0 project new
+\f0\fs29\fsmilli14700 \cf1 <!$Scr_Cs::0> made it, apart from its custom fields and its metadata. The command says what it changed in the format. The format takes a single return between sections and a line break after each list and quote. It writes curly quotes, dashes and ellipses as the files have them. In each other project, the format stays as it is.\
 \pard
 
 \plain \f0\b0\fs26 <!$Scr_Ps::1><$Scr_H::3><$Scr_Ps::3>

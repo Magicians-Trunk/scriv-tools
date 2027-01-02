@@ -50,6 +50,25 @@ async function chosen(
 /** An item of a list. */
 const item = (text: string) => `${LIST}${listItem(1, 0, BULLET, text)}`;
 
+/** How the merge of three texts ends. */
+const endOf = async (...sides: [string, string, string]) =>
+  (await merged(...sides)).document.paragraphs.at(-1)!.end.kind;
+
+describe('the line break that ends a text', () => {
+  it('goes where theirs takes it, and ours leaves the end as it was', async () => {
+    const text = `One${PARA}Two${PARA}`;
+    expect(await endOf(text, text, `One${PARA}Two`)).toBe('document');
+    expect(await endOf(text, text, 'One')).toBe('document');
+    expect(await endOf(text, `1${PARA}Two${PARA}`, `One${PARA}Two`)).toBe('document');
+  });
+
+  it('stays where both keep it, and where ours adds text there', async () => {
+    const text = `One${PARA}`;
+    expect(await endOf(text, text, `1${PARA}`)).toBe('paragraph');
+    expect(await endOf(text, `${text}Two${PARA}`, 'One')).toBe('paragraph');
+  });
+});
+
 describe('merging a document', () => {
   it('applies changes to different paragraphs', async () => {
     const { words, conflicts } = await merged(
@@ -719,9 +738,9 @@ describe('merging a document', () => {
     });
 
     it('says conflict for a word moved over a Return of ours', async () => {
-      const parts = ['beta', 'old old'];
-      const { words, conflicts } = await merged('beta old old', parts.join(PARA), 'old delta. old');
-      expect(words).toEqual(parts);
+      const ours = `beta${PARA}old old`;
+      const { words, conflicts } = await merged('beta old old', ours, 'old delta. old');
+      expect(words).toEqual(['beta', 'old delta. old']);
       expect(conflicts.length).toBeGreaterThan(0);
     });
 
@@ -730,7 +749,7 @@ describe('merging a document', () => {
         (text) => `${grid(row(text, 'b'))}${PLAIN}End.`,
       );
       const { words, conflicts } = await merged(base!, ours!, theirs!);
-      expect(words).toEqual(['beta', 'old old', 'b', 'End.']);
+      expect(words).toEqual(['beta', 'old delta. old', 'b', 'End.']);
       expect(conflicts.length).toBeGreaterThan(0);
     });
 

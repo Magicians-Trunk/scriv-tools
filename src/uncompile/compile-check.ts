@@ -13,8 +13,8 @@ export interface CompileCheck {
   escaped: string[];
   /** Whether each difference is a change that the project or a tool made. */
   isOwn: boolean;
-  /** The files that hold what the project can't. */
-  wrong: string[];
+  /** The files that hold what the project can't, each with where its compile differs first. */
+  wrong: DifferingFile[];
 }
 
 /** Write's text of each file of a project's compile, by its path. */
@@ -53,9 +53,6 @@ export async function comparedWith(
   };
 }
 
-/** What a run that checks nothing says. */
-export const NO_CHECK: Omit<CompileCheck, 'wrong'> = { lines: [], escaped: [], isOwn: true };
-
 /** How many other files differ, in words. */
 const others = ({ length }: readonly DifferingFile[]) =>
   length === 1 ? '' : `, and from ${length - 1} other ${length === 2 ? 'file' : 'files'}`;
@@ -81,6 +78,23 @@ const escapedLines = (files: readonly DifferingFile[]) =>
 export function otherwiseLines(files: readonly DifferingFile[]): string[] {
   const rest = files.filter(({ escapes }) => escapes === undefined);
   return [...escapedLines(files), ...(rest.length === 0 ? [] : [lostLine(rest)])];
+}
+
+/**
+ * What a run that leaves something out says of the check: where the compile of a new file that came in
+ * differs. The lines on what stays out say nothing of such a file.
+ */
+export function checkOfNew(
+  { wrong }: Pick<CompileCheck, 'wrong'>,
+  made: ReadonlyMap<string, unknown>,
+): CompileCheck {
+  const news = wrong.filter(({ file }) => made.has(file));
+  return {
+    lines: otherwiseLines(news),
+    escaped: escapedLines(news),
+    isOwn: news.length === 0,
+    wrong: news,
+  };
 }
 
 /**
@@ -111,6 +125,6 @@ export async function compileCheck(
     ],
     escaped: escapedLines(wrong!),
     isOwn: wrong!.length === 0,
-    wrong: wrong!.map(({ file }) => file),
+    wrong: wrong!,
   };
 }

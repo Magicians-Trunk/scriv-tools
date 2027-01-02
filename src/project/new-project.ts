@@ -62,7 +62,7 @@ const quickLook = (name: string) =>
   `<html>\n<head>\n<title></title>\n<meta charset="utf-8">\n</head>\n<body>\n<p>${name}</p>\n</body>\n</html>\n`;
 
 /** An ID that a project gave: a UUID. Scrivener's own layouts and formats have names for IDs. */
-const PROJECT_ID = /^[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}$/;
+export const PROJECT_ID = /^[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}$/;
 
 /** Text escaped for an HTML page. */
 const htmlText = (text: string) =>

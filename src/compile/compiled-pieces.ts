@@ -9,7 +9,7 @@ import type { Mark } from '../rtf/bound-marks.ts';
 import type { BoundText } from '../rtf/bound-text.ts';
 import { marksOf } from '../rtf/mark-index.ts';
 import type { BlockPlace } from './compiled-changes.ts';
-import { divides } from './compiled-joins.ts';
+import { divides } from './paired-stretches.ts';
 
 /**
  * The title or the text of an item, which owns the marks of its heading or its paragraphs, or the

@@ -356,6 +356,7 @@ export type {
 } from './project/scrivx.ts';
 export { CUSTOM_DATE, DATE_TYPES } from './project/date-types.ts';
 export { CUSTOM_FIELD_TYPES, NEUTRAL_DEVICE, scrivxColorSchema } from './project/scrivx.ts';
+export { scrivxState } from './project/scrivx-state.ts';
 export { isProjectFile, isProjectFolder } from './project/project-names.ts';
 export {
   NoRepositoryError,
@@ -1080,6 +1081,8 @@ export type { MarkdownFrontMatter } from './markdown/front-matter.ts';
 export { namedDefinition } from './markdown/link-references.ts';
 export { parsedTree as markdownTree } from './markdown/markdown-tree.ts';
 export { markdownParagraphs } from './markdown/markdown-form.ts';
+export type { FileLevels, LevelWritten, UnknownLevel } from './markdown/list-levels.ts';
+export type { StyleEnds } from './markdown/style-ends.ts';
 export type { FileForm, GivesSpace } from './markdown/markdown-form.ts';
 export { alertLineOf } from './markdown/block-style.ts';
 export type { AlertLine } from './markdown/block-style.ts';

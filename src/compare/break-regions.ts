@@ -13,6 +13,9 @@ export interface Run {
   to: number;
 }
 
+/** The paragraphs of a version, read. */
+type Read = Pick<Version, 'faces'>;
+
 /** What a side did to the paragraphs of the base. */
 export interface Changes {
   /** The place in the side of each paragraph of the base that reads the same. */
@@ -21,19 +24,23 @@ export interface Changes {
   changed: ReadonlySet<number>;
   /** The paragraphs that it put new ones before. */
   added: ReadonlySet<number>;
+  /** The paragraphs of the side that are none of the base. */
+  put: ReadonlySet<number>;
   /** The paragraphs that it wrote anew. */
   rewritten: ReadonlySet<number>;
 }
 
-export function changesIn(base: Version, side: Version, beside: Version): Changes {
+function changesIn(base: Read, side: Read, beside: Read): Changes {
   const same = new Map<number, number>();
   const changed = new Set<number>();
   const added = new Set<number>();
+  const put = new Set<number>();
   const rewritten = new Set<number>();
   let next = 0;
   for (const line of linesOf(base.faces, side.faces, beside.faces)) {
     if (line.kind === 'added') {
       added.add(next);
+      put.add(line.now.paragraph);
       changed.add(next - 1).add(next);
       continue;
     }
@@ -47,7 +54,7 @@ export function changesIn(base: Version, side: Version, beside: Version): Change
     }
     next += 1;
   }
-  return { same, changed, added, rewritten };
+  return { same, changed, added, put, rewritten };
 }
 
 /** A run of paragraphs that a side changed, in every version, between two that read the same in all. */
@@ -65,7 +72,39 @@ export interface Region {
 export const placesIn = ({ from, to }: Run) =>
   Array.from({ length: to - from }, (_, at) => from + at);
 
-/** The runs of paragraphs that both sides changed, each between two paragraphs that no side changed. */
+/**
+ * The paragraphs between each two that read the same in every version, in order, with those before the
+ * first and after the last. A run is empty where the two stand side by side.
+ */
+export function runsBetween(
+  { base, ours, theirs }: Sides<Read>,
+  changes: Record<Side, Changes>,
+): Sides<Run>[] {
+  const runs: Sides<Run>[] = [];
+  let start = { base: 0, ours: 0, theirs: 0 };
+  const { length } = base.faces;
+  for (let to = 0; to <= length; to += 1) {
+    const isEnd = to === length;
+    const mine = isEnd ? ours.faces.length : changes.ours.same.get(to);
+    const other = isEnd ? theirs.faces.length : changes.theirs.same.get(to);
+    if (mine === undefined || other === undefined) {
+      continue;
+    }
+    runs.push({
+      base: { from: start.base, to },
+      ours: { from: start.ours, to: mine },
+      theirs: { from: start.theirs, to: other },
+    });
+    start = { base: to + 1, ours: mine + 1, theirs: other + 1 };
+  }
+  return runs;
+}
+
+/** Whether both sides changed the paragraphs of a run. */
+export const isByBoth = (run: Run, changes: Record<Side, Changes>) =>
+  CHANGED.every((side) => placesIn(run).some((at) => changes[side].changed.has(at)));
+
+/** The runs of paragraphs that both sides changed, with their words. */
 export function regionsIn(
   versions: Sides<Version>,
   tokens: Sides<readonly Token[]>,
@@ -78,30 +117,19 @@ export function regionsIn(
   };
   const wordsIn = (side: keyof Sides<Version>, run: Run) =>
     placesIn(run).flatMap((paragraph) => words[side].get(paragraph) ?? []);
-  const regions: Region[] = [];
-  let start = { base: 0, ours: 0, theirs: 0 };
-  const { length } = versions.base.faces;
-  for (let to = 0; to <= length; to += 1) {
-    const [mine, other] = CHANGED.map((side) =>
-      to === length ? versions[side].faces.length : changes[side].same.get(to),
-    );
-    if (mine === undefined || other === undefined) {
-      continue;
-    }
-    const run = { from: start.base, to };
-    if (CHANGED.every((side) => placesIn(run).some((at) => changes[side].changed.has(at)))) {
-      const base = wordsIn('base', run);
-      const runs = {
-        base: run,
-        ours: { from: start.ours, to: mine },
-        theirs: { from: start.theirs, to: other },
-      };
+  return runsBetween(versions, changes)
+    .filter((runs) => isByBoth(runs.base, changes))
+    .map((runs) => {
+      const base = wordsIn('base', runs.base);
       const ours = wordsIn('ours', runs.ours);
       const theirs = wordsIn('theirs', runs.theirs);
       const at = { ours: soleMatches(base, ours), theirs: soleMatches(base, theirs) };
-      regions.push({ tokens: { base, ours, theirs }, at, run, runs });
-    }
-    start = { base: to + 1, ours: mine + 1, theirs: other + 1 };
-  }
-  return regions;
+      return { tokens: { base, ours, theirs }, at, run: runs.base, runs };
+    });
 }
+
+/** What each side did to the paragraphs of the base. */
+export const changesOf = ({ base, ours, theirs }: Sides<Read>): Record<Side, Changes> => ({
+  ours: changesIn(base, ours, theirs),
+  theirs: changesIn(base, theirs, ours),
+});

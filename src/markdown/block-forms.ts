@@ -14,6 +14,7 @@ import { fileTree } from './file-tree.ts';
 import { frontMatter } from './front-matter.ts';
 import { indentBefore } from './raw-lines.ts';
 import type { BlockPlace } from '../compile/compiled-changes.ts';
+import { withListsParted } from '../compile/list-sections.ts';
 import { lostWordsIn, writtenColumns } from './held-losses.ts';
 import { inOwnMarks, listInMarks } from './own-marks.ts';
 import { goesOn, heldPlace } from './split-lists.ts';
@@ -36,6 +37,7 @@ import {
   EMPTY_AROUND,
   evenText,
   holdsLiteral,
+  holdsLongHtml,
   compiledAtoms,
   plainOf,
   alignmentsOf,
@@ -187,6 +189,8 @@ interface FormsReading {
   sections: readonly ClassifiedSection[];
   /** Where each block starts that the project would join to the text beside it. */
   apart: ReadonlySet<number>;
+  /** Where each item of a list starts that is the first line of a section with a number of its layout. */
+  numbered: ReadonlySet<number>;
   wrapping: WrapReading;
 }
 
@@ -247,6 +251,20 @@ function partsOf(
 /** The form of a block from those of its paragraphs. */
 export const formOfParts = (parts: readonly string[]) => `[${parts.join(',')}]`;
 
+/** The text of a list with the marks that the compile writes, where each list in it counts from its own number. */
+function inListMarks(
+  { held, numbered, wrapping }: FormsReading,
+  node: RootContent,
+  words: string,
+): { inMarks?: string } {
+  const lists = withListsParted([node], wrapping.body, numbered).filter(
+    (each) => each.type === 'list',
+  );
+  return lists.length === 0
+    ? {}
+    : { inMarks: listInMarks(lists, words, held.reading.model.format.markdown) };
+}
+
 /** The form of a part of a node. */
 function formOf(
   read: FormsReading,
@@ -259,7 +277,9 @@ function formOf(
   const { type } = node;
   const changes = (words: string) => (isCompiled ? words : compiledWords(reading, words));
   const readWords = holdsLiteral(node) ? String : withoutReferences;
-  const even = (value: string) => readWords(evenText(type, value));
+  // Raw markup keeps the lines of a tag as they are, so a space in them means something.
+  const keepsLines = part.blocks[0]?.raw === true && holdsLongHtml(node);
+  const even = (value: string) => readWords(keepsLines ? value : evenText(type, value));
   const isApart = read.apart.has(from + spanOf(node).start);
   const start = from + part.start;
   const end = from + part.end;
@@ -296,7 +316,7 @@ function formOf(
   // A block that can't come in has no blocks, so it is the same only where its Markdown is.
   const form = own.length === 0 ? text.slice(start, end) : formOfParts(parts);
   // A heading with a line under it is the one with hashes that the compile writes.
-  const hashed = type === 'heading' ? withHashes(node, wrapping.body) : undefined;
+  const hashed = type === 'heading' && !keepsLines ? withHashes(node, wrapping.body) : undefined;
   const markdown = even(withoutEmpty(changes(hashed ?? text.slice(start, end)), type));
   const { own: inner, ...layout } = layoutText(read.sections, text, { start, end });
   const isRaw = part.blocks[0]?.raw === true;
@@ -316,9 +336,7 @@ function formOf(
     markdown,
     indent,
     own: inOwnMarks(node, next, words, reading.model.format.markdown),
-    ...(type === 'list'
-      ? { inMarks: listInMarks(node, words, reading.model.format.markdown) }
-      : {}),
+    ...inListMarks(read, node, words),
     heading: type === 'heading',
     level: place?.level ?? 0,
     columns: place === undefined ? 0 : writtenColumns(place, reading.model.format.markdown),
@@ -337,13 +355,15 @@ function formOf(
 
 /**
  * Each top-level block of a file after its front matter, or none where the two reads differ. The
- * text of a file that the compile wrote has the compile's own changes already.
+ * text of a file that the compile wrote has the compile's own changes already. `numbered` has the places
+ * where a layout writes the number of a section, as `startsInFile` gives them.
  */
 export function formsOf(
   held: HeldReading,
   file: string,
   text: string,
   isCompiled: boolean,
+  numbered: ReadonlySet<number> = new Set(),
 ): Form[] | undefined {
   const { reading, writing } = held;
   const from = frontMatter(text).end;
@@ -377,6 +397,7 @@ export function formsOf(
         .map(({ place }) => place.start),
       ...partedStarts(nodes, blocks, isRaw, writing).map((start) => from + start),
     ]),
+    numbered: new Set([...numbered].map((start) => start - from)),
     wrapping: wrapReading(text, from, constructs, writing),
   };
   const referred = new Set(notesReferredTo(nodes));

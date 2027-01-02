@@ -1,7 +1,9 @@
 /** The edits that give items the blocks of their Markdown. */
 import type { CompileWriting } from './compile-writing.ts';
+import type { StyleEnds } from './style-ends.ts';
 import { markdownParagraphs } from './markdown-form.ts';
 import type { GivesSpace } from './markdown-form.ts';
+import type { LevelWritten, UnknownLevel } from './list-levels.ts';
 import { emptiesHeld, withFileSpaces } from './item-spaces.ts';
 import { pointsIn } from '../edit/paragraph-spacing.ts';
 import type { Block } from './markdown-tree.ts';
@@ -65,22 +67,28 @@ interface BlockReading {
   writing?: CompileWriting | undefined;
   /** The spaces at the end of each line stay as the project has them. */
   keepsLineEnds?: boolean;
+  /** Which styles of the format end their text, where no compile read the Markdown. */
+  ends?: StyleEnds | undefined;
+  /** The level that the compile writes each point of a list at, where the Markdown is from a file. */
+  levelWritten?: LevelWritten;
 }
 
 /**
  * The edits each item's Markdown comes to, as `itemEdits` gives them. With `writing`, `left` has
- * each place where the compile writes more empty lines than the file has, in words, by its item.
+ * each place where the compile writes more empty lines than the file has, in words, by its item. With
+ * `levelWritten`, `unknownLevels` has each point whose level the file can't show, by its item.
  */
 export async function blockEdits(
   model: ItemsModel,
   items: ReadItem[],
   groups: ItemBlocks[],
   roles: StyleRoles,
-  { looks, writing, keepsLineEnds }: BlockReading = {},
-): Promise<ImportEdits & { left: Refusal[] }> {
+  { looks, writing, keepsLineEnds, levelWritten, ends }: BlockReading = {},
+): Promise<ImportEdits & { left: Refusal[]; unknownLevels: (UnknownLevel & { item: string })[] }> {
   const byId = new Map(items.map((each) => [each.item, each]));
   const refused: Refusal[] = [];
   const left: Refusal[] = [];
+  const unknownLevels: (UnknownLevel & { item: string })[] = [];
   const changed: ItemWritten[] = [];
   for (const { item, blocks } of groups) {
     const read = byId.get(item);
@@ -104,6 +112,11 @@ export async function blockEdits(
               read && keepsLineEnds ? (each) => alertsParted(each, before, read, roles) : spaced,
             sizes,
             keepsLineEnds,
+            ends,
+            levels: levelWritten && {
+              written: levelWritten,
+              onUnknown: (each) => unknownLevels.push({ item, ...each }),
+            },
           }),
         },
       ],
@@ -115,5 +128,5 @@ export async function blockEdits(
     changed.push(...written);
   }
   const made = await itemEdits(model, items, changed, roles, looks);
-  return { ...made, refused: [...refused, ...made.refused], left };
+  return { ...made, refused: [...refused, ...made.refused], left, unknownLevels };
 }

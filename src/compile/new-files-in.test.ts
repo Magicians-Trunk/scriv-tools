@@ -12,9 +12,11 @@ import { applyEdits } from '../edit/editable.ts';
 import { styleRoles } from '../markdown/style-mapping.ts';
 import { textBytes } from '../project/files.ts';
 import { readModel } from '../project/model.ts';
+import type { ScrivenerModel } from '../project/model.ts';
 import { openInMemory } from '../project/project.ts';
 import { saveProject } from '../project/save.ts';
 import type { Scrformat } from './scrformat.ts';
+import type { CompileXml } from './compile-xml.ts';
 import { compileFiles } from './compile-files.ts';
 import { ingestNewFiles } from './new-files-in.ts';
 import { uncompile } from './uncompile.ts';
@@ -63,10 +65,19 @@ const compiled = async (project: FixtureFiles) =>
 
 /**
  * The project of ITEMS, its compile in DOCS, and the new files beside it, by their paths from
- * DOCS. Takes the change set's new files in, and saves what that comes to.
+ * DOCS. `change` changes the model that reads them, and `replacements` are those of the project. Takes the change set's new files in, and saves what that comes to.
  */
-async function takenIn(added: Record<string, string>, format: (format: Scrformat) => void = bare) {
-  const project = fixtureFiles({ items: ITEMS, scrivx: withTargetFile, format, compile: noted });
+async function takenIn(
+  added: Record<string, string>,
+  format: (format: Scrformat) => void = bare,
+  change: (model: ScrivenerModel) => ScrivenerModel = (model) => model,
+  replacements: CompileXml['projectSettings']['replacements'] = [],
+) {
+  const compile = (settings: CompileXml) => {
+    noted(settings);
+    settings.projectSettings.replacements = replacements;
+  };
+  const project = fixtureFiles({ items: ITEMS, scrivx: withTargetFile, format, compile });
   const held = new Map(
     [...(await compiled(project)), ...Object.entries(added)].map(([name, text]) => [
       path.join(DOCS, name),
@@ -76,8 +87,8 @@ async function takenIn(added: Record<string, string>, format: (format: Scrformat
   for (const [file, text] of held) {
     await project.files.writeAll([[file, textBytes(text)]]);
   }
-  const model = await modelOf(project);
-  const committed = await modelOf(project);
+  const model = change(await modelOf(project));
+  const committed = change(await modelOf(project));
   const set = await uncompile({
     committed,
     project: model,
@@ -173,34 +184,55 @@ describe('ingestNewFiles', () => {
     expect(page).toMatch(/: Small\.\n+\[\^[^\]]+\]: Loud\./);
   });
 
-  it.each([
-    ['has nothing that refers to it', 'One word\n\n[^1]: A small note.', '[^1]: A small note.'],
-    ['holds more than plain text', 'One[^1]\n\n[^1]: A **bold** note.', '[^1]: A **bold** note.'],
-  ])('keeps a new file out, and names its footnote, where it %s', async (_, text, note) => {
-    const { taken } = await takenIn({ 'new.md': `# New page\n\n${text}\n` });
-    expect(taken.edits).toEqual([]);
-    expect(taken.problems[0]!.problems[0]).toContain(`The footnote "${note}" can't come in.`);
-  });
-
-  it('leaves out a file that cannot come in, and still takes the others in', async () => {
-    const { project, taken } = await takenIn({
-      'bad.md': '---\ntitle: One\n---\n\n# Bad\n\nNot in.',
-      'good.md': '# Good\n\nIn.',
-    });
+  it('leaves out a file that a replacement stops, and gives the format no style for it', async () => {
+    const { project, taken } = await takenIn(
+      { 'bad.md': '# Bad\n\nQarked\n\nNot in  \nat all.', 'good.md': '# Good\n\nIn.' },
+      bare,
+      undefined,
+      [{ replace: '| m', with: 'Q' }],
+    );
     expect(taken.problems).toEqual([
       {
         file: path.join(DOCS, 'bad.md'),
         problems: [
-          "bad.md: its front matter can't come in, since the format has no raw markup style to write it as it stands.",
+          'bad.md: A replacement runs across the end of "| ", which the style Marked writes, in "Qarked". So the ingest can\'t tell that text from the paragraph\'s own.',
         ],
       },
     ]);
+    expect(taken).not.toHaveProperty('formats');
+    expect(taken).not.toHaveProperty('rawStyle');
     expect(await draftOf(project)).toEqual([
       ['Alpha', 'a.md'],
       ['Beta', 'b.md'],
       ['Good', 'good.md'],
     ]);
   });
+
+  it.each([
+    ['front matter', '---\ntitle: One\n---\n\n# Hard\n\nWords.'],
+    ['a hard line break', '# Hard\n\nOne  \ntwo.'],
+    ['a footnote that nothing refers to', '# Hard\n\nOne\n\n[^1]: A small note.'],
+    ['a footnote of more than plain text', '# Hard\n\nOne[^1]\n\n[^1]: A **bold** note.'],
+  ])(
+    "leaves out a file with %s, and says what to do, where the format is not the project's own",
+    async (_, page) => {
+      const pages = { 'good.md': '# Good\n\nIn.', 'hard.md': page };
+      const { project, taken } = await takenIn(pages, bare, (model) => ({
+        ...model,
+        format: { ...model.format, file: '/formats/Other.scrformat' },
+      }));
+      expect(taken.problems).toEqual([
+        {
+          file: path.join(DOCS, 'hard.md'),
+          problems: [
+            'hard.md: The compile format "Fixture Format" has no raw markup style, which keeps text that has no place in a project as it stands. It is not one of the project\'s own formats, so no style can come into it. Import it into the project with `scriv-tools format import`, and give it a name that no other format has with `--name`. Where the project sets the layouts of its section types, set them for that name too, with `scriv-tools format assign`. Commit the project. Then run this command again, and give `--format` that name.',
+          ],
+        },
+      ]);
+      expect(taken).not.toHaveProperty('formats');
+      expect((await draftOf(project)).map(([title]) => title)).toEqual(['Alpha', 'Beta', 'Good']);
+    },
+  );
 
   it("gives the format a new file's language style, and its front matter the raw markup style", async () => {
     const page = '---\ntitle: Code\n---\n\n# Code\n\n```ts\nlet x;\n```\n';

@@ -11,7 +11,13 @@ import type { ListItem, RootContent } from 'mdast';
 import type { ClassifiedConstruct } from './classify-constructs.ts';
 import type { BlockPlace } from '../compile/compiled-changes.ts';
 import type { ClassifiedFile } from './classify-folder.ts';
-import { firstEndNote, hasSpaceAfter, withEndLines, withSpace } from './block-space.ts';
+import {
+  endsInBesideLists,
+  firstEndNote,
+  hasSpaceAfter,
+  withEndLines,
+  withSpace,
+} from './block-space.ts';
 import type { CompileWriting } from './compile-writing.ts';
 import { fileBlocks } from './file-blocks.ts';
 import { fileTree } from './file-tree.ts';
@@ -407,7 +413,10 @@ export function blocksByNode(
     blocks,
     raw,
     given: nodes.map((node) => styleBefore(spanOf(node).end)),
-    end: last && hasSpaceAfter(last, style, writing) ? end : undefined,
+    end:
+      last && (hasSpaceAfter(last, style, writing) || endsInBesideLists({ nodes, raw }, writing))
+        ? end
+        : undefined,
     notesFrom: isFileEnd ? firstEndNote(nodes, raw) : undefined,
   };
   const spaced = withSpace(space, writing);

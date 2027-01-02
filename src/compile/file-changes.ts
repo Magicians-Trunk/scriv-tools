@@ -14,6 +14,7 @@ import type { CompiledChange } from './compiled-changes.ts';
 import { alignedFile } from './file-sections.ts';
 import { withDocuments, withoutItems } from './document-places.ts';
 import { joinedNumbers, overlap } from './list-numbers.ts';
+import { startsInFile } from './list-sections.ts';
 import { goneSections } from './gone-sections.ts';
 import type { GoneSections, OtherFile } from './gone-sections.ts';
 import { binderIndex } from '../project/held-index.ts';
@@ -201,7 +202,7 @@ const placesToName = async (
   marked: BoundText,
   markdown: string,
 ) => [
-  ...joinedNumbers(markdown),
+  ...joinedNumbers(markdown, startsInFile(marked, markdown)),
   ...(await tablesSetApart(model, items, changes)),
   ...borderLines(model, marked, markdown),
 ];

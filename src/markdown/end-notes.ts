@@ -63,13 +63,17 @@ export function standsAboveNotes(
   );
 }
 
+/** Whether a construct is a footnote that only raw markup can hold, with no style there for it. */
+export const isNoteWithNoPlace = ({ kind, style }: ClassifiedConstruct): boolean =>
+  kind === 'footnoteDefinition' && !('style' in style);
+
 /** Why each footnote that no item can hold keeps its file out: no style is there to hold it. */
 export const notesWithNoPlace = (
   text: string,
   constructs: readonly ClassifiedConstruct[],
 ): string[] =>
   constructs
-    .filter(({ kind, style }) => kind === 'footnoteDefinition' && !('style' in style))
+    .filter(isNoteWithNoPlace)
     .map(
       ({ place }) =>
         `The footnote "${text.slice(place.start, place.end).trimEnd()}" can't come in. A project holds a footnote of plain text, in the text that refers to it, and the format has no raw markup style to keep another one as it stands.`,

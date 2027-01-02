@@ -32,6 +32,8 @@ import {
 import { saveEdits, saving, savingInput } from './saving.ts';
 import { readModel } from '../project/model.ts';
 import type { ScrivenerModel } from '../project/model.ts';
+import { quoteSpaces } from '../compile/quote-space.ts';
+import { tableSpaces } from '../compile/table-space.ts';
 import { takeInFormat, takeInOutside } from '../compile/take-in.ts';
 import { ITEM_INGEST, itemIngestArgs, itemIngestInput } from './item-ingest-args.ts';
 import { runIngestByNames } from './ingest-by-names.ts';
@@ -58,9 +60,10 @@ const STDIN = '-';
 async function saveImport(
   model: EditingModel,
   imported: ImportEdits,
+  quotes: readonly string[],
   output: SaveOutput,
 ): Promise<ExitCode> {
-  const warnings = [...outsidePictures(model.project), ...(imported.renumbered ?? [])];
+  const warnings = [...outsidePictures(model.project), ...(imported.renumbered ?? []), ...quotes];
   await saveEdits(model, imported, output, { refused: imported.refused }, { warnings });
   if (!output.json) {
     for (const { item, reason } of imported.refused) {
@@ -157,7 +160,12 @@ async function runItemImport(
       ? onlyUtf8('stdin', await buffer(process.stdin))
       : onlyUtf8(file, await diskCalls.readFile(file));
   const options = { force: args.force };
-  return saveImport(model, await importItems(model, found, { file, content }, form, options), args);
+  const imported = await importItems(model, found, { file, content }, form, options);
+  const spaces = [
+    ...(await quoteSpaces(model, imported.edits)),
+    ...(await tableSpaces(model, imported.edits)),
+  ];
+  return saveImport(model, imported, spaces, args);
 }
 
 /**

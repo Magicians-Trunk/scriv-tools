@@ -9,6 +9,8 @@ import { isSealedMarkdown, readItemsMarkdown } from './items-markdown.ts';
 import { writtenItemsSchema } from './written-paragraphs-schema.ts';
 import { orStop } from './markdown-tree.ts';
 import { EditError } from '../edit/edit-pieces.ts';
+import { usualFormat } from '../compile/quote-space.ts';
+import { styleEnds } from './style-ends.ts';
 import type { StyleRoles } from './style-mapping.ts';
 import { blocksOf, readItems, shownOf, wholeOf } from './item-forms.ts';
 import type { ImportEdits, ItemParagraphs, ItemsForm, ItemsModel, ReadItem } from './item-forms.ts';
@@ -83,7 +85,8 @@ export async function markdownEdits(
   if (problems.length > 0) {
     return { edits: [], problems, refused: [] };
   }
-  const reading = { keepsLineEnds: true };
+  const ends = styleEnds(await usualFormat(model.project), roles);
+  const reading = { keepsLineEnds: true, ends };
   const { toTake: groups, refused } = await sortedForms(read, {
     ...options,
     items,
@@ -95,7 +98,11 @@ export async function markdownEdits(
         blockEdits(trial, [now], [form], trialRoles, reading),
       ),
   });
-  const { left: _left, ...made } = await blockEdits(model, items, groups, roles, reading);
+  const {
+    left: _left,
+    unknownLevels: _levels,
+    ...made
+  } = await blockEdits(model, items, groups, roles, reading);
   const changed = new Set(made.edits.map(({ item }) => item));
   const renumbered = groups
     .filter(({ item }) => changed.has(item))

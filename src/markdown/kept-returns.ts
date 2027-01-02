@@ -57,6 +57,8 @@ export interface OwnText {
   after: string | undefined;
   /** Whether it comes in over the text of an item that the project had. */
   isHeld: boolean;
+  /** Its top-level blocks that stay out, by their order, if any. */
+  out?: ReadonlySet<number> | undefined;
 }
 
 /** The blocks of a node, whose last one with text says how it ends in the file. */
@@ -83,11 +85,12 @@ const withStart = (blocks: readonly TextBlock[], linesFirst: number): TextBlock[
 export function classifiedBlocks(
   text: string,
   classified: ClassifiedFile,
-  { place, after, isHeld }: OwnText,
+  { place, after, isHeld, out = new Set() }: OwnText,
   writing: CompileWriting,
 ): { blocks: TextBlock[]; problems: string[]; left: string[] } {
   const read = blocksByNode(text, classified, place, writing, after);
   const { nodes, problems } = read;
+  const comes = (_: unknown, at: number) => !out.has(at);
   const linesBefore = text.slice(0, place.start).split('\n').length - 1;
   const blocks = isHeld
     ? read.blocks.map((own, at) => {
@@ -107,11 +110,14 @@ export function classifiedBlocks(
             : {}),
         });
       })
-    : read.blocks;
+    : read.blocks.map((own, at) => (out.has(at) ? [] : own));
   if (!writing.keepsReturns) {
     return { blocks: blocks.flat(), problems, left: [] };
   }
   const kept = nodes.flatMap((node, at) => {
+    if (out.has(at)) {
+      return [];
+    }
     const next = nodes[at + 1];
     const length = next ? Math.max(linesBetween(node, next), 0) : (after?.length ?? 0);
     // An empty line inside a run of a style is a paragraph of the run, which goes on after it.
@@ -121,6 +127,7 @@ export function classifiedBlocks(
     return [...blocks[at]!, ...Array.from({ length }, () => empty)];
   });
   const left = nodes
+    .filter(comes)
     .filter((node) => node.type === 'list' || node.type === 'blockquote')
     .filter((node) => holdsGap(node) && !(isHeld && node.type === 'list'))
     .map((node) => gapsLeft(node, linesBefore));

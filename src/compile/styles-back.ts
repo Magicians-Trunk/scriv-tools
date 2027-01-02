@@ -92,7 +92,7 @@ export interface StylesBack {
   /** What reads the parts of a list that a project can't hold, where the text that changes holds some. */
   rawItems?: RawItemsBack;
   /**
-   * What a block of code of an MDX file comes back as, for such a file: its paragraphs, or why it can't
+   * What a block of code or an element of an MDX file comes back as, for such a file: its paragraphs, or why it can't
    * come back. None where it is text. An empty line can part it from text after it.
    */
   mdxCode?: (code: string, isParted: boolean) => TextBlock[] | string | undefined;
