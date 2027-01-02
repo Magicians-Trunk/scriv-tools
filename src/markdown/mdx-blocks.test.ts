@@ -53,6 +53,14 @@ describe('the code of an MDX file', () => {
     expect(blocksIn(`${code}\n\nText.\n`)).toEqual([code, 'paragraph']);
   });
 
+  it('ends braces past the start of a comment that never closes', () => {
+    expect(blocksIn('{a /* b}\n\nText.\n')).toEqual(['{a /* b}', 'paragraph']);
+  });
+
+  it('ends braces where a comment in them has a mark right after it', () => {
+    expect(blocksIn('{2 /* a */* b}\n\nText. */\n')).toEqual(['{2 /* a */* b}', 'paragraph']);
+  });
+
   it.each([
     ['a comment', 'export const a = 1 /*\n\n# b\n\n*/'],
     ['a template string', 'export const a = `\n\n# b\n\n`'],

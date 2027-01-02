@@ -104,6 +104,12 @@ const LITERAL: ReadonlySet<Nodes['type']> = new Set(['code', 'inlineCode', 'html
 export const holdsLiteral = (node: Nodes): boolean =>
   LITERAL.has(node.type) || ('children' in node && node.children.some(holdsLiteral));
 
+/** Whether a node holds HTML that goes over the end of a line, where the spaces of a line are its own. */
+export const holdsLongHtml = (node: Nodes): boolean =>
+  node.type === 'html'
+    ? node.value.includes('\n')
+    : 'children' in node && node.children.some(holdsLongHtml);
+
 /** Whether the compile writes marks for bold or italic text, by the style that the look means. */
 export const writesLook = (
   { marked, model }: Pick<FolderReading, 'marked' | 'model'>,

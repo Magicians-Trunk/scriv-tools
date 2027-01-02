@@ -64,19 +64,19 @@ describe('a code fence with a language', () => {
     });
     await saved(fixture, FENCED_TS, model);
     const { project: held } = await readForEditing(await opened(fixture));
-    const made = held.styles.find(({ name }) => name === 'Code Block ts')!;
+    const inLanguage = held.styles.find(({ name }) => name === 'Code Block ts')!;
     const was = held.styles.find(({ name }) => name === 'Code Block')!;
-    expect(held.styles.indexOf(made)).toBe(held.styles.indexOf(was) + 1);
-    expect(made).toEqual({
+    expect(held.styles.indexOf(inLanguage)).toBe(held.styles.indexOf(was) + 1);
+    expect(inLanguage).toEqual({
       name: 'Code Block ts',
-      id: made.id,
+      id: inLanguage.id,
       type: was.type,
       fontChange: 'Face+Size',
       box: [0.5, 0.25, 1],
-      next: made.id,
+      next: inLanguage.id,
       format: was.format,
     });
-    expect(made.id).not.toBe(was.id);
+    expect(inLanguage.id).not.toBe(was.id);
     const [format] = await listFormats(held);
     const styles = readFormatDesign(format!).styles;
     const fenced = styles.find(({ name }) => name === 'Code Block ts')!;

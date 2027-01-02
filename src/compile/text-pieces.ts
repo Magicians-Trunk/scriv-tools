@@ -1,5 +1,5 @@
 /** The pieces of a compiled text that come back in ways of their own, such as the code of an MDX file. */
-import type { RootContent } from 'mdast';
+import type { Nodes, RootContent } from 'mdast';
 import { isAlertText } from '../markdown/alert-line.ts';
 import { isHtmlComment } from '../markdown/mdx-blocks.ts';
 import type { TextBlock } from '../markdown/markdown-tree.ts';
@@ -32,6 +32,12 @@ export interface Piece {
 /** The line breaks after a block, and the spaces on them. */
 const BREAKS = /(?:[ \t]*\n)*/y;
 
+/** Whether a tag goes over the end of a line in a node, where a paragraph would lose the spaces. */
+const holdsLongTag = (node: Nodes): boolean =>
+  node.type === 'html'
+    ? node.value.includes('\n') && !isHtmlComment(node.value)
+    : 'children' in node && node.children.some(holdsLongTag);
+
 /** What a block comes back as where it is raw markup, or none where the styles read it. */
 function rawOf(
   node: RootContent,
@@ -41,6 +47,9 @@ function rawOf(
 ): TextBlock[] | string | undefined {
   if (node.type === 'html') {
     return isHtmlComment(node.value) ? undefined : mdxCode?.(text, isParted);
+  }
+  if (node.type === 'paragraph' && mdxCode !== undefined && holdsLongTag(node)) {
+    return mdxCode(text, isParted);
   }
   return isAlertText(text) ? rawAlert?.(text, isParted) : undefined;
 }
