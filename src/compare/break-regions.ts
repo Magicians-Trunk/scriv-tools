@@ -24,6 +24,8 @@ export interface Changes {
   changed: ReadonlySet<number>;
   /** The paragraphs that it put new ones before. */
   added: ReadonlySet<number>;
+  /** The paragraphs of the side that are none of the base. */
+  put: ReadonlySet<number>;
   /** The paragraphs that it wrote anew. */
   rewritten: ReadonlySet<number>;
 }
@@ -32,11 +34,13 @@ function changesIn(base: Read, side: Read, beside: Read): Changes {
   const same = new Map<number, number>();
   const changed = new Set<number>();
   const added = new Set<number>();
+  const put = new Set<number>();
   const rewritten = new Set<number>();
   let next = 0;
   for (const line of linesOf(base.faces, side.faces, beside.faces)) {
     if (line.kind === 'added') {
       added.add(next);
+      put.add(line.now.paragraph);
       changed.add(next - 1).add(next);
       continue;
     }
@@ -50,7 +54,7 @@ function changesIn(base: Read, side: Read, beside: Read): Changes {
     }
     next += 1;
   }
-  return { same, changed, added, rewritten };
+  return { same, changed, added, put, rewritten };
 }
 
 /** A run of paragraphs that a side changed, in every version, between two that read the same in all. */

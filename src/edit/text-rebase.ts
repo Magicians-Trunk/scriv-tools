@@ -229,6 +229,29 @@ function eachOfBoth(
   };
 }
 
+/** Edits of theirs moved on to ours, and which of them are in the result. */
+export interface RebasedText extends Rebased {
+  /** The edits of theirs that no conflict keeps out, as theirs made them. */
+  kept: DocumentEdit[];
+  /** The edits of a conflict that are a part of one that theirs made, of which the rest went in. */
+  partly: DocumentEdit[];
+}
+
+/** Which edits of theirs the result has, and which parts of one it has not. `out` names more that it lacks. */
+function heldBy(
+  edits: readonly DocumentEdit[],
+  given: readonly DocumentEdit[],
+  conflicts: readonly EditConflict[],
+  out: ReadonlySet<DocumentEdit>,
+): Pick<RebasedText, 'kept' | 'partly'> {
+  const held = new Set([...out, ...conflicts.map(({ edit }) => edit)]);
+  const whole = new Set([...given, ...edits]);
+  return {
+    kept: edits.filter((edit) => !held.has(edit)),
+    partly: [...held].filter((edit) => !whole.has(edit)),
+  };
+}
+
 /** Whether an edit changes a paragraph of a run, or puts others in beside one. */
 export const isIn = (edit: DocumentEdit, { from, to }: Run) =>
   ('paragraph' in edit && from <= edit.paragraph && edit.paragraph < to) ||
@@ -236,6 +259,26 @@ export const isIn = (edit: DocumentEdit, { from, to }: Run) =>
     (edit.count === 0
       ? from <= edit.first && edit.first <= to
       : edit.first < to && from < edit.first + edit.count));
+
+/** The edit of some that is nearest to a paragraph of a text with `length` of them. */
+const nearestTo = (paragraph: number, edits: readonly DocumentEdit[], length: number) =>
+  Array.from({ length }, (_, away) => ({ from: paragraph - away, to: paragraph + away + 1 }))
+    .flatMap((run) => edits.find((edit) => isIn(edit, run)) ?? [])
+    .at(0)!;
+
+/** The edit of ours that puts the parts of a paragraph that it split there. */
+function splitterOf(
+  paragraph: number,
+  over: readonly DocumentEdit[],
+  length: number,
+): DocumentEdit {
+  const mate = over.find((edit) => isRange(edit) && edit.paragraph === paragraph);
+  const isBeside = (edit: DocumentEdit) =>
+    edit.kind === 'paragraphs' &&
+    edit.first <= paragraph + 1 &&
+    paragraph <= edit.first + edit.count;
+  return mate ?? over.find(isBeside) ?? nearestTo(paragraph, over, length);
+}
 
 /** The conflicts of theirs' edits in paragraphs that stay apart, each over another edit of ours there. */
 const heldApart = (
@@ -274,7 +317,7 @@ export function rebaseOverText(
     choose = () => undefined,
     apart = [],
   }: { ties?: Ties | undefined; choose?: Choose; apart?: readonly Run[] | undefined } = {},
-): Rebased {
+): RebasedText {
   const lines = linesOf(sides.base, sides.ours, sides.theirs);
   const others = linesOf(sides.base, sides.theirs);
   const splits = splitsIn(lines, others);
@@ -297,25 +340,21 @@ export function rebaseOverText(
       ? isHeld(edit, came, pieces.get(edit))
       : !isSplit(edit) && over.some((other) => sameEdit(edit, other));
   const left = edits.filter((edit) => !isKeep(edit) && !isThere(edit));
-  const ranges = Map.groupBy(left.filter(isRange), ({ paragraph }) => paragraph);
   const rewritten = rewrittenIn(others);
   const settled = new Set<number>();
-  for (const [paragraph, words] of ranges) {
+  const out = new Set<DocumentEdit>();
+  for (const [paragraph, words] of Map.groupBy(left.filter(isRange), (edit) => edit.paragraph)) {
     const instead = rewritten.has(paragraph) && overRewritten(words, paragraph, over, came, choose);
     if (instead) {
+      // One conflict stands for all the edits that write the paragraph over.
+      instead.conflicts.forEach(() => words.forEach((edit) => out.add(edit)));
       takeFrom(words[0]!, instead);
       settled.add(paragraph);
       continue;
     }
     const split = splits.find(({ was }) => was.paragraph === paragraph);
-    const adding = (edit: DocumentEdit) =>
-      edit.kind === 'paragraphs' &&
-      edit.first <= paragraph + 1 &&
-      paragraph <= edit.first + edit.count;
     if (split) {
-      // Ours has the parts, so one of its edits puts them there.
-      const mate = over.find((edit) => isRange(edit) && edit.paragraph === paragraph);
-      take(overSplit(split, words, mate ?? over.find(adding)!));
+      take(overSplit(split, words, splitterOf(paragraph, over, sides.base.length)));
     } else {
       take(overWords(words, over, plainText(sides.base[paragraph]!.read.text), ties));
     }
@@ -348,5 +387,6 @@ export function rebaseOverText(
   const moved = result.edits
     .toSorted((one, other) => turn.get(one.from)! - turn.get(other.from)!)
     .map(({ to }) => to);
-  return { conflicts: result.conflicts, edits: inTurn(moved) };
+  const { conflicts } = result;
+  return { conflicts, edits: inTurn(moved), ...heldBy(edits, given, conflicts, out) };
 }

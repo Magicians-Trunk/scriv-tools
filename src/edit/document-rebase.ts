@@ -65,11 +65,15 @@ export async function rebaseDocument(
   });
   const every = sharedStyles(ours.project, theirs.project);
   const rebase = async (apart: readonly Run[]) => {
-    const { edits: moved, conflicts } = rebaseOverText(sides, edits, over, { ties, apart });
-    const placed = editsOn(shared, versions.base, versions.ours, moved);
+    const rebased = rebaseOverText(sides, edits, over, { ties, apart });
+    const { conflicts, kept, partly } = rebased;
+    const placed = editsOn(shared, versions.base, versions.ours, rebased.edits);
     const document = structuredClone(versions.ours);
     await makeEdits(every, document, placed);
-    return { document, edits: placed, conflicts };
+    const theirsHeld = structuredClone(versions.base);
+    await makeEdits(every, theirsHeld, kept);
+    const held = { ours: sides.ours, theirs: documentFaces(styled, theirsHeld) };
+    return { document, edits: placed, conflicts, met: conflicts, held, partly };
   };
   const { merged } = await withWordsKept(sides, breaks?.apart ?? [], rebase);
   if (!breaks) {

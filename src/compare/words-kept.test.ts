@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { PARA, rtfDocument } from '../../test/rtf-builder.ts';
+import { bold, italic, PARA, rtfDocument } from '../../test/rtf-builder.ts';
 import { fixtureProject } from '../../test/fixture.ts';
 import { projectDocuments, readDocumentText } from '../document/document.ts';
 import { rebaseDocument } from '../edit/document-rebase.ts';
@@ -103,6 +103,13 @@ describe('a merge of two sides that type and take away words', () => {
       'aa|bb new|cc',
     ],
     [
+      'two like words, where the marks beside them say which one each side changed',
+      'aon <$aon>',
+      'one <$aon>',
+      'aon <$two>',
+      'one <$two>',
+    ],
+    [
       'a word on each side of a comma',
       'He left, she stayed.',
       'He left now, she stayed.',
@@ -126,15 +133,6 @@ describe('a merge of two sides that type and take away words', () => {
     const text = 'One here now. Two.';
     expect(await merged(texts)).toEqual({ text, reasons: [] });
     expect(await merged([texts[0], texts[2], texts[1]])).toEqual({ text, reasons: [] });
-  });
-
-  it('never puts a typed word in the new paragraph of the other side', async () => {
-    const [base, one, other] = ['map old|map|the', 'map|old map|the', 'map|map the'] as const;
-    expect((await merged([base, one, other])).reasons).not.toEqual([]);
-    expect(await merged([base, other, one])).toEqual({
-      text: 'map|old map|map the',
-      reasons: [],
-    });
   });
 
   it('is a conflict where both type other words at one place, and holds the other changes', async () => {
@@ -186,6 +184,60 @@ describe('a merge of two sides that type and take away words', () => {
       'aa the new the the the bb dd',
       'aa the the the bb cc',
     ],
+    [
+      'ours joins a word to a paragraph and theirs takes that word away',
+      'aa|bb cc',
+      'aa bb|cc',
+      'aa|cc',
+    ],
+    [
+      'one side takes a word away and the other splits the paragraph before it',
+      'old|and old',
+      'old|and',
+      'old|and|old',
+    ],
+    [
+      'one side puts a paragraph between two that the other joins before one of its own',
+      'aa|bb',
+      'aa|new words|bb',
+      'aa bb|last',
+    ],
+    [
+      'one side types between two like words and the other replaces one of them',
+      'aa old old bb',
+      'aa old new old bb',
+      'aa old last bb',
+    ],
+    [
+      'one side replaces a paragraph that the other joins to the one before it',
+      'ab|cd',
+      'ab|o0',
+      'ab cd|t1',
+    ],
+    [
+      'one side puts a blank paragraph between two that the other joins',
+      'aa|bb',
+      'aa||bb|cc',
+      'aa bb',
+    ],
+    [
+      'one side adds a paragraph beside a blank one and the other moves the blank one',
+      'the||the|old',
+      '||the||old',
+      'the|t1||the|old',
+    ],
+    [
+      'one side moves the end of a paragraph past a word and the other joins like paragraphs there',
+      'map old|map|the',
+      'map|old map|the',
+      'map|map the',
+    ],
+    [
+      'both sides join two paragraphs and one of them types over a word there',
+      'map and old|and|and',
+      'map and old|and and',
+      'map and t0 and|and',
+    ],
   ])('is a conflict where %s', async (_name, base, ours, theirs) => {
     for (const texts of [
       [base, ours, theirs],
@@ -197,6 +249,60 @@ describe('a merge of two sides that type and take away words', () => {
       expect(await merged(texts, 'ours')).toEqual({ text: texts[1], reasons: [] });
       expect(await merged(texts, 'theirs')).toEqual({ text: texts[2], reasons: [] });
     }
+  });
+});
+
+/** A text with `*bold*` and `_italic_` words. */
+const look = (text: string) =>
+  text
+    .replaceAll(/\*([^*]+)\*/gu, (_, words: string) => bold(words))
+    .replaceAll(/_([^_]+)_/gu, (_, words: string) => italic(words));
+
+describe('a choice of a side in a paragraph with another conflict', () => {
+  it.each(['ours', 'theirs'] as const)('moves no new paragraph, for %s', async (choice) => {
+    const [base, one, other] = ['aa bb|cc dd', '*aa* bb|new words|cc dd', '_aa_ bb cc dd'] as const;
+    for (const [ours, theirs] of [
+      [one, other],
+      [other, one],
+    ] as const) {
+      const taken = choice === 'ours' ? ours : theirs;
+      expect(await merged([base, look(ours), look(theirs)], choice)).toEqual({
+        text: taken.replaceAll(/[*_]/gu, ''),
+        reasons: [],
+      });
+    }
+  });
+});
+
+describe('a conflict of words in a paragraph that ours splits', () => {
+  it('names the nearest edit of ours', async () => {
+    const [base, ours, theirs] = [
+      'one two|aa|map and old|and|and|bb',
+      'one new|aa|map and old|and and|bb',
+      'one two|aa|map and t0 and|and|bb',
+    ].map((text) => readDocumentText(rtfDocument(text.replaceAll('|', PARA))));
+    const { conflicts } = await mergeDocument(PROJECT, base!, ours!, theirs!);
+    expect(conflicts[0]).toMatchObject({
+      edit: { kind: 'replace', paragraph: 2 },
+      over: { kind: 'replace', paragraph: 3 },
+    });
+  });
+});
+
+describe('a merge of a paragraph with thousands of words', () => {
+  const words = Array.from({ length: 2100 }, (_, at) => `w${at}`);
+  const long = words.join(' ');
+
+  it('has the words of both sides', async () => {
+    const texts = [`old ${long}`, `new ${long}`, `old ${long} last`] as const;
+    expect(await merged(texts)).toEqual({ text: `new ${long} last`, reasons: [] });
+  });
+
+  it('is a conflict where a like word can be the one that went', async () => {
+    const texts = [`and and ${long}`, `and ${long}`, `and new and ${long}`] as const;
+    const { text, reasons } = await merged(texts);
+    expect(text).toBe(texts[1]);
+    expect(reasons).not.toEqual([]);
   });
 });
 
