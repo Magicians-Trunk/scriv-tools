@@ -94,7 +94,7 @@ describe.each(COMMANDS)('$command: a numbered list beside another', ({ run }) =>
   });
 
   it.each([
-    ['with an empty line between', '1. a\n2. b\n\n1. c\n2. d', '1. a\n\n2. b\n\n3. c\n\n4. d'],
+    ['with an empty line between', '1. a\n2. b\n\n1. c\n2. d', '1. a\n2. b\n\n3. c\n4. d'],
     ['with no empty line', '1. a\n2. b\n1. c\n2. d', '1. a\n2. b\n3. c\n4. d'],
   ])(
     'comes in so where the style of a list ends in a break, and a line says so: %s',

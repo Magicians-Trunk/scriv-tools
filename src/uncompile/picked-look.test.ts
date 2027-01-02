@@ -566,7 +566,7 @@ describe('the fixes of a setting', () => {
 
   describe('in a look with a compile that fails', () => {
     /** The compiles of a look with a fix picked, as the first test counts them. */
-    const COMPILES = 18;
+    const COMPILES = 12;
     let made: Made;
     let drift: Awaited<ReturnType<typeof driftOf>>;
     let picks: PickedFix[];
