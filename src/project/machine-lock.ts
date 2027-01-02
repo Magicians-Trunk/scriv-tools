@@ -74,8 +74,8 @@ const wait = (time: number): Promise<void> =>
     setTimeout(resolve, time);
   });
 
-/** What the end of a connection that nothing reads tells: nothing. */
-function ignored() {}
+/** Gives nothing, for an event or a failure that changes nothing. */
+const ignored = (): undefined => undefined;
 
 /** Runs `late` at a time, unless what it gives runs before. Without an end, nothing runs. */
 function atTime(until: number, late: () => void): () => void {

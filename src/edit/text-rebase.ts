@@ -4,7 +4,7 @@
  * in the part that holds its place. It reads the paragraphs that both versions add beside each other.
  */
 import type { Choose } from '../compare/document-merge.ts';
-import type { Run } from '../compare/shared-breaks.ts';
+import type { Run } from '../compare/break-regions.ts';
 import type { ParagraphFace } from '../compare/paragraph-faces.ts';
 import { plainText } from '../compare/text-compare.ts';
 import { isHeld, overAdded, overRewritten, takenBy } from './added-paragraphs.ts';
