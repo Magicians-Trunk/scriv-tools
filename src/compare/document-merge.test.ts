@@ -719,9 +719,9 @@ describe('merging a document', () => {
     });
 
     it('says conflict for a word moved over a Return of ours', async () => {
-      const parts = ['beta', 'old old'];
-      const { words, conflicts } = await merged('beta old old', parts.join(PARA), 'old delta. old');
-      expect(words).toEqual(parts);
+      const ours = `beta${PARA}old old`;
+      const { words, conflicts } = await merged('beta old old', ours, 'old delta. old');
+      expect(words).toEqual(['beta', 'old delta. old']);
       expect(conflicts.length).toBeGreaterThan(0);
     });
 
@@ -730,7 +730,7 @@ describe('merging a document', () => {
         (text) => `${grid(row(text, 'b'))}${PLAIN}End.`,
       );
       const { words, conflicts } = await merged(base!, ours!, theirs!);
-      expect(words).toEqual(['beta', 'old old', 'b', 'End.']);
+      expect(words).toEqual(['beta', 'old delta. old', 'b', 'End.']);
       expect(conflicts.length).toBeGreaterThan(0);
     });
 

@@ -7,6 +7,7 @@ import { sidesInOneFont } from './one-font.ts';
 import { documentFaces } from './paragraph-faces.ts';
 import type { ParagraphFace } from './paragraph-faces.ts';
 import { withSharedBreaks } from './shared-breaks.ts';
+import { withWordsKept } from './words-kept.ts';
 import type { Run } from './break-regions.ts';
 import { editsFrom, editsOn, makeEdits } from '../edit/document-edits.ts';
 import type { DocumentText } from '../document/document.ts';
@@ -92,18 +93,30 @@ export async function mergeDocument(
     ours: { text: given.ours, faces: faces.ours },
     theirs: { text: given.theirs, faces: faces.theirs },
   });
-  if (!shared) {
-    return await mergeSides(project, given, faces, choose);
-  }
-  const { versions, inBase, apart } = shared;
-  const merged = await mergeSides(
-    project,
-    versions,
-    facesOf(project, versions),
-    (conflict) => choose(inBase(conflict)),
-    apart,
+  const versions = shared?.versions ?? given;
+  const sides = shared ? facesOf(project, versions) : faces;
+  const inBase = shared?.inBase ?? ((conflict) => conflict);
+  const merge = (choice: Choose) => (apart: readonly Run[]) =>
+    mergeSides(project, versions, sides, choice, apart);
+  const first = await withWordsKept(
+    sides,
+    shared?.apart ?? [],
+    merge(() => undefined),
   );
-  return { ...merged, conflicts: merged.conflicts.map(inBase) };
+  const isOpen = first.merged.met.some((conflict) => choose(inBase(conflict)));
+  const { merged } = isOpen
+    ? await withWordsKept(
+        sides,
+        first.apart,
+        merge((conflict) => choose(inBase(conflict))),
+      )
+    : first;
+  const { document, conflicts, refused } = merged;
+  return {
+    document,
+    conflicts: conflicts.map(inBase),
+    ...(refused !== undefined && { refused }),
+  };
 }
 
 /** The paragraphs of each version, read. */
@@ -113,14 +126,27 @@ const facesOf = (project: Styles, { base, ours, theirs }: Sides<DocumentText>) =
   theirs: documentFaces(project, theirs),
 });
 
+/** A document merged, with what the check of its words needs. */
+interface MergedSides extends MergedDocument {
+  met: EditConflict[];
+  held?: Record<'ours' | 'theirs', ParagraphFace[]>;
+  partly: DocumentEdit[];
+}
+
 /** Merges a document whose versions are in one font, each with its paragraphs, read already. */
 async function mergeSides(
   project: Styles,
   { base, ours, theirs }: Sides<DocumentText>,
   sides: Sides<ParagraphFace[]>,
-  choose: Choose,
-  apart: readonly Run[] = [],
-): Promise<MergedDocument> {
+  chosen: Choose,
+  apart: readonly Run[],
+): Promise<MergedSides> {
+  let isBoth = false;
+  const choose: Choose = (conflict) => {
+    const choice = chosen(conflict);
+    isBoth ||= choice === 'both';
+    return choice;
+  };
   const faces = sides.base;
   const mine = await editsFrom(project, base, ours, faces, { beside: sides.theirs });
   const other = await editsFrom(project, base, theirs, faces, {
@@ -128,21 +154,25 @@ async function mergeSides(
   });
   let over: DocumentEdit[] = mine;
   let document = ours;
-  let { edits, conflicts } = rebaseOverText(sides, other, over, { choose, apart });
+  let faced = sides;
+  let rebased = rebaseOverText(sides, other, over, { choose, apart });
+  const met = [...rebased.conflicts];
   // Each conflict names one edit of ours, and another one can stand against the same edit of theirs.
   for (
-    let lost = lostIn(conflicts, over, choose);
+    let lost = lostIn(rebased.conflicts, over, choose);
     lost.size > 0;
-    lost = lostIn(conflicts, over, choose)
+    lost = lostIn(rebased.conflicts, over, choose)
   ) {
     over = over.filter((edit) => !lost.has(edit));
     // Ours without what the choice of theirs dropped, made on a copy of the base.
     document = structuredClone(base);
     await makeEdits(project, document, over);
-    const faced = { ...sides, ours: documentFaces(project, document) };
-    ({ edits, conflicts } = rebaseOverText(faced, other, over, { choose, apart }));
+    faced = { ...sides, ours: documentFaces(project, document) };
+    rebased = rebaseOverText(faced, other, over, { choose, apart });
+    met.push(...rebased.conflicts);
   }
-  const unsettled = conflicts.filter((each) => !isSettled(choose(each)));
+  const { edits, kept, partly } = rebased;
+  const conflicts = rebased.conflicts.filter((each) => !isSettled(choose(each)));
   const made = structuredClone(document);
   try {
     await makeEdits(project, made, editsOn(project, base, document, edits, faces));
@@ -150,7 +180,8 @@ async function mergeSides(
     if (!(error instanceof EditError)) {
       throw error;
     }
-    return { document: structuredClone(document), conflicts: unsettled, refused: error.message };
+    const { message } = error;
+    return { document: structuredClone(document), conflicts, refused: message, met, partly };
   }
   if (!partsLists(base, theirs)) {
     // The edits of one list can each bring a list of their own.
@@ -159,5 +190,15 @@ async function mergeSides(
   if ([base, ours, theirs].every(endsInBreak)) {
     keepBreak(made);
   }
-  return { document: made, conflicts: unsettled };
+  if (isBoth) {
+    // No version has what a choice of both puts beside ours.
+    return { document: made, conflicts, met: [], partly };
+  }
+  let held = { ours: faced.ours, theirs: sides.theirs };
+  if (rebased.conflicts.length > 0) {
+    const theirsHeld = structuredClone(base);
+    await makeEdits(project, theirsHeld, kept);
+    held = { ...held, theirs: documentFaces(project, theirsHeld) };
+  }
+  return { document: made, conflicts, met, held, partly };
 }

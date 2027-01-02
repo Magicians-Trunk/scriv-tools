@@ -2,6 +2,7 @@
  * A project read to change, the typed edits a change comes to, and how the library makes them. An
  * edit reads no compile format: the stylesheet decides what each style means.
  */
+import { inMakingOrder } from './making-order.ts';
 import type { ProjectVersion } from '../binder/binder-compare.ts';
 import { projectDocuments } from '../document/document.ts';
 import type {
@@ -237,47 +238,9 @@ export interface ItemEdit {
 /** What an edit reads of the project. */
 export type Editing = Pick<Project, 'styles' | 'binder' | 'dir' | 'files'>;
 
-/** Where an edit acts, so the library can make edits from a document's end, and after others. */
-function position(edit: DocumentEdit): number {
-  if (edit.kind === 'comment') {
-    return -1;
-  }
-  if (edit.kind === 'insert') {
-    return edit.at * 2;
-  }
-  if (edit.kind === 'table' || edit.kind === 'paragraphs') {
-    return edit.first * 2 + (edit.count > 0 ? 1 : 0);
-  }
-  return (edit.kind === 'remove' ? edit.first : edit.paragraph) * 2 + 1;
-}
-
-/** An edit to a stretch of a paragraph's text. */
-type RangeEdit = Extract<DocumentEdit, { start: number }>;
-
-/** A stretch of a note goes by the note's text, so it moves nothing in the paragraph's. */
-const isRange = (edit: DocumentEdit): edit is RangeEdit =>
-  'start' in edit && !(edit.kind === 'character' && edit.piece !== undefined);
-
 /**
- * Edits in the order that makes them, all of whose places are in the document as it stands before
- * the first. The order runs from the end of the document back, and within a paragraph, from the
- * end of its text back, so no edit moves what a later one names. Other edits in a paragraph keep
- * their turn.
- */
-export function inMakingOrder(edits: readonly DocumentEdit[]): DocumentEdit[] {
-  const sorted = edits.toSorted((a, b) => position(b) - position(a));
-  const ranges = Map.groupBy(sorted.filter(isRange), ({ paragraph }) => paragraph);
-  for (const held of ranges.values()) {
-    held.sort((a, b) => b.start - a.start);
-  }
-  return sorted.map((edit) => (isRange(edit) ? ranges.get(edit.paragraph)!.shift()! : edit));
-}
-
-/**
- * Makes edits in a document as it goes, one after another, in the order that makes them. All of
- * their places are in the document as it stands. One that stops leaves the edits before it, so only
- * a caller that drops the document then, or puts it back, calls this. Given `opens`, each edit takes
- * what is open where a paragraph starts from that, and reads none of the paragraphs before it.
+ * Makes edits, whose places are in the document as it stands. One that stops leaves those before it, so
+ * the caller then drops the document. `opens` gives what is open where a paragraph starts.
  */
 export async function makeEach(
   project: Styles,
