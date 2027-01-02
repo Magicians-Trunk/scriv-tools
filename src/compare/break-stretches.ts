@@ -141,17 +141,33 @@ function stretchesIn(
   return stretches;
 }
 
+/** Whether one of the sides left each paragraph of a run as it was, so that no change there can conflict. */
+const isOneSided = (run: Run, changes: Record<Side, Changes>): boolean =>
+  placesIn(run).every((place) => CHANGED.some((side) => changes[side].same.has(place)));
+
+/**
+ * Whether new paragraphs of a side between two stretches can be of both. They are of the one that stays a
+ * conflict, where one side alone changed the other one, and has its paragraph beside them still.
+ */
+function isTied(above: Stretch, below: Stretch, changes: Record<Side, Changes>): boolean {
+  const { from } = below;
+  const isOfBoth = [above, below].every((each) => each.isApart || !isOneSided(each, changes));
+  return CHANGED.some((side) => {
+    const { added, gone } = changes[side];
+    return added.has(from) && (isOfBoth || gone.has(from - 1) || gone.has(from));
+  });
+}
+
 /**
  * The stretches with those that stay a conflict grown over the ones beside them, where a side put new
- * paragraphs in between. Nothing says which of the two a new paragraph is of.
+ * paragraphs in between, and nothing says which of the two a new paragraph is of.
  */
 function grown(stretches: readonly Stretch[], changes: Record<Side, Changes>): Stretch[] {
   const made: Stretch[] = [];
   for (const each of stretches) {
     let next = each;
     for (let last = made.at(-1); last; last = made.at(-1)) {
-      const isTied = CHANGED.some((side) => changes[side].added.has(next.from));
-      if (!isTied || !(last.isApart || next.isApart)) {
+      if (!(last.isApart || next.isApart) || !isTied(last, next, changes)) {
         break;
       }
       made.pop();
