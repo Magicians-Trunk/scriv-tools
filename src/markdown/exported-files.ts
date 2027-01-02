@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { sealOf } from '../compile/item-compile.ts';
 import type { WrittenParagraph } from '../edit/paragraph-edits.ts';
 import type { ItemParagraphs } from './item-forms.ts';
+import { itemPartSchema } from './item-part.ts';
 import { isSealedMarkdown } from './items-markdown.ts';
 import { writtenParagraphSchema } from './written-paragraphs-schema.ts';
 
@@ -18,6 +19,7 @@ const exportedItemsSchema = z.array(
     title: z.string(),
     seal: z.string(),
     paragraphs: paragraphsSchema,
+    part: itemPartSchema.optional(),
     compiled: z.unknown(),
     exported: z.string(),
   }),

@@ -41,7 +41,7 @@ The text forms make the selector name text in the items:
 * `heading:<text>` - the heading with exactly that text. It includes the text under the heading, up to the next heading of the same level or a higher level.
 * `text:<text>` - each paragraph that contains that text.
 
-Only `item find`, `item export` and `item import` use the text forms. The commands that act on whole items take no text form: `item add`, `item show`, `item move`, `item trash`, `item delete`, `item convert`, `item set`, `item copy`, `item read`, `item ingest`, `snapshot list`, `snapshot take`, `snapshot read` and `snapshot delete`. A text form in their selector stops them with exit status 2. `item find` looks for the text in the items and in all their subdocuments, as a search of a binder selection does. It shows each item whose text matches.
+Only `item find`, `item export` and `item import` use the text forms. The commands that act on whole items take no text form: `item add`, `item show`, `item move`, `item trash`, `item delete`, `item convert`, `item set`, `item copy`, `item read`, `item ingest`, `snapshot list`, `snapshot take`, `snapshot read` and `snapshot delete`. A text form in their selector stops them with exit status 2. `item find`, `item export` and `item import` look for the text in the items and in all their subdocuments, as a search of a binder selection does. They take each item whose text matches, and no other item.
 
 A command for one item, such as `item move` or `item set`, stops when its selector names more than one item, or has no item form. A command also stops when its selector is not correct, or names no item. It then shows the error and the selector forms. When the selector names no item, the exit status is 3. In the other conditions, it is 2.
 
@@ -183,7 +183,7 @@ These commands only read. Use them to see a change before you make it:
 
 ## Export files and the compiled text
 
-`item export` writes the items that a selector names, with the items under them, to two files. The two files hold the same text in two forms:
+`item export` writes the items that a selector names, with the items under them, to two files. With a text form in the selector, it writes only the items whose text matches, as `item find` shows them. Each item is in a file one time. The two files hold the same text in two forms:
 
 * `<name>.md` - Markdown. Use it to change text, headings, lists, quotes and code.
 * `<name>.json` - the paragraphs of each item as typed data. Use it for all other changes. What Markdown cannot show stays as it was.
@@ -192,6 +192,8 @@ After the text of each item, the export adds its compiled text. The compiled tex
 
 Each item in an export file has a seal. The seal records the text of the item at the time of the export. `item import` uses the seal to find a change made in the project after the export.
 
+An export with a text form can hold only a part of an item. The file then has a mark that says so. The mark has the selector of the export, and seals for the text before and after the part. In the Markdown file, it is the comment that starts with `<!-- part of`, after the compiled text. In the JSON file, it is the `part` field of the item. Do not change it.
+
 `item import` reads the items in the project again before it writes. It uses only the text of each item. It never puts the compiled text into an item.
 
 `item import` does not write an item in these conditions:
@@ -199,8 +201,15 @@ Each item in an export file has a seal. The seal records the text of the item at
 * You changed the compiled text of the item.
 * The item changed in the project after the export. Your file would remove that change.
 * The item has no seal.
+* The item is in the file more than one time, and one of the copies has an edit. Keep one copy of it, with your changes, and import the file again.
+* The file holds only a part of the item, and you import it with a selector that names other text. The command shows the selector of the export.
+* The file holds only a part of the item, and the part is not as it was at the export. The place of your text is then not known. Export the item by its ID, and make the edit there.
+* The file has a new paragraph at the edge of a part, and the text beside it changed in the project after the export. The command then cannot know if the new paragraph is there already.
+* The file has text for an item whose text the text form of the selector does not match. Export the item by its ID, and make the edit there.
 
-`--force` writes an item that changed in the project after the export. It replaces that change with the text in your file. `--force` also writes an item that has no seal. It never writes an item whose compiled text you changed.
+`--force` writes an item that changed in the project after the export. It replaces that change with the text in your file. `--force` also writes an item that has no seal. It never writes an item whose compiled text you changed, or an item in one of the last five conditions. It also does not write a part of an item that has no seal.
+
+`item import` passes over an item that has nothing to write, and does not tell you. This is so in three conditions: the file holds the item more than one time with no edit, the project already has the text in the file, or the export showed no text of the item.
 
 `item export` replaces the two files where they are there already. It does not replace a file that holds text that is not in the project, such as an edit that you did not import. It then writes nothing, and exits with status 1. The seals of the file tell it so. In the JSON file, each item has a seal for all that it holds, also its title. The Markdown file ends with one for all its text. To replace the file and lose its text, add `--replace` to `item export`.
 

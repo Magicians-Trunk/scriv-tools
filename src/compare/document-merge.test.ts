@@ -397,21 +397,21 @@ describe('merging a document', () => {
       expect(conflicts.map(({ reason }) => reason)).toEqual(left);
     });
 
-    it('goes in for the choice of both where ours took away the one that it is in place of', async () => {
-      const joined = 'alpha beta gamma delta epsilon zeta';
-      const texts = [
-        ['alpha beta gamma', 'delta epsilon zeta', 'End.'],
-        [`${joined} typed`, 'End.'],
-        [joined, 'A new one.', 'End.'],
-      ];
-      const kept = [`${joined} typed`, 'End.'];
-      expect(await chosen(texts)).toEqual([kept, ['words', 'paragraphs']]);
-      expect(await chosen(texts, () => 'ours')).toEqual([kept, []]);
-      expect(await chosen(texts, () => 'both')).toEqual([
-        [`${joined} typed`, 'A new one.', 'End.'],
-        ['words'],
-      ]);
-    });
+    it.each([undefined, 'ours', 'theirs', 'both'] as const)(
+      'goes in beside a join that both sides made, for the choice %s',
+      async (choice) => {
+        const joined = 'alpha beta gamma delta epsilon zeta';
+        const texts = [
+          ['alpha beta gamma', 'delta epsilon zeta', 'End.'],
+          [`${joined} typed`, 'End.'],
+          [joined, 'A new one.', 'End.'],
+        ];
+        expect(await chosen(texts, () => choice)).toEqual([
+          [`${joined} typed`, 'A new one.', 'End.'],
+          [],
+        ]);
+      },
+    );
 
     it('goes for the choice of both with one that it takes away, where ours changed the one beside that', async () => {
       const [first, second, third] = ['alpha beta gamma', 'delta epsilon zeta', 'eta theta iota'];
@@ -428,7 +428,7 @@ describe('merging a document', () => {
     });
 
     it.each([undefined, 'ours'] as const)(
-      'is a conflict with each part of a move or a join of a paragraph that ours changed, for the choice %s',
+      'is a conflict with each part of a move of a paragraph that ours changed, for the choice %s',
       async (choice) => {
         const [first, second, third] = ['alpha beta gamma', 'delta epsilon zeta', 'eta theta iota'];
         const ours = ['Top.', first, `${second} typed`, third, 'End.'];
@@ -436,24 +436,7 @@ describe('merging a document', () => {
           [['Top.', first, second, third, 'End.'], ours, ['Top.', first, third, 'End.', second]],
           choice && (() => choice),
         );
-        const joined = await chosen(
-          [
-            ['Top.', first, second, third, 'End.'],
-            ours,
-            ['Top.', first, `${second} ${third}`, 'End.'],
-          ],
-          choice && (() => choice),
-        );
-        expect(moved[0]).toEqual(ours);
-        expect(joined[0]).toEqual(ours);
-        expect([moved[1], joined[1]]).toEqual(
-          choice
-            ? [[], []]
-            : [
-                ['removed', 'removed'],
-                ['words', 'words'],
-              ],
-        );
+        expect(moved).toEqual([ours, choice ? [] : ['removed', 'removed']]);
       },
     );
 
@@ -469,18 +452,10 @@ describe('merging a document', () => {
     });
 
     it.each([undefined, 'ours'] as const)(
-      'is a conflict with each part of a split of a paragraph that ours changed, for the choice %s',
+      'is a conflict with each part of a split and a move of a paragraph that ours changed, for the choice %s',
       async (choice) => {
         const [first, second] = ['alpha beta gamma delta', 'epsilon zeta eta'];
         const ours = ['Top.', 'alpha beta gamma typed delta', second, 'End.'];
-        const inPlace = await chosen(
-          [
-            ['Top.', first, second, 'End.'],
-            ours,
-            ['Top.', 'alpha beta', 'gamma delta', second, 'End.'],
-          ],
-          choice && (() => choice),
-        );
         const elsewhere = await chosen(
           [
             ['Top.', first, second, 'End.'],
@@ -489,7 +464,6 @@ describe('merging a document', () => {
           ],
           choice && (() => choice),
         );
-        expect(inPlace[0]).toEqual(ours);
         expect(elsewhere[0]).toEqual(ours);
       },
     );
@@ -502,12 +476,33 @@ describe('merging a document', () => {
       async (_, split) => {
         const [first, second] = ['alpha beta gamma delta', 'epsilon zeta eta'];
         const changed = 'alpha beta gamma typed delta';
-        const [words] = await chosen([
+        const made = await chosen([
           ['Top.', first, second, 'End.'],
           ['Top.', changed, second, 'End.'],
           ['Top.', ...split, second, 'End.'],
         ]);
-        expect(words).toEqual(['Top.', changed, 'New one here.', second, 'End.']);
+        const parts = split.map((part) => part.replace('gamma delta', 'gamma typed delta'));
+        expect(made).toEqual([['Top.', ...parts, second, 'End.'], []]);
+      },
+    );
+
+    it.each([
+      ['after', ['alpha beta', 'gamma delta', 'New one here.']],
+      ['before', ['New one here.', 'alpha beta', 'gamma delta']],
+    ])(
+      'puts in a new paragraph %s the parts of one that ours changed, which theirs moves',
+      async (_, moved) => {
+        const [first, second] = ['alpha beta gamma delta', 'epsilon zeta eta'];
+        const changed = 'alpha beta gamma typed delta';
+        const made = await chosen([
+          ['Top.', first, second, 'End.'],
+          ['Top.', changed, second, 'End.'],
+          ['Top.', second, ...moved, 'End.'],
+        ]);
+        expect(made).toEqual([
+          ['Top.', changed, second, 'New one here.', 'End.'],
+          ['removed', 'removed'],
+        ]);
       },
     );
 
@@ -584,13 +579,19 @@ describe('merging a document', () => {
     );
 
     it.each([
-      ['also in the part that stays', 'aa bb cc dd aa bb', 'aa bb cc dd aa typed bb', 'aa bb'],
-      ['nowhere else', 'aa bb cc dd ee ff', 'aa bb cc dd ee typed ff', 'ee ff'],
+      [
+        'also in the part that stays',
+        'aa bb cc dd aa bb',
+        'aa bb cc dd aa typed bb',
+        'aa bb',
+        'aa typed bb',
+      ],
+      ['nowhere else', 'aa bb cc dd ee ff', 'aa bb cc dd ee typed ff', 'ee ff', 'ee typed ff'],
     ])(
-      'is a conflict with a part that a split takes off, with its words %s',
-      async (_, was, changed, part) => {
+      'keeps a change to a part that a split takes off, with its words %s',
+      async (_, was, changed, part, kept) => {
         for (const choice of [undefined, 'ours'] as const) {
-          const [words] = await chosen(
+          const made = await chosen(
             [
               ['Top.', was, 'End.'],
               ['Top.', changed, 'End.'],
@@ -598,7 +599,7 @@ describe('merging a document', () => {
             ],
             choice && (() => choice),
           );
-          expect(words).toEqual(['Top.', changed, 'End.']);
+          expect(made).toEqual([['Top.', 'aa bb cc dd', kept, 'End.'], []]);
         }
       },
     );
@@ -721,6 +722,15 @@ describe('merging a document', () => {
       const parts = ['beta', 'old old'];
       const { words, conflicts } = await merged('beta old old', parts.join(PARA), 'old delta. old');
       expect(words).toEqual(parts);
+      expect(conflicts.length).toBeGreaterThan(0);
+    });
+
+    it('says conflict for a word moved over a Return of ours in a table cell', async () => {
+      const [base, ours, theirs] = ['beta old old', `beta${PARA}old old`, 'old delta. old'].map(
+        (text) => `${grid(row(text, 'b'))}${PLAIN}End.`,
+      );
+      const { words, conflicts } = await merged(base!, ours!, theirs!);
+      expect(words).toEqual(['beta', 'old old', 'b', 'End.']);
       expect(conflicts.length).toBeGreaterThan(0);
     });
 

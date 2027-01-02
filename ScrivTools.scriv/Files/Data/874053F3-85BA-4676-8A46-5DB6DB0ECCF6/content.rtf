@@ -49,7 +49,9 @@ When the item changed in the project after your export, <$Scr_Cs::0>
 \f3\fs22 --force
 \f0\fs26 <!$Scr_Cs::0> to <$Scr_Cs::0>
 \f3\fs22 item import
-\f0\fs26 <!$Scr_Cs::0>.\
+\f0\fs26 <!$Scr_Cs::0>. <$Scr_Cs::0>
+\f3\fs22 --force
+\f0\fs26 <!$Scr_Cs::0> works only for whole items. When your file holds only a part of an item, export the item again.\
 \pard
 
 \plain \f0\b0\fs26 <$Scr_H::3><$Scr_Ps::3>Add a picture\
@@ -86,7 +88,7 @@ The command names each picture that it reads from outside the project in a warni
 \f1\b \cf0 \
 \pard\sa280\pardirnatural\partightenfactor0
 
-\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>\cf0 To export only the text under one heading, add a text form to the selector:\
+\plain \f0\b0\fs26 <!$Scr_H::3><!$Scr_Ps::3>\cf0 To export only the text under one heading, add a text form to the selector. Use the same selector for the import:\
 \pard\tx720\tx1080\tx1440\tx1800\tx2160\li720\pardirnatural\partightenfactor0
 
 \f3\fs22 <$Scr_Ps::4>scriv-tools item export Notes.scriv 'path:Draft/Chapter 1' heading:Setup -o setup
@@ -710,7 +712,17 @@ In an MDX file, the <$Scr_Cs::0>
 \f3\fs22 import
 \f0\fs26 <!$Scr_Cs::0> or an <$Scr_Cs::0>
 \f3\fs22 export
-\f0\fs26 <!$Scr_Cs::0> ends at the first empty line where no bracket is open. An element with a fenced code block in it is one block of raw markup, with the empty lines of that code. An indent makes no code in an MDX file.\
+\f0\fs26 <!$Scr_Cs::0> ends at the first empty line where no bracket is open. An element with a fenced code block in it is one block of raw markup, with the empty lines of that code. A comment in HTML is one block up to its end, with each empty line in it. So is a <$Scr_Cs::0>
+\f3\fs22 <pre>
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f3\fs22 <script>
+\f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
+\f3\fs22 <style>
+\f0\fs26 <!$Scr_Cs::0> or <$Scr_Cs::0>
+\f3\fs22 <textarea>
+\f0\fs26 <!$Scr_Cs::0> element. An end tag in a fenced code block ends nothing. A component with one of these names, such as <$Scr_Cs::0>
+\f3\fs22 <Script>
+\f0\fs26 <!$Scr_Cs::0>, starts with a capital letter. It ends at the first empty line that is in no fenced code block and in no braces. So does an element that has no end tag. A comment with no end stops at the first empty line that is in no fenced code block. Each block ends with the quote or the list item that holds it. An indent makes no code in an MDX file.\
 The compile has a form of its own for these parts. They change the characters of a file, not its meaning. <$Scr_Cs::0>
 \f3\fs22 --dry-run
 \f0\fs26 <!$Scr_Cs::0> names each such form that it finds in a file once, with a count and the first line. It also lists each kind of change once for the whole folder, in plain words. The list gives the number of files, and one place of a file before and after:\

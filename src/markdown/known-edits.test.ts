@@ -12,7 +12,7 @@ const seedsTo = (count: number) => [...Array.from({ length: count }, (_, seed) =
 
 /** The seeds whose edit stays out in part, since nothing in the file tells which item it is of. */
 const KEPT = {
-  ingest: new Set([5, 9, 10, 11, 16, 19, 24, 25, 30, 31, 36, 41, 45, 46, 50, 60, 65, 66, 307, 490]),
+  ingest: new Set([5, 9, 10, 11, 16, 19, 24, 25, 30, 31, 36, 41, 45, 46, 50, 60, 65, 307, 490]),
   uncompile: new Set([5, 9, 10, 11, 16, 19, 24, 25, 26, 307, 490]),
 };
 
