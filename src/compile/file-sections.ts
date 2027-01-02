@@ -5,6 +5,7 @@ import type { LineStep } from './aligned-lines.ts';
 import { goneWords, isFrom } from './gone-words.ts';
 import { HASHES, linesIn, placedLines } from './placed-lines.ts';
 import type { FileLine, PlacedLine } from './placed-lines.ts';
+import { endsBelowBlocks } from './repeated-layouts.ts';
 
 /** The lines of a compile and of the file, and what became of each. */
 export interface AlignedFile {
@@ -244,7 +245,8 @@ function isOfBoth({ was, now, steps }: AlignedFile, at: number): boolean {
 
 /**
  * The places where a section with no heading starts, in order. The text on each side of one is of its own
- * sections alone.
+ * sections alone. So is the text on each side of the last line of a layout that stands below the same line of
+ * a person's block.
  *
  * @param marked - The compile.
  * @param text - The file, as `withPartedBreaks` gives it.
@@ -266,5 +268,5 @@ export function sectionCuts(marked: BoundText, text: string): SectionCut[] {
       });
     }
   }
-  return cuts;
+  return [...cuts, ...endsBelowBlocks(aligned)].toSorted((a, b) => a.was - b.was);
 }

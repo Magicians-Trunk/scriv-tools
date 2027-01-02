@@ -20,10 +20,11 @@ export interface LeftOutPart {
 }
 
 /** Text as its words, so that spaces and line breaks make no difference. */
-const wordsOf = (text: string) => text.trim().replaceAll(/\s+/g, ' ');
+export const wordsOf = (text: string) => text.trim().replaceAll(/\s+/g, ' ');
 
 /** The texts that hold words, each as its words. */
-const worded = (texts: readonly string[]) => texts.map(wordsOf).filter((words) => words !== '');
+export const worded = (texts: readonly string[]) =>
+  texts.map(wordsOf).filter((words) => words !== '');
 
 /** The texts of one list that the other one lacks. A text that the one has twice, the other has twice too. */
 function lacking(texts: readonly string[], others: readonly string[]): string[] {

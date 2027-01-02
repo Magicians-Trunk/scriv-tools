@@ -21,7 +21,8 @@ import { changedPieces } from './changed-pieces.ts';
 import { piecesOf } from './compiled-pieces.ts';
 import { partAt } from './compiled-parts.ts';
 import type { BlockPart } from './compiled-parts.ts';
-import { fileBlocks, stretchesBetween } from './compiled-joins.ts';
+import { fileBlocks } from './compiled-joins.ts';
+import { stretchesBetween } from './paired-stretches.ts';
 import { metadataChanges, movedMetadata } from './metadata-lines.ts';
 import { noteChanges, withoutNotes } from './note-changes.ts';
 import type { Blocks } from './compiled-pairing.ts';
@@ -204,7 +205,7 @@ function linesChanges(
     const held = compiled.text.slice(stretch.was.start, stretch.was.end);
     return held === said
       ? []
-      : changedPieces(compiled, stretch.was, stretch.now, held, said, node.type === 'table');
+      : changedPieces(compiled, stretch.was, stretch.now, held, said, node.type);
   });
 }
 

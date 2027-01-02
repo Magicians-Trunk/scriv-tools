@@ -35,7 +35,7 @@ import { withHeldLinks } from './moved-links.ts';
 import { changedCount, changedTitles, shownItems } from './shown-items.ts';
 import type { ChangedTitle, ShownItem } from './shown-items.ts';
 import type { StyleRoles } from './style-mapping.ts';
-import { settledFiles, filesOut } from './unsure-files.ts';
+import { settledOutsideTrash } from './trashed-files.ts';
 import type { PlaceQuestion } from './unsure-files.ts';
 import { inRun } from './run-reads.ts';
 import type { HeldEmptyLines } from './held-empty-lines.ts';
@@ -94,6 +94,8 @@ export interface IngestedByRules extends Ingested {
    * classification.
    */
   emptyLines: ReadonlyMap<string, HeldEmptyLines>;
+  /** Each file that stays out since its items are all in the Trash, by its path from the folder. */
+  trashed: string[];
   /** How many items the ingest makes. */
   newItems: number;
   /** How many of the project's items it changes: their title, section type, text, synopsis or notes. */
@@ -157,6 +159,7 @@ export const stopped = (
   questions: [],
   writtenOtherwise: [],
   emptyLines: new Map(),
+  trashed: [],
   newItems: 0,
   changedItems: 0,
   updated: [],
@@ -295,9 +298,11 @@ const saidOf = (
     emptyLines = new Map(),
     updated = [],
   }: Ingested,
+  settled: Pick<Awaited<ReturnType<typeof settledOutsideTrash>>, 'standing' | 'trashed'>,
   leavesOut: boolean,
 ) => ({
-  standing,
+  standing: [...settled.standing, ...standing],
+  trashed: settled.trashed,
   linksOut,
   linksPlain,
   commentsMoved,
@@ -321,12 +326,13 @@ async function ingestedByRules(
   const held = await heldNames(classified, field);
   const reads = model.project.files.promises;
   const root = await pathsFrom(reads, source, classified.folder);
-  const settled = await settledFiles(classified, { reads, root }, held, roles);
+  const byPath = itemsByPath(model.project, field);
+  const from = { reads, root, field, held, byPath };
+  const settled = await settledOutsideTrash(model, classified, from, roles);
   const { classification, questions } = settled;
   const unread = unreadOf(classification);
   const readable = new Set([...held].filter((file) => !unread.has(file)));
   const reading = await withHeldLinks(tags.model, reads, root, readable, moved);
-  const byPath = itemsByPath(model.project, field);
   const tied = new Map([...byPath].map(([file, [item]]) => [file, item!]));
   const items = heldItems(model.project, field);
   const heldSections = sectionsHeld(classification, held, items, tied);
@@ -367,10 +373,7 @@ async function ingestedByRules(
   if (ingested.problems.length > 0) {
     return stopped(ingested.problems, heldSections);
   }
-  const leftOut = [
-    ...filesOut(classified, questions),
-    ...(await linesLeftOut(model, ingested, root, settings)),
-  ];
+  const leftOut = [...settled.leftOut, ...(await linesLeftOut(model, ingested, root, settings))];
   const taken = classification.files.filter(({ file }) => held.has(file));
   typeItems(model.project, taken, field);
   const { writtenOtherwise: wrapped = [] } = ingested;
@@ -381,10 +384,12 @@ async function ingestedByRules(
     heldSections,
     documents,
     leftOut,
-    ...saidOf(ingested, leftOut.length > 0),
+    ...saidOf(ingested, settled, leftOut.length > 0),
     questions,
     cameWhole: [
-      ...classification.files.flatMap(({ file }) => (held.has(file) ? [] : [file])),
+      ...classification.files.flatMap(({ file }) =>
+        held.has(file) || settled.parted.includes(file) ? [] : [file],
+      ),
       ...(ingested.heldWhole ?? []),
     ],
     writtenOtherwise: [...otherwiseSaid(classification, held), ...wrapped],

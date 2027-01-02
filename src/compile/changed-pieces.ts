@@ -1,4 +1,5 @@
 /** The changes to one block of a compiled file, piece by piece. */
+import type { RootContent } from 'mdast';
 import { alignWords } from '../compare/align.ts';
 import type { WordHunk } from '../compare/align.ts';
 import type { BoundText } from '../rtf/bound-text.ts';
@@ -23,7 +24,8 @@ import {
  * The changes to a block that is there in both texts: one for each piece that its changed words
  * are in, which belongs to the part those words are in, from the first to the last. Each piece
  * keeps its place in the old block and takes its place in the new one. What stands between the
- * cells of a table, such as its alignment row, is of the item whose text the table is.
+ * cells of a table, such as its alignment row, is of the item whose text the table is. `type` is the kind
+ * of the block.
  */
 export function changedPieces(
   compiled: BoundText,
@@ -31,8 +33,9 @@ export function changedPieces(
   now: BlockPlace,
   before: string,
   after: string,
-  isTable: boolean,
+  type: RootContent['type'],
 ): BlockChange[] {
+  const isTable = type === 'table';
   const relative = <T extends BlockPlace>(place: T): T => ({
     ...place,
     start: place.start - was.start,
@@ -56,7 +59,15 @@ export function changedPieces(
       moved(cameTo(hunk, between, { before, after }, owned), between, before, own, starts),
     );
   }
-  const lists = marksOf(compiled).of('list').touching(was).map(relative);
+  // A layout can write the mark that makes the text after it a list item.
+  const layouts =
+    type === 'list'
+      ? marksOf(compiled)
+          .of('deferred')
+          .touching(was)
+          .filter(({ start, end }) => compiled.text.slice(start, end).trim() !== '')
+      : [];
+  const lists = [...marksOf(compiled).of('list').touching(was), ...layouts].map(relative);
   const pieces = splitBy(bordered(own, hunks, owned), hunks).map((piece) =>
     besideLists(piece, hunks, owned, lists),
   );
