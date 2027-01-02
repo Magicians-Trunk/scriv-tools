@@ -193,7 +193,8 @@ const isNewEnd = (now: WrittenParagraph | undefined, was: WrittenParagraph | und
  * An item's stretches, with the line breaks that end its file. Space after a paragraph writes them for
  * text, and an empty paragraph for each writes them for raw markup. So where raw markup ends the item
  * before the change or after it, the new last paragraph gets them in its own way. So does new text in
- * a list item, or after a list, which has no space from the text before it.
+ * a list item, or after a list, which has no space from the text before it. A new quote whose style ends
+ * in a line break gets no space, which would write the quote's mark.
  *
  * @param stretches - The stretches, in order.
  * @param held - The item's paragraphs before them.
@@ -201,6 +202,7 @@ const isNewEnd = (now: WrittenParagraph | undefined, was: WrittenParagraph | und
  * @param isRaw - Whether a style is raw markup.
  * @param suffixEnds - How many line breaks end the text that a style writes after its own.
  * @param sizes - The size of each paragraph's text.
+ * @param quote - The style of quotes.
  */
 function withFileEnd(
   stretches: readonly PutStretch[],
@@ -209,6 +211,7 @@ function withFileEnd(
   isRaw: (style?: string) => boolean,
   suffixEnds: (style?: string) => number,
   sizes: TextSizes,
+  quote: string | undefined,
 ): PutStretch[] {
   const [before, end] = [stretches.slice(0, -1), stretches.at(-1)];
   if (end?.fileEnd === undefined || !held.slice(end.last).every(empty)) {
@@ -218,7 +221,12 @@ function withFileEnd(
   const now = whole.findLast((each) => !empty(each));
   const at = held.findLastIndex((each) => !empty(each));
   const isNew = isNewEnd(now, held[at]) && !held.includes(now!);
-  if (now === undefined || !(isNew || isRaw(now.style) || isRaw(held[at]?.style))) {
+  const isQuote =
+    now?.style !== undefined &&
+    now.style === quote &&
+    suffixEnds(quote) > 0 &&
+    !held.includes(now);
+  if (now === undefined || !(isNew || isQuote || isRaw(now.style) || isRaw(held[at]?.style))) {
     return [...stretches];
   }
   // The space after a quote can write the quote's mark, which is no line break at the end of the file.
@@ -239,8 +247,8 @@ function withFileEnd(
     return [...before, { ...end, paragraphs: held.slice(at + 1).slice(0, lines) }];
   }
   const spaced = end.paragraphs.map((each) =>
-    each === now && (each.style === undefined || isNew)
-      ? { ...each, spaceAfter: spaceOfLines(lines, sizes(each.style, each)) }
+    each === now && (each.style === undefined || isNew || isQuote)
+      ? { ...each, spaceAfter: isQuote ? 0 : spaceOfLines(lines, sizes(each.style, each)) }
       : each,
   );
   return [...before, { ...end, paragraphs: spaced }];
@@ -350,7 +358,7 @@ export async function withParagraphs(
     sizes,
   );
   const placed = paragraphSpacing
-    ? withFileEnd(past, held, heldSpace, isMarkup, suffixEnds, sizes)
+    ? withFileEnd(past, held, heldSpace, isMarkup, suffixEnds, sizes, roles.quote)
     : past;
   const gaps = gapsWanted(placed);
   const endedBy = (spacedAt: SpacedAt, paragraphs = held) =>

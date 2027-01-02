@@ -4,8 +4,8 @@ import { flatten, openInMemory } from '../src/project/project.ts';
 import { saveProject } from '../src/project/save.ts';
 import { exclude, itemsOf, taken, wrapped } from './ingest-again.ts';
 import type { LayoutDesign, Leaves } from './ingest-again.ts';
-import { blank, compiled, fromFolder, inUse, titledTexts } from './ingested-folder.ts';
-import type { Blank } from './ingested-folder.ts';
+import { compiled, fromFolder, inUse, titledTexts } from './ingested-folder.ts';
+import type { Blank, blank } from './ingested-folder.ts';
 
 const FILE = 'a.md';
 

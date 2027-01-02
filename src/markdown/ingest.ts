@@ -253,7 +253,7 @@ export async function intakeOf(
   parent: BinderItem,
   source: string,
   roles: StyleRoles,
-  { looks, makesFolders, ...shared }: SharedIntake,
+  { looks, makesFolders, ends, ...shared }: SharedIntake,
   field?: string,
   classifiedOrIgnored?: ClassifiedSource | IgnoredFiles,
   settings: IngestSettings = INGEST_SETTINGS,
@@ -307,11 +307,7 @@ export async function intakeOf(
   // The CLI makes every change or none: an item that its edits would not give its file stops them
   // all.
   const checkingRoles = classified ? writtenRoles(classified.model, roles) : { ...roles };
-  const made = await blockEdits(checking, forms, groups, checkingRoles, {
-    looks,
-    writing,
-    ends: shared.ends,
-  });
+  const made = await blockEdits(checking, forms, groups, checkingRoles, { looks, writing, ends });
   const edits = withNewComments(made.edits, taken?.comments, madeIn);
   const inFile = ({ item, reason }: Refusal) => `${fileOf.get(item)}: ${reason}`;
   const stopped = made.refused.map(inFile);

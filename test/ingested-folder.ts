@@ -61,11 +61,14 @@ export async function blank(
  * A project that holds a note in its Research folder, so that files which come in leave its compile
  * format as it is: with an empty line between sections, and no line break after a list or a quote.
  */
-export const inUse: typeof blank = (texts, change = () => undefined) =>
+export const inUse = (
+  texts: Record<string, string>,
+  change?: (project: Project) => void | Promise<void>,
+): Promise<Blank> =>
   blank(texts, async (project) => {
     const research = project.binder.find(({ type }) => type === 'ResearchFolder')!;
     research.children.push(newBinderItem('Text', 'A note'));
-    await change(project);
+    await change?.(project);
   });
 
 /** Turns Convert rich text to Markdown on in a project, with its own marks as typed. */

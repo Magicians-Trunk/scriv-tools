@@ -86,7 +86,7 @@ describe('a soft wrap in a file', () => {
     ['a quote', '> One two three\n', '> One two\n> three \n'],
     ['a quote with a tab', '> One two three\n', '> One two\n> three\t\n'],
   ])('joins in a second ingest before a space at the end of %s', async (_, was, now) => {
-    const project = await taken({ 'a.md': `# A\n\n${was}` });
+    const project = await taken({ 'a.md': `# A\n\n${was}` }, undefined, inUse);
     const before = (await compiled(project))['a.md']!;
     await put(project, { 'a.md': `# A\n\n${now}` });
     const { result } = await ingested(project);
