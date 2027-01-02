@@ -712,7 +712,7 @@ In an MDX file, the <$Scr_Cs::0>
 \f3\fs22 import
 \f0\fs26 <!$Scr_Cs::0> or an <$Scr_Cs::0>
 \f3\fs22 export
-\f0\fs26 <!$Scr_Cs::0> ends at the first empty line where no bracket is open. An element with a fenced code block in it is one block of raw markup, with the empty lines of that code. So is an element with an empty line in braces. A comment in HTML is one block up to its end, with each empty line in it. So is a <$Scr_Cs::0>
+\f0\fs26 <!$Scr_Cs::0> ends at the first empty line where no bracket is open. An element that stands alone on its lines is one block of raw markup, up to the first empty line after it. The empty lines in a fenced code block, in braces or in a tag are part of the block. A tag that MDX can't read keeps its lines in the same way. A tag that goes over lines in a sentence makes the whole paragraph raw markup, so each line keeps its indent. A comment in HTML is one block up to its end, with each empty line in it. So is a <$Scr_Cs::0>
 \f3\fs22 <pre>
 \f0\fs26 <!$Scr_Cs::0>, <$Scr_Cs::0>
 \f3\fs22 <script>

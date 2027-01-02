@@ -19,11 +19,14 @@ export interface Line {
   isInFence: boolean;
 }
 
-/** How many quotes stand around a place where a block starts. */
-export function quotesAround(text: string, start: number): number {
+/** The marks of the quotes and the lists that a line starts in. */
+const CONTAINERS = /^(?:[ \t]*(?:>|(?:[-+*]|\d+[.)])(?=[ \t])))*/;
+
+/** How many quotes stand around a place. */
+function quotesAround(text: string, start: number): number {
   const before = text.slice(0, start);
   const line = before.slice(Math.max(before.lastIndexOf('\n'), before.lastIndexOf('\r')) + 1);
-  return line.split('>').length - 1;
+  return CONTAINERS.exec(line)![0].split('>').length - 1;
 }
 
 /**
@@ -55,15 +58,21 @@ function* linesInQuotes(
   }
 }
 
-/** Where the quotes around a place end. With no quotes, that is the end of the text. */
-export function endOfQuotes(text: string, start: number, quotes: number): number {
-  let end = text.length;
-  if (quotes > 0) {
-    for (const { to } of linesInQuotes(text, start, quotes)) {
-      end = to;
-    }
+/**
+ * A text up to the end of the quotes around a place, with a space for each character of their marks. So
+ * each place in it is the same as in the text, and no mark of a quote is the end of a tag.
+ */
+export function withoutQuotes(text: string, start: number): string {
+  const quotes = quotesAround(text, start);
+  if (quotes === 0) {
+    return text;
   }
-  return end;
+  let plain = text.slice(0, start);
+  for (const { from, to } of linesInQuotes(text, start, quotes)) {
+    const between = text.slice(plain.length, from);
+    plain += between.replaceAll(/[^\r\n]/g, ' ') + text.slice(from, to);
+  }
+  return plain;
 }
 
 /** The marks of a line that opens a fence, or closes one, and the text after them. */
@@ -72,9 +81,9 @@ function fenceMarks(text: string, { from, to }: Pick<Line, 'from' | 'to'>) {
   return marks === undefined ? undefined : { marks, isBare: after.trim() === '' };
 }
 
-/** Where the fence that a line opens with these marks ends, if it closes in the same quotes. */
-function fenceEnd(text: string, from: number, quotes: number, marks: string): number | undefined {
-  for (const line of linesInQuotes(text, from, quotes)) {
+/** Where the fence that a line opens with these marks ends, if it closes. */
+function fenceEnd(text: string, from: number, marks: string): number | undefined {
+  for (const line of linesInQuotes(text, from, 0)) {
     const closes = line.from > from ? fenceMarks(text, line) : undefined;
     if (closes?.isBare && closes.marks.startsWith(marks)) {
       return line.to;
@@ -84,19 +93,19 @@ function fenceEnd(text: string, from: number, quotes: number, marks: string): nu
 }
 
 /**
- * The lines of a block, from a place in its first line up to the end of the quotes around it.
+ * The lines of a block, from a place in its first line on.
  *
  * @yields Each line.
  */
-export function* linesFrom(text: string, start: number, quotes: number): Generator<Line> {
+export function* linesFrom(text: string, start: number): Generator<Line> {
   let fenceTo = start;
   /** The marks of the fences that never close. A later fence with the same marks never closes too. */
   const unclosed: string[] = [];
-  for (const line of linesInQuotes(text, start, quotes)) {
+  for (const line of linesInQuotes(text, start, 0)) {
     const isFirst = line.from === start;
     const marks = isFirst || line.from <= fenceTo ? undefined : fenceMarks(text, line)?.marks;
     if (marks !== undefined && !unclosed.some((open) => marks.startsWith(open))) {
-      const end = fenceEnd(text, line.from, quotes, marks);
+      const end = fenceEnd(text, line.from, marks);
       if (end === undefined) {
         unclosed.push(marks);
       } else {
@@ -116,8 +125,8 @@ export function* linesFrom(text: string, start: number, quotes: number): Generat
  *
  * @yields Each line.
  */
-export function* linesInNoFence(text: string, start: number, quotes: number): Generator<Line> {
-  for (const line of linesFrom(text, start, quotes)) {
+export function* linesInNoFence(text: string, start: number): Generator<Line> {
+  for (const line of linesFrom(text, start)) {
     if (!line.isInFence) {
       yield line;
     }
@@ -125,9 +134,9 @@ export function* linesInNoFence(text: string, start: number, quotes: number): Ge
 }
 
 /** Where the last line before the first empty one that is in no fence ends. */
-export function beforeEmptyLine(text: string, start: number, quotes: number): number {
+export function beforeEmptyLine(text: string, start: number): number {
   let end = start;
-  for (const line of linesFrom(text, start, quotes)) {
+  for (const line of linesFrom(text, start)) {
     if (line.isEmpty && !line.isInFence) {
       break;
     }

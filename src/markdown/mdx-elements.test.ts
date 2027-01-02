@@ -48,6 +48,15 @@ describe('an element of an MDX file', () => {
     expect(blocksIn(`${text}\n`)).toEqual(blocks);
   });
 
+  it('is text in a sentence, where an empty line cuts its tag', () => {
+    expect(blocksIn('See <a b="c\n\n# d" />.\n')).toEqual(['paragraph', 'heading']);
+  });
+
+  it('is a block right under text, where its tag holds an empty line', () => {
+    const element = '<Foo\n  a={`\n\n# b`}\n/>';
+    expect(blocksIn(`Text.\n${element}\n\n# T\n`)).toEqual(['paragraph', element, 'heading']);
+  });
+
   it('takes no later mark for the end of a tag that never ends', () => {
     expect(blocksIn('<div\n\n# b\n\na > b\n')).toEqual(['<div', 'heading', 'paragraph']);
   });
