@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { wrapped } from '../../test/ingest-again.ts';
-import { blank, compiled, fromFolder, ingested, put } from '../../test/ingested-folder.ts';
+import { blank, compiled, fromFolder, ingested, inUse, put } from '../../test/ingested-folder.ts';
 import type { Blank } from '../../test/ingested-folder.ts';
 import { listFormats } from '../compile/compile-format.ts';
 import { readFormatDesign } from '../compile/format-design.ts';
@@ -100,7 +100,7 @@ describe('the end of a file', () => {
 
   it.each(ONE_BREAK)('has one line break after %j, in each kind of project', async (tail) => {
     const files = endings(tail);
-    for (const make of [blank, fromFolder]) {
+    for (const make of [inUse, fromFolder]) {
       const held = await make({ 'a.md': files['1.md']! });
       const { classification } = await ingested(held);
       expect(await compiled(held)).toEqual({ 'a.md': files['1.md'] });
@@ -116,7 +116,7 @@ describe('the end of a file', () => {
       ['0.md', MORE],
       ['2.md', LINE],
     ] as const) {
-      const held = await blank({ 'a.md': files[name]! });
+      const held = await inUse({ 'a.md': files[name]! });
       const { classification } = await ingested(held);
       expect(await compiled(held)).toEqual({ 'a.md': files['1.md'] });
       expect(classification.files[0]!.otherwise).toEqual([said]);
@@ -233,7 +233,7 @@ describe('the end of a file', () => {
   it.each(['# A', '* a', '> q', TABLE, 'x[^cf1]\n\n[^cf1]: n'])(
     'is not lost after %j and a line of spaces',
     async (tail) => {
-      const held = await blank({ 'a.md': `${tail}\n  \n` });
+      const held = await inUse({ 'a.md': `${tail}\n  \n` });
       const { classification } = await ingested(held);
       expect(await compiled(held)).toEqual({ 'a.md': `${tail}\n` });
       expect(classification.files[0]!.otherwise).toEqual([
@@ -249,7 +249,7 @@ describe('the end of a file', () => {
   });
 
   it('has each empty line after text in a character style with a size of its own', async () => {
-    for (const make of [blank, fromFolder]) {
+    for (const make of [inUse, fromFolder]) {
       const files = { 'a.md': '`x`\n\n\n\n' };
       const held = await make(files);
       await ingested(held);

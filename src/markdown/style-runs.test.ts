@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { blank, compiled, FIELD, ingested, modelOf } from '../../test/ingested-folder.ts';
+import { blank, compiled, FIELD, ingested, modelOf, inUse } from '../../test/ingested-folder.ts';
 import { layouts } from '../../test/compile-project.ts';
 import { field } from '../../test/fixture.ts';
 import { ingestTrip } from '../../test/layout-ingest.ts';
@@ -419,7 +419,7 @@ describe('a run of paragraphs in one style', () => {
   });
 
   it("ends before a plain quote, whose mark GitHub's format writes on the line after it", async () => {
-    const held = await blank({ 'a.md': '# Alpha\n\n> [!NOTE]\n> one\n\n> two\n\nend\n' });
+    const held = await inUse({ 'a.md': '# Alpha\n\n> [!NOTE]\n> one\n\n> two\n\nend\n' });
     const { classification } = await ingested(held);
     expect(classification.files[0]!.otherwise).toEqual([
       "The compile writes a quote's mark on 1 empty line after quotes, the first on line 7.",

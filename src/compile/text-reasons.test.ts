@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { again, SECTION_GAPS, taken } from '../../test/ingest-again.ts';
-import { compiled, escaping, fromFolder } from '../../test/ingested-folder.ts';
+import { compiled, escaping, fromFolder, inUse } from '../../test/ingested-folder.ts';
 import { uncompiled } from '../../test/uncompiled-again.ts';
 import { BoundText } from '../rtf/bound-text.ts';
 import type { StepToRunBack } from '../steps/runs-back.ts';
@@ -34,12 +34,21 @@ describe.each(COMMANDS)('$command: text that no compile writes', ({ run }) => {
     ['curly quotes in a cell', inCell('“c”'), SMART],
     ['a curly apostrophe', between('it’s'), SMART],
   ])('stays out with what to do: %s', async (_, now, advice) => {
-    const project = await taken({ 'a.md': FILE });
+    const project = await taken({ 'a.md': FILE }, undefined, inUse);
     const { files, leftOut } = await run(project, { 'a.md': now });
     expect(files).toEqual({ 'a.md': FILE });
     expect(leftOut).toEqual([expect.stringContaining(advice)]);
     expect(leftOut.join()).not.toMatch(/compiles to other text|Prefix|HTML/);
   });
+
+  it.each([inCell('“c”'), between('it’s')])(
+    'takes in curly quotes where the project was blank before its files: %j',
+    async (now) => {
+      const project = await taken({ 'a.md': FILE });
+      const { files, leftOut } = await run(project, { 'a.md': now });
+      expect({ files, leftOut }).toEqual({ files: { 'a.md': now }, leftOut: [] });
+    },
+  );
 
   it.each(BREAKS)('takes in a line break in a cell as it is written: %s', async (cell) => {
     const project = await taken({ 'a.md': FILE });

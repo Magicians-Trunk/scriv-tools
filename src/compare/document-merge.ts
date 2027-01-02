@@ -11,6 +11,7 @@ import { withWordsKept } from './words-kept.ts';
 import type { Run } from './break-regions.ts';
 import { editsFrom, editsOn, makeEdits } from '../edit/document-edits.ts';
 import type { DocumentText } from '../document/document.ts';
+import { same } from '../rtf/rich-text.ts';
 import { EditError } from '../edit/edit-pieces.ts';
 import type { Styles } from '../edit/edit-pieces.ts';
 import type { EditConflict } from '../edit/edit-rebase.ts';
@@ -119,6 +120,10 @@ export async function mergeDocument(
   };
 }
 
+/** Whether theirs takes the line break off the end of the text, and ours leaves that end as it was. */
+const losesBreak = ({ base, ours, theirs }: Sides<DocumentText>): boolean =>
+  endsInBreak(base) && !endsInBreak(theirs) && same(ours.paragraphs.at(-1), base.paragraphs.at(-1));
+
 /** The paragraphs of each version, read. */
 const facesOf = (project: Styles, { base, ours, theirs }: Sides<DocumentText>) => ({
   base: documentFaces(project, base),
@@ -189,6 +194,9 @@ async function mergeSides(
   }
   if ([base, ours, theirs].every(endsInBreak)) {
     keepBreak(made);
+  } else if (endsInBreak(made) && losesBreak({ base, ours, theirs })) {
+    const last = made.paragraphs.at(-1)!;
+    last.end = { ...last.end, kind: 'document' };
   }
   if (isBoth) {
     // No version has what a choice of both puts beside ours.

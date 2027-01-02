@@ -1,0 +1,236 @@
+/**
+ * The blocks of a file that hold the text of items in the Trash, and those that hold new text. A heading
+ * comes in with the new text below it, whatever else has the same words.
+ */
+import type { RootContent } from 'mdast';
+import type { BinderItem } from '../binder/binder-item.ts';
+import { withoutNumbers } from '../compile/placed-lines.ts';
+import type { BlockPlace } from '../compile/compiled-changes.ts';
+import { plainOf } from './block-words.ts';
+import type { HeldReading } from './block-words.ts';
+import { blocksByNode } from './classified-blocks.ts';
+import { classifyFile } from './classify-folder.ts';
+import type { ClassifiedFile } from './classify-folder.ts';
+import type { CompileWriting } from './compile-writing.ts';
+import { worded, wordsOf } from './left-out-parts.ts';
+import type { LeftOutPart } from './left-out-parts.ts';
+import type { TextBlock } from './markdown-tree.ts';
+
+/** An item in the Trash, by its binder ID and its title. */
+type TrashedItem = Pick<BinderItem, 'id' | 'title'>;
+
+/** What the items in the Trash hold of a file. */
+export interface TrashedText {
+  /** The items, each with its paragraphs as their words. */
+  items: readonly { item: TrashedItem; texts: readonly string[] }[];
+  /** The paragraphs of the file as the compile would write it from those items, as their words. */
+  paragraphs: readonly string[];
+}
+
+/** Words of a file that stay out, with the item in the Trash that holds them or a part of them. */
+export interface HeldWords {
+  item: TrashedItem;
+  words: string;
+  /** Whether the same block holds other words too. */
+  isPart: boolean;
+}
+
+/** Words of a file that stay out, with the paragraphs of their item that the file lacks. */
+export interface StayingWords extends HeldWords {
+  gone: readonly string[];
+}
+
+/** A file without the blocks that hold the text of items in the Trash. */
+interface PartedFile {
+  /** What comes in of the file, which has no section where it has no new text. */
+  file: ClassifiedFile;
+  /** What stays out of it. */
+  held: HeldWords[];
+}
+
+/** The title of a section, or one of its blocks. */
+interface Unit {
+  /** Its section, by its place in the file. */
+  section: number;
+  /** Its place among the blocks of the section. None for the title. */
+  block?: number;
+  /** How deep it is, where it is a title or a heading. */
+  depth?: number;
+  /** What an item in the Trash holds of it. None where it is new. */
+  held: HeldWords | undefined;
+  /** Whether it has nothing to read, such as a line between two paragraphs. */
+  isBlank?: boolean;
+}
+
+/** A letter or a number. */
+const READS = /[\p{L}\p{N}]/u;
+
+/** The words of a block of Markdown as the file has it. */
+const sourceOf = (text: string, { position }: RootContent): string =>
+  wordsOf(text.slice(position!.start.offset, position!.end.offset));
+
+/**
+ * The item in the Trash that holds a paragraph of a file. A number that the layout writes before the text goes
+ * by the place of the item, and an item in the Trash has none.
+ */
+function paragraphHolder(
+  words: string,
+  { items, paragraphs }: TrashedText,
+): TrashedItem | undefined {
+  const own = withoutNumbers(words);
+  const wrote = paragraphs.filter((each) => withoutNumbers(each) === own);
+  const isHeld = (text: string) =>
+    text === words || wrote.some((each) => each.includes(text) && words.includes(text));
+  return items.find(({ texts }) => texts.some(isHeld))?.item;
+}
+
+/** The item in the Trash that has a heading as its title, or as a paragraph. */
+function headingHeld(words: string, { items }: TrashedText): HeldWords | undefined {
+  const holder = items.find(
+    ({ item, texts }) => wordsOf(item.title ?? '') === words || texts.includes(words),
+  );
+  return holder && { item: holder.item, words, isPart: false };
+}
+
+/** The paragraphs of a block, as their words. */
+const paragraphsIn = (blocks: readonly TextBlock[]): string[] => worded(blocks.map(plainOf));
+
+/** What the items in the Trash hold of a block that is no heading: each of its paragraphs, or only some. */
+function blockHeld(words: readonly string[], trashed: TrashedText): HeldWords | undefined {
+  const holders = words.map((each) => paragraphHolder(each, trashed));
+  const item = holders.find((each) => each !== undefined);
+  return item && { item, words: words.join(' '), isPart: holders.includes(undefined) };
+}
+
+/** The titles and the blocks of a file's sections, in order. */
+function unitsOf(
+  text: string,
+  classified: ClassifiedFile,
+  trashed: TrashedText,
+  writing: CompileWriting,
+): Unit[] {
+  return classified.sections.flatMap(({ title, level, heading, text: own }, section) => {
+    const { nodes, blocks } = blocksByNode(text, classified, own!, writing);
+    const body = text.slice(own!.start, own!.end);
+    const units = nodes.map((node, block): Unit => {
+      const words = paragraphsIn(blocks[block]!);
+      if (node.type === 'heading') {
+        const held = headingHeld(words.join(' '), trashed);
+        return { section, block, depth: node.depth, held };
+      }
+      const source = sourceOf(body, node);
+      const held = blockHeld(words, trashed);
+      return { section, block, held, isBlank: !READS.test(source) };
+    });
+    // A layout can write a title with no hashes.
+    const depth = level ?? heading ?? 1;
+    return title
+      ? [{ section, depth, held: headingHeld(wordsOf(title), trashed) }, ...units]
+      : units;
+  });
+}
+
+/** The units with new text, and the headings above them. */
+function newUnits(units: readonly Unit[]): Set<Unit> {
+  const found = new Set<Unit>();
+  // How deep the next new unit is. Each heading above it that is less deep holds it.
+  let next = 0;
+  for (const unit of units.toReversed()) {
+    const { depth = Infinity, held, isBlank } = unit;
+    const isNew = held === undefined && !isBlank;
+    if (isNew || (unit.depth !== undefined && depth < next)) {
+      found.add(unit);
+      next = depth;
+    }
+  }
+  return found;
+}
+
+/**
+ * Takes the blocks out of a file that hold the text of items in the Trash.
+ *
+ * @param text - The file's text.
+ * @param classified - The file's classification.
+ * @param trashed - What the items in the Trash hold of the file.
+ * @param writing - How the compile writes text.
+ */
+export function partedFile(
+  text: string,
+  classified: ClassifiedFile,
+  trashed: TrashedText,
+  writing: CompileWriting,
+): PartedFile {
+  const units = unitsOf(text, classified, trashed, writing);
+  const comes = newUnits(units);
+  const out = units.filter((unit) => unit.held !== undefined && !comes.has(unit));
+  if (out.length === 0) {
+    return { file: classified, held: [] };
+  }
+  const sections = classified.sections.flatMap((section, at) => {
+    const own = out.filter((unit) => unit.section === at).flatMap(({ block }) => block ?? []);
+    const isIn = [...comes].some((unit) => unit.section === at);
+    return isIn ? [{ ...section, out: new Set(own) }] : [];
+  });
+  return {
+    file: { ...classified, sections },
+    held: out.map(({ held }) => held!),
+  };
+}
+
+/** A block of a file that holds the text of an item in the Trash, with its place in the file. */
+export interface HeldBlock extends BlockPlace {
+  held: HeldWords;
+  /** Its paragraphs, as their words. */
+  paragraphs: string[];
+}
+
+/** The blocks of a file, but for its headings, that hold the text of items in the Trash. */
+export function heldBlocks(
+  { reading, writing }: HeldReading,
+  file: string,
+  text: string,
+  trashed: TrashedText,
+): HeldBlock[] {
+  const classified = classifyFile(reading, file, text, { notesAnywhere: true });
+  const whole = { start: 0, end: text.length };
+  const { nodes, blocks } = blocksByNode(text, classified, whole, writing);
+  return nodes.flatMap((node, at) => {
+    const paragraphs = paragraphsIn(blocks[at]!);
+    const held = node.type === 'heading' ? undefined : blockHeld(paragraphs, trashed);
+    const { start, end } = node.position!;
+    return held ? [{ start: start.offset!, end: end.offset!, held, paragraphs }] : [];
+  });
+}
+
+/** The words of an item in the Trash that the paragraphs of a file lack. */
+const goneFrom = (now: readonly string[], texts: readonly string[]): string[] =>
+  texts.filter((text) => !now.some((words) => ` ${words} `.includes(` ${text} `)));
+
+/** What stays out of a file, with what the file lacks of each item. */
+export const withGone = (
+  held: readonly HeldWords[],
+  now: readonly string[],
+  { items }: TrashedText,
+): StayingWords[] =>
+  held.map((each) => ({
+    ...each,
+    gone: goneFrom(now, items.find(({ item }) => item === each.item)!.texts),
+  }));
+
+/**
+ * The paragraphs of a file that no item in the Trash holds as they are, and those of the items that the
+ * file lacks.
+ */
+export function besideTrashed(
+  now: readonly string[],
+  trashed: TrashedText,
+): Pick<LeftOutPart, 'other' | 'gone'> {
+  const isHeld = (words: string) =>
+    trashed.paragraphs.includes(words) ||
+    headingHeld(words, trashed) !== undefined ||
+    paragraphHolder(words, trashed) !== undefined;
+  return {
+    other: now.filter((words) => !isHeld(words)),
+    gone: trashed.items.flatMap(({ texts }) => goneFrom(now, texts)),
+  };
+}

@@ -8,6 +8,7 @@ import { addedStyles, rawStyled } from '../markdown/added-styles.ts';
 import { rawStyleOf } from '../markdown/classify-constructs.ts';
 import { heldNames } from '../markdown/ignored-files.ts';
 import { writingOf } from '../markdown/compile-writing.ts';
+import { forFirstFiles, withFirstFiles } from '../markdown/first-files.ts';
 import { heldItems } from '../markdown/held-items.ts';
 import { intakeOf } from '../markdown/ingest.ts';
 import type { SharedIntake } from '../markdown/intake-files.ts';
@@ -33,7 +34,10 @@ export interface NewFilesIn {
   made: Map<string, string[]>;
   /** The raw markup style that the format gets for what has no other place in the project. */
   rawStyle?: AddedRawStyle;
-  /** What to know of each compile format that cannot take a new code language's style, in words. */
+  /**
+   * What to know of each compile format, in words: one that cannot take a new code language's style, and
+   * the one that the first files of a blank project change.
+   */
   passedOver: string[];
   /** Each new file that could not come in, with why, in words. Its items are not in the binder. */
   problems: {
@@ -88,20 +92,21 @@ export async function ingestNewFiles(
   roles: StyleRoles,
 ): Promise<NewFilesIn> {
   const { project } = model;
+  const first = await forFirstFiles(model);
   // The files go into a project of the call's own, until nothing more is to read.
   const trial = {
-    ...model,
+    ...first.model,
     project: { ...project, binder: structuredClone(project.binder), styles: [...project.styles] },
   };
   const trialRoles = { ...roles };
   const draft = trial.project.binder.find(({ type }) => type === 'DraftFolder')!;
   const field = targetFileField(project);
-  const given = rawStyleOf(model);
+  const given = rawStyleOf(trial);
   const classification = {
     files: files.filter((each) => outBefore(each).length === 0).map(({ classified }) => classified),
     ...(given === undefined ? {} : { rawStyle: given }),
   };
-  const writing = await writingOf(model);
+  const writing = await writingOf(trial);
   const needing = classification.files.filter((each) => needsRawStyle(each, given, writing));
   const styled = await rawStyled(trial, classification, needing);
   const {
@@ -151,15 +156,14 @@ export async function ingestNewFiles(
     taken.passedOver.push(...(ingested.passedOver ?? []));
     formats.push(...(ingested.formats ?? []));
   }
-  const { binder, styles } = trial.project;
-  Object.assign(project, { binder, styles });
+  Object.assign(project, { binder: trial.project.binder, styles: trial.project.styles });
   Object.assign(roles, trialRoles);
   // The format gets the style only with a file that needs it.
   const isUsed = files.some(
     ({ file, classified }) => taken.made.has(file) && needing.includes(classified),
   );
-  return {
-    ...taken,
-    ...addedStyles({ formats: joinedFormats(formats) }, isUsed ? added : {}, { model: reading }),
-  };
+  const styles = addedStyles({ formats: joinedFormats(formats) }, isUsed ? added : {}, {
+    model: reading,
+  });
+  return withFirstFiles(project, { ...taken, ...styles }, first.format);
 }

@@ -22,7 +22,7 @@ import { readModel } from '../project/model.ts';
 import type { Project } from '../project/project.ts';
 import { saveProject } from '../project/save.ts';
 import type { ProjectChanges, SaveResult } from '../project/save-types.ts';
-import { comparedWith, compileCheck, NO_CHECK, writtenTexts } from './compile-check.ts';
+import { checkOfNew, comparedWith, compileCheck, writtenTexts } from './compile-check.ts';
 import { cannotComeIn } from './file-ties.ts';
 import type { UncompileRead } from './read-uncompile.ts';
 import type { UncompileChanges } from './uncompile-changes.ts';
@@ -220,8 +220,8 @@ async function prepared(
   const after = await textsAfter(from, model.project, { documents, formats });
   const compared = { ...(await comparedWith(from, set)), before, after };
   const checked = await compileCheck({ ...compared, read: readFile }, from.readsDisk);
-  // A run that leaves something out names it, so only one that takes all in says what differs.
-  const check = isLeft || report.conflicts.length > 0 ? NO_CHECK : checked;
+  // A run that leaves something out names it, so only one that takes all in says all that differs.
+  const check = isLeft || report.conflicts.length > 0 ? checkOfNew(checked, taken.made) : checked;
   return {
     project: model.project,
     texts: after,
@@ -234,7 +234,13 @@ async function prepared(
     ],
     escaped: check.escaped,
     refused: refused.map(({ file }) => file),
-    cameIn: await filesIn(from, report, taken.made, after, checked.wrong),
+    cameIn: await filesIn(
+      from,
+      report,
+      taken.made,
+      after,
+      checked.wrong.map(({ file }) => file),
+    ),
     isWhole: !isLeft && check.isOwn,
   };
 }

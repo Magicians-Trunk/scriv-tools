@@ -8,7 +8,7 @@ import type { DriftReport } from '../compile/drift-report.ts';
 import { textsIfCompiled } from '../markdown/changed-kinds.ts';
 import type { TriedIngest } from '../markdown/changed-kinds.ts';
 import { writingOf } from '../markdown/compile-writing.ts';
-import type { ingestByRules } from '../markdown/ingest-by-rules.ts';
+import type { IngestedByRules, ingestByRules } from '../markdown/ingest-by-rules.ts';
 import type { FileIn } from '../uncompile/apply-uncompile.ts';
 import type { UncompileRead } from '../uncompile/read-uncompile.ts';
 import type { ReadBySides } from '../uncompile/uncompile-sides.ts';
@@ -43,6 +43,15 @@ export async function ingestTaken(
     texts: { records, kept: texts },
   };
 }
+
+/** The files that come in: each that no question stops, and that holds no text of items in the Trash. */
+export const filesIn = (
+  { files }: { files: readonly { file: string }[] },
+  { questions, trashed }: Pick<IngestedByRules, 'questions' | 'trashed'>,
+): string[] =>
+  files
+    .map(({ file }) => file)
+    .filter((file) => !trashed.includes(file) && !questions.some((each) => each.file === file));
 
 /** The files that come in whole, and what the record keeps of each file that changed the project. */
 export async function uncompileTaken(

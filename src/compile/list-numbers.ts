@@ -2,6 +2,7 @@
 import type { RootContent } from 'mdast';
 import { parsedTree } from '../markdown/markdown-tree.ts';
 import type { BlockPlace } from './compiled-changes.ts';
+import { withListsParted } from './list-sections.ts';
 import { textIn } from './uncompile-links.ts';
 
 /** The number that a list item starts with in the file. */
@@ -43,9 +44,12 @@ const listsAmong = (markdown: string, blocks: readonly RootContent[]): NumberedL
     return [{ start: start.offset!, end: end.offset!, items, numbers, restarts }];
   });
 
-/** The numbered lists at the top level of some Markdown. */
-const numberedLists = (markdown: string): NumberedList[] =>
-  listsAmong(markdown, parsedTree(markdown).children);
+/**
+ * The numbered lists at the top level of some Markdown. `starts` are the places where a layout writes the
+ * number of a section, which is in no list of a person.
+ */
+const numberedLists = (markdown: string, starts: ReadonlySet<number> = new Set()): NumberedList[] =>
+  listsAmong(markdown, withListsParted(parsedTree(markdown).children, markdown, starts));
 
 /** Some blocks, with the blocks of each list and each quote among them. */
 const blocksWithin = (blocks: readonly RootContent[]): RootContent[] =>
@@ -104,10 +108,11 @@ interface JoinedList extends BlockPlace {
  * paragraph stands between them. The project holds the two as one list, whose numbers run on.
  *
  * @param markdown - The Markdown now.
+ * @param starts - Where a layout writes the number of a section, as `startsInFile` gives it.
  * @returns Each such list, with its place in the Markdown, and what to say of it.
  */
-export const joinedNumbers = (markdown: string): JoinedList[] =>
-  numberedLists(markdown).flatMap(({ start, end, restarts }) =>
+export const joinedNumbers = (markdown: string, starts?: ReadonlySet<number>): JoinedList[] =>
+  numberedLists(markdown, starts).flatMap(({ start, end, restarts }) =>
     restarts.length === 0 ? [] : [{ start, end, lines: restarts.map(restartLine) }],
   );
 
@@ -127,6 +132,8 @@ export function renumberedItems(
   const lists = numberedLists(taken).filter((list) => changes.some((each) => overlap(each, list)));
   return numberedLists(markdown)
     .flatMap(({ restarts }) => restarts)
-    .filter(({ words, number }) => lists.some(({ items }) => items[number - 1] === words))
+    .filter(({ words, number }) =>
+      lists.some(({ items, numbers }) => items[number - 1] === words && numbers[number - 1] !== 1),
+    )
     .map(restartLine);
 }

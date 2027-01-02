@@ -12,7 +12,16 @@ import type { TakesLinkOut } from '../src/markdown/kept-links.ts';
 import { flatten, openInMemory } from '../src/project/project.ts';
 import type { Project } from '../src/project/project.ts';
 import { saveProject } from '../src/project/save.ts';
-import { blank, compiled, FIELD, fromFolder, ingested, modelOf, put } from './ingested-folder.ts';
+import {
+  blank,
+  compiled,
+  FIELD,
+  fromFolder,
+  ingested,
+  inUse,
+  modelOf,
+  put,
+} from './ingested-folder.ts';
 import type { Blank } from './ingested-folder.ts';
 
 /** A file of two sections. */
@@ -67,22 +76,29 @@ export async function wrapped(
   await saveProject(made, { formats: [github] });
 }
 
-/** Takes the styles that `goes` picks by their prefix out of the GitHub format. */
-async function withoutStyles(made: Project, goes: (prefix: string) => boolean): Promise<void> {
+/** Takes the styles that `goes` picks out of the GitHub format. */
+async function withoutStyles(
+  made: Project,
+  goes: (style: FormatDesign['styles'][number]) => boolean,
+): Promise<void> {
   const github = (await listFormats(made)).find(({ name }) => name === 'GitHub')!;
   const design = readFormatDesign(github);
-  const styles = design.styles.filter(({ prefix }) => !goes(prefix));
+  const styles = design.styles.filter((style) => !goes(style));
   await setFormatDesign(made, github, { ...design, styles });
   await saveProject(made, { formats: [github] });
 }
 
 /** Takes the style that writes `***` out of the GitHub format, as an older project has none. */
 export const withoutBoth = (made: Project): Promise<void> =>
-  withoutStyles(made, (prefix) => prefix === '***');
+  withoutStyles(made, ({ prefix }) => prefix === '***');
 
 /** Takes the alerts out of the GitHub format, which then writes no marks of struck-through text. */
 export const withoutAlerts = (made: Project): Promise<void> =>
-  withoutStyles(made, (prefix) => prefix.startsWith('> [!'));
+  withoutStyles(made, ({ prefix }) => prefix.startsWith('> [!'));
+
+/** Takes the style of quotes out of the GitHub format. */
+export const withoutQuotes = (made: Project): Promise<void> =>
+  withoutStyles(made, ({ name }) => name === 'Block Quote');
 
 /** What takes an item out of the compile, in the binder that holds it. */
 export type Leaves = (item: BinderItem, binder: BinderItem[]) => void;
@@ -99,9 +115,9 @@ export function trash(item: BinderItem, binder: BinderItem[]): void {
   binder.find(({ type }) => type === 'TrashFolder')!.children.push(item);
 }
 
-/** What goes between the sections of a blank project, and what makes such a project. */
+/** What goes between the sections of a project, and what makes such a project. */
 export const SECTION_GAPS = [
-  { gap: 'an empty line', make: blank },
+  { gap: 'an empty line', make: inUse },
   { gap: 'a single return', make: fromFolder },
 ];
 

@@ -35,6 +35,7 @@ import { stopOnCommittedChoice } from './committed-choice.ts';
 import {
   classLines,
   otherwiseLines,
+  otherwiseMore,
   classReport,
   addedStyleLines,
   untoldLines,
@@ -65,7 +66,7 @@ import { saveEdits, tell, wrote } from './saving.ts';
 import type { SaveOutput } from './saving.ts';
 import type { OrderReader } from '../compile/order-reader.ts';
 import { onlyItem } from './selected.ts';
-import { ingestTaken } from './taken-in.ts';
+import { filesIn, ingestTaken } from './taken-in.ts';
 import { markdownNow, markdownOf, takeInUnread } from './found-markdown.ts';
 
 /** Why no file can come in by the rules, where no field can keep its path. */
@@ -191,19 +192,12 @@ async function reported(
     ownStyle && { files: { ...compile, ...ownStyle }, compile },
   );
   if (!json) {
-    for (const line of classLines(report)) {
+    for (const line of classLines(report, otherwiseMore(classification, ingested))) {
       process.stdout.write(`${line}\n`);
     }
   }
   return report;
 }
-
-/** The files that come in: each that no question stops. */
-const filesIn = (
-  { files }: { files: readonly { file: string }[] },
-  { questions }: Pick<Awaited<ReturnType<typeof ingestByRules>>, 'questions'>,
-): string[] =>
-  files.map(({ file }) => file).filter((file) => !questions.some((each) => each.file === file));
 
 /**
  * The style of the lists and tables of an ingest's files, and the model that the ingest compares the

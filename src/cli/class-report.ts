@@ -280,8 +280,25 @@ function styleLines({ files, compile }: NonNullable<ClassReport['markdownStyle']
   ];
 }
 
-/** The report in lines. */
-export function classLines(report: ClassReport): string[] {
+/** What an ingest says that the compile writes otherwise, and that the classification does not say. */
+export function otherwiseMore(
+  { files }: FolderClassification,
+  { writtenOtherwise }: Pick<IngestedByRules, 'writtenOtherwise'>,
+): string[] {
+  const said = new Set(
+    files.flatMap(({ file, otherwise = [], writtenOtherwise: whole }) =>
+      [...otherwise, whole].map((each) => `${file}: ${each}`),
+    ),
+  );
+  return writtenOtherwise.filter((line) => !said.has(line));
+}
+
+/**
+ * The report in lines.
+ *
+ * @param more - What the ingest says that the compile writes otherwise, beside what the report has.
+ */
+export function classLines(report: ClassReport, more: readonly string[] = []): string[] {
   const { files, unmatched, severalFit, ignored, changedKinds, markdownStyle } = report;
   return [
     ...files.flatMap(fileLines),
@@ -300,10 +317,10 @@ export function classLines(report: ClassReport): string[] {
       'How files change when they come in and the compile writes them again, with no edit:',
       changedKinds.flatMap(kindLines),
     ),
-    ...under(
-      OTHERWISE,
-      files.flatMap(({ file, otherwise = [] }) => otherwise.map((each) => `${file}: ${each}`)),
-    ),
+    ...under(OTHERWISE, [
+      ...files.flatMap(({ file, otherwise = [] }) => otherwise.map((each) => `${file}: ${each}`)),
+      ...more,
+    ]),
     ...addedStyleLines(report),
     ...under("Files that the Source step's ignore setting leaves out:", ignored),
   ];

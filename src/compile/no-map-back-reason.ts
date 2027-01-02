@@ -296,7 +296,8 @@ export type NoMapBack =
   | {
       /**
        * A line that the format writes around an item went, and the words stand in its place. So they can be
-       * that line with other words, or text of the item.
+       * that line with other words, or text of the item. Or the words repeat such a line, so they can be a
+       * new section.
        */
       reason: 'maybe-layout';
       /** The lines that the format writes. */
@@ -307,6 +308,8 @@ export type NoMapBack =
       kept: string[];
       /** Whether the file has a line of the format at another place. */
       isMoved: boolean;
+      /** Whether the file has a line of the format once more than the format writes it. */
+      isMore: boolean;
     }
   | {
       /**

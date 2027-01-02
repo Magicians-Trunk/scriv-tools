@@ -9,12 +9,21 @@ import { withEdits } from './apply-change-set.ts';
 import { findFormatFile } from './compile-format.ts';
 import type { CompileFormat } from './compile-format.ts';
 import { compileFormat } from './compiled-format.ts';
+import type { FormatRequest } from './format-request.ts';
 import { MULTIMARKDOWN } from './file-type.ts';
 import { itemCompiles } from './item-compile.ts';
 
-/** The format that a project compiles with. */
-const usualFormat = async (project: Project): Promise<CompileFormat> =>
-  compileFormat(await findFormatFile(project), MULTIMARKDOWN);
+/**
+ * The format that `asked` names, or else the one that a project compiles with. None where the project
+ * has no such format that the compile can read.
+ */
+export const usualFormat = async (
+  project: Project,
+  asked?: FormatRequest,
+): Promise<CompileFormat | undefined> =>
+  await findFormatFile(project, asked)
+    .then((found) => compileFormat(found, MULTIMARKDOWN))
+    .catch(() => undefined);
 
 /** A line with the mark of a quote alone. */
 const MARK_ALONE = /^>[ \t]*$/;
@@ -53,7 +62,7 @@ export async function quoteSpaces(
   edits: readonly ItemEdit[],
 ): Promise<string[]> {
   const { project } = model;
-  const format = await usualFormat(project).catch(() => undefined);
+  const format = await usualFormat(project);
   const quote = format?.blockQuoteStyle;
   if (format === undefined || quote === undefined) {
     return [];

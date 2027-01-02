@@ -279,7 +279,7 @@ function joinsOf(paragraphs: readonly WrittenParagraph[]): Join[] {
  * The empty lines that a join has to come to, or none where the file doesn't say it. The layout can
  * write lines of its own at an end of the item. There, the lines come to those of the paragraph that
  * was the last one, or the first, with what the file has more or less. `endedIn` is how many the last
- * one wrote.
+ * one wrote, with the empty paragraphs after it.
  */
 export function wantedAt(
   { above, below, empties }: Join,
@@ -305,7 +305,7 @@ export function wantedAt(
     return undefined;
   }
   if (next === undefined) {
-    return Math.max(endedIn + weightOf(empties, spacedAt) + lines - was, 0);
+    return Math.max(endedIn + lines - was, 0);
   }
   const held = paragraphs.findIndex((each) => !isGap(each) && !gaps.has(each));
   return held === -1
@@ -342,7 +342,7 @@ function styleLines(
 }
 
 /** The empty lines that empty paragraphs write. */
-const weightOf = (empties: readonly number[], spacedAt: SpacedAt) =>
+export const weightOf = (empties: readonly number[], spacedAt: SpacedAt) =>
   empties.reduce((sum, at) => sum + spacedAt(at).before + 1 + spacedAt(at).after, 0);
 
 /**

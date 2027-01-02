@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { blank, compiled, fromFolder, ingested } from '../../test/ingested-folder.ts';
+import { blank, compiled, fromFolder, ingested, inUse } from '../../test/ingested-folder.ts';
 import { ingestTrip } from '../../test/layout-ingest.ts';
 import { converting } from '../../test/layout-text.ts';
 import { bare, spaced } from '../../test/round-trip.ts';
@@ -13,7 +13,7 @@ const HEAD = '# A\n\n';
 async function tripIn(format: FormatName, text: string) {
   const file = HEAD + text;
   if (format === 'github') {
-    const held = await blank({ 'a.md': file });
+    const held = await inUse({ 'a.md': file });
     const { classification } = await ingested(held);
     const { otherwise = [] } = classification.files[0]!;
     return { again: (await compiled(held))['a.md'], otherwise };

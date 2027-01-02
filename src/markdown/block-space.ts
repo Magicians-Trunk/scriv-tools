@@ -340,6 +340,59 @@ function withListAboveNotes(
   return blocks.with(at, plain);
 }
 
+/** The nodes of each run of lists, where one of them stands right under another. */
+function besideLists({ nodes, raw }: Pick<NodeSpace, 'nodes' | 'raw'>): number[][] {
+  const runs: number[][] = [[]];
+  for (const [at, { type }] of nodes.entries()) {
+    if (type === 'list' && !raw[at]) {
+      runs.at(-1)!.push(at);
+    } else {
+      runs.push([]);
+    }
+  }
+  return runs.filter((run) =>
+    run.slice(1).some((at) => linesBetween(nodes[at - 1]!, nodes[at]!) === 0),
+  );
+}
+
+/**
+ * Whether the last node is a list of such a run. Its items take no style where a list style writes a
+ * line break after its run, so the space of the last one writes the line breaks that end the item.
+ */
+export const endsInBesideLists = (
+  space: Pick<NodeSpace, 'nodes' | 'raw'>,
+  { endsLists, spaces }: Pick<CompileWriting, 'endsLists' | 'spaces'>,
+): boolean =>
+  endsLists && spaces && besideLists(space).some((run) => run.at(-1) === space.nodes.length - 1);
+
+/**
+ * The blocks of each node, where no item takes a style in lists that stand right under each other. A
+ * list style that writes a line break after its run would part them.
+ */
+function withListsBeside(
+  space: NodeSpace,
+  blocks: TextBlock[][],
+  { endsLists }: CompileWriting,
+): TextBlock[][] {
+  if (!endsLists) {
+    return blocks;
+  }
+  const { nodes, end } = space;
+  const beside = new Set(besideLists(space).flat());
+  return blocks.map((own, at) => {
+    if (!beside.has(at) || !own.every(isPlainItem)) {
+      return own;
+    }
+    const next = nodes[at + 1];
+    const linesAfter = next === undefined ? end : linesBetween(nodes[at]!, next);
+    return own.map((block, place) => ({
+      ...block,
+      spaced: true as const,
+      ...(place === own.length - 1 && linesAfter !== undefined ? { linesAfter } : {}),
+    }));
+  });
+}
+
 /**
  * The blocks of each node, where a paragraph says how many empty lines stand after it, and so does
  * the list item that ends a section. A style whose own space comes to that number says nothing. In a
@@ -347,7 +400,11 @@ function withListAboveNotes(
  */
 export function withSpace(space: NodeSpace, writing: CompileWriting): TextBlock[][] {
   const blocks = writing.spaces
-    ? withListAboveNotes(space, withFileSpace(space, writing), writing)
+    ? withListAboveNotes(
+        space,
+        withListsBeside(space, withFileSpace(space, writing), writing),
+        writing,
+      )
     : space.blocks;
   return withPartedRuns(space, blocks, writing);
 }

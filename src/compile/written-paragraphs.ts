@@ -23,14 +23,19 @@ import type { StyleRoles } from '../markdown/style-mapping.ts';
 import { PlainLooks } from '../rtf/plain-look.ts';
 import type { PlainLook } from '../rtf/plain-look.ts';
 import type { ScrivenerModel } from '../project/model.ts';
+import type { CompileFormat } from './compile-format.ts';
 import { compileFormat } from './compiled-format.ts';
-import { gapsWanted, lastBreaks, withFileGaps } from './file-gaps.ts';
-import type { PutStretch } from './file-gaps.ts';
+import { gapsWanted, lastBreaks, weightOf, withFileGaps } from './file-gaps.ts';
+import type { Gaps, PutStretch } from './file-gaps.ts';
 import type { RunBack } from './item-back.ts';
 import { withListLines } from './list-lines.ts';
-import { empty, separated } from './paragraph-joins.ts';
+import { withQuoteLines } from './quote-lines.ts';
+import { empty, isGap, separated } from './paragraph-joins.ts';
 import type { SpacedAt } from './paragraph-joins.ts';
 import { layoutOf } from './recompile.ts';
+
+/** How many empty lines the compile writes for the empty paragraphs that set a table apart. */
+const LINES_AFTER_TABLE = 2;
 
 /**
  * The look that new text takes in an item with no plain text of its own. An item whose blocks have
@@ -193,7 +198,8 @@ const isNewEnd = (now: WrittenParagraph | undefined, was: WrittenParagraph | und
  * An item's stretches, with the line breaks that end its file. Space after a paragraph writes them for
  * text, and an empty paragraph for each writes them for raw markup. So where raw markup ends the item
  * before the change or after it, the new last paragraph gets them in its own way. So does new text in
- * a list item, or after a list, which has no space from the text before it.
+ * a list item, or after a list, which has no space from the text before it. A new quote whose style ends
+ * in a line break gets no space, which would write the quote's mark.
  *
  * @param stretches - The stretches, in order.
  * @param held - The item's paragraphs before them.
@@ -201,6 +207,7 @@ const isNewEnd = (now: WrittenParagraph | undefined, was: WrittenParagraph | und
  * @param isRaw - Whether a style is raw markup.
  * @param suffixEnds - How many line breaks end the text that a style writes after its own.
  * @param sizes - The size of each paragraph's text.
+ * @param quote - The style of quotes.
  */
 function withFileEnd(
   stretches: readonly PutStretch[],
@@ -209,6 +216,7 @@ function withFileEnd(
   isRaw: (style?: string) => boolean,
   suffixEnds: (style?: string) => number,
   sizes: TextSizes,
+  quote: string,
 ): PutStretch[] {
   const [before, end] = [stretches.slice(0, -1), stretches.at(-1)];
   if (end?.fileEnd === undefined || !held.slice(end.last).every(empty)) {
@@ -218,7 +226,8 @@ function withFileEnd(
   const now = whole.findLast((each) => !empty(each));
   const at = held.findLastIndex((each) => !empty(each));
   const isNew = isNewEnd(now, held[at]) && !held.includes(now!);
-  if (now === undefined || !(isNew || isRaw(now.style) || isRaw(held[at]?.style))) {
+  const isQuote = now?.style === quote && suffixEnds(quote) > 0 && !held.includes(now);
+  if (now === undefined || !(isNew || isQuote || isRaw(now.style) || isRaw(held[at]?.style))) {
     return [...stretches];
   }
   // The space after a quote can write the quote's mark, which is no line break at the end of the file.
@@ -239,8 +248,8 @@ function withFileEnd(
     return [...before, { ...end, paragraphs: held.slice(at + 1).slice(0, lines) }];
   }
   const spaced = end.paragraphs.map((each) =>
-    each === now && (each.style === undefined || isNew)
-      ? { ...each, spaceAfter: spaceOfLines(lines, sizes(each.style, each)) }
+    each === now && (each.style === undefined || isNew || isQuote)
+      ? { ...each, spaceAfter: isQuote ? 0 : spaceOfLines(lines, sizes(each.style, each)) }
       : each,
   );
   return [...before, { ...end, paragraphs: spaced }];
@@ -290,6 +299,39 @@ function linesAtEnd(
   return end === -1 ? 0 : spacedAt(end).after + suffixEnds(paragraphs[end]!.style);
 }
 
+/** How many line breaks the empty paragraphs after the last one with text write. */
+function linesPastEnd(paragraphs: readonly WrittenParagraph[], spacedAt: SpacedAt): number {
+  const end = paragraphs.findLastIndex((each) => !empty(each));
+  const empties = Array.from({ length: paragraphs.length - 1 - end }, (_, at) => end + 1 + at);
+  return weightOf(empties, spacedAt);
+}
+
+/**
+ * An item's paragraphs with each stretch in place of those it held, without the empty ones that set a
+ * table apart from the next section, where the table is the item's end no more. The block that ends the
+ * item now writes one line break itself, so only the empty lines past the first one of the file are
+ * paragraphs. It gives the same paragraphs where the item ends as it did.
+ *
+ * @param put - The item's paragraphs, with those that came.
+ * @param held - Those that it held before.
+ * @param end - The last stretch.
+ */
+function withoutTableEnd(
+  put: WrittenParagraph[],
+  held: readonly WrittenParagraph[],
+  end: PutStretch | undefined,
+): WrittenParagraph[] {
+  const [was, now] = [held, put].map((each) => each.findLastIndex((one) => !isGap(one)));
+  const empties = held.slice(was! + 1);
+  const isGone = held[was!]?.cell !== undefined && put[now!]?.cell === undefined;
+  // Where the table went with no text in its place, the next section stands as far from the text above.
+  const lines = end?.linesAfter?.now ?? 1;
+  if (!isGone || empties.length === 0 || end?.fileEnd || lines > LINES_AFTER_TABLE) {
+    return put;
+  }
+  return [...put.slice(0, now! + 1), ...empties.slice(0, Math.max(lines - 1, 0))];
+}
+
 /** Whether a paragraph goes on with the raw markup before it. One that came as a block of its own doesn't. */
 const goesOn = ({ paragraphs, came = [] }: PutStretch, at: number): boolean =>
   paragraphs[at]!.style === paragraphs[at - 1]!.style &&
@@ -311,6 +353,51 @@ const rawLinesIn = (
       ),
     ),
   );
+
+/** What the paragraphs of an item are fitted to the file by. */
+interface FileFit {
+  /** The empty lines that the file has beside the paragraphs that came. */
+  gaps: Gaps;
+  roles: StyleRoles;
+  /** The styles of the compile format. */
+  styles: CompileFormat['styles'];
+  sizes: TextSizes;
+  /** How many empty lines ended the item before the change. */
+  endedIn: number;
+  /** The empty lines that the compile writes for the space of each paragraph of a document. */
+  spacedIn: (paragraphs: WrittenParagraph[], document: DocumentText) => SpacedAt;
+  /** The document that some paragraphs come to. */
+  made: (paragraphs: WrittenParagraph[]) => Promise<DocumentText>;
+}
+
+/**
+ * An item's paragraphs with the empty lines of the file: those inside its quotes, those beside what
+ * came, and those that its list styles write. `spaced` is the document that they come to.
+ */
+async function fittedToFile(
+  shown: WrittenParagraph[],
+  held: readonly WrittenParagraph[],
+  { gaps, roles, styles, sizes, endedIn, spacedIn, made }: FileFit,
+): Promise<{ fitted: WrittenParagraph[]; spaced: DocumentText }> {
+  let fitted = shown;
+  let spaced = await made(shown);
+  const take = async (next: WrittenParagraph[]) => {
+    if (next !== fitted) {
+      fitted = next;
+      spaced = await made(next);
+    }
+  };
+  const quote = styles.get(roles.quote);
+  if (lastBreaks(quote?.suffix ?? '') > 0 && !quote?.spacing) {
+    await take(withQuoteLines(shown, held, roles.quote, spacedIn(shown, spaced), sizes));
+  }
+  const own = new Map(
+    [...gaps].map(([each, lines]) => [fitted[shown.indexOf(each)] ?? each, lines]),
+  );
+  await take(withFileGaps(fitted, own, roles, spacedIn(fitted, spaced), styles, endedIn));
+  await take(withListLines(fitted, own, roles, spacedIn(fitted, spaced), styles, sizes, endedIn));
+  return { fitted, spaced };
+}
 
 /**
  * A document with each stretch's paragraphs in place of those it held. Where the compile writes no
@@ -350,14 +437,16 @@ export async function withParagraphs(
     sizes,
   );
   const placed = paragraphSpacing
-    ? withFileEnd(past, held, heldSpace, isMarkup, suffixEnds, sizes)
+    ? withFileEnd(past, held, heldSpace, isMarkup, suffixEnds, sizes, roles.quote)
     : past;
   const gaps = gapsWanted(placed);
   const endedBy = (spacedAt: SpacedAt, paragraphs = held) =>
     linesAtEnd(paragraphs, spacedAt, suffixEnds);
+  const endedWith = (spacedAt: SpacedAt) => endedBy(spacedAt) + linesPastEnd(held, spacedAt);
   const rawLines = rawLinesIn(placed, isMarkup, back.styles.mdxCode !== undefined);
-  const shown = withStretches(held, placed);
-  numberTables(shown, partsOf(held, placed));
+  const put = withStretches(held, placed);
+  numberTables(put, partsOf(held, placed));
+  const shown = withoutTableEnd(put, held, placed.at(-1));
   if (!paragraphSpacing) {
     // The conversion of rich text writes an empty line after each paragraph but raw markup.
     const converts = model.settings.text.richText !== undefined;
@@ -365,33 +454,33 @@ export async function withParagraphs(
       before: 0,
       after: converts && !isMarkup(paragraphs[at]!.style) ? 1 : 0,
     });
-    const fitted = withFileGaps(shown, gaps, roles, apartIn(shown), styles, endedBy(apartIn(held)));
+    const fitted = withFileGaps(
+      shown,
+      gaps,
+      roles,
+      apartIn(shown),
+      styles,
+      endedWith(apartIn(held)),
+    );
     const beside = converts ? new Map() : gaps;
     const whole = separated(model, fitted, roles, apartIn(fitted), held, beside, rawLines);
     return await written(model, items, item, read!, whole, roles);
   }
-  const endedIn = endedBy(heldSpace);
   const hasMore = placed.some(({ linesAfter }) => linesAfter && linesAfter.now > linesAfter.was);
   const made = (paragraphs: WrittenParagraph[]) =>
     written(model, items, item, read!, paragraphs, roles, (document) => {
-      const spacedAt = spacedIn(paragraphs, document);
-      return (
-        !hasMore && endedBy(spacedAt, paragraphs) > endedIn && !held.includes(paragraphs.at(-1)!)
-      );
+      const isMore = endedBy(spacedIn(paragraphs, document), paragraphs) > endedBy(heldSpace);
+      return shown !== put || (!hasMore && isMore && !held.includes(paragraphs.at(-1)!));
     });
-  const first = await made(shown);
-  const filled = withFileGaps(shown, gaps, roles, spacedIn(shown, first), styles, endedIn);
-  const filledIn = filled === shown ? first : await made(filled);
-  const fitted = withListLines(
-    filled,
+  const { fitted, spaced } = await fittedToFile(shown, held, {
     gaps,
     roles,
-    spacedIn(filled, filledIn),
     styles,
     sizes,
-    endedIn,
-  );
-  const spaced = fitted === filled ? filledIn : await made(fitted);
+    endedIn: endedWith(heldSpace),
+    spacedIn,
+    made,
+  });
   const whole = separated(
     model,
     fitted,

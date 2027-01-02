@@ -32,6 +32,8 @@ import type { TakenAgain } from './taken-again.ts';
 import { writtenRoles } from './written-roles.ts';
 import { changedFormats, documentsAgain, passedOverOf, withFormats } from './documents-again.ts';
 import { tagStyleOf } from './inline-tags.ts';
+import { styleEnds } from './style-ends.ts';
+import type { StyleEnds } from './style-ends.ts';
 import type { StyleRoles } from './style-mapping.ts';
 import { triedTexts, unread, withNewComments } from './new-file-comments.ts';
 import type { NewTexts } from './new-file-comments.ts';
@@ -39,6 +41,7 @@ import { classifiedOf, heldNames, ignoredOf, unreadOf } from './ignored-files.ts
 import type { IgnoredFiles } from './ignored-files.ts';
 import type { ClassifiedSource } from './classified-source.ts';
 import { heldEmptyLines } from './held-empty-lines.ts';
+import { takenAsFirst, takenPlain } from './first-files.ts';
 import { heldFiles } from './held-files.ts';
 import { levelWritten, unknownLevelLine } from './list-levels.ts';
 import { followedLinks } from './followed-links.ts';
@@ -173,7 +176,14 @@ export async function ingestMarkdown(
     items: heldItems(model.project, field),
     looks: new PlainLooks(model.project, model.documents.promises),
   };
-  return await intakeOf(model, parent, source, roles, shared, field, classifiedOrIgnored);
+  const take = (given: ClassifiedSource | IgnoredFiles | undefined, ends?: StyleEnds) =>
+    intakeOf(model, parent, source, roles, { ...shared, ends }, field, given);
+  const classified = classifiedOf(classifiedOrIgnored);
+  return classified
+    ? await takenAsFirst(model.project, classified, (given) => take(given))
+    : await takenPlain(model, asked, (format) =>
+        take(classifiedOrIgnored, styleEnds(format, roles)),
+      );
 }
 
 /** An intake that has taken nothing in yet. */
@@ -270,7 +280,7 @@ export async function intakeOf(
   parent: BinderItem,
   source: string,
   roles: StyleRoles,
-  { looks, makesFolders, ...shared }: SharedIntake,
+  { looks, makesFolders, ends, ...shared }: SharedIntake,
   field?: string,
   classifiedOrIgnored?: ClassifiedSource | IgnoredFiles,
   settings: IngestSettings = INGEST_SETTINGS,
@@ -323,7 +333,7 @@ export async function intakeOf(
   // all.
   const checkingRoles = classified ? writtenRoles(classified.model, roles) : { ...roles };
   const levels = levelWritten(model.project, writing?.markdown ?? intake.markdownStyle);
-  const reading = { looks, writing, levelWritten: levels };
+  const reading = { looks, writing, levelWritten: levels, ends };
   const made = await blockEdits(checking, forms, groups, checkingRoles, reading);
   const edits = withNewComments(made.edits, taken?.comments, madeIn);
   const inFile = ({ item, reason }: Refusal) => `${fileOf.get(item)}: ${reason}`;
