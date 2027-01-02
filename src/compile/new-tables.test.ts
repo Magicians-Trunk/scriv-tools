@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { again, taken, withoutAlerts, withoutBoth } from '../../test/ingest-again.ts';
+import { again, SECTION_GAPS, taken, withoutAlerts, withoutBoth } from '../../test/ingest-again.ts';
 import { compiled, escaping, fromFolder, put } from '../../test/ingested-folder.ts';
 import { fileTables, projectTables } from '../../test/table-cells.ts';
 import { blocksTaken, SPACINGS } from '../../test/random-blocks.ts';
@@ -299,45 +299,28 @@ describe('a new footnote beside a quote', () => {
   });
 });
 
-describe.each(COMMANDS)('$command: a list that turns into one of the other kind', ({ run }) => {
-  it.each([
-    ['bullets to numbers', '* a\n* b\n* c', '1. a\n2. b\n3. c'],
-    ['numbers to bullets', '1. a\n2. b\n3. c', '* a\n* b\n* c'],
-    ['bullets around a list', '* a\n    * c\n* b', '1. a\n    * c\n2. b'],
-    ['bullets to numbers with empty lines', '* a\n* b', '1. a\n\n2. b'],
-    ['bullets with empty lines', '* a\n\n* b', '1. a\n\n2. b'],
-    ['numbers with empty lines', '1. a\n\n2. b', '* a\n\n* b'],
-    ['bullets with other words', '* a\n* b', '1. a\n2. b now'],
-    ['the last items', '* a\n* b\n* c', '* a\n1. b\n2. c'],
-    ['the last item of numbers', '1. a\n2. b\n3. c', '1. a\n2. b\n* c'],
-  ])('comes in: %s', async (_, was, now) => {
-    const project = await taken({ 'a.md': between(was) });
-    const { files, leftOut } = await run(project, { 'a.md': between(now) });
-    expect({ files, leftOut }).toEqual({ files: { 'a.md': between(now) }, leftOut: [] });
-    const back = await run(project, { 'a.md': between(was) });
-    expect(back).toMatchObject({ files: { 'a.md': between(was) }, leftOut: [] });
-  });
-
-  it('comes in with an empty line more where the style of a list ends in a break: the last items', async () => {
-    const project = await taken({ 'a.md': between('* a\n* b\n* c') }, undefined, fromFolder);
-    const { files, leftOut } = await run(project, { 'a.md': between('* a\n1. b\n2. c') });
-    const written = between('* a\n\n1. b\n2. c');
-    expect({ files, leftOut }).toEqual({ files: { 'a.md': written }, leftOut: [] });
-    const same = await again(project);
-    expect(same).toMatchObject({ files, leftOut: [], changedItems: 0 });
-    expect(same.writtenOtherwise).toEqual([expect.stringContaining(MORE_LINES)]);
-  });
-
-  it.each([
-    ['bullets with empty lines', '* a\n\n* b', '1. a\n\n2. b'],
-    ['numbers with empty lines', '1. a\n\n2. b', '* a\n\n* b'],
-  ])('stays out by name where the style of a list ends in a break: %s', async (_, was, now) => {
-    const project = await taken({ 'a.md': between(was) }, undefined, fromFolder);
-    const { files, leftOut, changedItems } = await run(project, { 'a.md': between(now) });
-    expect({ files, changedItems }).toEqual({ files: { 'a.md': between(was) }, changedItems: 0 });
-    expect(leftOut).toEqual([expect.stringContaining('compiles to other text')]);
-  });
-});
+describe.each(COMMANDS.flatMap((each) => SECTION_GAPS.map((gap) => ({ ...each, ...gap }))))(
+  '$command, with $gap between sections: a list that turns into one of the other kind',
+  ({ run, make }) => {
+    it.each([
+      ['bullets to numbers', '* a\n* b\n* c', '1. a\n2. b\n3. c'],
+      ['numbers to bullets', '1. a\n2. b\n3. c', '* a\n* b\n* c'],
+      ['bullets around a list', '* a\n    * c\n* b', '1. a\n    * c\n2. b'],
+      ['bullets to numbers with empty lines', '* a\n* b', '1. a\n\n2. b'],
+      ['bullets with empty lines', '* a\n\n* b', '1. a\n\n2. b'],
+      ['numbers with empty lines', '1. a\n\n2. b', '* a\n\n* b'],
+      ['bullets with other words', '* a\n* b', '1. a\n2. b now'],
+      ['the last items', '* a\n* b\n* c', '* a\n1. b\n2. c'],
+      ['the last item of numbers', '1. a\n2. b\n3. c', '1. a\n2. b\n* c'],
+    ])('comes in: %s', async (_, was, now) => {
+      const project = await taken({ 'a.md': between(was) }, undefined, make);
+      const { files, leftOut } = await run(project, { 'a.md': between(now) });
+      expect({ files, leftOut }).toEqual({ files: { 'a.md': between(now) }, leftOut: [] });
+      const back = await run(project, { 'a.md': between(was) });
+      expect(back).toMatchObject({ files: { 'a.md': between(was) }, leftOut: [] });
+    });
+  },
+);
 
 describe('a new table with HTML in a cell', () => {
   const CELLS = ['<b>c</b>', '***c***<br>e'];

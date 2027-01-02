@@ -154,13 +154,19 @@ interface WrittenPair {
   areLines: boolean;
   /** Whether the block above is HTML that ends at the empty line below it, and ended later before. */
   isCut: boolean;
+  /** Whether the block above is a list in the place of a block of another kind. */
+  isNewList: boolean;
 }
+
+/** Whether a list is one of numbers, by its first mark as the compile writes it. None for other text. */
+const isNumbered = ({ inMarks }: Form): boolean | undefined =>
+  inMarks === undefined ? undefined : /^\s*\d/.test(inMarks);
 
 /** What stands between two blocks that `withChanges` writes. */
 function gapOf(
   compiled: string,
   was: readonly Form[],
-  { before, at, place, between, areLines, isCut }: WrittenPair,
+  { before, at, place, between, areLines, isCut, isNewList }: WrittenPair,
   keepsReturns: boolean,
 ): string {
   const gapAfter = (index: number) => compiled.slice(was[index]!.end, was[index + 1]?.start);
@@ -169,7 +175,7 @@ function gapOf(
   // The gap after a list, a quote or code can be one line end, which ends no paragraph.
   const isKept = isCame ? isBeside : at === before + 1;
   const goes = areLines && !isCame && isKept && isClosed(gapAfter(before), between);
-  if ((isCut || goes) && isBeside) {
+  if ((isCut || goes || (isNewList && isKept)) && isBeside) {
     return between;
   }
   if (areLines && !keepsReturns && (isCame || !isKept)) {
@@ -218,7 +224,7 @@ function isCutHtml(block: Form, gone: readonly Form[]): boolean {
 /**
  * The compiled file with the changed blocks of the file in it. Between two blocks stands what the
  * compile wrote there, where it wrote both or where a block takes another's place. Beside a block
- * that came stands what the file has there.
+ * that came stands what the file has there, and so does it below a list in the place of other text.
  */
 function withChanges(
   compiled: string,
@@ -250,23 +256,24 @@ function withChanges(
   let before: number | undefined;
   /** Where the block written last ends in the file, and whether it is a line of a paragraph. */
   let ended = 0;
-  let [wasLine, wasCut] = [false, false];
+  let [wasLine, wasCut, wasNewList] = [false, false, false];
   const write = (
     block: BothTexts,
     at: number | undefined,
     { start, end, isLine, indent }: FormPlace,
     place: number,
     isCut = false,
+    isNewList = false,
   ) => {
     const between = file.slice(ended, start - indent);
     const areLines = wasLine && isLine;
-    const pair = { before, at, place, between, areLines, isCut: wasCut };
+    const pair = { before, at, place, between, areLines, isCut: wasCut, isNewList: wasNewList };
     const gap = text.compiled === top ? '' : gapOf(compiled, was, pair, keepsReturns);
     text.compiled += gap + block.compiled;
     text.written += gap + block.written;
     before = at;
     ended = end;
-    [wasLine, wasCut] = [isLine, isCut];
+    [wasLine, wasCut, wasNewList] = [isLine, isCut, isNewList];
   };
   for (const [i2, j2] of ends) {
     const went = i2 - i;
@@ -286,7 +293,9 @@ function withChanges(
               compiled: withValues(own, took?.filled?.text ?? []) + close,
               written: own + close,
             };
-      write(block, took ? i + at : undefined, form, i + at, isCutHtml(form, gone));
+      const isNewList =
+        took !== undefined && form.inMarks !== undefined && isNumbered(took) !== isNumbered(form);
+      write(block, took ? i + at : undefined, form, i + at, isCutHtml(form, gone), isNewList);
     }
     if (stays.get(i2) !== j2) {
       [i, j] = [i2, j2];

@@ -220,6 +220,42 @@ describe('an edit that brings code of MDX in, or takes it out', () => {
     expect({ files, leftOut }).toEqual({ files: { 'a.mdx': now }, leftOut: [] });
   });
 
+  describe.each(COMMANDS)('with a new element, by $command', ({ run }) => {
+    const FENCE_IN = '```js\na\n\nb\n```';
+    it.each([
+      ['with an empty line in its fence', `<Example>\n${FENCE_IN}\n</Example>`],
+      ['with four spaces before it', '    <Example a="b">\n      c\n    </Example>'],
+      ['with an empty line in its braces', '<Example>{`\n\n# b\n`}</Example>'],
+      ['of HTML', '<div>\n  <b>c</b>\n</div>'],
+      ['on one line', '<Example a="b" />'],
+      ['around Markdown', '<Example>\n\nWords **in** it.\n\n</Example>'],
+    ])('comes in, and goes again: %s', async (_, element) => {
+      const file = `${MODULE}\n\n# T\n\nOne.\n\nTwo.\n`;
+      const project = await taken({ 'a.mdx': file });
+      const ends = [
+        file.replace('One.', `One.\n\n${element}`),
+        file.replace('Two.', `Two.\n\n${element}`),
+      ];
+      for (const now of ends.flatMap((end) => [end, file])) {
+        const { files, leftOut } = await run(project, { 'a.mdx': now });
+        expect({ files, leftOut }).toEqual({ files: { 'a.mdx': now }, leftOut: [] });
+      }
+    });
+  });
+
+  it.each([
+    ['with an empty line in its fence', '<Example>\n```js\na\n\nb\n```\n</Example>'],
+    ['with four spaces before it', '    <Example a="b">\n      c\n    </Example>'],
+  ])('holds a new element as an ingest of the whole file does: %s', async (_, element) => {
+    const file = `${MODULE}\n\n# T\n\nOne.\n\nTwo.\n`;
+    const now = file.replace('One.', `One.\n\n${element}`);
+    const edited = await taken({ 'a.mdx': file });
+    await uncompiled(edited, { 'a.mdx': now });
+    const whole = await taken({ 'a.mdx': now });
+    expect(await heldOf(edited, 'a.mdx')).toEqual(await heldOf(whole, 'a.mdx'));
+    expect(await heldOf(edited, 'a.mdx')).toContainEqual([RAW, element.split('\n')[1]]);
+  });
+
   it('stays out of an uncompile with what to do, where the format has no raw markup style', async () => {
     const project = await started();
     const edit = (code: string) => ({ 'a.mdx': PLAIN.replace('Two.', `Two.\n\n${code}`) });

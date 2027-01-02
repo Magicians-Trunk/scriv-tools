@@ -107,10 +107,12 @@ const isRawStyle = (
  * Gives new text the space that sets it apart, where a paragraph beside it held none for what stood
  * there before. It is the space between the nearest paragraphs in no style, or else one empty line. An
  * empty paragraph there holds no space, so its words can come and go. The paragraphs beside the new
- * text stay as they are.
+ * text stay as they are. An empty paragraph below the new text writes its empty line itself, so plain
+ * text right above it holds no space after it.
  *
  * An empty paragraph between two blocks of one style only parts them, as such a style writes the line
- * break after its text itself. So words there take no space before them. Raw markup writes none.
+ * break after its text itself. So words there take no space before them. Raw markup writes none. So new
+ * text right under raw markup takes space before it, also where no empty paragraph stood there.
  *
  * @param project - The project's styles.
  * @param document - The document, with the new text in it. Changed in place.
@@ -133,28 +135,29 @@ export function setTextApart(
     (index) => paragraphs[index],
   );
   const isUnderText = isTight(above) && below?.marker !== undefined;
-  const isInGap = isTight(above) && inGap;
   const isOverText = isTight(below) && next?.marker !== undefined;
-  if (!isUnderText && !isInGap && !isOverText) {
+  if (!isTight(above) && !isOverText) {
     return;
   }
   const near = openNear(document, first, opens);
   const lookAt = (index: number): Open =>
     paragraphs[index] ? openAtText(document, index, near(index)) : {};
   const styleAt = (index: number) => lookAt(index).paragraph;
+  const beside = styleAt(first - 1);
+  const isUnderRaw = beside !== undefined && isRawStyle(project, document, beside);
+  const isInGap = isTight(above) && (inGap || isUnderRaw);
   // Markdown starts a block in a style right under plain text with no empty line.
   const isUnder =
-    styleAt(first - 1) === undefined
+    beside === undefined
       ? isUnderText && styleAt(first) === undefined
-      : isInGap && lookAt(first - 1).heading === undefined && styleAt(first) !== styleAt(first - 1);
+      : isInGap && lookAt(first - 1).heading === undefined && styleAt(first) !== beside;
   if (!isUnder && !(isOverText && styleAt(first + count) === undefined)) {
     return;
   }
-  const beside = styleAt(first - 1);
   // New paragraphs go in before the empty one, and words go in it.
-  const beyond = first + count + Number(below !== undefined && isEmptyParagraph(below));
-  const isParted =
-    beside !== undefined && beside === styleAt(beyond) && !isRawStyle(project, document, beside);
+  const isOverGap = below !== undefined && isEmptyParagraph(below);
+  const beyond = first + count + Number(isOverGap);
+  const isParted = beside !== undefined && beside === styleAt(beyond) && !isUnderRaw;
   const gap = plainGap(document, place, opens);
   for (let index = first; index < first + count; index += 1) {
     const paragraph = paragraphs[index]!;
@@ -167,12 +170,43 @@ export function setTextApart(
     if (space === 0 || !isText(paragraph)) {
       continue;
     }
-    const isBare = styleAt(index) === undefined && spaceBefore === 0 && spaceAfter === 0;
+    const isPlain = styleAt(index) === undefined;
+    const isBare = isPlain && spaceBefore === 0 && spaceAfter === 0;
+    const isLast = index === first + count - 1;
+    const after = isPlain && isOverGap && isLast ? 0 : space;
     paragraph.format = {
       ...paragraph.format,
-      ...(isBare && { spaceAfter: space }),
+      ...((isBare || after === 0) && { spaceAfter: after }),
       ...(isUnder && !isParted && index === first && { spaceBefore: Math.max(spaceBefore, space) }),
     };
+  }
+}
+
+/**
+ * Sets text apart from the text that comes right under it, once the empty paragraphs between the two go.
+ * Those wrote the empty line there, so `setTextApart` gave the text above them space before it alone. It
+ * now takes the same space after it. Any other text stays as it is.
+ *
+ * @param document - The document, without the empty paragraphs. Changed in place.
+ * @param index - The paragraph that stood under them.
+ * @param opens - What is open where each paragraph starts, as `setTextApart` takes it.
+ */
+export function setApartAgain(document: DocumentText, index: number, opens?: OpenAt): void {
+  const { paragraphs } = document;
+  const [above, below] = [paragraphs[index - 1], paragraphs[index]];
+  if (!isTight(above) || !isText(below) || below.format.spaceBefore) {
+    return;
+  }
+  const startOf = opens ?? openNear(document, 0);
+  const styleAt = (at: number) => openAtText(document, at, startOf(at)).paragraph;
+  let first = index - 1;
+  while (first > 0 && isText(paragraphs[first]) && styleAt(first) === undefined) {
+    first -= 1;
+  }
+  const space = paragraphs[first + 1]!.format.spaceBefore ?? 0;
+  const isUnderStyle = isText(paragraphs[first]) && styleAt(first) !== undefined;
+  if (isUnderStyle && first < index - 1 && space > 0) {
+    above.format = { ...above.format, spaceAfter: space };
   }
 }
 

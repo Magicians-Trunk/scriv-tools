@@ -50,6 +50,7 @@ import { BoundText } from '../rtf/bound-text.ts';
 import { inRun } from '../markdown/run-reads.ts';
 import { unreadable } from '../project/files.ts';
 import { baseOf } from './settled-input.ts';
+import { withUnknownLevels } from './unknown-levels.ts';
 import type { UncompileInput } from './uncompile-input.ts';
 import { otherFiles, thereFile } from './there-files.ts';
 import type { ThereFile } from './there-files.ts';
@@ -189,7 +190,9 @@ export async function uncompile(
 ): Promise<ChangeSet> {
   const binders = [given.committed, given.project].map(({ project }) => project.binder);
   return await inRun(() =>
-    holdingBinders(binders, () => changeSetOf(given, options, given.committed)),
+    holdingBinders(binders, async () =>
+      withUnknownLevels(await changeSetOf(given, options, given.committed), given.project),
+    ),
   );
 }
 

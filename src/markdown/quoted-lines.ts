@@ -124,16 +124,14 @@ export function* linesInNoFence(text: string, start: number, quotes: number): Ge
   }
 }
 
-/** Where the last line before an empty one ends, and whether a fence before it holds an empty line. */
-export function beforeEmptyLine(text: string, start: number, quotes: number) {
+/** Where the last line before the first empty one that is in no fence ends. */
+export function beforeEmptyLine(text: string, start: number, quotes: number): number {
   let end = start;
-  let isPastEmpty = false;
   for (const line of linesFrom(text, start, quotes)) {
     if (line.isEmpty && !line.isInFence) {
       break;
     }
-    isPastEmpty ||= line.isEmpty;
     end = line.to;
   }
-  return { end, isPastEmpty };
+  return end;
 }
