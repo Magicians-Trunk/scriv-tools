@@ -26,16 +26,20 @@ const lineOf = (names: readonly string[]) =>
 const NOTHING = { newItems: 0, changedItems: 0, files: {} };
 
 it.each([
-  ['one item', '# A\n\nFirst.\n'],
-  ['two items', SECTIONS],
-])('adds no text again of a file whose items are all in the Trash: %s', async (_, file) => {
-  const project = await taken({ [FILE]: file }, titledTexts);
-  const names = await trashAll(project);
-  const expected = { ...NOTHING, leftOut: [], standing: [lineOf(names)] };
-  expect(await again(project)).toMatchObject(expected);
-  expect(await again(project)).toMatchObject(expected);
-  expect(await itemsOf(project, FILE)).toHaveLength(names.length);
-});
+  ['one item', '# A\n\nFirst.\n', titledTexts],
+  ['two items', SECTIONS, titledTexts],
+  ['items with no title', SECTIONS, undefined],
+])(
+  'adds no text again of a file whose items are all in the Trash: %s',
+  async (_, file, layouts) => {
+    const project = await taken({ [FILE]: file }, layouts);
+    const names = await trashAll(project);
+    const expected = { ...NOTHING, leftOut: [], standing: [lineOf(names)] };
+    expect(await again(project)).toMatchObject(expected);
+    expect(await again(project)).toMatchObject(expected);
+    expect(await itemsOf(project, FILE)).toHaveLength(names.length);
+  },
+);
 
 it('names the words that such a file has otherwise, and the words that it lacks', async () => {
   const project = await taken({ [FILE]: SECTIONS }, titledTexts);
