@@ -153,18 +153,14 @@ describe.each(COMMANDS)('$command: a new list in an item that has none', ({ run 
     expect({ files, leftOut }).toEqual({ files: { 'a.md': now }, leftOut: [] });
   });
 
-  it('comes in so after a single return with an empty line more, which a line names', async () => {
+  it('comes in so after a single return too, with one empty line after it', async () => {
     const text = '# A\n\nOne.\n\n# B\n\nTwo.\n';
     const project = await taken({ 'a.md': text }, titledTexts, fromFolder);
     const now = '# A\n\nOne.\n\n* a\n* b\n\n# B\n\nTwo.\n';
     const { files, leftOut } = await run(project, { 'a.md': now });
-    const written = now.replace('\n\n# B', '\n\n\n# B');
-    expect({ files, leftOut }).toEqual({ files: { 'a.md': written }, leftOut: [] });
+    expect({ files, leftOut }).toEqual({ files: { 'a.md': now }, leftOut: [] });
     const same = await again(project);
-    expect(same).toMatchObject({ files, leftOut: [], changedItems: 0 });
-    expect(same.writtenOtherwise).toEqual([
-      'a.md: The compile writes empty lines more before 1 block, the first on line 8.',
-    ]);
+    expect(same).toMatchObject({ files, leftOut: [], changedItems: 0, writtenOtherwise: [] });
   });
 
   it.each([

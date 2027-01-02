@@ -310,13 +310,45 @@ const withPartedRuns = (
     return [...own.slice(0, -1), kept, PARTING_LINE];
   });
 
+/** Whether a block is a list item that no style is given. */
+const isPlainItem = ({ shape, style }: TextBlock): boolean =>
+  shape.kind === 'list' && style === undefined;
+
+/**
+ * The blocks of each node, where the list right above the footnotes that end the file has no space and
+ * no style that ends it. The compile writes the empty line before the footnotes itself.
+ */
+function withListAboveNotes(
+  { nodes, raw, notesFrom }: NodeSpace,
+  blocks: TextBlock[][],
+  { endsLists }: CompileWriting,
+): TextBlock[][] {
+  const at = (notesFrom ?? 0) - 1;
+  if (nodes[at]?.type !== 'list' || raw[at]) {
+    return blocks;
+  }
+  const own = blocks[at]!;
+  const linesAfter = Math.max(linesBetween(nodes[at], nodes[at + 1]!) - 1, 0);
+  if (!own.every(isPlainItem) || !(endsLists || own.at(-1)!.loose)) {
+    return blocks;
+  }
+  const plain = own.map((block, place) => ({
+    ...block,
+    spaced: true as const,
+    ...(place === own.length - 1 ? { linesAfter } : {}),
+  }));
+  return blocks.with(at, plain);
+}
+
 /**
  * The blocks of each node, where a paragraph says how many empty lines stand after it, and so does
  * the list item that ends a section. A style whose own space comes to that number says nothing. In a
  * run of a style that the format gives no space, each empty line is a paragraph of the run.
  */
 export function withSpace(space: NodeSpace, writing: CompileWriting): TextBlock[][] {
-  const blocks = writing.spaces ? withFileSpace(space, writing) : space.blocks;
+  const blocks = writing.spaces
+    ? withListAboveNotes(space, withFileSpace(space, writing), writing)
+    : space.blocks;
   return withPartedRuns(space, blocks, writing);
 }
 

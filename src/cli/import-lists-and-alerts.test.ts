@@ -181,6 +181,30 @@ describe('item import of a numbered list', () => {
   });
 });
 
+describe('item import of a quote, where the format gives the style of quotes a space', () => {
+  const SAID = 'The compile writes a line with ">" alone after a new quote in ';
+
+  it.each([
+    ['right above a list', 'Words.\n\n* One', 'Words.\n\n> Q\n\n* One', '> Q\n> \n\n* One'],
+    ['above text', 'One\n\nTwo', 'One\n\n> Q\n\nTwo', '> Q\n> \nTwo'],
+    ['in the place of text', 'One\n\nTwo', '> One\n\nTwo', '> One\n> \nTwo'],
+    ['above other text that is new', 'One', 'One\n\n> Q\n\nTwo', '> Q\n> \nTwo'],
+  ])('names the line with the mark alone: %s', async (_, was, now, written) => {
+    const made = await imported(was, now);
+    expect(made.exit).toBe(EXIT.done);
+    expect(made.stderr).toContain(SAID);
+    expect(made.text).toContain(written);
+  });
+
+  it.each([
+    ['a quote with nothing after it', 'One', 'One\n\n> Q'],
+    ['new words in a quote', '> One two\n\nTwo', '> One two three\n\nTwo'],
+    ['other text', 'One', 'One\n\nTwo'],
+  ])('says nothing of %s', async (_, was, now) => {
+    expect((await imported(was, now)).stderr).toBe('');
+  });
+});
+
 describe('item ingest where no compile can run', () => {
   const FILE = '5. a\n6. b\n';
   const LOSS = 'starts at a number other than 1';

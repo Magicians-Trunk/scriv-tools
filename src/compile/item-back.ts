@@ -27,7 +27,7 @@ import {
 import { commentsNow, linkedNotes, linkedSides } from './linked-notes.ts';
 import { checkUnplaced, holdsPlaceholders, withPlaceholders } from './placeholders-back.ts';
 import { theirsWithPlaceholders } from './placeholders-merge.ts';
-import { asItWas, otherPlaces, readBack, readingsOf, touchedLinks } from './read-back.ts';
+import { asItWas, otherPlaces, paragraphCount, readBack, touchedLinks } from './read-back.ts';
 import { sidesWithLinks } from './link-runs.ts';
 import { withoutLabel } from './heading-label-text.ts';
 import { withWordLinks, writtenNotes } from './word-links.ts';
@@ -244,7 +244,7 @@ async function versionsOf(
   shown: readonly WrittenParagraph[],
 ): Promise<{ was: DocumentText; now: DocumentText }> {
   const styles = { ...back.styles, rawItems: rawItemsBack(back, shown) };
-  const countOf = (block: string) => readingsOf({ ...back, styles }, block).length;
+  const countOf = (block: string) => paragraphCount({ ...back, styles }, block, shown);
   const cameOf = ({ start, end, changes }: Stretch, count: number, isRaw: boolean) =>
     isRaw
       ? rawIn(markdown, changes, count)

@@ -213,7 +213,7 @@ export function gapsWanted(stretches: readonly PutStretch[]): Gaps {
 const emptyLine = (): WrittenParagraph => ({ spaceBefore: 0, spaceAfter: 0, text: [] });
 
 /** Two paragraphs with only empty ones between them, by their places. One is none at an end. */
-interface Join {
+export interface Join {
   above: number | undefined;
   below: number | undefined;
   empties: number[];
@@ -237,14 +237,16 @@ function joinsOf(paragraphs: readonly WrittenParagraph[]): Join[] {
 /**
  * The empty lines that a join has to come to, or none where the file doesn't say it. The layout can
  * write lines of its own at an end of the item. There, the lines come to those of the paragraph that
- * was the last one, or the first, with what the file has more or less.
+ * was the last one, or the first, with what the file has more or less. `endedIn` is how many the last
+ * one wrote.
  */
-function wantedAt(
+export function wantedAt(
   { above, below, empties }: Join,
   paragraphs: readonly WrittenParagraph[],
   gaps: Gaps,
   roles: StyleRoles,
   spacedAt: SpacedAt,
+  endedIn: number,
 ): number | undefined {
   const [one, next] = [above, below].map((at) => (at === undefined ? undefined : paragraphs[at]!));
   if (one !== undefined && next !== undefined) {
@@ -260,13 +262,13 @@ function wantedAt(
   if (came?.was === undefined || lines === undefined) {
     return undefined;
   }
-  const isHeld = (paragraph: WrittenParagraph) => !isGap(paragraph) && !gaps.has(paragraph);
-  const held = one === undefined ? paragraphs.findIndex(isHeld) : paragraphs.findLastIndex(isHeld);
-  if (held === -1) {
-    return undefined;
+  if (next === undefined) {
+    return endedIn + weightOf(empties, spacedAt) + lines - came.was;
   }
-  const own = one === undefined ? spacedAt(held).before : spacedAt(held).after;
-  return own + weightOf(empties, spacedAt) + lines - came.was;
+  const held = paragraphs.findIndex((each) => !isGap(each) && !gaps.has(each));
+  return held === -1
+    ? undefined
+    : spacedAt(held).before + weightOf(empties, spacedAt) + lines - came.was;
 }
 
 /** The line ends that end a style's suffix, and those that start a style's prefix. */
@@ -281,10 +283,14 @@ function styleLines(
   paragraphs: readonly WrittenParagraph[],
   styles: CompileFormat['styles'],
 ): number {
-  if (above === undefined || below === undefined) {
+  if (above === undefined) {
     return 0;
   }
-  const [one, next] = [paragraphs[above]!.style, paragraphs[below]!.style];
+  const one = paragraphs[above]!.style;
+  if (below === undefined) {
+    return lastBreaks(styles.get(one ?? '')?.suffix ?? '');
+  }
+  const next = paragraphs[below]!.style;
   if (one === next && empties.length === 0) {
     return 0;
   }
@@ -307,6 +313,7 @@ const weightOf = (empties: readonly number[], spacedAt: SpacedAt) =>
  * @param roles - Which style means what.
  * @param spacedAt - The empty lines that the compile writes for the space of each paragraph.
  * @param styles - The styles of the compile format.
+ * @param endedIn - How many empty lines the last paragraph of the item wrote before the change.
  * @returns The same paragraphs where nothing changes.
  */
 export function withFileGaps(
@@ -315,6 +322,7 @@ export function withFileGaps(
   roles: StyleRoles,
   spacedAt: SpacedAt,
   styles: CompileFormat['styles'],
+  endedIn: number,
 ): WrittenParagraph[] {
   if (gaps.size === 0) {
     return paragraphs;
@@ -323,7 +331,7 @@ export function withFileGaps(
   const added = new Map<number, number>();
   const tight = new Map<number, Partial<WrittenParagraph>>();
   for (const join of joinsOf(paragraphs)) {
-    const wanted = wantedAt(join, paragraphs, gaps, roles, spacedAt);
+    const wanted = wantedAt(join, paragraphs, gaps, roles, spacedAt, endedIn);
     if (wanted === undefined) {
       continue;
     }

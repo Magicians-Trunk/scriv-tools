@@ -27,6 +27,7 @@ import { compileFormat } from './compiled-format.ts';
 import { gapsWanted, lastBreaks, withFileGaps } from './file-gaps.ts';
 import type { PutStretch } from './file-gaps.ts';
 import type { RunBack } from './item-back.ts';
+import { withListLines } from './list-lines.ts';
 import { empty, separated } from './paragraph-joins.ts';
 import type { SpacedAt } from './paragraph-joins.ts';
 import { layoutOf } from './recompile.ts';
@@ -228,31 +229,56 @@ function withFileEnd(
 
 /**
  * An item's stretches, with the space after a list on the point that ends it now, where the last ones
- * went. That space sets the list apart from what stands after the item, and it went with them.
+ * went or changed. That space sets the list apart from what stands after the item, and it went with them.
  */
 function withListEnd(
   stretches: readonly PutStretch[],
   held: readonly WrittenParagraph[],
   spacedAt: SpacedAt,
+  suffixEnds: (style?: string) => number,
   sizes: TextSizes,
 ): PutStretch[] {
-  const [before, end] = [stretches.slice(0, -1), stretches.at(-1)];
+  const end = stretches.at(-1);
   const lines = held.length === 0 ? 0 : spacedAt(held.length - 1).after;
   if (end?.last !== held.length || lines === 0 || !held.at(-1)!.list) {
     return [...stretches];
   }
-  const now = end.paragraphs.at(-1);
-  if (!now?.list || now.spaceAfter !== undefined) {
+  const now = withStretches(held, stretches).at(-1);
+  if (!now?.list || now.spaceAfter || suffixEnds(now.style) > 0) {
     return [...stretches];
   }
   const spaced = { ...now, spaceAfter: spaceOfLines(lines, sizes(now.style, now)) };
-  return [...before, { ...end, paragraphs: [...end.paragraphs.slice(0, -1), spaced] }];
+  if (held.includes(now)) {
+    // The items after it went, so it takes their place with the space.
+    return [...stretches.slice(0, -1), { ...end, first: end.first - 1, paragraphs: [spaced] }];
+  }
+  return stretches.map((stretch) => ({
+    ...stretch,
+    paragraphs: stretch.paragraphs.map((each) => (each === now ? spaced : each)),
+  }));
 }
 
 /** Whether a paragraph goes on with the raw markup before it. One that came as a block of its own doesn't. */
 const goesOn = ({ paragraphs, came = [] }: PutStretch, at: number): boolean =>
   paragraphs[at]!.style === paragraphs[at - 1]!.style &&
   !came.some(({ first, before = 0 }) => first === at && before > 0);
+
+/** The paragraphs of some stretches that are each a line of raw markup after another line of it. */
+const rawLinesIn = (
+  stretches: readonly PutStretch[],
+  isMarkup: (style?: string) => boolean,
+  hasCode: boolean,
+): Set<WrittenParagraph> =>
+  new Set(
+    stretches.flatMap((stretch) =>
+      stretch.paragraphs.filter(
+        (_, at) =>
+          at > 0 &&
+          (stretch.isRaw === true ||
+            (isMarkup(stretch.paragraphs[at - 1]!.style) && (hasCode || goesOn(stretch, at)))),
+      ),
+    ),
+  );
 
 /**
  * A document with each stretch's paragraphs in place of those it held. Where the compile writes no
@@ -288,23 +314,16 @@ export async function withParagraphs(
     stretches.map((stretch) => pastRawEnd(stretch, held, isMarkup)),
     held,
     heldSpace,
+    suffixEnds,
     sizes,
   );
   const placed = paragraphSpacing
     ? withFileEnd(past, held, heldSpace, isMarkup, suffixEnds, sizes)
     : past;
   const gaps = gapsWanted(placed);
-  const rawLines = new Set(
-    placed.flatMap((stretch) =>
-      stretch.paragraphs.filter(
-        (_, at) =>
-          at > 0 &&
-          (stretch.isRaw === true ||
-            (isMarkup(stretch.paragraphs[at - 1]!.style) &&
-              (back.styles.mdxCode !== undefined || goesOn(stretch, at)))),
-      ),
-    ),
-  );
+  const end = held.findLastIndex((each) => !empty(each));
+  const endedIn = end === -1 ? 0 : heldSpace(end).after + suffixEnds(held[end]!.style);
+  const rawLines = rawLinesIn(placed, isMarkup, back.styles.mdxCode !== undefined);
   // A stretch's paragraphs count its tables from 0, so each part of the text names its own.
   const shown = withStretches(held, placed);
   const parts = held.map(() => 0);
@@ -319,14 +338,26 @@ export async function withParagraphs(
       before: 0,
       after: converts && !isMarkup(paragraphs[at]!.style) ? 1 : 0,
     });
-    const fitted = withFileGaps(shown, gaps, roles, apartIn(shown), styles);
+    const fitted = withFileGaps(shown, gaps, roles, apartIn(shown), styles, endedIn);
     const beside = converts ? new Map() : gaps;
     const whole = separated(model, fitted, roles, apartIn(fitted), held, beside, rawLines);
     return await written(model, items, item, read!, whole, roles);
   }
   const first = await written(model, items, item, read!, shown, roles);
-  const fitted = withFileGaps(shown, gaps, roles, spacedIn(shown, first), styles);
-  const spaced = fitted === shown ? first : await written(model, items, item, read!, fitted, roles);
+  const filled = withFileGaps(shown, gaps, roles, spacedIn(shown, first), styles, endedIn);
+  const filledIn =
+    filled === shown ? first : await written(model, items, item, read!, filled, roles);
+  const fitted = withListLines(
+    filled,
+    gaps,
+    roles,
+    spacedIn(filled, filledIn),
+    styles,
+    sizes,
+    endedIn,
+  );
+  const spaced =
+    fitted === filled ? filledIn : await written(model, items, item, read!, fitted, roles);
   const whole = separated(
     model,
     fitted,
