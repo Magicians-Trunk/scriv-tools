@@ -4,6 +4,7 @@ import { classifyFile, folderReading } from '../markdown/classify-folder.ts';
 import { compileWriting } from '../markdown/compile-writing.ts';
 import type { CompileWriting } from '../markdown/compile-writing.ts';
 import { isMdxFile } from '../markdown/markdown-files.ts';
+import { isMdxCode } from '../markdown/mdx-blocks.ts';
 import { noLines, rawParagraphs } from '../markdown/raw-lines.ts';
 import type { TextBlock } from '../markdown/markdown-tree.ts';
 import { rawStyleFor } from '../markdown/raw-style.ts';
@@ -47,8 +48,8 @@ async function rawAlertOf({
 const ALERT_START = /^> ?\[!/m;
 
 /**
- * The styles of a compile that run back for a file. In an MDX file, each block of code comes back in
- * the format's raw markup style. Without one, code on one line is text. An alert that no style writes
+ * The styles of a compile that run back for a file. In an MDX file, each block of code and each element
+ * comes back in the format's raw markup style. Without one, code on one line is text. An alert that no style writes
  * comes back in that style in each file.
  *
  * @param back - What runs the compile back.
@@ -70,7 +71,8 @@ export async function stylesOfFile(
     ...alerts,
     mdxCode:
       raw === undefined
-        ? (code) => (code.includes('\n') ? noRawStyle(model.format.name) : undefined)
+        ? (code) =>
+            isMdxCode(code) && code.includes('\n') ? noRawStyle(model.format.name) : undefined
         : rawIn(raw, compileWriting(model)),
   };
 }

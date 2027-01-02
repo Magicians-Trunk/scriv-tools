@@ -87,13 +87,9 @@ describe('the space of new text', () => {
     expect(spaceBefore).toBeGreaterThan(0);
   });
 
-  it('is only that after it between two blocks of one style, which an empty one parts', async () => {
+  it('is none between two blocks of one style, before the empty one that parts them', async () => {
     const text = ['one', '', 'two'].map((words) => words && inStyle(words)).join(PARA);
-    const line = spaceOfLines(1, SIZE);
-    expect(await spaceAt(text, 1, NEW, [STYLES.blockQuote])).toEqual({
-      spaceBefore: undefined,
-      spaceAfter: line,
-    });
+    expect(await spaceAt(text, 1, NEW, [STYLES.blockQuote])).toEqual(NONE);
   });
 
   it('is none for a paragraph that goes on the style above it', async () => {

@@ -98,7 +98,11 @@ export async function markdownEdits(
         blockEdits(trial, [now], [form], trialRoles, reading),
       ),
   });
-  const { left: _left, ...made } = await blockEdits(model, items, groups, roles, reading);
+  const {
+    left: _left,
+    unknownLevels: _levels,
+    ...made
+  } = await blockEdits(model, items, groups, roles, reading);
   const changed = new Set(made.edits.map(({ item }) => item));
   const renumbered = groups
     .filter(({ item }) => changed.has(item))

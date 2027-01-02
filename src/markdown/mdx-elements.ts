@@ -1,5 +1,5 @@
 /** Where a comment in HTML, an element or a component of an MDX text ends. */
-import { closeOfBraces } from './code-depth.ts';
+import { closeOfBraces, REST_OF_LINE } from './code-depth.ts';
 import {
   beforeEmptyLine,
   endOfQuotes,
@@ -8,7 +8,6 @@ import {
   linesInNoFence,
   quotesAround,
 } from './quoted-lines.ts';
-import type { Line } from './quoted-lines.ts';
 
 /** A line that starts an element and holds nothing but tags. */
 const TAG_LINE = /^<(?:[^>]*|.*>)[ \t]*$/;
@@ -25,8 +24,14 @@ const IN_TAG = /"[^"]*"|'[^']*'|[{<]|\/?>/g;
 /** What ends a comment in HTML. */
 const COMMENT_END = /-->/;
 
-/** What starts braces. */
-const BRACES_START = /\{/;
+/** The start of braces, and what hides one in text: a backslash, or the backticks of code. */
+const BRACES_OR_TEXT = /\\.|(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|\{/g;
+
+/** What starts a tag or braces on the rest of a line. */
+const TAG_OR_BRACES = /[ \t]*([<{])/y;
+
+/** The start of a component, with its name. */
+const COMPONENT = /<([A-Z][\w.:-]*)/y;
 
 /** Where the tag at a place ends, and whether it closes itself. */
 function tagAt(text: string, start: number): { end: number; isClosed: boolean } | undefined {
@@ -49,11 +54,71 @@ function tagAt(text: string, start: number): { end: number; isClosed: boolean } 
   }
 }
 
-/** Where the first of these marks from a place on ends, in some lines of a block. */
-function markFrom(text: string, lines: Iterable<Line>, start: number, mark: RegExp) {
-  for (const { from, to } of lines) {
-    const at = Math.max(from, start);
-    const found = mark.exec(text.slice(at, to));
+/** Where the first braces from a place on start, in the lines of a block that are in no fence. */
+function bracesFrom(text: string, start: number, quotes: number): number | undefined {
+  for (const { from, to } of linesInNoFence(text, start, quotes)) {
+    for (const { index, 0: mark } of text.slice(from, to).matchAll(BRACES_OR_TEXT)) {
+      if (mark === '{') {
+        return from + index;
+      }
+    }
+  }
+  return undefined;
+}
+
+/** Whether nothing but tags and braces stands from a place on, up to the end of a line. */
+function areAlone(text: string, start: number): boolean {
+  let at: number | undefined = start;
+  while (at !== undefined) {
+    REST_OF_LINE.lastIndex = at;
+    if (REST_OF_LINE.test(text)) {
+      return true;
+    }
+    TAG_OR_BRACES.lastIndex = at;
+    const mark = TAG_OR_BRACES.exec(text)?.[1];
+    if (mark === undefined) {
+      return false;
+    }
+    const next = TAG_OR_BRACES.lastIndex - 1;
+    at = mark === '{' ? closeOfBraces(text, next) : tagAt(text, next)?.end;
+  }
+  return false;
+}
+
+/** The text from a place up to the end of its line. */
+function restOfLine(text: string, start: number): string {
+  LINE_END.lastIndex = start;
+  return text.slice(start, LINE_END.exec(text)!.index);
+}
+
+/**
+ * Whether words stand after a component on the line that it ends on. MDX reads such a line as a
+ * paragraph, whatever the name of the component. The component closes itself, or its end tag is on the
+ * line that its tag ends on.
+ */
+export function hasWordsAfter(text: string, start: number): boolean {
+  COMPONENT.lastIndex = start;
+  const name = COMPONENT.exec(text)?.[1];
+  const tag = name === undefined ? undefined : tagAt(text, start);
+  if (tag === undefined) {
+    return false;
+  }
+  if (tag.isClosed) {
+    return !areAlone(text, tag.end);
+  }
+  const endTag = `</${name}>`;
+  const at = restOfLine(text, tag.end).indexOf(endTag);
+  return at >= 0 && !areAlone(text, tag.end + at + endTag.length);
+}
+
+/**
+ * Where a comment in HTML ends, if it does. Its two first dashes can be those of its end, as in
+ * `<!-->`.
+ */
+function commentEnd(text: string, start: number, quotes: number): number | undefined {
+  for (const { from, to } of linesFrom(text, start, quotes)) {
+    const at = Math.max(from, start + '<!'.length);
+    const found = COMMENT_END.exec(text.slice(at, to));
     if (found !== null) {
       return at + found.index + found[0].length;
     }
@@ -62,34 +127,53 @@ function markFrom(text: string, lines: Iterable<Line>, start: number, mark: RegE
 }
 
 /**
- * Where a comment in HTML ends, if it does. Its two first dashes can be those of its end, as in
- * `<!-->`.
+ * Where the end tag of an element ends, past each element of the same name in it. A tag in a fence is
+ * none. Where an element in it never ends, it is the first end tag of the name.
  */
-const commentEnd = (text: string, start: number, quotes: number): number | undefined =>
-  markFrom(text, linesFrom(text, start, quotes), start + '<!'.length, COMMENT_END);
-
-/**
- * Where a component or an element ends that has a name which Markdown reads past an empty line. An
- * element ends at the first end tag of its name that is in no fence. A component holds Markdown between
- * its tags. So it ends at the first empty line that is in no fence and in no braces, and so does an
- * element that has no end tag.
- */
-function namedEnd(text: string, start: number, quotes: number, name: string): number {
-  const last = endOfQuotes(text, start, quotes);
-  const read = tagAt(text, start);
-  const tag = read && read.end <= last ? read : { end: start, isClosed: false };
-  if (!tag.isClosed && !COMPONENT_NAME.test(name)) {
-    const endTag = new RegExp(`</${name}[ \\t]*>`);
-    const end = markFrom(text, linesInNoFence(text, start, quotes), tag.end, endTag);
-    if (end !== undefined) {
-      return end;
+function endTagEnd(
+  text: string,
+  start: number,
+  quotes: number,
+  tagEnd: number,
+  name: string,
+): number | undefined {
+  const tags = new RegExp(`</${name}[ \\t]*>|<${name}(?=[\\s/>]|$)`);
+  let [open, at] = [1, tagEnd];
+  let first: number | undefined;
+  for (const { from, to } of linesInNoFence(text, start, quotes)) {
+    at = Math.max(at, from);
+    for (;;) {
+      const found = tags.exec(text.slice(at, to));
+      if (found === null) {
+        break;
+      }
+      const [mark] = found;
+      const place = at + found.index;
+      at = place + mark.length;
+      if (mark.endsWith('>')) {
+        open -= 1;
+        first ??= at;
+      } else {
+        const tag = tagAt(text, place);
+        open += tag?.isClosed === false ? 1 : 0;
+        at = tag?.end ?? at;
+      }
+      if (open === 0) {
+        return at;
+      }
     }
   }
-  let at = tag.end;
+  return first;
+}
+
+/** Where the first empty line from a place on is that is in no fence and in no braces. */
+function pastBraces(text: string, start: number, quotes: number): number {
+  const last = endOfQuotes(text, start, quotes);
+  let at = start;
   for (;;) {
-    const { end } = beforeEmptyLine(text, at, quotes);
-    const open = markFrom(text, linesInNoFence(text, at, quotes), at, BRACES_START);
-    const close = open === undefined || open > end ? undefined : closeOfBraces(text, open - 1);
+    const end = beforeEmptyLine(text, at, quotes);
+    const open = bracesFrom(text, at, quotes);
+    const close = open === undefined || open >= end ? undefined : closeOfBraces(text, open);
     if (close === undefined || close > last) {
       return end;
     }
@@ -98,16 +182,39 @@ function namedEnd(text: string, start: number, quotes: number, name: string): nu
 }
 
 /**
- * Where the lines of another element end, if a fence in them holds an empty line. Markdown alone ends
- * HTML at the first empty line, so it would read the rest of the code in the fence as text.
+ * Where a component or an element ends that has a name which Markdown reads past an empty line. An
+ * element ends at its own end tag. A component holds Markdown between its tags. So it ends at the first
+ * empty line that is in no fence and in no braces, and so does an element that has no end tag.
+ */
+function namedEnd(text: string, start: number, quotes: number, name: string): number {
+  const last = endOfQuotes(text, start, quotes);
+  const read = tagAt(text, start);
+  const tag = read && read.end <= last ? read : { end: start, isClosed: false };
+  const end =
+    tag.isClosed || COMPONENT_NAME.test(name)
+      ? undefined
+      : endTagEnd(text, start, quotes, tag.end, name);
+  return end ?? pastBraces(text, tag.end, quotes);
+}
+
+/**
+ * Where the lines of another element end, if a fence or braces in them hold an empty line. Markdown
+ * alone ends HTML at the first empty line, so it would read the rest of the code there as text.
  */
 function elementEnd(text: string, start: number, quotes: number): number | undefined {
-  LINE_END.lastIndex = start;
-  if (!TAG_LINE.test(text.slice(start, LINE_END.exec(text)!.index))) {
+  if (!TAG_LINE.test(restOfLine(text, start)) && !areAlone(text, start)) {
     return undefined;
   }
-  const { end, isPastEmpty } = beforeEmptyLine(text, start, quotes);
-  return isPastEmpty ? end : undefined;
+  const tagEnd = tagAt(text, start)?.end ?? start;
+  // A tag that goes over an empty line can be none, so only its braces go over one.
+  const from = tagEnd > beforeEmptyLine(text, start, quotes) ? start : tagEnd;
+  const end = pastBraces(text, from, quotes);
+  for (const { isEmpty, to } of linesFrom(text, start, quotes)) {
+    if (isEmpty) {
+      return to < end ? end : undefined;
+    }
+  }
+  return undefined;
 }
 
 /**
@@ -123,6 +230,6 @@ export function markupEnd(text: string, start: number): number | undefined {
   }
   const [, name] = opened;
   return name === undefined
-    ? (commentEnd(text, start, quotes) ?? beforeEmptyLine(text, start, quotes).end)
+    ? (commentEnd(text, start, quotes) ?? beforeEmptyLine(text, start, quotes))
     : namedEnd(text, start, quotes, name);
 }
