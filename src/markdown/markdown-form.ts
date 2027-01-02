@@ -19,6 +19,7 @@ import type { TakenParagraph } from './item-spaces.ts';
 import type { Block, TextBlock } from './markdown-tree.ts';
 import type { WrittenParagraph } from '../edit/paragraph-edits.ts';
 import { withHiddenDepths } from './hidden-depths.ts';
+import type { FileLevels } from './hidden-depths.ts';
 import { joinedItem, listEndsMoved, unstyledMixes, withStart } from './list-blocks.ts';
 import { pairByNotes } from '../edit/paragraph-notes.ts';
 import type { TextSizes } from '../edit/text-sizes.ts';
@@ -56,6 +57,8 @@ export interface FileForm {
   keepsLineEnds?: boolean;
   /** The compile numbers each list from 1, so the Markdown shows no other number that a list starts at. */
   hidesStarts?: boolean;
+  /** What the file shows of the levels of its lists, where a compile wrote it. */
+  levels?: FileLevels | undefined;
 }
 
 /** What the form reads Markdown by. */
@@ -246,12 +249,13 @@ function hiddenStops(
 /** The blocks as their lists hold them: each at its depth, and with no list style where one can't hold the list. */
 function placedInLists(
   blocks: TextBlock[],
-  { before, fits, roles }: Form,
+  { before, fits, roles, file }: Form,
   pairs: ReadonlyMap<number, number>,
 ): TextBlock[] {
   if (fits === undefined) {
     // The compile shows how deep each block stands, and the Markdown of an item alone can't.
-    return withHiddenDepths(blocks, before, (at) => before[pairs.get(at) ?? -1], roles);
+    const wasAt = (at: number) => before[pairs.get(at) ?? -1];
+    return withHiddenDepths(blocks, before, wasAt, roles, file?.levels);
   }
   return fits.endsLists ? unstyledMixes(blocks, before, pairs) : blocks;
 }
